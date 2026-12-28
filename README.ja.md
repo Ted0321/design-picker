@@ -69,9 +69,11 @@ cd design-picker
 
 ### 確かめた環境
 
-Windows 11、Node.js 24 と 26、Chrome と Edge で確かめました。手元のフォルダから入れる操作は、Claude Code 2.1 と Codex CLI 0.180 で確かめました。Claude では、資料1つと管理画面1つを最初から最後まで作りました。Codex では、デザインをおまかせにして、資料1つ（3枚）を最初から最後まで作りました。
+**人やAIが実際に使って確かめたもの：** Windows 11、Node.js 24 と 26、Chrome と Edge。手元のフォルダから入れる操作は、Claude Code 2.1 と Codex CLI 0.180 で確かめました。Claude では、資料1つと管理画面1つを最初から最後まで作りました。Codex では、デザインをおまかせにして、資料1つ（3枚）を最初から最後まで作りました。
 
-確かめていないもの：macOS、Linux、Node.js 23以下、Safari と Firefox、実物のスマホ、選ぶ画面で選んだデザインから Codex に作らせること。3つのOSで動かす[自動の試験](.github/workflows/test.yml)は用意しましたが、まだ一度も動かしていません。うまく動かなければ教えてください。
+**自動の試験だけで確かめたもの：** GitHub の Windows、macOS、Ubuntu で[自動の試験](.github/workflows/test.yml)が通っています。命令は Node.js 18、22、24 で、選ぶ画面の操作と画像の撮影は Node.js 22 と Chrome で試しています。Ubuntu では全部の見本をパソコンの幅で開き、元の色はスマホの幅でも開いています。
+
+**確かめていないもの：** Safari と Firefox、実物のスマホ、選ぶ画面で選んだデザインから Codex に作らせること。macOS と Linux では、まだ誰も実際には使っていません。うまく動かなければ教えてください。
 
 ## 消し方
 

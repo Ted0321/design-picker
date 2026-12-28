@@ -84,6 +84,12 @@ const jobs = [
     const { o, url } = await opened('--kind', 'ui'), u = new URL(url), c = net.connect(u.port, '127.0.0.1'); c.on('error', () => {}); c.write(`GET ${u.pathname.replace('index.html', 'events')} HTTP/1.1\r\nHost: ${u.host}\r\n\r\n`);
     let a; await until(async () => (a = await run(['result', o.session, '--wait', '0'])).connected); ok(a.connected === true, '画面がつながったと分かる', a); c.destroy(); const r = await run(['result', o.session, '--wait', '20']); ok(r.status === 'closed' && await gone(url), '画面を閉じると、サーバーが止まる', r);
   },
+  async () => { // 直前に出した見本がまた出ても（一巡して混ぜ直したとき）、最近出たものの記録から抜けない
+    const home = path.join(tmp, 'home-again'), o = await run(['open'], { env: { DESIGN_PICKER_HOME: home } }), url = o.url.split('#')[0], [a, b, c, d, e, f] = designs.map(x => x.id), rec = (...ids) => JSON.stringify({ recent: { html: ids } });
+    const post = (was, now) => send(url.replace('index.html', 'seen'), { method: 'POST', headers: { ...JSON_TYPE, Origin: new URL(url).origin }, body: JSON.stringify({ was, now }) }), kept = () => JSON.parse(fs.readFileSync(path.join(home, 'seen.json'), 'utf8')).recent.html.join();
+    await post(null, rec(a, b, c)); await post(rec(a, b, c), rec(a, b, d, c, e)); ok(kept() === [a, b, d, c, e].join(), 'また出た見本があっても、一緒に出たものが記録から抜けない', kept());
+    await post(rec(a, b, c), rec(a, b, c, f)); ok(kept() === [b, d, c, e, f].join(), '同時に開いた別の画面の分も残して足す（古いものから落とす）', kept()); await run(['cancel', o.session]);
+  },
   async () => { // 画面を開かない選び方
     const kind = 'html', mood = designs.find(d => d.kind === kind).taste, r = await run(['random', '--kind', kind, '--mood', mood]); ok(r.status === 'picked' && r.taste === mood, 'おまかせで1つ引く', r);
     const c = await run(['candidates', '--kind', 'ui']); ok(c.candidates?.length === 6 && new Set(c.candidates.map(x => x.name)).size === 6 && c.candidates.every(x => fs.existsSync(x.thumb)), '6つの候補を、画像の場所つきで返す', c);

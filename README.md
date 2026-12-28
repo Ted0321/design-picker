@@ -69,9 +69,11 @@ A design you have already been shown does not come back until you have seen the 
 
 ### What has been tested
 
-Windows 11 with Node.js 24 and 26, Chrome and Edge. Installing from a local copy works in Claude Code 2.1 and Codex CLI 0.180. Claude has built a deck and an admin screen with the skill from start to finish. Codex has built a three-page report from start to finish, with the design left to the agent.
+**In real use:** Windows 11 with Node.js 24 and 26, Chrome and Edge. Installing from a local copy works in Claude Code 2.1 and Codex CLI 0.180. Claude has built a deck and an admin screen with the skill from start to finish. Codex has built a three-page report from start to finish, with the design left to the agent.
 
-Not tested: macOS, Linux, Node.js 23 and older, Safari and Firefox, real phones, and Codex building from a design chosen in the picker. The [test workflow](.github/workflows/test.yml) covers three operating systems but has not run yet. Reports are welcome.
+**By automated tests only:** the [test workflow](.github/workflows/test.yml) passes on GitHub's Windows, macOS and Ubuntu machines. It runs the scripts on Node.js 18, 22 and 24, and clicks through the picker and takes screenshots in Chrome on Node.js 22. On Ubuntu it also opens every design at desktop width, and at phone width in the original colors.
+
+**Not tested:** Safari and Firefox, real phones, and Codex building from a design chosen in the picker. Nobody has used the skill by hand on macOS or Linux yet. Reports are welcome.
 
 ## Remove
 
