@@ -73,7 +73,7 @@ async function tab(w, h, block) {
 async function shoot(name, w, h, block) {
   const t = await tab(w, h, block), { s, ev } = t, at = opt('at') && +opt('at'), files = [], seen = {}; let ok = block;
   for (let go = 0; go < 3; go++) {
-    await s('Page.navigate', { url: pathToFileURL(path.resolve(page)).href }); await sleep(1500); if (block) break;
+    await s('Page.navigate', { url: pathToFileURL(path.resolve(page)).href }); for (const end = Date.now() + 15000; Date.now() < end && !await ev(`location.protocol!=='about:'&&document.readyState==='complete'`);) await sleep(100); await sleep(1500); if (block) break;
     await ev(`(async()=>{const e=Date.now()+9000,z=()=>new Promise(r=>setTimeout(r,150));while(Date.now()<e&&[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.media==='print'))await z();await z();while(Date.now()<e&&document.fonts.status!=='loaded')await z()})()`);
     if (ok = await ev(`[...document.fonts].some(f=>f.status==='loaded')`)) break; // 書体が届かなければ開き直す
   }
@@ -83,7 +83,7 @@ async function shoot(name, w, h, block) {
   for (let i = 1; i <= n; i++) {
     if (i > 1) { if (flips) for (const type of ['keyDown', 'keyUp']) await s('Input.dispatchKeyEvent', { type, key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 }); else await ev(deck ? `document.querySelectorAll('section')[${i - 1}].scrollIntoView({behavior:'instant',block:'start'})` : `scrollTo({top:${(i - 1) * h},behavior:'instant'})`); }
     if (at && i !== at) { await sleep(flips ? 500 : 20); continue; }
-    await sleep(1700); const f = path.join(out, `${name}-${i}.png`), r = await s('Page.captureScreenshot', { format: 'png' }); if (r.data) { save(f, Buffer.from(r.data, 'base64')); files.push(f); }
+    await sleep(1700); const f = path.join(out, `${name}-${i}.png`), r = await s('Page.captureScreenshot', { format: 'png' }); if (r.data) { save(f, Buffer.from(r.data, 'base64')); files.push(f); } else t.notes.add(`${i}枚目を撮れなかった（--at ${i} で撮り直す）`);
     const a = await ev(AUDIT); if (Array.isArray(a) && a.length) seen[i] = a;
   }
   const over = await ev('document.documentElement.scrollWidth-innerWidth'); if (over > 1) t.notes.add(`横に${over}pxはみ出す`);

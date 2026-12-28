@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import net from 'node:net';
 import path from 'node:path';
-import { checker, sleep } from '../tools/lib.mjs';
+import { checker, sleep, until } from '../tools/lib.mjs';
 import { kit, send, pool } from './kit.mjs';
 
 const { ok, failed, finish } = checker(), { tmp, temp, skill, run, clean, designs } = kit();
@@ -82,7 +82,7 @@ const jobs = [
   async () => { const { o, url } = await opened('--limit', '9'), r = await run(['result', o.session, '--wait', '30']); ok(r.status === 'timeout' && await gone(url), '時間切れで、サーバーが止まる', r); ok(['open', 'random', 'candidates'].every(k => r.choices?.[k]), '時間切れの返答に、次の選び方がある', r); },
   async () => { // 画面を閉じる
     const { o, url } = await opened('--kind', 'ui'), u = new URL(url), c = net.connect(u.port, '127.0.0.1'); c.on('error', () => {}); c.write(`GET ${u.pathname.replace('index.html', 'events')} HTTP/1.1\r\nHost: ${u.host}\r\n\r\n`);
-    await sleep(500); const a = await run(['result', o.session, '--wait', '0']); ok(a.connected === true, '画面がつながったと分かる', a); c.destroy(); const r = await run(['result', o.session, '--wait', '20']); ok(r.status === 'closed' && await gone(url), '画面を閉じると、サーバーが止まる', r);
+    let a; await until(async () => (a = await run(['result', o.session, '--wait', '0'])).connected); ok(a.connected === true, '画面がつながったと分かる', a); c.destroy(); const r = await run(['result', o.session, '--wait', '20']); ok(r.status === 'closed' && await gone(url), '画面を閉じると、サーバーが止まる', r);
   },
   async () => { // 画面を開かない選び方
     const kind = 'html', mood = designs.find(d => d.kind === kind).taste, r = await run(['random', '--kind', kind, '--mood', mood]); ok(r.status === 'picked' && r.taste === mood, 'おまかせで1つ引く', r);

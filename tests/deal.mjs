@@ -6,8 +6,8 @@
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 const me = fileURLToPath(import.meta.url), root = path.join(path.dirname(me), '..', 'skills', 'design-picker', 'picker'), args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args[i + 1]; };
 const dealFile = path.resolve(opt('deal', path.join(root, 'deal.js')));
@@ -36,8 +36,9 @@ if (opt('seed') === undefined) {
 // ここから下は1通りぶん。乱数はすべてこの種から作る
 let seed = +opt('seed') >>> 0; const first32 = seed;
 const random = () => { seed = seed + 0x6D2B79F5 >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const only = args.find(a => a === 'html' || a === 'ui'), req = createRequire(pathToFileURL(root + '/'));
-globalThis.window = {}; req('./data.js'); const all = window.DESIGNS; req(dealFile); const make = window.dealer, dealer = Object.assign((a, b) => make(a, b, random), { far: make.far, NEAR: make.NEAR });
+// 画面と同じ、ふつうのスクリプトとして読む（package.json が module なので、require では古い Node で読めない）
+const only = args.find(a => a === 'html' || a === 'ui'), window = {}, load = f => new Function('window', fs.readFileSync(f, 'utf8'))(window);
+load(path.join(root, 'data.js')); const all = window.DESIGNS; load(dealFile); const make = window.dealer, dealer = Object.assign((a, b) => make(a, b, random), { far: make.far, NEAR: make.NEAR });
 console.log(`種 ${first32}`);
 const box = () => { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }; };
 const range = a => `${Math.min(...a)}〜${Math.max(...a)}`, group = (a, f) => a.reduce((o, x) => ((o[f(x)] ??= []).push(x), o), {});

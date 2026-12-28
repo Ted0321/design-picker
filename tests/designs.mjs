@@ -4,10 +4,10 @@
 //   node tests/designs.mjs "" 390    スマホの幅
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { DESIGNS, chrome, loadDesigns, sleep } from '../tools/lib.mjs';
+import { DESIGNS, chrome, loadDesigns, sleep, until } from '../tools/lib.mjs';
 
 const [theme = '', width = '1440'] = process.argv.slice(2), br = await chrome(), all = loadDesigns().filter(d => d.themes.some(t => t.id === theme));
-const SLOW = /開き終わらない|調べられない/;
+const SLOW = /開き終わらない|調べられない|スワイプで送れない/;
 
 async function look(d) {
   const bad = new Set(), url = {}; let loaded = false;
@@ -36,10 +36,11 @@ async function look(d) {
   if (width < 600 && d.kind === 'html' && !SLOW.test([...bad]) && await t.ev('document.documentElement.scrollHeight<=innerHeight+50')) { // 資料は、左右のスワイプで1枚ずつ送れるか
     const seen = `[...document.querySelectorAll('section')].findIndex(s=>{const r=s.getBoundingClientRect(),c=getComputedStyle(s);return c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.3&&r.left<200&&r.right>200&&r.top<430&&r.bottom>410})`, here = `location.href.split('#')[0]`, at = await t.ev(here);
     const swipe = async (a, b) => { const p = x => [{ x, y: 420 }], send = (type, touchPoints) => t.s('Input.dispatchTouchEvent', { type, touchPoints }); await send('touchStart', p(a)); for (const k of [.3, .6, 1]) await send('touchMove', p(a + (b - a) * k)); await send('touchEnd', []); };
-    const wait = async i => { for (let k = 0; k < 20; k++) { await sleep(150); if (await t.ev(seen) === i) return true; } }; // 送る動きが終わるまで待つ
+    const wait = i => until(async () => await t.ev(seen) === i, 20000); // 送る動きが終わるまで待つ。重い見本は、混んだ機械では何秒もかかる
+    const still = async () => { let was, same = 0; await until(async () => { const now = await t.ev(`JSON.stringify([...document.querySelectorAll('section')].map(s=>{const r=s.getBoundingClientRect();return [r.left,r.top,getComputedStyle(s).opacity]}))`); same = now === was ? same + 1 : 0; was = now; return same >= 5; }, 20000, 150); }; // 0.75秒続けて動かなくなるまで
     await t.s('Emulation.setTouchEmulationEnabled', { enabled: true });
-    const a = await t.ev(seen); await swipe(320, 100); const next = await wait(a + 1); await sleep(700); await swipe(80, 320); const back = await wait(a);
-    if (await t.ev(here) !== at) bad.add('右へのスワイプで、ブラウザが前のページへ戻る'); else if (!next || !back) bad.add('スワイプで送れない');
+    await until(async () => await t.ev(seen) >= 0); await still(); const a = await t.ev(seen); await swipe(320, 100); const next = await wait(a + 1); await still(); await swipe(80, 320); const back = await wait(a);
+    if (await t.ev(here) !== at) bad.add('右へのスワイプで、ブラウザが前のページへ戻る'); else if (!next || !back) bad.add(`スワイプで送れない（${a}枚目から。次へ ${!!next}、戻る ${!!back}）`);
   }
   await t.close();
   return [...bad];
@@ -49,5 +50,6 @@ const tell = (d, bad) => { failed++; console.log(`× ${d.folder}\n    ${bad.join
 await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) { const d = q.shift(), bad = await look(d); if (bad.some(x => SLOW.test(x))) again.push(d); else if (bad.length) tell(d, bad); } }));
 // PC や通信が混み合うと時間切れになる。遅かったものだけ、1つずつ開き直して決める
 for (const d of again) { const bad = await look(d); if (bad.length) tell(d, bad); }
+if (again.length) console.log(`1回目は時間切れで、1つずつ開き直したもの ${again.length}種：${again.map(d => d.folder).join('、')}`);
 console.log(`${all.length}種を開いた（${theme ? '配色 ' + theme : '元の色'}、幅${width}）。問題のあったもの ${failed}種`);
 await br.quit(); process.exit(failed ? 1 : 0);

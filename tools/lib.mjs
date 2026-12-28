@@ -10,6 +10,8 @@ export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'
 export const SKILL = path.join(ROOT, 'skills', 'design-picker');
 export const DESIGNS = path.join(SKILL, 'picker', 'designs');
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
+// f() が真になるまで待ち、最後の値を返す。混み合うと何秒かかるかは決まらないので、待ち時間は決め打ちにしない
+export const until = async (f, ms = 20000, every = 100) => { const end = Date.now() + ms; let v; while (!(v = await f()) && Date.now() < end) await sleep(every); return v; };
 
 // 改行を LF にそろえて読む（Windows で CRLF に変わっていても、同じ中身として比べる）
 export const text = f => fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
@@ -25,7 +27,7 @@ export function checker() {
   let failed = 0;
   const ok = (good, what, more) => {
     if (!good) failed++;
-    console.log((good ? '○ ' : '× ') + what + (good || more === undefined ? '' : '\n    ' + JSON.stringify(more).slice(0, 800)));
+    console.log((good ? '○ ' : '× ') + what + (good || more === undefined ? '' : '\n    ' + JSON.stringify(more).slice(0, 3000)));
   };
   return { ok, failed: () => failed, finish: () => console.log(failed ? `\n${failed}件の問題` : '\nすべて通りました') };
 }
@@ -51,7 +53,11 @@ export async function chrome() {
       if (on) for (const d of ['Runtime', 'Network']) await s(d + '.enable');
       await s('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
       await s('Emulation.setFocusEmulationEnabled', { enabled: true });
-      if (url) { await s('Page.navigate', { url }); await sleep(wait); }
+      if (url) {
+        await s('Page.navigate', { url });
+        await until(async () => (await s('Runtime.evaluate', { expression: `location.href!=='about:blank'&&document.readyState==='complete'`, returnByValue: true })).result?.value, 30000);
+        await sleep(wait);
+      }
     }, on);
   }
   async function attach(t, ready, on) {

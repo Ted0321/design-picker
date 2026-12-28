@@ -19,7 +19,8 @@ export function kit() {
     const began = Date.now(), p = spawn(process.execPath, [path.join(skill, 'scripts', script), ...args], { cwd: tmp, env: { ...base, ...env } });
     let out = '', err = '';
     p.stdout.on('data', d => (out += d)); p.stderr.on('data', d => (err += d));
-    p.on('close', code => { let j; try { j = JSON.parse(out); } catch {} done({ ...j, code, ms: Date.now() - began, raw: out + err }); });
+    p.on('close', code => { let j; try { j = JSON.parse(out); } catch {} // raw は、JSON を読めたときは失敗の表示に出さない（同じ中身で行が埋まる）
+      done(Object.defineProperty({ ...j, code, ms: Date.now() - began }, 'raw', { value: out + err, enumerable: !j })); });
   });
   // fs.rmSync は、Windows の Node 24 では日本語の場所で落ちる
   const clean = async () => { try { await fs.promises.rm(tmp, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }); } catch {} };

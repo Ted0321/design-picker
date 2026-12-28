@@ -4,11 +4,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { checker, chrome, sleep } from '../tools/lib.mjs';
+import { checker, chrome, sleep, until } from '../tools/lib.mjs';
 import { kit, pool } from './kit.mjs';
 
 const only = process.argv[2], { ok, failed, finish } = checker(), { tmp, temp, skill, run, clean, designs } = kit(), br = await chrome();
-const Z = 'const z=t=>new Promise(r=>setTimeout(r,t));', of = (kind, taste) => designs.filter(d => d.kind === kind && (!taste || d.taste === taste));
+// 画面の中で使う。w は、式が真になるまで待つ。hit は、押せるものが出るのを待って押す
+const Z = `const z=t=>new Promise(r=>setTimeout(r,t)),w=async f=>{const e=Date.now()+20000;let v;while(!(v=f())&&Date.now()<e)await z(50);return v},q=s=>document.querySelector(s),hit=async s=>(await w(()=>q(s))).click();`, of = (kind, taste) => designs.filter(d => d.kind === kind && (!taste || d.taste === taste));
 const tastes = kind => [...new Set(of(kind).map(d => d.taste))].sort((a, b) => of(kind, b).length - of(kind, a).length);
 const h1 = `document.querySelector('h1').textContent`, same = a => a.length - new Set(a).size;
 
@@ -16,9 +17,13 @@ const h1 = `document.querySelector('h1').textContent`, same = a => a.length - ne
 async function hands(home, args, more = 0) {
   const env = { DESIGN_PICKER_HOME: home, DESIGN_PICKER_BROWSER: br.opener }, o = await run(['open', ...args], { env });
   if (!o.connected) return { o, hands: [] };
-  const t = await br.find(o.url.split('/')[3]), now = () => t.ev(`(async()=>{${Z}for(let i=0;i<100&&!document.querySelector('.grid .card');i++)await z(50);return [...document.querySelectorAll('.grid .card b')].map(b=>b.textContent)})()`), out = [await now()];
-  for (let i = 0; i < more; i++) { await t.ev(`document.querySelector('[data-go=deal]').click()`); await sleep(120); out.push(await now()); }
-  await sleep(250); await t.close(); await run(['cancel', o.session]);
+  const t = await br.find(o.url.split('/')[3]), now = () => t.ev(`(async()=>{${Z}await w(()=>q('.grid .card'));return [...document.querySelectorAll('.grid .card b')].map(b=>b.textContent)})()`), out = [await now()];
+  for (let i = 0; i < more; i++) { await t.ev(`(async()=>{${Z}const old=q('.grid');await hit('[data-go=deal]');await w(()=>q('.grid')&&q('.grid')!==old)})()`); out.push(await now()); }
+  // 出した見本が記録されるまで待ってから閉じる。決まった場所に書けないときは、一時フォルダのほうに入る
+  const last = out.at(-1), files = () => [home, ...fs.readdirSync(temp).map(f => path.join(temp, f))].map(d => path.join(d, 'seen.json'));
+  const kept = f => { try { return Object.values(JSON.parse(fs.readFileSync(f, 'utf8')).recent).some(ids => { const names = ids.slice(-last.length).map(id => designs.find(d => d.id === id)?.name); return last.every(n => names.includes(n)); }); } catch { return false; } };
+  if (!await until(() => files().some(kept))) ok(false, '出した見本が記録される', { home, last });
+  await t.close(); await run(['cancel', o.session]);
   return { o, hands: out };
 }
 const flat = rs => rs.flatMap(r => r.hands.flat());
@@ -30,7 +35,7 @@ const groups = {
       ok(await t.ev(`document.querySelectorAll('.grid .card').length`) === n, `資料の${n}枚から始まる`);
       ok(await t.ev(`Promise.all([...document.querySelectorAll('.grid img')].map(i=>i.decode().then(()=>i.naturalWidth>0,()=>false))).then(a=>a.every(Boolean))`), '見本の画像が全部出る');
       const wait = run(['result', o.session, '--wait', '60']);
-      const want = await t.ev(`(async()=>{${Z}document.querySelector('.card:nth-child(2) .pick').click();await z(300);document.querySelectorAll('.hues .pick')[1].click();await z(200);document.querySelector('[data-go=t]').click();await z(300);const n=${h1}+'/'+document.querySelector('.side-col p').textContent;document.querySelector('[data-go=copy]').click();await z(500);return n})()`), r = await wait;
+      const want = await t.ev(`(async()=>{${Z}await hit('.card:nth-child(2) .pick');const b=await w(()=>document.querySelectorAll('.hues .pick')[1]);b.click();await w(()=>b.getAttribute('aria-pressed')==='true');await hit('[data-go=t]');await w(()=>q('.side-col p'));const n=${h1}+'/'+q('.side-col p').textContent;await hit('[data-go=copy]');await w(()=>!q('[data-go=copy]'));return n})()`), r = await wait;
       ok(r.status === 'picked' && `${r.name}/${r.theme.name}` === want, `押して選んだものが、そのまま届く（${want}）`, r); ok(await t.ev(h1) === '選びました', '画面に「選びました」が出る'); await t.close();
     },
     async () => { // 本物の別ページから、選んだことにされないか
@@ -45,12 +50,12 @@ const groups = {
       const names = ['本屋の提案', '受付の画面 <b>', '決算の報告 "Q3"'], os = await Promise.all(names.map((n, i) => run(['open', '--kind', i === 1 ? 'ui' : 'html', '--for', n]))), ts = await Promise.all(os.map(o => br.tab(o.url)));
       ok((await Promise.all(ts.map(t => t.ev(`document.querySelector('#for').textContent`)))).join() === names.join(), '画面に、どの作業かが出る');
       const wait = os.map(o => run(['result', o.session, '--wait', '80'])), want = [];
-      for (const i of [2, 0, 1]) want[i] = await ts[i].ev(`(async()=>{${Z}document.querySelector('.card:nth-child(${i + 1}) .pick').click();await z(300);document.querySelector('[data-go=t]').click();await z(300);const n=${h1};document.querySelector('[data-go=copy]').click();await z(400);return n})()`);
+      for (const i of [2, 0, 1]) want[i] = await ts[i].ev(`(async()=>{${Z}await hit('.card:nth-child(${i + 1}) .pick');await hit('[data-go=t]');await w(()=>q('[data-go=copy]'));const n=${h1};await hit('[data-go=copy]');await w(()=>!q('[data-go=copy]'));return n})()`);
       const rs = await Promise.all(wait); ok(rs.every((r, i) => r.status === 'picked' && r.name === want[i] && r.for === names[i]), '同時に選んでも混ざらない', rs); await Promise.all(ts.map(t => t.close()));
     },
     async () => { // サーバーを使わず、index.html を直接開いたとき
       const t = await br.tab(pathToFileURL(path.join(skill, 'picker', 'index.html')).href + '#k=ui');
-      const got = await t.ev(`(async()=>{${Z}let g='';navigator.clipboard.writeText=async t=>{g=t};document.querySelector('.pick').click();await z(200);document.querySelector('[data-go=t]').click();await z(200);document.querySelector('[data-go=copy]').click();await z(200);return g})()`), dir = (got?.match(/^フォルダ：(.*)$/m) || [])[1];
+      const got = await t.ev(`(async()=>{${Z}let g='';navigator.clipboard.writeText=async t=>{g=t};await hit('.pick');await hit('[data-go=t]');await hit('[data-go=copy]');await w(()=>g);return g})()`), dir = (got?.match(/^フォルダ：(.*)$/m) || [])[1];
       ok(fs.existsSync(path.join((process.platform === 'win32' ? '' : '/') + (dir || '-').replace(/^\//, ''), 'index.html')), '直接開いたときは、作るための文がコピーされ、書いてある場所も正しい', dir); await t.close();
     },
   ],
@@ -77,7 +82,9 @@ const groups = {
     const shot = (...a) => run([page, ...a, '--only', 'nofont'], { script: 'shot.mjs' }), kept = () => names.every(f => fs.readFileSync(path.join(D, f), 'utf8') === '使う人の ' + f), size = f => fs.statSync(f).size;
     const a = await shot(D, '--deck'), b = await shot(D, '--deck', '--at', '1'); ok(a.status === 'done' && kept() && a.folder.endsWith('/design-picker-shots') && a.moved && size(path.join(a.folder, 'nofont.png')) > 1000, '撮影は、使う人の同じ名前のファイルを上書きも削除もしない', a);
     ok(b.status === 'done' && b.folder === a.folder && kept() && fs.readdirSync(a.folder).sort().join() === 'nofont-1.png,nofont.png' && fs.readdirSync(D).length === names.length + 1, '撮り直しは同じ場所に入り、余計なファイルを残さない', [b, fs.readdirSync(D)]);
-    const E = path.join(tmp, '撮る', '空'), c = await shot(E, '--deck'), first = fs.readFileSync(path.join(E, 'nofont-1.png')); fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('一<', '二二二<')); const d = await shot(E, '--deck', '--at', '1'); ok(c.folder === d.folder && !d.moved && !first.equals(fs.readFileSync(path.join(E, 'nofont-1.png'))), '自分の撮った画像は、同じ名前で撮り直せる', [c, d]);
+    const E = path.join(tmp, '撮る', '空'), c = await shot(E, '--deck'), first = fs.readFileSync(path.join(E, 'nofont-1.png')); fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('一<', '二二二<').replace('hidden"', 'hidden;background:#246"')); // 色も変える。日本語の書体がない環境では、字を変えても画像が変わらない
+    const d = await shot(E, '--deck', '--at', '1'); const changed = !first.equals(fs.readFileSync(path.join(E, 'nofont-1.png'))); ok(c.folder === d.folder && !d.moved && changed, '自分の撮った画像は、同じ名前で撮り直せる', { changed, c, d });
+    const [x, y] = await Promise.all(['一', '二二二'].map(async s => { const t = await br.tab('data:text/html;charset=utf-8,' + encodeURIComponent(s)), b = await t.shot(); await t.close(); return b; })); if (x.equals(y)) console.log('  （この環境には日本語の書体がなく、書体が届かないときの字は見えない）');
     const f = path.join(E, 'nofont-1.png'), edited = Buffer.from(fs.readFileSync(f)); edited[60] ^= 1; fs.writeFileSync(f, edited); const e = await shot(E, '--deck'); ok(e.moved && fs.readFileSync(f).equals(edited), '撮ったあとに人が手を入れた画像は、上書きしない', e);
   }],
 };
