@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.gif binary
+skills/design-picker/picker/designs/** linguist-vendored
+THIRD_PARTY_NOTICES.md linguist-generated
+skills/design-picker/picker/data.js linguist-generated

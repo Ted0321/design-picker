@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-01-ja",
+  "name": "照明の操作盤",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "舞台の明かりを手で動かす機械",
+  "use": "照明や音響、工場の設備、配信の切り替えなど、機械を動かす仕事の画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "灰色の機械",
+      "tone": "#d2d1c9"
+    },
+    {
+      "id": "a",
+      "name": "青い機械",
+      "tone": "#1f4e8b"
+    },
+    {
+      "id": "b",
+      "name": "赤い機械",
+      "tone": "#c73a2e"
+    }
+  ],
+  "source": {
+    "name": "Hardware Panel",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

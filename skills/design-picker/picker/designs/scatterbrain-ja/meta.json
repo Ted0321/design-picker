@@ -1,0 +1,32 @@
+{
+  "id": "scatterbrain-ja",
+  "name": "ふせん",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "一枚に一字、貼って並べる",
+  "use": "話し合いのまとめ、考えの整理、進め方の共有",
+  "themes": [
+    {
+      "id": "",
+      "name": "机の上",
+      "tone": "#c6af92"
+    },
+    {
+      "id": "a",
+      "name": "黒板",
+      "tone": "#1d4739"
+    },
+    {
+      "id": "b",
+      "name": "蛍光ペン",
+      "tone": "#f1f968"
+    }
+  ],
+  "source": {
+    "name": "Scatterbrain",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/scatterbrain",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食堂の行列が消えた｜昼休み改善の報告</title>
+<meta name="description" content="架空の会社の社員食堂の改善報告（縦長の太字 日本語版）">
+<!-- 原案: huashu-design の見本 info/04（花叔 alchaincyf, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+@font-face{font-family:"NumFB";src:local("Impact"),local("Haettenschweiler"),local("HelveticaNeue-CondensedBlack"),local("Arial Bold");ascent-override:117.6%;descent-override:32.9%;line-gap-override:0%;size-adjust:100%}
+:root{--on1:#17181a;--bg:#fff4ea;--ink:#0d2b22;--pk:#ff6bab;--pkt:#0d2b22;--dk:#0c3d2f;--dkt:#ff8fc0;--dkw:#fff4ea;--x1:#ffb02e;--x2:#7fd3ff;--room:#fff4ea;--pager:#0d2b22}
+#view{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;font-weight:700}
+h1,h2,b{font-weight:900}.a{font-family:"Anton","NumFB","Noto Sans JP",sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.t{display:block;transform-origin:0 0;white-space:nowrap;line-height:1;font-weight:900;letter-spacing:-.05em}
+p{font-size:23px;line-height:1.7}.art{position:absolute;inset:0;width:1440px;height:810px}
+.b{position:absolute;bottom:86px;width:107px;background:var(--dk);color:var(--dkt);padding:12px 0 0 10px}.b b{display:block;font-size:21px;margin-bottom:6px;color:var(--dkw)}
+.ml{position:absolute;top:0;bottom:0;padding:44px 40px}.ml .a{font-size:250px}.ml .a small{font-size:.5em}.ml svg{position:absolute;overflow:visible}
+.rw{position:absolute;left:0;right:0;overflow:hidden}.rw .t{position:absolute;left:44px;top:0}.rw .a{position:absolute;right:56px}
+.navs{font-weight:900;background:var(--bg);color:var(--ink);padding:5px;right:36px;bottom:18px}#view .navs button{border-width:3px}
+#view .go{border:0;background:var(--pk);color:var(--pkt);font-size:30px;font-weight:900;padding:24px 40px}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#17181a;--ink:#fff;--pk:#ffe300;--pkt:#17181a;--dk:#fff;--dkt:#17181a;--dkw:#17181a;--x1:#ff6a3d;--x2:#58c7b4;--room:#17181a;--pager:#fff}
+:root[data-theme=b]{--bg:#cfe9ff;--ink:#17105a;--pk:#ff5a24;--pkt:#fff7ee;--dk:#17105a;--dkt:#ffb59c;--dkw:#fff;--x1:#ffd23f;--x2:#9fe0c2;--room:#cfe9ff;--pager:#17105a}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section>
+  <div class="abs" style="left:0;top:0;width:636px;height:810px;background:var(--pk);color:var(--pkt)">
+    <h1><span class="t abs" style="left:26px;top:22px;font-size:200px;transform:scaleY(1.08)" data-fit="586">食堂の</span><span class="t abs" style="left:26px;top:238px;font-size:200px;transform:scaleY(1.08)" data-fit="586">行列が</span><span class="t abs" style="left:26px;top:454px;font-size:200px;transform:scaleY(1.08)" data-fit="586">消えた</span></h1>
+    <p class="abs" style="left:36px;top:692px;font-size:23px;line-height:1.6" data-a>昼休みの開始を3組に分けて半年。<br>席もレジも増やしていません。</p></div>
+  <div class="b" data-y style="left:648px;height:585px;--n:0"><b>4月</b><span class="a" style="font-size:58px">18.0</span></div><div class="b" data-y style="left:761px;height:566px;--n:1"><b>5月</b><span class="a" style="font-size:58px">17.4</span></div><div class="b" data-y style="left:874px;height:514px;--n:2"><b>6月</b><span class="a" style="font-size:58px">15.8</span></div><div class="b" data-y style="left:987px;height:364px;--n:3"><b>7月</b><span class="a" style="font-size:58px">11.2</span></div><div class="b" data-y style="left:1100px;height:263px;--n:4"><b>8月</b><span class="a" style="font-size:60px">8.1</span></div><div class="b" data-y style="left:1213px;height:195px;--n:5"><b>9月</b><span class="a" style="font-size:60px">6.0</span></div><div class="b" data-y style="left:1326px;height:162px;--n:6"><b>10月</b><span class="a" style="font-size:60px">5.0</span></div><i class="abs" style="left:648px;right:0;top:724px;height:4px;background:var(--dk)"></i>
+  <div class="abs a" style="left:1000px;top:30px;font-size:268px;letter-spacing:-.02em;transform-origin:0 0" data-fit="414" data-a>−72<small style="font-size:.5em">%</small></div>
+  <p class="abs" style="left:1124px;top:296px;line-height:1.5;font-size:22px" data-a>レジに並ぶ時間（分）<br>会社も数字も架空です</p>
+  <b class="abs" style="left:990px;top:290px;font-size:22px;line-height:1.4">この月に<br>3組へ</b>
+</section>
+<section>
+  <svg class="art" viewBox="0 0 1440 810" role="img" aria-label="食堂にいる人数。前は12時すぎに山が1つ、いまは低い山が3つ"><path data-y d="M0 680L0 680L12 680L24 680L36 680L48 680L60 680L72 680L84 680L96 680L108 679.9L120 679.9L132 679.8L144 679.7L156 679.6L168 679.4L180 679.2L192 678.8L204 678.4L216 677.7L228 676.8L240 675.7L252 674.1L264 672.1L276 669.5L288 666.2L300 662L312 656.9L324 650.5L336 642.8L348 633.5L360 622.5L372 609.6L384 594.8L396 577.9L408 558.9L420 537.9L432 514.9L444 490.1L456 463.9L468 436.6L480 408.7L492 380.7L504 353.2L516 326.8L528 302.3L540 280.2L552 261.1L564 245.7L576 234.3L588 227.3L600 225L612 227.3L624 234.3L636 245.7L648 261.1L660 280.2L672 302.3L684 326.8L696 353.2L708 380.7L720 408.7L732 436.6L744 463.9L756 490.1L768 514.9L780 537.9L792 558.9L804 577.9L816 594.8L828 609.6L840 622.5L852 633.5L864 642.8L876 650.5L888 656.9L900 662L912 666.2L924 669.5L936 672.1L948 674.1L960 675.7L972 676.8L984 677.7L996 678.4L1008 678.8L1020 679.2L1032 679.4L1044 679.6L1056 679.7L1068 679.8L1080 679.9L1092 679.9L1104 680L1116 680L1128 680L1140 680L1152 680L1164 680L1176 680L1188 680L1200 680L1212 680L1224 680L1236 680L1248 680L1260 680L1272 680L1284 680L1296 680L1308 680L1320 680L1332 680L1344 680L1356 680L1368 680L1380 680L1392 680L1404 680L1416 680L1428 680L1440 680L1440 680z" fill="var(--pk)"/><path data-y d="M0 680L0 679.5L12 679.3L24 679.1L36 678.7L48 678.2L60 677.6L72 676.8L84 675.8L96 674.5L108 672.9L120 670.9L132 668.5L144 665.6L156 662.1L168 658L180 653.3L192 647.9L204 641.7L216 634.9L228 627.4L240 619.4L252 610.7L264 601.7L276 592.4L288 583L300 573.7L312 564.7L324 556.2L336 548.4L348 541.5L360 535.6L372 531L384 527.8L396 525.9L408 525.4L420 526.3L432 528.4L444 531.7L456 535.8L468 540.6L480 545.8L492 551.1L504 556.3L516 561.2L528 565.3L540 568.7L552 571L564 572.2L576 572.1L588 570.9L600 568.6L612 565.3L624 561.1L636 556.2L648 551L660 545.5L672 540.2L684 535.2L696 530.9L708 527.4L720 524.9L732 523.5L744 523.3L756 524.3L768 526.4L780 529.6L792 533.7L804 538.5L816 543.7L828 549.1L840 554.5L852 559.5L864 564L876 567.6L888 570.3L900 571.9L912 572.3L924 571.5L936 569.5L948 566.5L960 562.6L972 558L984 552.9L996 547.6L1008 542.3L1020 537.3L1032 533L1044 529.4L1056 526.9L1068 525.6L1080 525.6L1092 527L1104 529.8L1116 534L1128 539.4L1140 545.9L1152 553.5L1164 561.8L1176 570.7L1188 579.9L1200 589.3L1212 598.6L1224 607.8L1236 616.5L1248 624.8L1260 632.5L1272 639.5L1284 645.9L1296 651.5L1308 656.5L1320 660.8L1332 664.5L1344 667.6L1356 670.1L1368 672.3L1380 674L1392 675.4L1404 676.5L1416 677.4L1428 678L1440 678.6L1440 680z" fill="var(--dk)"/><path d="M0 680h1440" stroke="var(--ink)" stroke-width="6"/><text x="230" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">11:30</text><path d="M230 680v14" stroke="var(--ink)" stroke-width="4"/><text x="400" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">11:50</text><path d="M400 680v14" stroke="var(--ink)" stroke-width="4"/><text x="570" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">12:10</text><path d="M570 680v14" stroke="var(--ink)" stroke-width="4"/><text x="740" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">12:30</text><path d="M740 680v14" stroke="var(--ink)" stroke-width="4"/><text x="910" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">12:50</text><path d="M910 680v14" stroke="var(--ink)" stroke-width="4"/><text x="1080" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">13:10</text><path d="M1080 680v14" stroke="var(--ink)" stroke-width="4"/><text x="1250" y="728" text-anchor="middle" font-size="25" font-weight="900" fill="var(--ink)">13:30</text><path d="M1250 680v14" stroke="var(--ink)" stroke-width="4"/></svg>
+  <h2 class="t abs" style="left:44px;top:34px;font-size:136px;transform:scaleY(1.3)" data-fit="1340" data-a>山をひとつから三つに</h2>
+  <p class="abs" style="left:900px;top:268px;font-size:26px" data-a><b style="background:var(--pk);color:var(--pkt);padding:2px 12px">4月</b> 12時すぎに一斉に席を立つ<br><b style="background:var(--dk);color:var(--dkw);padding:2px 12px">10月</b> 40分ずつずらして入る</p>
+  <p class="abs" style="left:48px;top:748px;font-size:21px" data-a>食堂にいる人数の移り変わり。昼を食べる人は、どちらも480人です。</p>
+</section>
+<section>
+  <h2 class="sr">選ばれた昼ごはん</h2>
+  <div class="ml" style="left:0;width:720px;background:var(--pk);color:var(--pkt)" data-a><div class="a">50<small>%</small></div><svg style="left:180px;top:332px;width:480px;height:320px" viewBox="0 0 420 280" aria-hidden="true"><rect x="0" y="0" width="420" height="270" rx="16" fill="#8a3b1e"/><rect x="14" y="14" width="392" height="242" rx="8" fill="#b9552c"/><circle cx="96" cy="186" r="58" fill="#fff"/><circle cx="96" cy="186" r="42" fill="#fffdf0"/><circle cx="318" cy="190" r="54" fill="#2b1510"/><circle cx="318" cy="190" r="43" fill="#d9983f"/><circle cx="306" cy="182" r="9" fill="#fff6dc"/><circle cx="332" cy="198" r="9" fill="#fff6dc"/><rect x="118" y="30" width="190" height="104" rx="52" fill="#fff"/><path d="M146 92q0-42 64-42t70 40q-60 30-134 2z" fill="#e8902c"/><circle cx="262" cy="104" r="16" fill="#5fae3b"/><circle cx="50" cy="66" r="30" fill="#fff"/><circle cx="50" cy="66" r="18" fill="#f3d12b"/></svg><b class="t abs" style="left:40px;bottom:46px;font-size:84px;transform:scaleY(1.2);transform-origin:0 100%">日替わり</b></div>
+  <div class="ml" style="left:720px;width:432px;background:var(--x1);color:#17181a" data-a><div class="a">30<small>%</small></div><svg style="left:36px;top:370px;width:350px;height:260px" viewBox="0 -10 420 300" aria-hidden="true"><path d="M10 90h380q0 170-120 190H130Q10 260 10 90z" fill="#fff"/><path d="M10 90h380q-1 34-8 62H18q-7-28-8-62z" fill="#d7331f"/><ellipse cx="200" cy="90" rx="190" ry="54" fill="#d7331f"/><ellipse cx="200" cy="90" rx="172" ry="44" fill="#f0c25a"/><path d="M60 88q40-24 80 0t80 0 80 0 40 0M76 104q40-22 80 0t80 0 70 0M90 74q40-20 80 0t80 0 60 0" fill="none" stroke="#fff3c9" stroke-width="9"/><circle cx="276" cy="78" r="28" fill="#fff"/><circle cx="276" cy="78" r="14" fill="#ff9d1c"/><path d="M96 60h60v36H96z" fill="#14442f"/><path d="M250 20L430-60M262 34L440-34" stroke="#8a3b1e" stroke-width="11" stroke-linecap="round"/></svg><b class="t abs" style="left:40px;bottom:46px;font-size:84px;transform:scaleY(1.2);transform-origin:0 100%">麺</b></div>
+  <div class="ml" style="left:1152px;width:288px;background:var(--x2);color:#17181a;padding:44px 26px" data-a><div class="a" style="font-size:170px;padding-top:62px">20<small>%</small></div><svg style="left:26px;top:420px;width:236px;height:170px" viewBox="0 0 380 260" aria-hidden="true"><ellipse cx="190" cy="130" rx="190" ry="120" fill="#fff"/><ellipse cx="190" cy="126" rx="150" ry="88" fill="#efe9dc"/><path d="M190 40a150 88 0 0 1 0 172q-46-30-20-86t20-86z" fill="#a4561b"/><path d="M182 40q-28 40-14 88t16 84a150 88 0 0 1 0-172z" fill="#fffdf4"/><rect x="226" y="86" width="30" height="26" rx="6" fill="#ff8b2e"/><rect x="268" y="128" width="30" height="26" rx="6" fill="#f7d774"/><rect x="222" y="148" width="28" height="24" rx="6" fill="#ff8b2e"/><circle cx="96" cy="126" r="16" fill="#d7331f"/></svg><b class="t abs" style="left:26px;bottom:98px;font-size:72px;transform:scaleY(1.2);transform-origin:0 100%">カレー</b></div>
+</section>
+<section>
+  <h2 class="abs" style="left:48px;top:738px;font-size:38px;line-height:1.4" data-a>浮いた13分の使い道</h2><p class="abs" style="left:480px;top:748px;font-size:22px" data-a>行の高さが、選んだ人の割合（社員480人）</p>
+<div class="rw" style="top:0px;height:274px;background:var(--pk);color:var(--pkt)" data-a><span class="t" style="font-size:200px;transform:scale(0.98,1.240) translateY(9px)">昼寝をする</span><span class="a" style="top:52px;font-size:170px;">38<small style="font-size:.5em">%</small></span></div><div class="rw" style="top:274px;height:194px;background:var(--dk);color:var(--dkw)" data-a><span class="t" style="font-size:200px;transform:scale(0.98,0.840) translateY(9px)">外を歩く</span><span class="a" style="top:15px;font-size:164px;">27<small style="font-size:.5em">%</small></span></div><div class="rw" style="top:468px;height:151px;background:var(--x1);color:var(--on1)" data-a><span class="t" style="font-size:200px;transform:scale(0.7,0.625) translateY(9px)">早めに席へ戻る</span><span class="a" style="top:15px;font-size:121px;">21<small style="font-size:.5em">%</small></span></div><div class="rw" style="top:619px;height:101px;background:var(--x2);color:var(--on1)" data-a><span class="t" style="font-size:200px;transform:scale(0.7,0.375) translateY(9px)">おかわり</span><span class="a" style="top:15px;font-size:71px;">14<small style="font-size:.5em">%</small></span></div>
+</section>
+<section style="background:var(--dk);color:var(--dkw)">
+  <h2><span class="t abs" style="left:44px;top:40px;font-size:250px;transform:scaleY(1.25);color:var(--dkt)" data-fit="1330">次は夕方の</span><span class="t abs" style="left:44px;top:366px;font-size:250px;transform:scaleY(1.25)" data-fit="1330">会議室だ</span></h2>
+  <p class="abs" style="left:52px;top:706px;font-size:25px;line-height:1.55" data-a>16時台に集まる予約を、同じやり方で三つに分けます。<br>来年1月から試します。</p>
+  <button type="button" class="go abs" style="left:810px;top:706px" data-go="first" data-a>もう一度読む</button>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
+    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

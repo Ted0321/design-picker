@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-01-ja",
+  "name": "大きな数字の報告",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "8.4分が、紙面を横切る",
+  "use": "上半期や年間の事業報告、改善の成果報告、数字で語る提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と青",
+      "tone": "#fefefe"
+    },
+    {
+      "id": "a",
+      "name": "墨と山吹",
+      "tone": "#15181d"
+    },
+    {
+      "id": "b",
+      "name": "桃と赤",
+      "tone": "#ffc4d0"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 ppt/01",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "webgl-depth-gallery",
+  "name": "花の奥行き",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "進むほど、花が近づいてくる",
+  "use": "展示や庭園の案内、作品集、季節の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "日中の明るい色",
+      "tone": "#c9b5f4"
+    },
+    {
+      "id": "a",
+      "name": "夜の深い色",
+      "tone": "#1c1247"
+    },
+    {
+      "id": "b",
+      "name": "強い反対色",
+      "tone": "#e84830"
+    }
+  ],
+  "source": {
+    "name": "Depth Gallery",
+    "author": "OpenDesign（nexu-io）。原作 Houmahani Kane / Codrops",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-depth-gallery",
+    "license": "MIT（専用のLICENSEあり）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  },
+  "parts": [
+    {
+      "name": "codrops-depth-gallery",
+      "url": "https://github.com/houmahani/codrops-depth-gallery",
+      "license": "MIT",
+      "file": "LICENSE-codrops"
+    }
+  ]
+}

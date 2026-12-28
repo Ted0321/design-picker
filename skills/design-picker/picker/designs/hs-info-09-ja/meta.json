@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-09-ja",
+  "name": "値動きの紙面",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "2本の線の開きを、紙面で読む",
+  "use": "値上げの相談、市況の報告、経営会議",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃色の紙",
+      "tone": "#f9e3d6"
+    },
+    {
+      "id": "a",
+      "name": "うすい緑の紙",
+      "tone": "#c8d9d0"
+    },
+    {
+      "id": "b",
+      "name": "えんじの夕刊",
+      "tone": "#4d1522"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

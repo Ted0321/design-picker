@@ -1,0 +1,32 @@
+{
+  "id": "vellum-ja",
+  "name": "ヴェラム",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "夜の書斎で読む、静かな論考",
+  "use": "研究の報告、考え方を語る資料、講演",
+  "themes": [
+    {
+      "id": "",
+      "name": "紺と黄",
+      "tone": "#29386f"
+    },
+    {
+      "id": "a",
+      "name": "羊皮紙と朱",
+      "tone": "#f2eee2"
+    },
+    {
+      "id": "b",
+      "name": "深緑と桃",
+      "tone": "#12362c"
+    }
+  ],
+  "source": {
+    "name": "Vellum",
+    "author": "Zara Zhang（beautiful-html-templates）",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/vellum",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

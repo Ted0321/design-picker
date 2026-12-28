@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会議白書 2026｜みちる（架空の例）</title>
+<!-- 原案: Cobalt Grid / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Zen+Old+Mincho:wght@400;500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Zen+Old+Mincho:wght@400;500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --paper:    #F0EBDE;   /* warm cream / ivory paper canvas */
+    --paper-2:  #E6E0CE;
+    --ink:      #1F2BE0;   /* electric cobalt / royal blue */
+    --ink-soft: #5560E5;   /* lighter cobalt for secondary marks */
+    --grid:     rgba(31, 43, 224, 0.10);  /* very faint blue grid */
+    --rule:     #1F2BE0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0a0a0a; }
+  body {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  /* Deck wrapper — fills the viewport */
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .stage {
+    position: relative;
+    width: 1440px; height: 810px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  /* Graph-paper grid behind every slide */
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 31.7px 31.7px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none;
+    transition: opacity 280ms ease;
+    z-index: 2;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+
+  /* ─── TYPE SYSTEM ──────────────────────────────────────────── */
+  .disp {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .body-tx {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .micro {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink);
+  }
+  .mono {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* Single page-number marker, shared across slides.
+     Sits ABOVE the bottom hairline rule, with deliberate space between the
+     two so the chrome elements don't collide on any slide. */
+  .pagenum {
+    position: absolute;
+    right: 34.6px;
+    bottom: 48px;
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 11.8px;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    z-index: 9;
+  }
+
+  /* Top + bottom slim hairlines that frame each slide.
+     Echo of the reference's thin rule above and below the composition. The
+     bottom rule is pinned at the slide's lower edge so the page number,
+     which sits above it, has clear space and never overlaps. */
+  .hairlines::before,
+  .hairlines::after {
+    content: '';
+    position: absolute;
+    left: 51.8px;
+    right: 51.8px;
+    height: 1.5px;
+    background: var(--ink);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .hairlines::before { top: 28px; }
+  .hairlines::after  { bottom: 20px; }
+
+  /* Fixed nav hint — sits above the bottom hairline, same vertical level
+     as the page number on the opposite side, so neither overlaps the rule. */
+  .nav-hint {
+    position: fixed;
+    left: 51.8px;
+    bottom: 48px;
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 10.8px;
+    color: var(--ink);
+    letter-spacing: 0.08em;
+    opacity: 0.4;
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  /* ─── DECORATIVE: pixel-glitch stair (reusable SVG) ─────────── */
+  /* The SVG below renders a column of stair-stepped rectangles, each
+     filled with vertical scanlines — a direct echo of the reference's
+     "pixelated" shape on the right side. Decorative only, pointer-events
+     disabled, sits behind content. */
+  .pixel-glitch {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .pixel-glitch svg { display: block; width: 100%; height: 100%; }
+
+  /* ─── DECORATIVE: small QR-style block ───────────────────────── */
+  /* The QR is paper-backgrounded so it reads as a discrete patch when it
+     overlaps the pixel-glitch column behind it — without the paper fill,
+     the empty grid cells let the glitch's vertical scanlines bleed
+     through and the QR loses its shape. */
+  .qr-block {
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 1.5px;
+    background: var(--paper);
+    padding: 4px;
+    box-shadow: 0 0 0 1.5px var(--paper);
+  }
+  .qr-block .px { background: var(--paper); }
+  .qr-block .px.on { background: var(--ink); }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 1 — COVER
+     ────────────────────────────────────────────────────────────── */
+  .s-cover { background: var(--paper); }
+
+  .s-cover .titlewrap {
+    position: absolute;
+    left: 51.8px;
+    top: 80px;
+    z-index: 5;
+    max-width: 60%;
+  }
+  .s-cover .title {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 145.8px;
+    line-height: 0.92;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+  }
+  .s-cover .subkicker {
+    margin-top: 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .s-cover .subkicker .l {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 14.4px;
+    color: var(--ink);
+  }
+  .s-cover .subkicker .ed {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 37.3px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  /* Pixel-glitch column on the right side of the cover */
+  .s-cover .pixel-glitch {
+    top: 60px;
+    right: 51.8px;
+    width: 460.8px;
+    bottom: 110px;
+  }
+
+  /* QR block top-right */
+  .s-cover .qr-block {
+    top: 60px;
+    right: 120px;
+    width: 60.5px;
+    height: 60.5px;
+  }
+
+  /* Vertical right-side label column (reads as a stack of micro-text,
+     replacing the Korean column in the reference). */
+  .s-cover .vstack {
+    position: absolute;
+    right: 51.8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex; flex-direction: column;
+    gap: 10px;
+    align-items: end;
+  }
+  .s-cover .vstack .v-row {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Footer row */
+  .s-cover .cfooter {
+    /* Constrained to the left half so it never runs under the right-side
+       pixel-glitch column on any viewport. */
+    position: absolute;
+    left: 51.8px;
+    right: 680px;
+    bottom: 82px;
+    display: flex; justify-content: flex-start; align-items: end;
+    z-index: 5;
+    gap: 43.2px;
+  }
+  .s-cover .cfooter .colf {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .s-cover .cfooter .colf .ftag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 11.2px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 2 — MANIFESTO
+     ────────────────────────────────────────────────────────────── */
+  .s-manifesto { background: var(--paper); }
+  .s-manifesto .stmt-wrap {
+    position: absolute;
+    left: 115.2px;
+    right: 115.2px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    text-align: left;
+  }
+  .s-manifesto .stmt {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 89.1px;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .s-manifesto .stmt .roman {
+    font-style: normal;
+    font-weight: 500;
+  }
+  .s-manifesto .attr {
+    margin-top: 28px;
+    display: flex; gap: 20.2px; align-items: center;
+    border-top: 1px solid var(--ink);
+    padding-top: 10px;
+  }
+  .s-manifesto .attr .who {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 12.2px;
+    color: var(--ink);
+  }
+  .s-manifesto .attr .meta-tag {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    opacity: 0.78;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 3 — INDEX (numbered list of trends)
+     ────────────────────────────────────────────────────────────── */
+  .s-index { background: var(--paper); }
+  .s-index .frame {
+    position: absolute;
+    inset: 76px 51.8px 100px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    z-index: 5;
+  }
+  .s-index .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 12px;
+    gap: 30px;
+  }
+  .s-index .topbar .h {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 68.8px;
+    line-height: 0.95;
+    color: var(--ink);
+  }
+  .s-index .topbar .lab-tag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 13px;
+    color: var(--ink); text-align: right;
+  }
+  .s-index .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 16.2px 43.2px;
+  }
+  .s-index .row { align-self: stretch; }
+  .s-index .row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20.2px;
+    border-bottom: 1px solid rgba(31, 43, 224, 0.18);
+    padding-bottom: 12px;
+  }
+  .s-index .row .num-tag {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    padding-top: 6px;
+  }
+  .s-index .row h3 {
+    margin: 0 0 6px 0;
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 28.8px;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .s-index .row p {
+    margin: 0;
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 92%;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 4 — CHAPTER (display + intro on glitch background)
+     ────────────────────────────────────────────────────────────── */
+  .s-chapter { background: var(--paper); }
+  .s-chapter .pixel-glitch {
+    top: 60px;
+    right: 0px;
+    width: 374.4px;
+    bottom: 110px;
+    opacity: 0.75;
+  }
+  .s-chapter .frame {
+    position: absolute;
+    left: 51.8px;
+    right: 432px;
+    top: 80px;
+    bottom: 110px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    z-index: 5;
+    gap: 18px;
+  }
+  .s-chapter .nm-tag {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 13.2px;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+  .s-chapter .ttl {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 81px;
+    line-height: 1.0;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .s-chapter .lede {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 56ch;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 5 — DATA (vertical pixel-stack bar chart)
+     ────────────────────────────────────────────────────────────── */
+  .s-data { background: var(--paper); }
+  .s-data .frame {
+    position: absolute;
+    inset: 76px 51.8px 100px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    z-index: 5;
+  }
+  .s-data .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 12px;
+    gap: 30px;
+  }
+  .s-data .topbar .h {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 66.4px;
+    line-height: 0.95;
+    color: var(--ink);
+  }
+  .s-data .topbar .lab-tag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 13px;
+    color: var(--ink); text-align: right;
+  }
+  .s-data .body {
+    display: grid;
+    grid-template-columns: 0.8fr 1.6fr;
+    gap: 43.2px;
+  }
+  .s-data .col-a {
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 20px;
+  }
+  .s-data .stat .vbig {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 145.8px;
+    line-height: 0.92;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .s-data .stat .lab2 {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 13.7px;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+  .s-data .stat .desc {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 30ch;
+    margin-top: 6px;
+  }
+
+  /* The chart itself: a row of vertical "pixel stacks" — each track is
+     a column of small filled cells, with cell count proportional to the
+     value. Visually echoes the reference's pixel-glitch decoration. */
+  .s-data .chart {
+    display: flex; flex-direction: column; justify-content: end;
+    gap: 10px;
+  }
+  .s-data .chart .bars {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14.4px;
+    align-items: end;
+    height: 100%;
+    min-height: 307.8px;
+  }
+  .s-data .chart .stack {
+    display: flex; flex-direction: column-reverse; gap: 3px;
+    height: 100%;
+  }
+  .s-data .chart .stack .cell {
+    flex: 1 1 0;
+    min-height: 6px;
+    background: rgba(31, 43, 224, 0.10);
+  }
+  .s-data .chart .stack .cell.on { background: var(--ink); }
+  .s-data .chart .ticks {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14.4px;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 8.1px;
+  }
+  .s-data .chart .ticks .ticklab {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 12.2px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 6 — QUOTE
+     ────────────────────────────────────────────────────────────── */
+  .s-quote { background: var(--paper); }
+  .s-quote .pixel-glitch {
+    top: 40px;
+    right: 51.8px;
+    width: 230.4px;
+    bottom: 40px;
+    opacity: 0.6;
+  }
+  .s-quote .qframe {
+    position: absolute;
+    left: 51.8px;
+    right: 316.8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+  .s-quote .qkicker {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .s-quote .qbody {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 72.9px;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    max-width: 92%;
+  }
+  .s-quote .qattr {
+    margin-top: 24px;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 20.2px;
+    align-items: end;
+    border-top: 1px solid var(--ink);
+    padding-top: 10px;
+  }
+  .s-quote .qattr .who-tag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 13.2px;
+    color: var(--ink);
+  }
+  .s-quote .qattr .role-meta {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 12.2px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    opacity: 0.78;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 7 — TREND TABLE (dense ledger)
+     ────────────────────────────────────────────────────────────── */
+  .s-table { background: var(--paper); }
+  .s-table .frame {
+    position: absolute;
+    inset: 76px 51.8px 100px;
+    display: flex; flex-direction: column;
+    z-index: 5;
+  }
+  .s-table .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 30px;
+  }
+  .s-table .topbar .h {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 66.4px;
+    line-height: 0.95;
+    color: var(--ink);
+  }
+  .s-table .topbar .lab-tag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 13px;
+    color: var(--ink); text-align: right;
+  }
+  .s-table .ledger {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* Distribute the rows so they fill the available height.
+       The header row stays at the top, body rows space evenly below. */
+    justify-content: stretch;
+  }
+  .s-table .row {
+    display: grid;
+    grid-template-columns: 76px 0.6fr 1.4fr 0.7fr 0.5fr;
+    gap: 20.2px;
+    align-items: center;
+    padding: 0;
+    flex: 1 1 0;
+    min-height: 48.6px;
+    border-bottom: 1px solid rgba(31, 43, 224, 0.18);
+  }
+  .s-table .row.headrow {
+    border-bottom: 1.5px solid var(--ink);
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 8px 0;
+  }
+  .s-table .row.headrow > div {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .s-table .num-tag {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 13.7px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .s-table .nm {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 23px;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .s-table .desc {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .s-table .mood-tag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    font-size: 13.2px;
+    color: var(--ink);
+  }
+  .s-table .delta-tag {
+    font-family: 'DM Mono','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 13.2px;
+    text-align: right;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .s-table .delta-tag.up::before  { content: '↑ '; }
+  .s-table .delta-tag.down::before { content: '↓ '; opacity: 0.6; }
+  .s-table .delta-tag.flat::before { content: '— '; opacity: 0.6; }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 8 — COLOPHON / CLOSING
+     ────────────────────────────────────────────────────────────── */
+  .s-colophon { background: var(--paper); }
+  .s-colophon .pixel-glitch {
+    top: 80px;
+    left: 51.8px;
+    width: 374.4px;
+    bottom: 220px;
+    opacity: 0.75;
+  }
+  .s-colophon .qr-block {
+    top: 80px;
+    right: 51.8px;
+    width: 72px;
+    height: 72px;
+  }
+  .s-colophon .titlewrap {
+    position: absolute;
+    right: 51.8px;
+    top: 28%;
+    z-index: 5;
+    max-width: 56%;
+    text-align: right;
+  }
+  .s-colophon .ktag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .s-colophon .ttl {
+    font-family: 'Newsreader','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 113.4px;
+    line-height: 0.96;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .s-colophon .col-footer {
+    position: absolute;
+    left: 51.8px;
+    right: 51.8px;
+    bottom: 106px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    gap: 34.6px;
+    z-index: 5;
+  }
+  .s-colophon .col-footer > div {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 10px;
+  }
+  .s-colophon .col-footer .ftag {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 11.2px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .s-colophon .col-footer .ftxt {
+    font-family: 'Hanken Grotesk','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+  .y { letter-spacing: -.32em; margin-right: .1em; } /* 見出しの読点・句点の空きを詰める */
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ 日本語版の調整 ══ */
+  :root { --stage: var(--paper); --hair: color-mix(in srgb, var(--ink) 24%, transparent); }
+  :root[data-theme="a"] { --paper:#10142B; --paper-2:#1A2040; --ink:#D6F25C; --ink-soft:#A9C24A; --grid:rgba(214,242,92,.09); --rule:#D6F25C; } /* 夜の方眼 */
+  :root[data-theme="b"] { --paper:#F7D4D6; --paper-2:#EFC2C5; --ink:#8A1230; --ink-soft:#A83C55; --grid:rgba(138,18,48,.09); --rule:#8A1230; } /* 紅梅の便箋 */
+  .deck { color: var(--ink); font-family: 'Hanken Grotesk','IBM Plex Sans JP',sans-serif; }
+  .slide { background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px) !important; background-size: 32px 32px !important; }
+  .slide h1, .slide h2 { margin: 0; font-weight: 500; font-feature-settings: "palt"; }
+  .slide .s { font-weight: 500; }
+  .pagenum { font-size: 14px; }
+  .ftag, .lab-tag, .ktag, .who, .lab2, .subkicker .l { letter-spacing: .08em !important; }
+  .s-cover .titlewrap { top: 78px; max-width: 66%; } .s-cover .title { font-size: 186px; line-height: 1.12; letter-spacing: -.01em; font-weight: 500; white-space: nowrap; }
+  .s-cover .subkicker { margin-top: 40px; gap: 12px; } .s-cover .subkicker .l { font-size: 17px; } .s-cover .subkicker .ed { font-size: 38px; font-weight: 500; line-height: 1.4; }
+  .s-cover .pixel-glitch { right: 92px; width: 400px; } .s-cover .vstack { right: 58px; } .s-cover .vstack .v-row { font-size: 15px; letter-spacing: .14em; }
+  .s-cover .cfooter { bottom: 78px; right: 560px; } .s-cover .cfooter .colf { font-size: 16px; white-space: nowrap; } .s-cover .cfooter .ftag { font-size: 14px; }
+  .s-manifesto .stmt-wrap { left: 92px; right: 92px; } .s-manifesto .stmt { font-size: 82px; line-height: 1.5; letter-spacing: 0; white-space: nowrap; } .s-manifesto .stmt .roman { font-weight: 700; }
+  .s-manifesto .attr { margin-top: 48px; padding-top: 18px; } .s-manifesto .attr .who { font-size: 16px; white-space: nowrap; } .s-manifesto .attr .meta-tag { font-size: 16px; opacity: 1; letter-spacing: 0; }
+  .s-data .topbar .h, .s-table .topbar .h { font-size: 62px; line-height: 1.15; } .lab-tag { font-size: 16px !important; white-space: nowrap; }
+  .s-data .body { grid-template-columns: 330px 1fr; gap: 56px; min-height: 0; } .s-data .frame { bottom: 88px; } .s-data .col-a { gap: 26px; }
+  .s-data .stat .vbig { font-size: 148px; } .s-data .stat .vbig.sm { font-size: 84px; } .s-data .vbig small { font-size: .42em; margin-left: .1em; } .s-data .stat .lab2 { font-size: 16px; } .s-data .stat .desc { font-size: 17px; line-height: 1.65; max-width: none; text-wrap: pretty; word-break: auto-phrase; }
+  .s-data .chart .bars { min-height: 0; flex: 1; height: auto; } .s-data .chart { min-height: 0; } .s-data .chart .stack .cell { background: linear-gradient(to top, var(--ink) var(--f, 0%), color-mix(in srgb, var(--ink) 11%, transparent) var(--f, 0%)); } .s-data .chart .stack .cell.on { background: var(--ink); }
+  .s-data .chart .ticks .ticklab { font-size: 14px; } .ticklab b { display: block; font: 500 28px/1.1 'Newsreader',serif; }
+  .active .stack { transform-origin: bottom; animation: rise .8s steps(10) both; } @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  .s-table .frame { bottom: 84px; } .s-table .row { grid-template-columns: 62px 250px 1fr 250px 130px; border-bottom-color: var(--hair); } .s-table .row.headrow > div { font-size: 14px; letter-spacing: .06em; } .s-table .row.headrow > div:last-child { text-align: right; }
+  .s-table .nm { font-size: 30px; font-weight: 600; white-space: nowrap; } .s-table .desc { font-size: 17px; } .s-table .mood-tag { font-size: 20px; white-space: nowrap; } .s-table .delta-tag { font-size: 19px; white-space: nowrap; } .s-table .num-tag { font-size: 16px; }
+  .s-colophon .titlewrap { top: 218px; max-width: none; } .s-colophon .ttl { font-size: 112px; line-height: 1.24; white-space: nowrap; margin-right: -.12em; } .s-colophon .ktag { font-size: 16px; } .s-colophon .pixel-glitch { bottom: 230px; width: 350px; opacity: .6; }
+  .s-colophon .col-footer .ftag { font-size: 14px; } .s-colophon .col-footer .ftxt { font-size: 16px; line-height: 1.6; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：左に静かな大見出し、右に縦縞の階段模様と縦書き -->
+<section class="active slide s-cover hairlines">
+  <div class="titlewrap"><h1 class="title">会議白書<br>2026</h1><div class="subkicker"><div class="l">みちる編集室 · 冬号</div><div class="ed">決めたことは、どこへ消えるのか。</div></div></div>
+  <div class="pixel-glitch" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="vs1" width="2.4" height="100" patternUnits="userSpaceOnUse"><line x1=".5" y1="0" x2=".5" y2="100" stroke="var(--ink)" stroke-width="1"/></pattern></defs><rect x="36" y="0" width="38" height="14" fill="url(#vs1)"/><rect x="22" y="14" width="50" height="12" fill="url(#vs1)"/><rect x="34" y="26" width="46" height="11" fill="url(#vs1)"/><rect x="16" y="37" width="60" height="13" fill="url(#vs1)"/><rect x="28" y="50" width="48" height="11" fill="url(#vs1)"/><rect x="18" y="61" width="62" height="14" fill="url(#vs1)"/><rect x="34" y="75" width="44" height="12" fill="url(#vs1)"/><rect x="22" y="87" width="50" height="13" fill="url(#vs1)"/></svg></div>
+  <div class="vstack"><div class="v-row">第四号　二〇二六年 冬　会議のあとを調べる</div></div>
+  <div class="cfooter"><div class="colf"><div class="ftag">調べた会議</div><div>試用前の126件と、試用中の214件</div></div><div class="colf"><div class="ftag">おことわり</div><div>サービスも数字も架空の例です</div></div></div>
+  <div class="pagenum">01 / 05</div>
+</section>
+
+<!-- 2 課題：静かな一文 -->
+<section class="slide s-manifesto hairlines">
+  <div class="stmt-wrap"><h2 class="stmt">会議は、時間どおりに終わった。<br>けれど決めたことの六割は、<br><span class="roman">まだ始まってもいなかった。</span></h2>
+  <div class="attr"><div class="who">試用前の4週間</div><div class="meta-tag">期日までに終わらなかった割合 59% ／ 担当の名前がない 38% ・ 期日があいまい 34% ・ 誰もメモを開いていない 28%</div></div></div>
+  <div class="pagenum">02 / 05</div>
+</section>
+
+<!-- 3 数字とグラフ：1マス10%の積み上げ -->
+<section class="slide s-data hairlines">
+  <div class="frame">
+    <div class="topbar"><h2 class="h">期日どおりに終わった割合</h2><div class="lab-tag">1マス 10% · 第1週から第8週</div></div>
+    <div class="body">
+      <div class="col-a">
+        <div class="stat"><div class="vbig">78%</div><div class="lab2">第8週</div><div class="desc">第1週は41%だった。変えたのは、席を立つ前に担当と期日を決めたことだけ。</div></div>
+        <div class="stat"><div class="vbig sm">1.6<small>時間</small></div><div class="lab2">1人が週にメモを整える時間</div><div class="desc">試用前は5.2時間。清書がいらなくなった。</div></div>
+      </div>
+      <div class="chart"><div class="bars" role="img" aria-label="第1週41%、第2週44%、第3週52%、第4週58%、第5週63%、第6週69%、第7週74%、第8週78%"><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:10%"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:40%"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:20%"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:80%"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:30%"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:90%"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:40%"></div><div class="cell"></div><div class="cell"></div></div><div class="stack"><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell" style="--f:80%"></div><div class="cell"></div><div class="cell"></div></div></div>
+      <div class="ticks"><div class="ticklab"><b>41</b>第1週</div><div class="ticklab"><b>44</b>第2週</div><div class="ticklab"><b>52</b>第3週</div><div class="ticklab"><b>58</b>第4週</div><div class="ticklab"><b>63</b>第5週</div><div class="ticklab"><b>69</b>第6週</div><div class="ticklab"><b>74</b>第7週</div><div class="ticklab"><b>78</b>第8週</div></div></div>
+    </div>
+  </div>
+  <div class="pagenum">03 / 05</div>
+</section>
+
+<!-- 4 比較：台帳 -->
+<section class="slide s-table hairlines">
+  <div class="frame">
+    <div class="topbar"><h2 class="h">使う前と、使ったあと</h2><div class="lab-tag">3チーム · 24人 · 8週間</div></div>
+    <div class="ledger">
+      <div class="row headrow"><div>番号</div><div>くらべたこと</div><div>変わったところ</div><div>前 → あと</div><div>差</div></div>
+      <div class="row"><div class="num-tag">01</div><div class="nm">期日どおり</div><div class="desc">期日までに終わった「次にやること」の割合</div><div class="mood-tag">41% → 78%</div><div class="delta-tag up">37 pt</div></div>
+      <div class="row"><div class="num-tag">02</div><div class="nm">その場の決定</div><div class="desc">席を立つ前に、担当と期日が決まった割合</div><div class="mood-tag">28% → 91%</div><div class="delta-tag up">63 pt</div></div>
+      <div class="row"><div class="num-tag">03</div><div class="nm">議事録の配布</div><div class="desc">会議が終わってから、全員に届くまで</div><div class="mood-tag">180分 → 12分</div><div class="delta-tag down">168 分</div></div>
+      <div class="row"><div class="num-tag">04</div><div class="nm">メモの整理</div><div class="desc">1人が1週間に、清書にかけた時間</div><div class="mood-tag">5.2時間 → 1.6時間</div><div class="delta-tag down">3.6 時間</div></div>
+      <div class="row"><div class="num-tag">05</div><div class="nm">続きから始まる</div><div class="desc">前回の残りを、最初の議題にした会議の割合</div><div class="mood-tag">22% → 84%</div><div class="delta-tag up">62 pt</div></div>
+      <div class="row"><div class="num-tag">06</div><div class="nm">会議の数</div><div class="desc">1チームが1週間に開いた会議。増やさず、少し減った</div><div class="mood-tag">11件 → 9件</div><div class="delta-tag down">2 件</div></div>
+    </div>
+  </div>
+  <div class="pagenum">04 / 05</div>
+</section>
+
+<!-- 5 締め：右寄せ -->
+<section class="slide s-colophon hairlines">
+  <div class="pixel-glitch" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="vs8" width="2.4" height="100" patternUnits="userSpaceOnUse"><line x1=".5" y1="0" x2=".5" y2="100" stroke="var(--ink)" stroke-width="1"/></pattern></defs><rect x="0" y="0" width="48" height="13" fill="url(#vs8)"/><rect x="14" y="13" width="56" height="12" fill="url(#vs8)"/><rect x="0" y="25" width="64" height="14" fill="url(#vs8)"/><rect x="20" y="39" width="50" height="13" fill="url(#vs8)"/><rect x="6" y="52" width="60" height="14" fill="url(#vs8)"/><rect x="18" y="66" width="48" height="13" fill="url(#vs8)"/><rect x="0" y="79" width="56" height="14" fill="url(#vs8)"/><rect x="20" y="93" width="44" height="7" fill="url(#vs8)"/></svg></div>
+  <div class="qr-block" aria-hidden="true"><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px"></span><span class="px on"></span><span class="px on"></span><span class="px"></span></div>
+  <div class="titlewrap"><div class="ktag">おわりに · 会議白書 2026</div><h2 class="ttl">次の会議の<br>終わり際に<span class="y">、</span>また。</h2></div>
+  <div class="col-footer"><div><div class="ftag">はじめる単位</div><div class="ftxt">1チーム、4週間から<br>設定は30分</div></div><div><div class="ftag">用意するもの</div><div class="ftxt">いつもの会議のメモを1枚<br>書き方はそのまま</div></div><div><div class="ftag">相談先</div><div class="ftxt">みちる編集室<br>毎週水曜の午後</div></div><div><div class="ftag">おことわり</div><div class="ftxt">「みちる」と白書の数字は、<br>すべて架空の例です。</div></div></div>
+  <div class="pagenum">05 / 05</div>
+</section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false">拡大</button></nav>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-pressed', on); if (!on) scr.scrollLeft = 0; }
+    function go(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; var bar = document.getElementById('progress'); if (bar) bar.style.width = ((cur + 1) / pages.length * 100) + '%';
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    addEventListener('resize', fit); fit(); go(0);
+  })();
+</script>
+</body>
+</html>

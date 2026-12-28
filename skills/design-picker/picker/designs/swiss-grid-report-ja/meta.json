@@ -1,0 +1,33 @@
+{
+  "id": "swiss-grid-report-ja",
+  "name": "スイスグリッド",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "数字が主役の、硬派な格子",
+  "use": "調査報告、実績の説明、数字で決めてもらう会議",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と赤",
+      "tone": "#fefefe"
+    },
+    {
+      "id": "a",
+      "name": "工事標識の黄",
+      "tone": "#fed11f"
+    },
+    {
+      "id": "b",
+      "name": "青焼き",
+      "tone": "#edf1fa"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

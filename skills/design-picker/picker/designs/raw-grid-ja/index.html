@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決める。動く。｜みちる（架空の例）</title>
+<!-- 原案: Raw Grid / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@500;700;900&family=Archivo:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@500;700;900&family=Archivo:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+/* =============================================
+   RAW GRID — Neobrutalist Presentation Template
+   ============================================= */
+
+/* --- RESET & BASE --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --pink: #f2d4cf;
+  --green: #e5edd6;
+  --gray: #f5f5f5;
+  --darkgray: #333333;
+  --border: 3px solid var(--black);
+  --shadow: 6px 6px 0 var(--black);
+  --shadow-sm: 4px 4px 0 var(--black);
+}
+html, body {
+  width: 100%; height: 100%;
+  font-family: 'Archivo','Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+  background: var(--white);
+  color: var(--black);
+  overflow: hidden;
+}
+
+/* --- SLIDE SYSTEM --- */
+.slide-deck {
+  width: 1440px; height: 810px;
+  position: relative;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  background: var(--white);
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+.slide-content {
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+
+/* --- TYPOGRAPHY --- */
+.t-display {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.t-headline {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.t-title {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.t-subtitle {
+  font-size: 20.2px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.t-body {
+  font-size: 18.7px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.t-caption {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.t-number {
+  font-size: 115.2px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* --- UTILITIES --- */
+.b { border: var(--border); }
+.b-t { border-top: var(--border); }
+.b-b { border-bottom: var(--border); }
+.b-l { border-left: var(--border); }
+.b-r { border-right: var(--border); }
+.bg-pink { background: var(--pink); }
+.bg-green { background: var(--green); }
+.bg-black { background: var(--black); }
+.bg-gray { background: var(--gray); }
+.bg-white { background: var(--white); }
+.c-white { color: var(--white); }
+.c-black { color: var(--black); }
+.pad-lg { padding: 57.6px; }
+.pad-md { padding: 36px; }
+.pad-sm { padding: 20px; }
+.shadow { box-shadow: var(--shadow); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.w-100 { width: 100%; }
+.h-100 { height: 100%; }
+.flex { display: flex; }
+.col { flex-direction: column; }
+.center { align-items: center; justify-content: center; }
+.grow { flex: 1; }
+.gap-sm { gap: 14.4px; }
+.gap-md { gap: 28.8px; }
+.gap-lg { gap: 43.2px; }
+.arrow::before { content: "\2192\00a0"; }
+.grid { display: grid; }
+
+/* --- SPECIAL COMPONENTS --- */
+.label {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.line {
+  width: 60px;
+  height: 4px;
+  background: var(--black);
+}
+.line-w { width: 100%; }
+.line-v {
+  width: 4px;
+  height: 60px;
+  background: var(--black);
+}
+
+/* =============================================
+   SLIDE 1 — TITLE / COVER
+   ============================================= */
+.s1 .slide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.s1-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 57.6px;
+  background: var(--pink);
+  border-right: var(--border);
+}
+.s1-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.s1-logo-box {
+  width: 48px; height: 48px;
+  border: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  background: var(--white);
+}
+.s1-brand-text {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.s1-headline { margin-top: auto; margin-bottom: auto; }
+.s1-cta .label { cursor: pointer; }
+.s1-right {
+  display: flex;
+  flex-direction: column;
+}
+.s1-list-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 43.2px;
+  border-bottom: var(--border);
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.s1-list-item:last-child { border-bottom: none; }
+.s1-list-item:hover { background: var(--green); }
+.s1-list-item::before {
+  content: "\2192\00a0";
+  margin-right: 12px;
+  font-size: 0.85em;
+}
+
+/* =============================================
+   SLIDE 2 — SPLIT FEATURE
+   ============================================= */
+.s2 .slide-content {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  height: 100%;
+}
+.s2-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 57.6px;
+  border-right: var(--border);
+}
+.s2-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 43.2px;
+}
+.s2-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.s2-block {
+  padding: 43.2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s2-block:first-child { border-bottom: var(--border); }
+
+/* =============================================
+   SLIDE 3 — DATA BAR CHART
+   ============================================= */
+.s3 .slide-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.s3-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28.8px 57.6px;
+  border-bottom: var(--border);
+}
+.s3-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.s3-chart-area {
+  padding: 43.2px;
+  border-right: var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s3-chart-title {
+  margin-bottom: 24px;
+}
+.s3-bar-group {
+  margin-bottom: 20px;
+}
+.s3-bar-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.s3-bar-track {
+  width: 100%;
+  height: 32px;
+  border: var(--border);
+  background: var(--white);
+  position: relative;
+}
+.s3-bar-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: width 0.8s ease;
+}
+.s3-bar-fill.pink { background: var(--pink); }
+.s3-bar-fill.green { background: var(--green); }
+.s3-bar-fill.black { background: var(--black); color: var(--white); }
+.s3-insights {
+  padding: 43.2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28.8px;
+}
+.s3-stat-box {
+  border: var(--border);
+  padding: 28px;
+  background: var(--white);
+}
+.s3-stat-number {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.s3-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* =============================================
+   SLIDE 4 — 4-CARD GRID
+   ============================================= */
+.s4 .slide-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.s4-header {
+  padding: 28.8px 57.6px;
+  border-bottom: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s4-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.s4-card {
+  padding: 43.2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.s4-card:nth-child(1) { border-right: var(--border); border-bottom: var(--border); background: var(--white); }
+.s4-card:nth-child(2) { border-bottom: var(--border); background: var(--green); }
+.s4-card:nth-child(3) { border-right: var(--border); background: var(--pink); }
+.s4-card:nth-child(4) { background: var(--gray); }
+.s4-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.s4-num {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.35;
+}
+.s4-icon {
+  width: 48px; height: 48px;
+  border: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  background: var(--white);
+}
+
+/* =============================================
+   SLIDE 5 — FULL IMAGE + TEXT OVERLAY
+   ============================================= */
+.s5 .slide-content {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  height: 100%;
+}
+.s5-image-area {
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.s5-image-placeholder {
+  width: 80%;
+  height: 70%;
+  border: 4px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+.s5-text-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 57.6px;
+  background: var(--white);
+}
+.s5-badge {
+  align-self: flex-start;
+  margin-bottom: 40px;
+}
+
+/* =============================================
+   SLIDE 6 — TIMELINE / PROCESS
+   ============================================= */
+.s6 .slide-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.s6-header {
+  padding: 28.8px 57.6px;
+  border-bottom: var(--border);
+}
+.s6-body {
+  flex: 1;
+  display: flex;
+  padding: 0 57.6px;
+}
+.s6-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 43.2px 28px;
+  position: relative;
+}
+.s6-step + .s6-step { border-left: var(--border); }
+.s6-step-num {
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 28px;
+  opacity: 0.2;
+}
+.s6-step-title { margin-bottom: 12px; }
+.s6-connector {
+  position: absolute;
+  top: 64px;
+  right: -18px;
+  width: 32px; height: 32px;
+  border: var(--border);
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  z-index: 10;
+}
+.s6-step:nth-child(1) .s6-step-num { color: var(--black); }
+.s6-step:nth-child(2) .s6-step-num { color: var(--black); }
+.s6-step:nth-child(3) { background: var(--green); }
+.s6-step:nth-child(4) { background: var(--pink); }
+
+/* =============================================
+   SLIDE 7 — PIE / DONUT CHART + METRICS
+   ============================================= */
+.s7 .slide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.s7-left {
+  padding: 57.6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-right: var(--border);
+}
+.s7-donut-container {
+  position: relative;
+  width: 316.8px;
+  height: 316.8px;
+  margin-bottom: 40px;
+}
+.s7-donut-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.s7-donut-value {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+}
+.s7-donut-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+.s7-legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.s7-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.s7-legend-swatch {
+  width: 16px; height: 16px;
+  border: var(--border);
+}
+.s7-right {
+  display: flex;
+  flex-direction: column;
+}
+.s7-metric-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 57.6px;
+  border-bottom: var(--border);
+}
+.s7-metric-row:last-child { border-bottom: none; }
+.s7-metric-num {
+  font-size: 56px;
+  font-weight: 900;
+  min-width: 120px;
+}
+.s7-metric-info { margin-left: 28.8px; }
+.s7-metric-title { margin-bottom: 4px; }
+
+/* =============================================
+   SLIDE 8 — STATEMENT / QUOTE
+   ============================================= */
+.s8 .slide-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.s8-top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 57.6px;
+  background: var(--green);
+  border-bottom: var(--border);
+  position: relative;
+}
+.s8-quote-mark {
+  position: absolute;
+  top: 40px;
+  left: 57.6px;
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.15;
+}
+.s8-statement {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+.s8-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 140px;
+}
+.s8-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-right: var(--border);
+}
+.s8-stat:last-child { border-right: none; }
+.s8-stat-num {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.s8-stat:nth-child(1) { background: var(--white); }
+.s8-stat:nth-child(2) { background: var(--pink); }
+.s8-stat:nth-child(3) { background: var(--gray); }
+.s8-stat:nth-child(4) { background: var(--black); color: var(--white); }
+
+/* =============================================
+   SLIDE 9 — COMPARISON TABLE
+   ============================================= */
+.s9 .slide-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.s9-header {
+  padding: 28.8px 57.6px;
+  border-bottom: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s9-table-wrap {
+  flex: 1;
+  padding: 43.2px 57.6px;
+  overflow: auto;
+}
+.s9-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.s9-table th {
+  border: var(--border);
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  background: var(--black);
+  color: var(--white);
+}
+.s9-table td {
+  border: var(--border);
+  padding: 20px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.s9-table tr:nth-child(even) td { background: var(--gray); }
+.s9-table tr:hover td { background: var(--green); }
+
+/* =============================================
+   SLIDE 10 — CLOSING / CTA
+   ============================================= */
+.s10 .slide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.s10-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 57.6px;
+  background: var(--pink);
+  border-right: var(--border);
+}
+.s10-right {
+  display: flex;
+  flex-direction: column;
+}
+.s10-r-top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 57.6px;
+  border-bottom: var(--border);
+}
+.s10-r-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100px;
+}
+.s10-rb-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.s10-rb-block:first-child { border-right: var(--border); background: var(--green); }
+.s10-rb-block:last-child { background: var(--black); color: var(--white); }
+
+/* =============================================
+   PRINT
+   ============================================= */
+@media print {
+  /* print styles */
+  .slide { position: static; display: flex !important; page-break-after: always; }
+}
+
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+  .y { letter-spacing: -.32em; margin-right: .1em; } /* 見出しの読点・句点の空きを詰める */
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ 日本語版の調整 ══ */
+  :root { --stage: var(--white); }
+  :root[data-theme="a"] { --black:#141414; --white:#FFFDF5; --pink:#FFD02E; --green:#9BD8FF; --gray:#FFF3C9; } /* 駄菓子屋 */
+  :root[data-theme="b"] { --black:#F3EFE4; --white:#15171C; --pink:#5A2A9C; --green:#0B6B57; --gray:#20242B; } /* 夜の工事現場 */
+  .deck { color: var(--black); font-family: 'Archivo','Zen Kaku Gothic Antique',sans-serif; }
+  .slide h1, .slide h2, .slide h3 { font-feature-settings: "palt"; }
+  .t-title { font-size: 44px; font-weight: 900; line-height: 1.2; letter-spacing: -.02em; } .t-body { font-size: 20px; line-height: 1.75; } .t-subtitle { font-size: 24px; font-weight: 900; letter-spacing: 0; } .t-caption { font-size: 18px; letter-spacing: 0; font-weight: 900; }
+  .label { font-size: 18px; padding: 9px 18px; letter-spacing: 0; font-weight: 900; }
+  .s1-left { padding: 52px 58px; } .s1-headline { font-size: 172px; line-height: 1.12; letter-spacing: -.07em; white-space: nowrap; margin-left: -8px; } .s1-logo-box { width: 56px; height: 56px; font-size: 26px; } .s1-brand-text { font-size: 28px; }
+  .s1-list-item { font-size: 29px; font-weight: 900; letter-spacing: -.01em; padding: 0 40px; cursor: default; } .s1-list-item small { margin-left: auto; font-size: 17px; font-weight: 700; } .s1-list-item.done span { text-decoration: line-through; text-decoration-thickness: 3px; }
+  .s1-list-item.sm { background: var(--black); color: var(--white); font-size: 21px; flex: .8; }
+  .s2-left { padding: 58px; } .s2-left .t-headline { font-size: 108px; line-height: 1.18; letter-spacing: -.06em; margin-bottom: 34px; white-space: nowrap; } .s2-meta { margin-bottom: 34px; }
+  .s2-left .t-body { font-size: 23px; font-weight: 700; } .s2-block { padding: 40px 56px; } .s2-right { grid-template-rows: 1.35fr 1fr; } .s2 .t-number { font-size: 250px; line-height: .86; letter-spacing: -.07em; } .s2 .t-number small { font-size: .5em; } .s2 .t-subtitle { font-size: 32px; margin-top: 22px; } .s2 .s2-block .t-body { font-size: 18px; margin-top: 4px; }
+  .tri { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; } .tri div { font-size: 21px; font-weight: 700; line-height: 1.5; border-left: var(--border); padding-left: 20px; } .tri b { display: block; font-size: 72px; font-weight: 900; line-height: 1.1; letter-spacing: -.05em; margin-bottom: 10px; }
+  .s3-header, .s9-header { padding: 26px 58px; } .s3-body { min-height: 0; } .s3-chart-area { padding: 36px 58px; } .s3-chart-title { margin-bottom: 26px; } .s3-bar-label { font-size: 18px; letter-spacing: 0; font-weight: 900; } .s3-bar-track { height: 72px; } .s3-bar-fill { font-size: 34px; font-weight: 900; padding-left: 16px; border-right: var(--border); } .s3-bar-group { margin-bottom: 18px; }
+  .active .s3-bar-fill { animation: wipe .8s cubic-bezier(.2,.8,.2,1) both; } @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .s3-insights { padding: 36px 58px; gap: 34px; } .s3-stat-box { padding: 26px 30px; } .s3-stat-box.g { background: var(--green); } .s3-stat-box.p { background: var(--pink); } .s3-stat-number { font-size: 68px; letter-spacing: -.05em; white-space: nowrap; margin-bottom: 14px; } .s3-stat-label { font-size: 19px; letter-spacing: 0; }
+  .s9-table-wrap { padding: 44px 58px; overflow: hidden; display: flex; } .s9-table { height: 100%; } .s9-table th { font-size: 22px; font-weight: 900; letter-spacing: 0; padding: 20px 24px; } .s9-table td { font-size: 22px; font-weight: 700; padding: 0 24px; } .s9-table td:first-child { font-weight: 900; } .s9-table tbody tr td.me { background: var(--green); font-weight: 900; font-size: 25px; } .s9-table th.me { font-size: 32px; background: var(--pink); color: var(--black); }
+  .s10-left { padding: 58px; } .s10-left .t-display { font-size: 222px; line-height: 1.08; white-space: nowrap; letter-spacing: -.08em; margin: 0 0 34px -12px; } .s10-left .t-body { font-size: 24px; font-weight: 700; margin-bottom: 30px; } .s10-left .label { align-self: flex-start; }
+  .s10-r-top { padding: 58px; } .go { list-style: none; margin-top: 30px; } .go li { border-top: var(--border); padding: 24px 0; font-size: 27px; font-weight: 700; line-height: 1.5; } .go b { display: block; font-size: 20px; font-weight: 900; } .s10-rb-block { font-size: 20px; letter-spacing: 0; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：桃色の面と、線で仕切った一覧 -->
+<section class="active slide s1"><div class="slide-content">
+  <div class="s1-left">
+    <div class="s1-brand"><div class="s1-logo-box">み</div><span class="s1-brand-text">みちる</span></div>
+    <h1 class="s1-headline t-display">決める。<br>動く。</h1>
+    <div class="s1-cta"><span class="label arrow">会議メモが、次にやることになる</span></div>
+  </div>
+  <div class="s1-right">
+    <div class="s1-list-item">見積もりを出し直す<small>営業　月曜まで</small></div>
+    <div class="s1-list-item">会場を仮で押さえる<small>総務　火曜まで</small></div>
+    <div class="s1-list-item bg-green done"><span>試作の写真を送る</span><small>済み</small></div>
+    <div class="s1-list-item">価格の案を2つに絞る<small>企画　水曜まで</small></div>
+    <div class="s1-list-item">案内文を直す<small>広報　木曜まで</small></div>
+    <div class="s1-list-item">返品の理由を数える<small>窓口　金曜まで</small></div>
+    <div class="s1-list-item sm">2026年冬 導入のご提案<small>架空のサービスの例</small></div>
+  </div>
+</div></section>
+
+<!-- 2 課題 -->
+<section class="slide s2"><div class="slide-content">
+  <div class="s2-left"><div class="s2-meta"><div class="line"></div><span class="t-caption">いま起きていること</span></div><h2 class="t-headline">決めたのに、<br>誰も<br>動かない。</h2><p class="t-body">足りないのは、やる気ではなく<br>「誰が、いつまでに」の1行だった。</p></div>
+  <div class="s2-right"><div class="s2-block"><span class="t-number">59<small>%</small></span><span class="t-subtitle">期日までに終わらなかった</span><p class="t-body">試用前の4週間、会議126件（架空の例）</p></div>
+  <div class="s2-block bg-green"><div class="tri"><div><b>38%</b>担当の名前が<br>ない</div><div><b>34%</b>期日が<br>あいまい</div><div><b>28%</b>誰もメモを<br>開いていない</div></div></div></div>
+</div></section>
+
+<!-- 3 数字とグラフ -->
+<section class="slide s3"><div class="slide-content">
+  <div class="s3-header"><h2 class="t-title">期日どおりが、ほぼ倍になった</h2><span class="label">8週間の試用</span></div>
+  <div class="s3-body">
+    <div class="s3-chart-area"><div class="t-subtitle s3-chart-title">期日どおりに終わった割合</div>
+      <div class="s3-bar-group"><div class="s3-bar-label">1週目</div><div class="s3-bar-track"><div class="s3-bar-fill pink" style="width:41%">41%</div></div></div>
+      <div class="s3-bar-group"><div class="s3-bar-label">3週目</div><div class="s3-bar-track"><div class="s3-bar-fill pink" style="width:52%">52%</div></div></div>
+      <div class="s3-bar-group"><div class="s3-bar-label">5週目</div><div class="s3-bar-track"><div class="s3-bar-fill green" style="width:63%">63%</div></div></div>
+      <div class="s3-bar-group"><div class="s3-bar-label">8週目</div><div class="s3-bar-track"><div class="s3-bar-fill black" style="width:78%">78%</div></div></div>
+    </div>
+    <div class="s3-insights"><div class="s3-stat-box shadow"><div class="s3-stat-number">28 → 91%</div><div class="s3-stat-label">その場で担当と期日が決まった割合</div></div><div class="s3-stat-box shadow g"><div class="s3-stat-number">180 → 12分</div><div class="s3-stat-label">議事録が全員に届くまでの時間</div></div><div class="s3-stat-box shadow p"><div class="s3-stat-number">5.2 → 1.6時間</div><div class="s3-stat-label">1人が週にメモを整える時間</div></div></div>
+  </div>
+</div></section>
+
+<!-- 4 比較表 -->
+<section class="slide s9"><div class="slide-content">
+  <div class="s9-header"><h2 class="t-title">3つのやり方を、くらべる</h2><span class="label">会議が終わったあと</span></div>
+  <div class="s9-table-wrap"><table class="s9-table"><thead><tr><th>くらべること</th><th>手で議事録を書く</th><th>録音を文字にする</th><th class="me">みちる</th></tr></thead><tbody>
+    <tr><td>届くまで</td><td>約3時間</td><td>約30分</td><td class="me">約12分</td></tr>
+    <tr><td>やることの一覧</td><td>自分で拾う</td><td>自分で拾う</td><td class="me">1行ずつ並ぶ</td></tr>
+    <tr><td>担当と期日の空き</td><td>あとで気づく</td><td>あとで気づく</td><td class="me">その場で印がつく</td></tr>
+    <tr><td>終わっていない件</td><td>忘れられる</td><td>検索すれば出る</td><td class="me">次の議題に載る</td></tr>
+    <tr><td>向いている会議</td><td>記録が大事な場</td><td>聞き取り、取材</td><td class="me">毎週の打ち合わせ</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- 5 締め -->
+<section class="slide s10"><div class="slide-content">
+  <div class="s10-left"><h2 class="t-display">まず、<br>試す。</h2><p class="t-body">いつもの会議をひとつ選んで、<br>4週間だけ使ってみてください。</p><span class="label arrow">1チームから</span></div>
+  <div class="s10-right"><div class="s10-r-top"><h3 class="t-title">はじめかた</h3><ol class="go"><li><b>今週</b>チームと会議を、ひとつ選ぶ</li><li><b>来週</b>30分で設定して、メモを貼る</li><li><b>4週間後</b>数字を見て、続けるか決める</li></ol></div>
+  <div class="s10-r-bottom"><div class="s10-rb-block">相談先：みちる導入チーム</div><div class="s10-rb-block">すべて架空の例です</div></div></div>
+</div></section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false">拡大</button></nav>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-pressed', on); if (!on) scr.scrollLeft = 0; }
+    function go(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; var bar = document.getElementById('progress'); if (bar) bar.style.width = ((cur + 1) / pages.length * 100) + '%';
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    addEventListener('resize', fit); fit(); go(0);
+  })();
+</script>
+</body>
+</html>

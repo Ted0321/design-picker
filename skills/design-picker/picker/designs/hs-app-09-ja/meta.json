@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-09-ja",
+  "name": "車輪の見守り",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "絵や物が主役",
+  "catch": "車輪そのものが、残りの目もり",
+  "use": "貸し自転車や社用車、電池で動く機器、設備の点検",
+  "themes": [
+    {
+      "id": "",
+      "name": "葡萄色の車庫",
+      "tone": "#32112d"
+    },
+    {
+      "id": "a",
+      "name": "若草色の車庫",
+      "tone": "#daeeb1"
+    },
+    {
+      "id": "b",
+      "name": "青い車庫",
+      "tone": "#0c4d8d"
+    }
+  ],
+  "source": {
+    "name": "Health Color Code",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

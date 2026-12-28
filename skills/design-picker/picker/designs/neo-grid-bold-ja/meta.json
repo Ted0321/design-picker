@@ -1,0 +1,32 @@
+{
+  "id": "neo-grid-bold",
+  "name": "ネオグリッド",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "箱と蛍光色で、きっぱり整理",
+  "use": "事業の説明、結果の報告、手順の説明",
+  "themes": [
+    {
+      "id": "",
+      "name": "蛍光の黄",
+      "tone": "#e5ff3c"
+    },
+    {
+      "id": "a",
+      "name": "朱と紺",
+      "tone": "#fe7350"
+    },
+    {
+      "id": "b",
+      "name": "藤と葡萄",
+      "tone": "#c4a8ff"
+    }
+  ],
+  "source": {
+    "name": "Neo-Grid Bold",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

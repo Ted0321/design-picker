@@ -1,0 +1,41 @@
+{
+  "id": "ve-midnight-editorial-ja",
+  "name": "月夜の列車",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "大きな月と、夜を走る明かり",
+  "use": "旅や宿の案内、夜の催し、落ち着いた提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "紺と金",
+      "tone": "#0e1832"
+    },
+    {
+      "id": "a",
+      "name": "朝もやと銅",
+      "tone": "#f5d1b9"
+    },
+    {
+      "id": "b",
+      "name": "深緑と桃色の月",
+      "tone": "#174e48"
+    }
+  ],
+  "source": {
+    "name": "Midnight Editorial",
+    "author": "nicobailon",
+    "url": "https://github.com/nicobailon/visual-explainer",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  },
+  "parts": [
+    {
+      "name": "visual-explainer",
+      "url": "https://github.com/nicobailon/visual-explainer",
+      "license": "MIT",
+      "file": "LICENSE-visual-explainer"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-12-ja",
+  "name": "箱と矢印",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "しくみを、箱と矢印だけで話す",
+  "use": "業務の流れの説明、仕組みの紹介、導入計画",
+  "themes": [
+    {
+      "id": "",
+      "name": "淡い青",
+      "tone": "#edf4fc"
+    },
+    {
+      "id": "a",
+      "name": "若葉と茄子",
+      "tone": "#c3de7d"
+    },
+    {
+      "id": "b",
+      "name": "深緑の黒板",
+      "tone": "#153f3b"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

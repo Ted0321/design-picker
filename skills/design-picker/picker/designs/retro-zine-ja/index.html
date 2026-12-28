@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自販機紀行 第3号｜自販機紀行（架空の例）</title>
+<!-- 原案: Retro Zine / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rampart+One&family=Stick&family=Yomogi&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rampart+One&family=Stick&family=Yomogi&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck h1, .deck h2, .deck h3, .deck p, .deck ul, .deck ol { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --g:#CDBB97; --c:#0A9150; --k:#1C1A17; --w:#F7F0E0; --on:#F7F0E0; --d:#B5A17A; --ti:#1C1A17; --stage: var(--g); }
+  :root[data-theme="a"] { --g:#F0A5AE; --c:#23378F; --k:#1E1B45; --w:#FFF3EC; --on:#FFF3EC; --d:#DE8490; --ti:#1E1B45; } /* 桃色わら半紙 */
+  :root[data-theme="b"] { --g:#22304F; --c:#FF7A3D; --k:#FFE9C9; --w:#34466E; --on:#22304F; --d:#172238; --ti:#FFE9C9; } /* 夜道 */
+  .deck section { background: var(--g); color: var(--k); font: 400 22px/1.75 'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; } .deck section::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(var(--d) 1.4px, transparent 1.6px); background-size: 9px 9px; opacity: .45; z-index: -1; } .deck section { isolation: isolate; }
+  .t { font-family: 'Rampart One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; font-weight: 700; line-height: 1.15; } .s { font-family: Stick,'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; font-weight: 400; line-height: 1.3; -webkit-text-stroke: .035em currentColor; } .n { font: 700 100px/1 'Bebas Neue',Stick; } .h { font-family: Yomogi,'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; -webkit-text-stroke: .025em currentColor; }
+  .deck .t { font-weight: 700; }
+  .cc { color: var(--c); } .lb { font-weight: 700; font-size: 19px; line-height: 1.4; } .pg { position: absolute; right: 40px; bottom: 32px; background: var(--w); border: 2px solid var(--k); font: 700 24px/1 'Bebas Neue',sans-serif; padding: 7px 14px 4px; } .ft { position: absolute; left: 60px; bottom: 34px; font-size: 18px; line-height: 1.4; }
+  .vm .o { fill: var(--c); stroke: var(--k); stroke-width: 6; } .vm .i { fill: var(--w); stroke: var(--k); stroke-width: 5; } .vm .kk { fill: var(--k); } .vm .gg { fill: var(--g); stroke: var(--k); stroke-width: 4; } .vm .cn { stroke: var(--k); stroke-width: 3.5; } .vm .sh { fill: url(#ht); }
+  .p1 h1 { left: 0; right: 0; top: 60px; text-align: center; font-size: 262px; line-height: 1.1; color: var(--ti); letter-spacing: -.02em; } .p1 .sun { left: 420px; top: 262px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(var(--c) 4.6px, transparent 5px) 0 0/15px 15px; } .p1 .vm { left: 560px; top: 330px; } .p1 .l { left: 60px; bottom: 60px; width: 340px; } .p1 .l .s { white-space: nowrap; font-size: 42px; margin-bottom: 10px; } .p1 .r { right: 60px; bottom: 60px; text-align: right; } .p1 .r .n { font-size: 150px; } .p1 .top { position: absolute; left: 60px; right: 60px; top: 32px; display: flex; justify-content: space-between; }
+  .active .vm { animation: in .6s .1s cubic-bezier(.2,1.2,.4,1) both; } @keyframes in { from { transform: translateY(120px) rotate(4deg); } }
+  .p2 h2 { left: 60px; top: 96px; font-size: 108px; } .p2 .tx { left: 64px; top: 440px; width: 540px; font-size: 24px; line-height: 1.9; } .p2 .bk { left: 720px; top: 0; width: 720px; height: 810px; background: var(--c); color: var(--on); } .p2 .bk .n { position: absolute; left: 50px; top: 130px; font-size: 430px; } .p2 .bk .n small { font-size: 190px; } .p2 .bk .h { position: absolute; left: 60px; top: 560px; font-size: 44px; line-height: 1.5; transform: rotate(-3deg); }
+  .p3 h2 { left: 60px; top: 50px; font-size: 96px; } .p3 .rw { left: 64px; display: flex; align-items: center; height: 100px; width: 1080px; border-top: 3px solid var(--k); } .p3 .rw .y { font: 700 56px/1 'Bebas Neue',sans-serif; width: 150px; } .p3 .rw svg { margin-right: 9px; } .p3 .rw .v { margin-left: auto; font: 700 72px/1 'Bebas Neue',sans-serif; } .p3 .rw .v small { font: 700 24px 'BIZ UDPGothic'; } .p3 .cd { left: 1186px; top: 214px; width: 210px; background: var(--k); color: var(--g); padding: 22px 20px; transform: rotate(3deg); font-size: 24px; line-height: 1.6; } .p3 .cd .n { font-size: 96px; }
+  .nf .p1 .r .n { font-size: 120px; margin-bottom: 14px; } .nf .p2 .bk .n { font-size: 340px; } .nf .p3 .cd .n { font-size: 80px; margin-bottom: 12px; }
+  .nf .p3 .rw .y { font-size: 46px; }
+  .p4 h2 { left: 60px; top: 50px; font-size: 104px; } .p4 .cd { width: 312px; height: 408px; border: 4px solid var(--k); padding: 34px 28px; font-size: 24px; line-height: 1.6; } .p4 .cd h3 { font-size: 58px; } .p4 .cd .n { font-size: 100px; } .p4 .cd .h { font-size: 25px; line-height: 1.65; } .p4 .cd::before, .p5 .cd::before { content: ""; position: absolute; left: 50%; top: -24px; width: 130px; height: 40px; margin-left: -65px; background: rgba(255,255,255,.5); border-inline: 2px dashed rgba(0,0,0,.18); transform: rotate(-4deg); }
+  .p5 { background: var(--c) !important; } .deck .p5::after { opacity: .16; } .p5 .ft { font-weight: 700; } .p5 h2 { left: 56px; top: 74px; font-size: 158px; color: var(--on); } .p5 .cd { left: 760px; top: 300px; width: 600px; height: 400px; background: var(--w); border: 4px solid var(--k); box-shadow: 14px 14px 0 var(--k); transform: rotate(-3deg); padding: 40px 44px; } .p5 .cd .s { font-size: 44px; } .p5 .cd li { display: flex; align-items: baseline; gap: 18px; border-bottom: 3px solid var(--k); padding: 12px 0 6px; font-weight: 700; font-size: 20px; } .p5 .cd li .h { font-size: 29px; line-height: 1.4; font-weight: 400; } .p5 .tx { left: 64px; top: 500px; width: 560px; color: var(--on); font-size: 25px; line-height: 1.9; } .p5 .ft { color: var(--on); }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.6" style="fill:var(--k)"/></pattern><g id="mini"><rect x="2" y="2" width="46" height="72" rx="4" style="fill:var(--c);stroke:var(--k);stroke-width:3.5"/><rect x="9" y="10" width="32" height="28" style="fill:var(--w);stroke:var(--k);stroke-width:2.5"/><path d="M9 24H41M17 10V38M25 10V38M33 10V38" style="stroke:var(--k);stroke-width:2.5"/><rect x="9" y="54" width="32" height="12" style="fill:var(--k)"/></g></defs></svg>
+<!-- 1 表紙：自販機の絵 -->
+<section class="active p1">
+  <div class="sun ab"></div>
+  <div class="top lb"><span>路地裏の小さな冊子</span><span>架空の冊子の例</span></div>
+  <h1 class="t ab">自販機紀行</h1>
+  <svg class="vm ab" width="320" height="530" viewBox="0 0 320 530" aria-hidden="true"><path class="kk" d="M314 26 L340 46 V540 H20 L6 520Z"/><rect class="o" x="3" y="3" width="312" height="520" rx="14"/><path class="sh" d="M250 6 H312 V520 H250Z" opacity=".5"/><rect class="i" x="26" y="24" width="268" height="244"/>
+    <g class="cn"><rect x="44" y="40" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M44 54h30" /><rect x="50" y="95" width="18" height="8" style="fill:var(--w)"/><rect x="92" y="40" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M92 54h30" /><rect x="98" y="95" width="18" height="8" style="fill:var(--w)"/><rect x="140" y="40" width="30" height="50" rx="6" style="fill:var(--k)"/><path d="M140 54h30" /><rect x="146" y="95" width="18" height="8" style="fill:var(--w)"/><rect x="188" y="40" width="30" height="50" rx="6" style="fill:var(--g)"/><path d="M188 54h30" /><rect x="194" y="95" width="18" height="8" style="fill:var(--w)"/><rect x="236" y="40" width="30" height="50" rx="6" style="fill:var(--g)"/><path d="M236 54h30" /><rect x="242" y="95" width="18" height="8" style="fill:var(--w)"/><path d="M26 108H294"/></g><g class="cn"><rect x="44" y="118" width="30" height="50" rx="6" style="fill:var(--k)"/><path d="M44 132h30" /><rect x="50" y="173" width="18" height="8" style="fill:var(--w)"/><rect x="92" y="118" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M92 132h30" /><rect x="98" y="173" width="18" height="8" style="fill:var(--w)"/><rect x="140" y="118" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M140 132h30" /><rect x="146" y="173" width="18" height="8" style="fill:var(--w)"/><rect x="188" y="118" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M188 132h30" /><rect x="194" y="173" width="18" height="8" style="fill:var(--w)"/><rect x="236" y="118" width="30" height="50" rx="6" style="fill:var(--k)"/><path d="M236 132h30" /><rect x="242" y="173" width="18" height="8" style="fill:var(--w)"/><path d="M26 186H294"/></g><g class="cn"><rect x="44" y="196" width="30" height="50" rx="6" style="fill:var(--g)"/><path d="M44 210h30" /><rect x="50" y="251" width="18" height="8" style="fill:var(--w)"/><rect x="92" y="196" width="30" height="50" rx="6" style="fill:var(--g)"/><path d="M92 210h30" /><rect x="98" y="251" width="18" height="8" style="fill:var(--w)"/><rect x="140" y="196" width="30" height="50" rx="6" style="fill:var(--k)"/><path d="M140 210h30" /><rect x="146" y="251" width="18" height="8" style="fill:var(--w)"/><rect x="188" y="196" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M188 210h30" /><rect x="194" y="251" width="18" height="8" style="fill:var(--w)"/><rect x="236" y="196" width="30" height="50" rx="6" style="fill:var(--c)"/><path d="M236 210h30" /><rect x="242" y="251" width="18" height="8" style="fill:var(--w)"/><path d="M26 264H294"/></g>
+    <rect class="i" x="26" y="288" width="150" height="80"/><path class="cn" d="M40 312h120M40 330h90M40 348h104"/><rect class="gg" x="200" y="288" width="94" height="46"/><rect class="kk" x="238" y="296" width="8" height="30"/><circle class="gg" cx="222" cy="358" r="13"/><rect class="gg" x="250" y="348" width="44" height="20"/><rect class="kk" x="26" y="400" width="268" height="84" rx="8"/><rect class="i" x="44" y="414" width="232" height="20"/><path class="kk" d="M30 523h40v14H30zM250 523h40v14h-40z"/></svg>
+  <div class="l ab"><div class="s">夜道の、<br>明かりを数えて。</div>町の自販機を一台ずつ訪ねた、五年ぶんの記録。</div>
+  <div class="r ab"><div class="n cc">No.3</div><div class="lb">2026年 冬の号</div></div>
+</section>
+<!-- 2 課題 -->
+<section class="p2">
+  <h2 class="s ab cc">明かりが、<br>消えていく。</h2>
+  <p class="tx ab">角のたばこ屋が閉まると、となりの自販機もいなくなる。はらっぱ町の路地で、五年前に数えた52台を、もう一度ぜんぶ訪ねた。</p>
+  <div class="bk ab"><div class="lb ab" style="left:60px;top:56px">残っていたのは</div><div class="n" data-w="640">32<small>台</small></div><div class="h">二十台ぶんの、暗がり。</div></div>
+  <div class="ft">町も数字も、架空の例</div><div class="pg">02 / 05</div>
+</section>
+<!-- 3 グラフ -->
+<section class="p3">
+  <h2 class="s ab">五年で、<span class="cc">20台減った。</span></h2>
+  <div class="rw ab" style="top:206px" role="img" aria-label="2022年 52台"><span class="y">2022</span><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><span class="v">52<small>台</small></span></div><div class="rw ab" style="top:308px" role="img" aria-label="2023年 47台"><span class="y">2023</span><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="38" height="76" style="overflow:hidden"><use href="#mini"/></svg><span class="v">47<small>台</small></span></div><div class="rw ab" style="top:410px" role="img" aria-label="2024年 41台"><span class="y">2024</span><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="12" height="76" style="overflow:hidden"><use href="#mini"/></svg><span class="v">41<small>台</small></span></div><div class="rw ab" style="top:512px" role="img" aria-label="2025年 36台"><span class="y">2025</span><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><span class="v">36<small>台</small></span></div><div class="rw ab" style="top:614px" role="img" aria-label="2026年 32台"><span class="y">2026</span><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><svg width="50" height="76" style="overflow:hidden"><use href="#mini"/></svg><span class="v">32<small>台</small></span></div>
+  <div class="cd ab"><div class="n">1/3</div>朝まで<br>明かりが<br>つく台</div>
+  <div class="ft">絵ひとつが4台ぶん。毎年十一月に歩いて数えた（架空の例）</div><div class="pg">03 / 05</div>
+</section>
+<!-- 4 進め方 -->
+<section class="p4">
+  <h2 class="s ab">一台と、<span class="cc">つきあう順番。</span></h2>
+  <div class="cd ab" style="left:60px;top:250px;transform:rotate(-3deg);background:var(--c);color:var(--on)"><div class="n">1</div><h3 class="s">歩く</h3><p class="h">日が落ちてから。明かりだけを頼りに。</p></div><div class="cd ab" style="left:398px;top:284px;transform:rotate(2deg);background:var(--w)"><div class="n">2</div><h3 class="s">数える</h3><p class="h">角ごとに地図へ印。消えた場所にも。</p></div><div class="cd ab" style="left:736px;top:246px;transform:rotate(-2deg);background:var(--d)"><div class="n">3</div><h3 class="s">買う</h3><p class="h">かならず一本。押した感じも書きとめる。</p></div><div class="cd ab" style="left:1070px;top:280px;transform:rotate(3deg);background:var(--k);color:var(--g)"><div class="n">4</div><h3 class="s">描く</h3><p class="h">その場で写す。手が冷えたら缶で温める。</p></div>
+  <div class="ft">一晩でまわれるのは、六台まで</div><div class="pg">04 / 05</div>
+</section>
+<!-- 5 締め -->
+<section class="p5">
+  <h2 class="s ab">あなたの町の、<br>一台を。</h2>
+  <p class="tx ab">次の号にのせる自販機を探しています。遠くの一台ほど、うれしい。</p>
+  <div class="cd ab"><h3 class="s cc">おたより用紙</h3><ul><li>場所<span class="h">坂の下、床屋のとなり</span></li><li>好きなところ<span class="h">ボタンが、少し重い</span></li><li>いつもの一本<span class="h">冬の、つめたい麦茶</span></li></ul></div>
+  <div class="ft">冊子も町も、すべて架空の例です</div><div class="pg">05 / 05</div>
+</section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false">拡大</button></nav>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-pressed', on); if (!on) scr.scrollLeft = 0; }
+    function go(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; var bar = document.getElementById('progress'); if (bar) bar.style.width = ((cur + 1) / pages.length * 100) + '%';
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-14-ja",
+  "name": "谷と山",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "波の線で、話の流れを見せる",
+  "use": "プロジェクトの振り返り、物語のある発表、節目の報告",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の海",
+      "tone": "#0e1527"
+    },
+    {
+      "id": "a",
+      "name": "砂浜と朱",
+      "tone": "#f4e2be"
+    },
+    {
+      "id": "b",
+      "name": "夕焼けの海",
+      "tone": "#64214e"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

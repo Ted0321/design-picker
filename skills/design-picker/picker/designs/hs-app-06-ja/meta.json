@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-06-ja",
+  "name": "等高線の見回り",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "情景で引き込む",
+  "catch": "山をひとつ、机に広げる",
+  "use": "山道や林道、河川、公園の見回り、現場をまわる仕事の計画",
+  "themes": [
+    {
+      "id": "",
+      "name": "深緑の山",
+      "tone": "#0e3c34"
+    },
+    {
+      "id": "a",
+      "name": "夕焼けの山",
+      "tone": "#f5d9c4"
+    },
+    {
+      "id": "b",
+      "name": "雪の山",
+      "tone": "#f1f6fd"
+    }
+  ],
+  "source": {
+    "name": "Topo Outdoor",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

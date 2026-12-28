@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>湾岸ナイトラン｜水平線まで、走りぬけ。</title>
+<meta name="description" content="架空のランニング大会「湾岸ナイトラン」の協賛のご案内。動く背景つき（Neon Grid 日本語版）" />
+<!-- 原案: Neon Grid / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>/* ?theme=a / ?theme=b で配色を替える */
+const T = new URLSearchParams(location.search).get('theme'); if (T === 'a' || T === 'b') document.documentElement.dataset.theme = T;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet" /></noscript>
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; word-break: auto-phrase; line-break: strict; text-wrap: pretty; overflow-wrap: anywhere; }
+  .nb { display: inline-block; }
+  .y { margin-right: -.45em; }            /* 大きな見出しの読点の後ろを詰める */
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; } ol, ul { list-style: none; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .no-gl #gl { background: var(--fallback); }
+  main { position: relative; z-index: 2; }
+  section { position: relative; min-height: 100vh; min-height: 100svh; }
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .brand { color: inherit; text-decoration: none; }
+  .badge { font: 600 13px/1 var(--font); letter-spacing: .06em; color: var(--ink); background: var(--chip); border: 1px solid var(--line); padding: 12px 18px; border-radius: 999px; backdrop-filter: blur(6px); cursor: pointer; }
+  .badge:hover { border-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .cta { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 17px; line-height: 1; padding: 20px 28px; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  :root { color-scheme: dark; --bg: #0a0620; --ink: #fdf2ff; --soft: rgba(253,242,255,.86); --line: rgba(253,242,255,.28); --accent: #63fe13; --on-accent: #0a0620; --hot: #ff5fa8; --chip: rgba(20,6,40,.4); --panel: rgba(16,5,36,.72); --glow: 0 2px 40px rgba(0,0,0,.6);
+    --font: 'Albert Sans', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+    --fallback: radial-gradient(circle at 50% 22%, #ffd833 0, #ff4f8e 22%, transparent 22.5%), linear-gradient(#0d0524, #591069 50%, #0a0620 50.5%); }
+  [data-theme=a] { --bg: #01130f; --ink: #effff6; --soft: rgba(239,255,246,.86); --line: rgba(190,255,225,.28); --accent: #ffc62e; --on-accent: #12200c; --hot: #58ffc4; --chip: rgba(1,30,24,.5); --panel: rgba(1,22,18,.78);
+    --fallback: radial-gradient(circle at 50% 22%, #f4fff2 0, #58ffc4 22%, transparent 22.5%), linear-gradient(#01130f, #0a5a4a 50%, #01130f 50.5%); }
+  [data-theme=b] { color-scheme: light; --bg: #fff0dc; --ink: #1c1650; --soft: rgba(28,22,80,.9); --line: rgba(28,22,80,.3); --accent: #d3203f; --on-accent: #fff; --hot: #d3203f; --chip: rgba(255,246,232,.6); --panel: rgba(255,246,232,.82); --glow: none;
+    --fallback: radial-gradient(circle at 50% 22%, #ff7a3d 0, #ea2f4d 22%, transparent 22.5%), linear-gradient(#bfe3e6, #ffd9b0 50%, #fff0dc 50.5%); }
+
+  .top { padding: 34px 6vw; }
+  .brand { font-weight: 900; font-size: 21px; letter-spacing: .02em; }
+  .kicker { font-size: clamp(14px, 1.2vw, 17px); letter-spacing: .14em; color: var(--accent); margin: 0 0 18px; font-weight: 700; }
+  h1, h2 { font-weight: 900; letter-spacing: -.045em; text-shadow: var(--glow); }
+  h1 { font-size: clamp(42px, 8.3vw, 134px); line-height: 1.1; }
+  h2 { font-size: clamp(33px, 5.4vw, 88px); line-height: 1.18; }
+  .sub { margin: 22px 0 0; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.75; max-width: 33em; color: var(--soft); font-weight: 500; }
+
+  .cover { display: flex; flex-direction: column; justify-content: flex-end; padding: 6vw 6vw 5vw; }
+
+  /* 1 課題：沈む太陽を真ん中に置き、左右から事実を並べる */
+  .dark { display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 104px 6vw 5vw; }
+  .facts { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4vw; text-align: left; }
+  .facts li { border-top: 2px solid var(--hot); padding-top: 16px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.7; color: var(--soft); font-weight: 500; }
+  .facts b { display: block; font-size: clamp(44px, 5vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 900; color: var(--ink); margin-bottom: 10px; } .facts small { font-size: .42em; margin-left: .1em; letter-spacing: 0; }
+
+  /* 2 数字：地平線の上に光る柱を立てる */
+  .city { display: grid; grid-template-rows: auto 1fr; padding: 104px 6vw 0; }
+  .city .lead { margin-top: 16px; max-width: 22em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.75; color: var(--soft); font-weight: 500; }
+  .bars { position: absolute; left: 6vw; right: 6vw; bottom: 25svh; height: 41svh; display: flex; align-items: flex-end; gap: 3vw; }
+  .bars li { flex: 1; height: var(--h); position: relative; border: 2.5px solid var(--hot); border-bottom: 0; background: linear-gradient(color-mix(in srgb, var(--hot) 55%, transparent), color-mix(in srgb, var(--hot) 10%, transparent)); box-shadow: 0 0 26px color-mix(in srgb, var(--hot) 55%, transparent), inset 0 0 26px color-mix(in srgb, var(--hot) 35%, transparent); }
+  .bars li::after { content: ''; position: absolute; left: -2.5px; right: -2.5px; top: 100%; height: 15svh; background: linear-gradient(color-mix(in srgb, var(--hot) 38%, transparent), transparent); transform-origin: top; }
+  .bars li.now { --hot: var(--accent); }
+  .bars b { position: absolute; bottom: calc(100% + 10px); left: 0; font-size: clamp(26px, 3.6vw, 58px); line-height: 1; font-weight: 900; letter-spacing: -.04em; white-space: nowrap; text-shadow: var(--glow); } .bars b small { font-size: .42em; letter-spacing: 0; margin-left: .1em; }
+  .bars span { position: absolute; z-index: 1; top: calc(100% + 18px); left: 0; font-size: clamp(14px, 1.15vw, 17px); font-weight: 700; line-height: 1.5; } .bars span em { display: block; font-style: normal; font-weight: 500; color: var(--soft); }
+  .note { font-size: 13px; line-height: 1.7; color: var(--soft); } .city .note { position: absolute; left: 6vw; bottom: 26px; }
+
+  /* 3 進め方：遠くから手前へ近づく道のり */
+  .road { padding: 104px 6vw 4vw; display: grid; grid-template-columns: 1fr 1.12fr; gap: 5vw; align-items: end; }
+  .road > div { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; }
+  .steps li { display: grid; grid-template-columns: 5.2em 1fr; align-items: baseline; gap: 1.2vw; padding: 1.05vw 1.6vw; margin-left: calc((4 - var(--i)) * 2.6vw); background: var(--panel); border-left: 4px solid var(--hot); font-size: calc(14px + var(--i) * 1.3px); line-height: 1.65; font-weight: 500; color: var(--soft); }
+  .steps li + li { margin-top: 10px; }
+  .steps time { font-weight: 900; color: var(--hot); font-size: 1.25em; white-space: nowrap; } .steps b { display: block; color: var(--ink); font-weight: 900; font-size: 1.42em; letter-spacing: -.02em; }
+  .steps li:last-child { border-color: var(--accent); } .steps li:last-child time { color: var(--accent); }
+  .cta { border-radius: 999px; }
+
+  @media (max-width: 760px) {
+    .top { padding: 18px 24px; } .badge { font-size: 12px; padding: 13px 15px; }
+    .cover { padding: 96px 24px 40px; } .dark, .city, .road { padding: 96px 24px 40px; }
+    .dark { text-align: left; align-items: flex-start; } .facts { grid-template-columns: 1fr; gap: 16px; margin-top: 40svh; background: var(--panel); padding: 20px; } .facts li { padding-top: 12px; }
+    .bars { left: 24px; right: 24px; gap: 12px; height: 36svh; bottom: 24svh; } .bars b { font-size: 24px; } .bars b small { display: none; } .bars span { font-size: 13px; } .city .note { left: 24px; right: 24px; }
+    .road { grid-template-columns: 1fr; } .steps li { margin-left: 0; padding: 14px 16px; grid-template-columns: 5em 1fr; font-size: 15px; }
+  }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="brand" href="#cover">湾岸ナイトラン</a><button class="badge" id="motion" type="button" aria-pressed="false">動きを止める</button></header>
+<main>
+  <!-- data-scene = 太陽の横 太陽の高さ 太陽の大きさ 速さの印象（地面の明るさ） -->
+  <section class="cover" id="cover" data-scene="0 .30 .26 1">
+    <p class="kicker">第4回 協賛のご案内</p>
+    <h1>水平線まで<span class="y">、</span><br>走りぬけ。</h1>
+    <p class="sub">夜の埋立地に、10キロの光の道をつくるランニング大会です。大会名と数字は、すべて架空の例です。</p>
+  </section>
+
+  <section class="dark" data-scene="0 -.17 .28 .55">
+    <div><p class="kicker">いま起きていること</p><h2>日が沈むと、<br>湾岸は空になる。</h2></div>
+    <ul class="facts">
+      <li><b>6<small>%</small></b>夜7時をすぎた埋立地の人出。昼を100とした割合。</li>
+      <li><b>2.4<small>km</small></b>街灯はあるのに、歩く人がいない海沿いの道。</li>
+      <li><b>0<small>件</small></b>去年の夜に、この地区で開かれた催し。</li>
+    </ul>
+  </section>
+
+  <section class="city" data-scene="0 -.32 .2 .8">
+    <header><div><p class="kicker">これまでの3回</p><h2>走る人は、4倍に。</h2></div><p class="lead">2回目からは、参加費と協賛だけで続いています。今年は3,200人を迎えます。</p></header>
+    <ol class="bars">
+      <li style="--h:25%"><b>800<small>人</small></b><span>2024年<em>第1回</em></span></li>
+      <li style="--h:44%"><b>1,400<small>人</small></b><span>2025年<em>第2回</em></span></li>
+      <li style="--h:72%"><b>2,300<small>人</small></b><span>2026年<em>第3回</em></span></li>
+      <li class="now" style="--h:100%"><b>3,200<small>人</small></b><span>2027年<em>今年の目標</em></span></li>
+    </ol>
+    <p class="note">参加者の数。架空の例</p>
+  </section>
+
+  <section class="road" data-scene=".44 .29 .19 1">
+    <div><div><p class="kicker">当日まで</p><h2>スタートは、<br>10月の夜。</h2></div><a class="cta" href="#cover">はじめから見る</a></div>
+    <ol class="steps">
+      <li style="--i:1"><time>2月</time><div><b>光の区間を選ぶ</b>1キロごとに、灯りの色と名前を決められます。</div></li>
+      <li style="--i:2"><time>5月</time><div><b>いっしょに試走する</b>協賛の皆さんと、暗さと足元を確かめます。</div></li>
+      <li style="--i:3"><time>8月</time><div><b>灯りをともす</b>10キロ分を、3晩かけて据えつけます。</div></li>
+      <li style="--i:4"><time>10月9日</time><div><b>走る</b>18時30分に、最初の組が出発します。</div></li>
+    </ol>
+  </section>
+</main>
+<script>
+const START = 7.5;
+const PALETTES = { // 空の上, 空の下, 太陽の上, 太陽の下, 床の線, 床の地
+  base: ['#0d0524', '#591069', '#ffd833', '#ff4090', '#1ae6f2', '#08031a'],
+  a:    ['#01100d', '#0c6b56', '#f6fff0', '#4dffc0', '#ffc62e', '#010f0c'],
+  b:    ['#a9dce4', '#ffd3a3', '#ff8a3c', '#e8254b', '#2a49d8', '#fff0dc'] };
+const FRAG = `#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 res;    // 画面の大きさ
+uniform float t;     // 時間（秒）
+uniform vec4 S;      // 節ごとの場面（data-scene）
+uniform vec2 mouse;  // カーソルの位置 0..1
+uniform vec3 rip;    // 押した位置と、押してからの秒数
+uniform vec3 C[6];   // 配色
+float hash(vec2 p){ // 整数で計算し、GPUごとの丸め誤差による継ぎ目を防ぐ
+  uvec2 q = uvec2(ivec2(floor(p))) * uvec2(1597334677u, 3812015801u); uint n = (q.x ^ q.y) * 1597334677u; n ^= n >> 16; n *= 2246822519u; n ^= n >> 13; return float(n >> 8) / 16777216.0; }
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*res) / res.y;
+  float px = 1.0/res.y, narrow = min(1.0, res.x/res.y/1.3);
+  float light = step(0.6, dot(C[5], vec3(.33)));      // 明るい配色かどうか
+  float horizon = 0.02;
+  vec3 col;
+  if (uv.y > horizon){
+    float sky = uv.y - horizon;
+    col = mix(C[1], C[0], clamp(sky*1.7, 0.0, 1.0));
+    // 星（明るい配色では出さない）
+    vec2 g = uv*70.0, id = floor(g); float h = hash(id);
+    vec2 c = fract(g) - 0.5 - (vec2(hash(id+31.0), hash(id+77.0))-0.5)*0.6;
+    float star = step(0.965, h) * smoothstep(0.11, 0.0, length(c));
+    col += star * (0.55+0.45*sin(t*2.0+h*90.0)) * smoothstep(0.05, 0.3, sky) * (1.0-light);
+    // 太陽：下半分に帯の切れ目
+    float sy = S.y - 0.115*(1.0-narrow);              // スマホでは太陽を少し下げ、名前に重ねない
+    vec2 sc = vec2(uv.x - S.x*narrow, uv.y - sy);
+    float R = S.z*mix(.72, 1.0, narrow), sd = length(sc) - R;
+    float k = (uv.y - sy)/R;                          // -1..1
+    float band = fract(-k*4.2 + t*0.05), th = clamp(0.16 - k*0.5, 0.0, 0.62);
+    float w = fwidth(k*4.2)+1e-4;
+    float cut = 1.0 - smoothstep(th+w, th, band)*step(k, 0.02);
+    float mask = smoothstep(px, -px, sd)*cut;
+    vec3 sun = mix(C[2], C[3], smoothstep(0.75, -0.75, k));
+    col += (C[3]*0.55) * exp(-max(sd, 0.0)*7.0) * (1.0-light)*0.75;
+    col = mix(col, mix(col, C[2], .55), exp(-max(sd,0.0)*7.0)*light);
+    col = mix(col, sun, mask);
+    // 地平線のもや
+    col = mix(col, mix(C[1], C[3], .35), exp(-sky*22.0)*0.5);
+  } else {
+    float depth = horizon - uv.y, z = 0.16/depth;
+    vec2 gv = vec2(uv.x*z*2.2 + 0.5, z*1.5 + t*1.5*1.0);
+    vec2 fw = vec2(z*2.2*px, 0.16*1.5/(depth*depth)*px);
+    vec2 gf = 0.5 - abs(fract(gv) - 0.5);
+    vec2 lw = vec2(0.016) + fw*0.9;
+    vec2 ln = (1.0 - smoothstep(lw - fw, lw + fw, gf)) * clamp(0.35/fw*0.35, 0.0, 1.0);
+    vec2 gl2 = exp(-gf*13.0)*0.22;                     // 線のまわりのにじみ
+    float line = max(ln.x, ln.y);
+    float fade = (0.25 + 0.75*smoothstep(0.0, 0.3, depth))*S.w*mix(1.0, 0.22, smoothstep(0.27, 0.42, depth));  // 手前は文字のために暗く
+    fade *= mix(1.0, mix(mix(0.05, 0.34, step(0.9, narrow)), 1.0, smoothstep(-0.25, 0.3, uv.x)*step(0.9, narrow)), smoothstep(0.03, 0.16, depth));   // 左の文字の後ろでは線を弱める
+    vec3 lc = mix(C[4], C[3], exp(-depth*7.0)*0.8);
+    col = C[5];
+    col = mix(col, mix(C[1], C[3], .35), exp(-depth*9.0)*mix(0.7, 0.75, light));
+    // 太陽の映り込み
+    float r = exp(-pow((uv.x - S.x*narrow)/(S.z*1.1), 2.0))*exp(-depth*3.2);
+    col = mix(col, C[3], r*0.32);
+    if (light > .5) col = mix(col, lc, clamp((line*0.75 + max(gl2.x, gl2.y)*0.3)*fade, 0.0, 1.0));
+    else col += lc*(line + max(gl2.x, gl2.y))*fade;
+  }
+  col += (hash(gl_FragCoord.xy + floor(fract(t)*61.0)) - 0.5)*0.015;
+  o = vec4(pow(max(col, 0.0), vec3(mix(0.9, 1.0, light))), 1.0);
+}`;
+(() => {
+  const canvas = document.getElementById('gl'), btn = document.getElementById('motion');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+  if (!gl) { document.documentElement.classList.add('no-gl'); btn.hidden = true; return; }
+
+  // 背景の色は配色ごとに6つ。theme が無ければ元に近い色
+  const pal = (PALETTES[document.documentElement.dataset.theme] || PALETTES.base)
+    .flatMap(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
+
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = {}; for (const n of ['res', 't', 'S', 'mouse', 'rip', 'C']) u[n] = gl.getUniformLocation(prog, n);
+  gl.uniform3fv(u.C, pal);
+
+  // 節ごとの場面（data-scene の4つの値）を、スクロール位置でなめらかにつなぐ
+  const sections = [...document.querySelectorAll('[data-scene]')];
+  const scenes = sections.map(s => s.dataset.scene.split(' ').map(Number));
+  function sceneAt() {
+    const mid = scrollY + innerHeight / 2, c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+    if (mid <= c[0]) return scenes[0];
+    for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) {
+      let k = (mid - c[i]) / (c[i + 1] - c[i]); k = k * k * (3 - 2 * k);
+      return scenes[i].map((v, j) => v + (scenes[i + 1][j] - v) * k);
+    }
+    return scenes[scenes.length - 1];
+  }
+
+  const mouse = [.5, .5], target = [.5, .5], rip = [.5, .5, 99];
+  function draw(time) {
+    // 重くしないため、解像度は1.5倍（スマホは1倍）までに抑える
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1 : 1.5);
+    const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+    if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(u.res, w, h); gl.uniform1f(u.t, time);
+    gl.uniform4fv(u.S, sceneAt()); gl.uniform2fv(u.mouse, mouse); gl.uniform3fv(u.rip, rip);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  let time = START, last = 0, running = false, raf = 0;
+  function tick(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now; time += dt; rip[2] += dt;
+    for (const i of [0, 1]) mouse[i] += (target[i] - mouse[i]) * .05;
+    draw(time); raf = requestAnimationFrame(tick);
+  }
+  function play(on) {
+    running = on; cancelAnimationFrame(raf);
+    btn.textContent = on ? '動きを止める' : '動かす'; btn.setAttribute('aria-pressed', String(!on));
+    if (on) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(time);
+  }
+  btn.addEventListener('click', () => play(!running));
+  const still = () => { if (!running) requestAnimationFrame(() => draw(time)); };
+  addEventListener('scroll', still, { passive: true }); addEventListener('resize', still);
+  addEventListener('pointermove', e => { target[0] = e.clientX / innerWidth; target[1] = 1 - e.clientY / innerHeight; }, { passive: true });
+  addEventListener('pointerdown', e => { if (running) { rip[0] = e.clientX / innerWidth; rip[1] = 1 - e.clientY / innerHeight; rip[2] = 0; } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (running) play(true); });
+  calm.addEventListener('change', () => play(!calm.matches));
+  play(!calm.matches);
+})();
+</script>
+</body>
+</html>

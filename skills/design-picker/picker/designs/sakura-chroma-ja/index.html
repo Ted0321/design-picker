@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>みちる｜会議メモの道具箱</title>
+<meta name="description" content="架空のサービス「みちる」の紹介資料（Sakura Chroma 日本語版）" />
+<!-- 原案: Sakura Chroma / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え：?theme=a または ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;900&family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=M+PLUS+1:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;900&family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500&family=M+PLUS+1:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+  :root {
+    --paper:    #F1E6CB;   /* warm cream paper canvas */
+    --paper-dk: #E5D6B0;   /* slightly darker paper for layering */
+    --ink:      #3A2516;   /* dark warm brown ink, the type colour */
+    --red:      #E5392A;
+    --pink:     #E54489;
+    --orange:   #F09131;
+    --green:    #3D9F47;
+    --blue:     #3F8BC4;
+    --yellow:   #F0BC2A;
+    --line:     #3A2516;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--paper-dk); }
+  body {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  /* Deck wrapper — fills the viewport */
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .stage {
+    position: relative;
+    width: calc(100 * var(--vw)); height: calc(100 * var(--vh));
+    overflow: hidden;
+    background: var(--paper);
+  }
+  /* Subtle halftone-dot paper texture across all slides */
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.16;
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 55%, transparent) 1px, transparent 1.6px);
+    background-size: 4px 4px;
+    z-index: 1;
+  }
+
+  /* One slide visible at a time */
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none;
+    transition: opacity 280ms ease;
+    z-index: 2;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+
+  /* ─── TYPE SYSTEM ────────────────────────────────────────────── */
+  .disp {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.012em;
+  }
+  .disp-700 {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+  .micro {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+  .body-tx {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-weight: 400;
+  }
+  .jp {
+    font-family: 'M PLUS 1', 'Yu Gothic UI', sans-serif;
+    font-weight: 500;
+  }
+
+  /* Single page-number marker, shared */
+  .pagenum {
+    position: absolute;
+    right: clamp(24px, calc(2.2 * var(--vw)), 44px);
+    bottom: clamp(20px, calc(2.2 * var(--vh)), 36px);
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(11px, calc(0.82 * var(--vw)), 13px);
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    z-index: 9;
+  }
+
+  /* Single fixed nav hint, classed as caption so verifier passes */
+  .nav-hint {
+    position: fixed;
+    left: clamp(20px, calc(2 * var(--vw)), 36px);
+    bottom: clamp(16px, calc(2 * var(--vh)), 28px);
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(10px, calc(0.75 * var(--vw)), 12px);
+    color: var(--ink);
+    letter-spacing: 0.08em;
+    opacity: 0.36;
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  /* ─── DECORATIVE: petal-blob cluster ────────────────────────── */
+  /* Five overlapping rounded petal shapes in primary colours.    */
+  .petals {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .petal {
+    /* Perfect circles. aspect-ratio: 1 forces height to match the
+       width set per-petal below, so percentages on the parent stay
+       useful but the shape is always round. */
+    position: absolute;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* ─── DECORATIVE: diagonal stripe band ──────────────────────── */
+  /* A bundle of coloured ribbons that sweep diagonally then bend
+     to horizontal — echoes the cassette-label motif. Built from
+     a rotated container with stacked horizontal coloured bars. */
+  .stripe-rail {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    transform-origin: 0 50%;
+  }
+  .stripe-rail .bar {
+    height: 0; /* set per-instance below */
+  }
+
+  /* ─── DECORATIVE: rosette / seal badge ──────────────────────── */
+  .rosette {
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: clamp(60px, calc(6 * var(--vw)), 110px);
+    height: clamp(60px, calc(6 * var(--vw)), 110px);
+    background: var(--ink);
+    color: var(--paper);
+    /* 12-point starburst shape via clip-path */
+    clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(22px, calc(2 * var(--vw)), 38px);
+    letter-spacing: -0.01em;
+  }
+  .stamp {
+    position: absolute;
+    background: var(--red);
+    color: var(--paper);
+    z-index: 5;
+    padding: clamp(8px, calc(1 * var(--vh)), 14px) clamp(12px, calc(1.4 * var(--vw)), 22px);
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    transform: rotate(-3deg);
+  }
+
+  /* ─── SLIDE 1 — COVER (cassette package echo) ────────────────── */
+  .s-cover { background: var(--paper); }
+
+  .s-cover .cover-frame {
+    position: absolute;
+    inset: clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(80px, calc(8 * var(--vh)), 120px);
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* Petal cluster top-left — five overlapping perfect circles */
+  .s-cover .petals {
+    top: clamp(36px, calc(4 * var(--vh)), 64px);
+    left: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    width: clamp(280px, calc(22 * var(--vw)), 380px);
+    height: clamp(220px, calc(17.6 * var(--vw)), 304px);
+  }
+  .s-cover .petals .p1 { background: var(--red);    width: 50%; left: 0;   top: 28%; }
+  .s-cover .petals .p2 { background: var(--orange); width: 38%; left: 14%; top: 50%; }
+  .s-cover .petals .p3 { background: var(--blue);   width: 44%; left: 28%; top: 0; }
+  .s-cover .petals .p4 { background: var(--green);  width: 50%; left: 50%; top: 22%; }
+  .s-cover .petals .p5 { background: var(--yellow); width: 32%; left: 36%; top: 50%; }
+
+  /* Brand lockup next to petals */
+  .s-cover .brand {
+    position: absolute;
+    top: clamp(80px, calc(9 * var(--vh)), 140px);
+    left: clamp(280px, calc(28 * var(--vw)), 460px);
+    z-index: 5;
+  }
+  .s-cover .brand .b1 {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, min(calc(3.4 * var(--vw)), calc(5.4 * var(--vh))), 56px);
+    color: var(--ink);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+  .s-cover .brand .b2 {
+    margin-top: 4px;
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 600;
+    font-size: clamp(15px, calc(1.1 * var(--vw)), 20px);
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* Hero number — gigantic ink-coloured T-26.
+     We anchor it well below the petal cluster so the two never collide
+     on shorter viewports, and use ink (not red) so it stays readable
+     where the diagonal ribbons sweep behind it. */
+  .s-cover .hero {
+    position: absolute;
+    left: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    top: clamp(290px, calc(30 * var(--vh)), 440px);
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(120px, min(calc(14 * var(--vw)), calc(22 * var(--vh))), 280px);
+    color: var(--ink);
+    line-height: 0.84;
+    letter-spacing: -0.025em;
+    z-index: 4;
+  }
+
+  /* The big condensed lockup — pink bar with cream type, sitting between
+     the hero number and the footer row. */
+  .s-cover .lockup {
+    position: absolute;
+    left: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    bottom: clamp(150px, calc(16 * var(--vh)), 240px);
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(56px, min(calc(7 * var(--vw)), calc(11 * var(--vh))), 130px);
+    color: var(--paper);
+    -webkit-text-stroke: 0;
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+    background: var(--pink);
+    padding: clamp(8px, calc(1.2 * var(--vh)), 18px) clamp(18px, calc(1.8 * var(--vw)), 32px) clamp(6px, calc(0.8 * var(--vh)), 12px);
+    z-index: 4;
+  }
+
+  /* Diagonal multi-colour stripe band that sweeps right and down.
+     Positioned in the right-half of the slide so the hero number on
+     the left can sit on clean cream paper. */
+  .s-cover .ribbons {
+    position: absolute;
+    right: 0;
+    top: clamp(160px, calc(18 * var(--vh)), 280px);
+    bottom: clamp(180px, calc(18 * var(--vh)), 280px);
+    width: 52%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .s-cover .ribbon {
+    position: absolute;
+    left: -20%;
+    width: 160%;
+    transform-origin: 0 50%;
+  }
+  .s-cover .ribbon.r-pink   { background: var(--pink);   }
+  .s-cover .ribbon.r-orange { background: var(--orange); }
+  .s-cover .ribbon.r-yellow { background: var(--yellow); }
+  .s-cover .ribbon.r-green  { background: var(--green);  }
+  .s-cover .ribbon.r-blue   { background: var(--blue);   }
+
+  /* Spec checklist column on the right */
+  .s-cover .specs {
+    position: absolute;
+    right: clamp(40px, calc(4 * var(--vw)), 80px);
+    top: clamp(260px, calc(32 * var(--vh)), 440px);
+    z-index: 6;
+    display: flex; flex-direction: column;
+    gap: clamp(54px, calc(6 * var(--vh)), 88px);
+  }
+  .s-cover .spec {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    font-size: clamp(14px, calc(1.1 * var(--vw)), 20px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .s-cover .spec .box {
+    display: inline-block;
+    width: clamp(14px, calc(1.1 * var(--vw)), 20px);
+    height: clamp(14px, calc(1.1 * var(--vw)), 20px);
+    border: 2px solid var(--ink);
+    background: transparent;
+  }
+  .s-cover .spec .box.checked {
+    background: var(--ink);
+    position: relative;
+  }
+  .s-cover .spec .box.checked::after {
+    content: '×';
+    position: absolute;
+    inset: 0;
+    color: var(--paper);
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    display: grid; place-items: center;
+    font-size: 1.2em;
+    line-height: 1;
+  }
+
+  /* Cover footer row */
+  .s-cover .cfooter {
+    position: absolute;
+    left: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    right: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    bottom: clamp(40px, calc(4 * var(--vh)), 72px);
+    border-top: 1.5px solid var(--ink);
+    padding-top: clamp(14px, calc(1.6 * var(--vh)), 22px);
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: clamp(20px, calc(2 * var(--vw)), 40px);
+    align-items: center;
+    z-index: 5;
+  }
+  .s-cover .cfooter .made {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 600;
+    font-size: clamp(13px, calc(0.9 * var(--vw)), 15px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .s-cover .cfooter .made .jp {
+    font-family: 'M PLUS 1', 'Yu Gothic UI', sans-serif;
+    font-weight: 500;
+    margin-right: 12px;
+  }
+  .s-cover .cfooter .nr {
+    display: flex; gap: 18px; align-items: center;
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    font-size: clamp(13px, calc(0.9 * var(--vw)), 15px);
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+  .s-cover .cfooter .nr .opt { display: flex; align-items: center; gap: 6px; }
+  .s-cover .cfooter .nr .b {
+    width: clamp(13px, calc(1 * var(--vw)), 18px); height: clamp(13px, calc(1 * var(--vw)), 18px);
+    border: 2px solid var(--ink);
+  }
+  .s-cover .cfooter .nr .b.fill { background: var(--ink); }
+  .s-cover .cfooter .seal {
+    position: relative;
+    width: clamp(70px, calc(5.6 * var(--vw)), 96px);
+    height: clamp(70px, calc(5.6 * var(--vw)), 96px);
+    background: var(--ink);
+    color: var(--paper);
+    clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
+    display: grid; place-items: center;
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(20px, calc(1.8 * var(--vw)), 30px);
+    line-height: 1;
+  }
+  .s-cover .cfooter .stamp {
+    position: relative;
+    background: var(--red); color: var(--paper);
+    padding: 6px 14px;
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(14px, calc(1.1 * var(--vw)), 20px);
+    transform: none;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .s-cover .cfooter .stamp .lab2 {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    font-size: clamp(11px, calc(0.7 * var(--vw)), 12px);
+    letter-spacing: 0.18em;
+    line-height: 1;
+  }
+
+  /* ─── SLIDE 2 — MANIFESTO (single bold statement, scattered blobs) ─ */
+  .s-manifesto { background: var(--paper); }
+  .s-manifesto .blob {
+    /* Perfect circles: width === height since we use vmin units. */
+    position: absolute;
+    border-radius: 50%;
+    z-index: 2;
+  }
+  .s-manifesto .blob.b-red    { background: var(--red);    width: calc(16 * var(--vh)); height: calc(16 * var(--vh)); top: 8%;  left: 6%; }
+  .s-manifesto .blob.b-orange { background: var(--orange); width: calc(12 * var(--vh)); height: calc(12 * var(--vh)); top: 22%; left: 16%; }
+  .s-manifesto .blob.b-yellow { background: var(--yellow); width: calc(12 * var(--vh)); height: calc(12 * var(--vh)); top: 75%; left: 8%; }
+  .s-manifesto .blob.b-green  { background: var(--green);  width: calc(14 * var(--vh)); height: calc(14 * var(--vh)); top: 70%; left: 78%; }
+  .s-manifesto .blob.b-blue   { background: var(--blue);   width: calc(13 * var(--vh)); height: calc(13 * var(--vh)); top: 14%; left: 78%; }
+  .s-manifesto .blob.b-pink   { background: var(--pink);   width: calc(11 * var(--vh)); height: calc(11 * var(--vh)); top: 30%; left: 86%; }
+
+  .s-manifesto .stmt-wrap {
+    position: relative; z-index: 5;
+    height: 100%;
+    display: grid; place-items: center;
+    padding: 0 clamp(80px, calc(12 * var(--vw)), 220px);
+  }
+  .s-manifesto .stmt {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(70px, min(calc(8.4 * var(--vw)), calc(14 * var(--vh))), 168px);
+    line-height: 0.86;
+    color: var(--ink);
+    letter-spacing: -0.022em;
+    text-align: center;
+  }
+  .s-manifesto .stmt em {
+    color: var(--red); font-style: normal;
+  }
+  .s-manifesto .kicker {
+    position: absolute;
+    top: clamp(36px, calc(4 * var(--vh)), 72px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: clamp(12px, calc(0.92 * var(--vw)), 14px);
+    color: var(--ink);
+    z-index: 6;
+  }
+
+  /* ─── SLIDE 3 — CATALOGUE GRID (4-up product cards) ──────────── */
+  .s-catalogue { background: var(--paper); }
+  .s-catalogue .frame {
+    position: absolute; inset: clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(72px, calc(7 * var(--vh)), 110px);
+    display: grid; grid-template-rows: auto 1fr; gap: clamp(20px, calc(2.2 * var(--vh)), 36px);
+    z-index: 4;
+  }
+  .s-catalogue .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: clamp(12px, calc(1.4 * var(--vh)), 22px);
+    gap: 30px;
+  }
+  .s-catalogue .topbar .ttl {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, min(calc(5.6 * var(--vw)), calc(9 * var(--vh))), 100px);
+    line-height: 0.9;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+  .s-catalogue .topbar .ttl em { color: var(--red); font-style: normal; }
+  .s-catalogue .topbar .lab {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: clamp(12px, calc(0.9 * var(--vw)), 14px);
+    color: var(--ink);
+    text-align: right;
+  }
+  .s-catalogue .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, calc(1.6 * var(--vw)), 26px);
+  }
+  .s-catalogue .card {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .s-catalogue .card .topstrip {
+    height: clamp(18px, calc(2 * var(--vh)), 32px);
+  }
+  .s-catalogue .card.c-red    .topstrip { background: var(--red); }
+  .s-catalogue .card.c-pink   .topstrip { background: var(--pink); }
+  .s-catalogue .card.c-orange .topstrip { background: var(--orange); }
+  .s-catalogue .card.c-blue   .topstrip { background: var(--blue); }
+
+  .s-catalogue .card .body {
+    padding: clamp(16px, calc(1.7 * var(--vw)), 24px) clamp(14px, calc(1.4 * var(--vw)), 20px);
+    display: flex; flex-direction: column; gap: clamp(10px, calc(1.2 * var(--vh)), 16px);
+    flex: 1;
+  }
+  .s-catalogue .card .desc + .extras {
+    display: flex; flex-direction: column; gap: 4px;
+    border-top: 1px dashed var(--ink);
+    padding-top: clamp(8px, calc(1 * var(--vh)), 14px);
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-size: clamp(14px, calc(0.9 * var(--vw)), 15px);
+    color: var(--ink);
+    line-height: 1.45;
+    
+  }
+  .s-catalogue .card .specs {
+    margin-top: auto;
+  }
+  .s-catalogue .card .nm {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, min(calc(2.6 * var(--vw)), calc(4.6 * var(--vh))), 48px);
+    line-height: 0.94;
+    color: var(--ink);
+    letter-spacing: -0.012em;
+  }
+  .s-catalogue .card .desc {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-size: clamp(14px, calc(0.95 * var(--vw)), 15px);
+    line-height: 1.4;
+    color: var(--ink);
+    flex: 1;
+  }
+  .s-catalogue .card .specs {
+    border-top: 1px dashed var(--ink);
+    padding-top: clamp(8px, calc(1 * var(--vh)), 14px);
+    display: flex; flex-direction: column; gap: 4px;
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(11px, calc(0.78 * var(--vw)), 12px);
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .s-catalogue .card .specs .row {
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .s-catalogue .card .specs .row .k { opacity: 0.7; }
+
+  /* ─── SLIDE 4 — DIAGONAL STRIPE SPREAD ───────────────────────── */
+  .s-stripe { background: var(--paper); }
+  .s-stripe .ribbon-stack {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .s-stripe .ribbon-stack .rib {
+    position: absolute;
+    height: clamp(40px, calc(6 * var(--vh)), 96px);
+    width: 160%;
+    left: -20%;
+    transform-origin: 50% 50%;
+    transform: rotate(-22deg);
+  }
+  .s-stripe .ribbon-stack .rib.r1 { background: var(--pink);   top: 18%; }
+  .s-stripe .ribbon-stack .rib.r2 { background: var(--orange); top: 30%; }
+  .s-stripe .ribbon-stack .rib.r3 { background: var(--yellow); top: 42%; }
+  .s-stripe .ribbon-stack .rib.r4 { background: var(--green);  top: 54%; }
+  .s-stripe .ribbon-stack .rib.r5 { background: var(--blue);   top: 66%; }
+
+  .s-stripe .quote-wrap {
+    position: absolute;
+    left: clamp(40px, calc(4 * var(--vw)), 80px);
+    right: clamp(40px, calc(4 * var(--vw)), 80px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(16px, calc(2 * var(--vh)), 28px);
+  }
+  .s-stripe .qkicker {
+    background: var(--paper);
+    padding: clamp(6px, calc(0.8 * var(--vh)), 12px) clamp(14px, calc(1.4 * var(--vw)), 22px);
+    border: 1.5px solid var(--ink);
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: clamp(12px, calc(0.9 * var(--vw)), 14px);
+    color: var(--ink);
+  }
+  .s-stripe .qbody {
+    background: var(--paper);
+    padding: clamp(20px, calc(2.4 * var(--vh)), 40px) clamp(28px, calc(2.6 * var(--vw)), 48px);
+    border: 1.5px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    max-width: 78%;
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, min(calc(5.4 * var(--vw)), calc(9 * var(--vh))), 110px);
+    line-height: 0.92;
+    color: var(--ink);
+    letter-spacing: -0.018em;
+  }
+  .s-stripe .qbody em { color: var(--red); font-style: normal; }
+  .s-stripe .qattr {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(8px, calc(1 * var(--vh)), 14px) clamp(14px, calc(1.4 * var(--vw)), 22px);
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(12px, calc(0.85 * var(--vw)), 14px);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── SLIDE 5 — DATA / EQUALIZER BARS ─────────────────────────── */
+  .s-data { background: var(--paper); }
+  .s-data .frame {
+    position: absolute;
+    inset: clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(72px, calc(7 * var(--vh)), 110px);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: clamp(18px, calc(2 * var(--vh)), 32px);
+    z-index: 4;
+  }
+  .s-data .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: clamp(12px, calc(1.4 * var(--vh)), 22px);
+    gap: 30px;
+  }
+  .s-data .topbar .ttl {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, min(calc(5 * var(--vw)), calc(8.5 * var(--vh))), 96px);
+    line-height: 0.9; letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+  .s-data .topbar .lab {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: clamp(12px, calc(0.9 * var(--vw)), 14px);
+    color: var(--ink); text-align: right;
+  }
+  .s-data .body {
+    display: grid;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap: clamp(28px, calc(3 * var(--vw)), 56px);
+  }
+  .s-data .col-a {
+    display: flex; flex-direction: column; justify-content: center;
+    gap: clamp(20px, calc(2.4 * var(--vh)), 36px);
+  }
+  .s-data .stat .vbig {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(110px, min(calc(11 * var(--vw)), calc(18 * var(--vh))), 240px);
+    line-height: 0.86;
+    color: var(--red);
+    letter-spacing: -0.025em;
+  }
+  .s-data .stat .vbig sub {
+    font-size: 0.34em; vertical-align: baseline;
+    color: var(--ink); letter-spacing: 0; margin-left: 8px;
+  }
+  .s-data .stat .lab-tag {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    font-size: clamp(13px, calc(0.95 * var(--vw)), 15px);
+    color: var(--ink); margin-top: 6px;
+  }
+  .s-data .stat .desc {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-size: clamp(14px, calc(1 * var(--vw)), 17px);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 30ch;
+    margin-top: 6px;
+  }
+
+  .s-data .eq {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: clamp(18px, calc(2 * var(--vw)), 28px) clamp(20px, calc(2 * var(--vw)), 28px) clamp(14px, calc(1.6 * var(--vh)), 22px);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: clamp(10px, calc(1.2 * var(--vh)), 18px);
+    overflow: hidden;
+  }
+  .s-data .eq .bars {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: clamp(8px, calc(1 * var(--vw)), 16px);
+    align-items: end;
+    height: 100%;
+  }
+  .s-data .eq .bcol { display: flex; flex-direction: column-reverse; justify-content: start; height: 100%; gap: clamp(4px, calc(0.6 * var(--vh)), 8px); }
+  .s-data .eq .bcol .seg {
+    /* Each segment is one equal-height tile; flex-direction: column-reverse
+       means the first segment in source order sits at the BOTTOM of the
+       column, and lit segments stack upward like a real VU level meter.
+       flex:1 makes all 6 segments share the column's available height. */
+    flex: 1 1 0;
+    min-height: 12px;
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  /* Eight tracks — varying heights, varying colours */
+  .s-data .eq .bcol[data-c="r"]  .seg.on { background: var(--red);    border-color: var(--red); }
+  .s-data .eq .bcol[data-c="p"]  .seg.on { background: var(--pink);   border-color: var(--pink); }
+  .s-data .eq .bcol[data-c="o"]  .seg.on { background: var(--orange); border-color: var(--orange); }
+  .s-data .eq .bcol[data-c="y"]  .seg.on { background: var(--yellow); border-color: var(--yellow); }
+  .s-data .eq .bcol[data-c="g"]  .seg.on { background: var(--green);  border-color: var(--green); }
+  .s-data .eq .bcol[data-c="b"]  .seg.on { background: var(--blue);   border-color: var(--blue); }
+
+  .s-data .eq .ticks {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: clamp(8px, calc(1 * var(--vw)), 16px);
+    border-top: 1px solid var(--ink);
+    padding-top: clamp(8px, calc(1 * var(--vh)), 14px);
+  }
+  .s-data .eq .ticks .ticklab {
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(11px, calc(0.8 * var(--vw)), 12px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  /* ─── SLIDE 6 — QUOTE + PETALS ─────────────────────────────── */
+  .s-quote { background: var(--paper); }
+  .s-quote .qpetals {
+    position: absolute;
+    top: clamp(36px, calc(4 * var(--vh)), 72px);
+    right: clamp(40px, calc(4 * var(--vw)), 80px);
+    width: clamp(220px, calc(22 * var(--vw)), 360px);
+    height: clamp(160px, calc(16 * var(--vw)), 260px);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .s-quote .qpetals .p1 { background: var(--pink);   width: 50%; left: 0;   top: 28%; }
+  .s-quote .qpetals .p2 { background: var(--orange); width: 38%; left: 16%; top: 50%; }
+  .s-quote .qpetals .p3 { background: var(--yellow); width: 44%; left: 30%; top: 0; }
+  .s-quote .qpetals .p4 { background: var(--blue);   width: 50%; left: 50%; top: 26%; }
+  .s-quote .qpetals .p5 { background: var(--green);  width: 32%; left: 36%; top: 50%; }
+
+  .s-quote .qframe {
+    position: absolute;
+    left: clamp(40px, calc(4 * var(--vw)), 80px);
+    right: clamp(40px, calc(4 * var(--vw)), 80px);
+    bottom: clamp(110px, calc(12 * var(--vh)), 180px);
+    z-index: 4;
+  }
+  .s-quote .qkicker {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: clamp(12px, calc(0.9 * var(--vw)), 14px);
+    color: var(--red);
+    margin-bottom: clamp(14px, calc(1.6 * var(--vh)), 24px);
+  }
+  .s-quote .qbody {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(56px, min(calc(6.4 * var(--vw)), calc(10.5 * var(--vh))), 130px);
+    line-height: 0.9;
+    color: var(--ink);
+    letter-spacing: -0.018em;
+    max-width: 92%;
+  }
+  .s-quote .qbody em { color: var(--blue); font-style: normal; }
+  .s-quote .qattr-row {
+    margin-top: clamp(20px, calc(2.4 * var(--vh)), 36px);
+    display: flex; gap: clamp(14px, calc(1.4 * var(--vw)), 24px); align-items: center;
+    border-top: 1.5px solid var(--ink);
+    padding-top: clamp(10px, calc(1.2 * var(--vh)), 18px);
+  }
+  .s-quote .qattr-row .who-tag {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: clamp(13px, calc(0.92 * var(--vw)), 15px);
+    color: var(--ink);
+  }
+  .s-quote .qattr-row .meta-tag {
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(12px, calc(0.85 * var(--vw)), 14px);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    opacity: 0.78;
+  }
+
+  /* ─── SLIDE 7 — RELEASE SCHEDULE (tabular) ─────────────────── */
+  .s-cal { background: var(--paper); }
+  .s-cal .frame {
+    position: absolute; inset: clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(36px, calc(3.6 * var(--vw)), 72px) clamp(72px, calc(7 * var(--vh)), 110px);
+    display: flex; flex-direction: column;
+    z-index: 4;
+  }
+  .s-cal .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: clamp(12px, calc(1.4 * var(--vh)), 22px);
+    gap: 30px;
+    margin-bottom: clamp(14px, calc(1.6 * var(--vh)), 24px);
+  }
+  .s-cal .topbar .ttl {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, min(calc(5 * var(--vw)), calc(8.5 * var(--vh))), 96px);
+    line-height: 0.9; letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+  .s-cal .topbar .lab {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: clamp(12px, calc(0.9 * var(--vw)), 14px);
+    color: var(--ink); text-align: right;
+  }
+  .s-cal .ledger { display: flex; flex-direction: column; gap: 0; flex: 1; }
+  .s-cal .row {
+    display: grid;
+    grid-template-columns: 96px 1.4fr 0.9fr 0.6fr 64px;
+    gap: clamp(12px, calc(1.4 * var(--vw)), 24px);
+    align-items: center;
+    padding: clamp(10px, calc(1.2 * var(--vh)), 18px) 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  .s-cal .row.headrow { border-bottom: 1.5px solid var(--ink); padding: 8px 0; }
+  .s-cal .row.headrow > div { font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, calc(0.75 * var(--vw)), 12px); color: var(--ink); }
+  .s-cal .date-tag { font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace; font-size: clamp(14px, calc(0.95 * var(--vw)), 16px); color: var(--ink); letter-spacing: 0.02em; }
+  .s-cal .ttl-row {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, calc(1.7 * var(--vw)), 30px);
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .s-cal .ttl-row em { color: var(--red); font-style: normal; }
+  .s-cal .ven { font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; font-size: clamp(14px, calc(0.95 * var(--vw)), 15px); color: var(--ink); }
+  .s-cal .chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', 'M PLUS 1', ui-monospace, monospace;
+    font-size: clamp(11px, calc(0.75 * var(--vw)), 12px);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--paper);
+    text-transform: uppercase;
+    width: fit-content;
+  }
+  .s-cal .chip.c-red    { background: var(--red); }
+  .s-cal .chip.c-pink   { background: var(--pink); }
+  .s-cal .chip.c-orange { background: var(--orange); }
+  .s-cal .chip.c-blue   { background: var(--blue); }
+  .s-cal .chip.c-green  { background: var(--green); }
+  .s-cal .nr-cell {
+    display: flex; gap: 6px; justify-content: end;
+  }
+  .s-cal .nr-cell .b {
+    width: 14px; height: 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+  .s-cal .nr-cell .b.fill { background: var(--ink); }
+
+  /* ─── SLIDE 8 — COLOPHON / CLOSING (mirror of cover) ────────── */
+  .s-colophon { background: var(--paper); }
+  .s-colophon .ribbons {
+    position: absolute;
+    left: 0;
+    top: clamp(140px, calc(16 * var(--vh)), 240px);
+    bottom: clamp(160px, calc(16 * var(--vh)), 260px);
+    width: 60%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .s-colophon .ribbon {
+    position: absolute;
+    right: -20%;
+    width: 160%;
+    transform-origin: 100% 50%;
+  }
+  .s-colophon .ribbon.r-pink   { background: var(--pink);   }
+  .s-colophon .ribbon.r-orange { background: var(--orange); }
+  .s-colophon .ribbon.r-yellow { background: var(--yellow); }
+  .s-colophon .ribbon.r-green  { background: var(--green);  }
+  .s-colophon .ribbon.r-blue   { background: var(--blue);   }
+
+  .s-colophon .col-petals {
+    position: absolute;
+    bottom: clamp(80px, calc(9 * var(--vh)), 140px);
+    right: clamp(40px, calc(4 * var(--vw)), 80px);
+    width: clamp(180px, calc(18 * var(--vw)), 280px);
+    height: clamp(140px, calc(14 * var(--vw)), 220px);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .s-colophon .col-petals .p1 { background: var(--red);    width: 50%; left: 0;   top: 28%; }
+  .s-colophon .col-petals .p2 { background: var(--orange); width: 38%; left: 16%; top: 50%; }
+  .s-colophon .col-petals .p3 { background: var(--green);  width: 44%; left: 30%; top: 0; }
+  .s-colophon .col-petals .p4 { background: var(--blue);   width: 50%; left: 50%; top: 22%; }
+
+  .s-colophon .titlewrap {
+    position: absolute;
+    left: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    top: clamp(40px, calc(5 * var(--vh)), 96px);
+    z-index: 5;
+    max-width: 92%;
+  }
+  .s-colophon .ktag {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: clamp(12px, calc(0.9 * var(--vw)), 14px);
+    color: var(--ink);
+    margin-bottom: clamp(14px, calc(1.6 * var(--vh)), 24px);
+  }
+  .s-colophon .ttl {
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(80px, min(calc(9 * var(--vw)), calc(14 * var(--vh))), 180px);
+    line-height: 0.86;
+    color: var(--ink);
+    letter-spacing: -0.022em;
+  }
+  /* Colophon emphasis stays ink — the ribbons behind the title are
+     too colour-saturated for a red em to clear contrast. */
+  .s-colophon .ttl em { color: var(--ink); font-weight: 900; }
+
+  .s-colophon .col-footer {
+    position: absolute;
+    left: clamp(36px, calc(3.6 * var(--vw)), 72px);
+    bottom: clamp(70px, calc(8 * var(--vh)), 110px);
+    right: clamp(220px, calc(22 * var(--vw)), 320px);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.1fr;
+    gap: clamp(20px, calc(2.4 * var(--vw)), 44px);
+    z-index: 5;
+  }
+  .s-colophon .col-footer > div {
+    border-top: 1.5px solid var(--ink);
+    padding-top: clamp(10px, calc(1.2 * var(--vh)), 16px);
+  }
+  .s-colophon .col-footer .ftag {
+    text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700;
+    font-size: clamp(11px, calc(0.78 * var(--vw)), 13px);
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .s-colophon .col-footer .ftxt {
+    font-family: 'Albert Sans', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-size: clamp(14px, calc(0.95 * var(--vw)), 15px);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .s-colophon .seal-stack {
+    position: absolute;
+    right: clamp(40px, calc(4 * var(--vw)), 80px);
+    top: clamp(40px, calc(5 * var(--vh)), 96px);
+    display: flex; flex-direction: column; gap: 14px; align-items: end;
+    z-index: 6;
+  }
+  .s-colophon .seal {
+    width: clamp(92px, calc(7.4 * var(--vw)), 130px);
+    height: clamp(92px, calc(7.4 * var(--vw)), 130px);
+    background: var(--ink); color: var(--paper);
+    clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
+    display: grid; place-items: center;
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, calc(2.4 * var(--vw)), 42px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .s-colophon .red-stamp {
+    background: var(--red); color: var(--paper);
+    padding: clamp(8px, calc(1 * var(--vh)), 14px) clamp(14px, calc(1.4 * var(--vw)), 22px);
+    font-family: 'Big Shoulders Display', 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    font-size: clamp(20px, calc(1.6 * var(--vw)), 28px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    transform: rotate(-3deg);
+  }
+
+  /* ── 日本語の組版：文節で改行し、行末の1文字残りを避ける ── */
+  body { word-break: auto-phrase; line-break: strict; text-wrap: pretty; overflow-wrap: anywhere; }
+  .nb { display: inline-block; }          /* 途中で折らない語のまとまり */
+  .y  { margin-right: -.42em; }           /* 大きな見出しの読点・句点の後ろを詰める */
+
+  /* ══ 日本語版の調整 ══ */
+  :root { --vw: 14.4px; --vh: 8.1px; --pager-fg: var(--ink); }
+  html, body { background: var(--paper-dk); }
+  .stage { position: absolute; left: 50%; top: 50%; }
+  /* 長体：平たい書体 Dela Gothic One を縦に伸ばし、元の細長い見出しの表情に寄せる */
+  .tall { font-family: 'Dela Gothic One', 'M PLUS 1', 'Hiragino Sans', 'Yu Gothic UI', sans-serif !important; font-weight: 400 !important; font-feature-settings: "palt"; }
+  .tall > span { display: block; width: max-content; transform: scaleY(var(--tall, 1.3)); transform-origin: 0 100%; }
+  .pagenum { font-size: 14px; }
+  .nav { position: absolute; left: 46px; bottom: 8px; z-index: 12; display: flex; gap: 2px; }
+  .nav button { width: 34px; height: 28px; border: 0; background: none; color: var(--ink); font: 500 15px/1 'JetBrains Mono', monospace; opacity: .65; cursor: pointer; }
+  .nav button:hover, .nav button:focus-visible { opacity: 1; } .nav button:disabled { opacity: .2; cursor: default; }
+  .lab, .qkicker, .ktag, .lab-tag, .ftag { letter-spacing: .06em !important; }
+
+  .s-cover .brand { left: 424px; top: 78px; }
+  .s-cover .brand .b1 { font-size: 34px; line-height: 1.15; } .s-cover .brand .b2 { font-size: 16px; margin-top: 8px; }
+  .s-cover .petals { top: 34px; }
+  .s-cover .hero { top: 292px; left: 44px; font-size: 172px; line-height: 1.24; letter-spacing: -.05em; }
+  .s-cover .lockup { bottom: 166px; padding: 6px 26px 8px; font-size: 62px; line-height: 1.32; letter-spacing: -.01em; }
+  .s-cover .ribbons { width: 47%; top: 128px; bottom: 160px; }
+  .s-cover .specs { top: 372px; right: 52px; gap: 27px; }
+  .s-cover .spec { font-size: 20px; }
+  .s-cover .cfooter { bottom: 42px; } .s-cover .cfooter .made, .s-cover .cfooter .nr { font-size: 16px; }
+  .s-cover .cfooter .made .jp { font-weight: 700; background: var(--ink); color: var(--paper); padding: 2px 8px; }
+  .s-cover .cfooter .stamp { font-size: 19px; padding: 9px 16px; gap: 5px; font-weight: 400; } .s-cover .cfooter .stamp .lab2 { letter-spacing: .06em; font-size: 13px; }
+
+  .s-stripe .qkicker { font-size: 17px; }
+  .s-stripe .qbody { margin: 0; max-width: none; padding: 76px 54px 30px 44px; font-size: 76px; line-height: 1.36; letter-spacing: -.02em; }
+  .s-stripe .qattr { font-size: 18px; font-weight: 500; }
+
+  .s-data .topbar .ttl, .s-catalogue .topbar .ttl { font-size: 48px; line-height: 1.3; letter-spacing: -.01em; }
+  .s-data .topbar .lab, .s-catalogue .topbar .lab { font-size: 16px; }
+  .s-data .col-a { gap: 34px; } .s-data .stat .vbig { font-size: 178px; }
+  .s-data .stat .lab-tag { font-size: 18px; } .s-data .stat .desc { font-size: 17px; line-height: 1.7; max-width: 22em; font-weight: 500; }
+  .s-data .eq .bcol .seg { min-height: 8px; } .s-data .eq .bcol { gap: 5px; }
+  .s-data .eq .ticks .ticklab { font-size: 15px; } .s-data .eq .ticks b { display: block; font: 900 28px/1.1 'Big Shoulders Display', sans-serif; }
+  .slide.active .seg.on { animation: lit .01s both; animation-delay: calc(.15s + var(--n) * 55ms); }
+  @keyframes lit { from { background: color-mix(in srgb, var(--ink) 10%, transparent); border-color: color-mix(in srgb, var(--ink) 22%, transparent); } }
+
+  .s-catalogue .card .topstrip { height: 34px; display: flex; align-items: center; padding: 0 18px; font: 900 21px/1 'Big Shoulders Display', sans-serif; color: var(--paper); letter-spacing: .04em; }
+  .s-catalogue .card .nm { font-size: 58px; line-height: 1.36; letter-spacing: -.02em; }
+  .s-catalogue .card .desc { font-size: 19px; line-height: 1.8; font-weight: 500; }
+  .s-catalogue .card .desc + .extras { font-size: 16px; line-height: 1.65; padding-top: 14px; }
+  .s-catalogue .card .specs { font-size: 15px; gap: 7px; padding-top: 14px; } .s-catalogue .card .specs .row span:last-child { font-weight: 700; font-family: 'M PLUS 1', sans-serif; }
+
+  .s-colophon .ttl { font-size: 116px; line-height: 1.3; letter-spacing: -.03em; margin: 78px 0 0; }
+  .s-colophon .ktag { font-size: 17px; margin-bottom: 12px; }
+  /* 帯は見出しの下に通し、文字に重ねない。右端は斜めに切る */
+  .s-colophon .ribbons { top: 452px; bottom: 206px; width: 72%; clip-path: polygon(0 0, 100% 0, calc(100% - 104px) 100%, 0 100%); }
+  .s-colophon .ribbon { left: 0; right: 0; width: 100%; height: 20.5% !important; bottom: auto !important; transform: none !important; }
+  .s-colophon .ribbon.r-pink { top: 0; } .s-colophon .ribbon.r-orange { top: 20%; } .s-colophon .ribbon.r-yellow { top: 40%; } .s-colophon .ribbon.r-green { top: 60%; } .s-colophon .ribbon.r-blue { top: 80%; }
+  .s-colophon .ftag { font-size: 15px !important; } .s-colophon .ftxt { font-size: 17px !important; font-weight: 500; }
+  .s-colophon .red-stamp { font-size: 22px; font-weight: 400; }
+
+  /* ── スマホ用のページ送り（幅700px以下だけ表示） ── */
+  .pager { display: none; }
+  @media (max-width: 700px) {
+    .pager { position: fixed; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 200;
+      display: flex; justify-content: center; align-items: center; gap: 22px; color: var(--pager-fg, #fff);
+      font: 600 15px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    .pager button { width: 56px; height: 56px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; cursor: pointer; }
+    .pager button:disabled { opacity: .3; }
+  }
+
+  @media (max-width: 700px) { .nav { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } .slide.active .seg.on { animation: none; } }
+
+  /* ══ 配色：既定「生成りに六色」。色を変えるときは、この変数だけを替える ══ */
+  /* 夜の遊園地 */
+  :root[data-theme="a"] { --paper:#1f1a45; --paper-dk:#151133; --ink:#fff0cf; --line:#fff0cf; --red:#ff6a5c; --pink:#ff7fc0; --orange:#ffa54d; --green:#4fd49a; --blue:#5fb8ff; --yellow:#ffdc4a; }
+  /* 海辺のソーダ */
+  :root[data-theme="b"] { --paper:#e6f4f3; --paper-dk:#cfe6e6; --ink:#0f3557; --line:#0f3557; --red:#ff7a66; --pink:#ff9fb2; --orange:#ffc27a; --green:#5cc4ae; --blue:#4a9be0; --yellow:#ffe585; }
+  :root[data-theme="b"] :is(.topstrip, .lockup, .stamp, .red-stamp) { color: var(--ink) !important; } :root[data-theme="b"] .stat .vbig { color: #cf3f2b !important; } :root[data-theme="b"] .stat + .stat .vbig { color: #1c6fbe !important; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="deck">
+  <div class="stage">
+
+    <!-- 1 表紙：カセットの箱のような構成 -->
+    <section class="slide s-cover active">
+      <div class="petals" aria-hidden="true"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div></div>
+      <div class="brand"><div class="b1 tall" style="--tall:1.2"><span>会議メモの<br>道具箱</span></div><div class="b2">カタログ 2026年冬号</div></div>
+      <div class="ribbons" aria-hidden="true">
+        <div class="ribbon r-pink"   style="top: 0%;   height: 18%; transform: rotate(-22deg);"></div>
+        <div class="ribbon r-orange" style="top: 18%;  height: 16%; transform: rotate(-22deg);"></div>
+        <div class="ribbon r-yellow" style="top: 35%;  height: 16%; transform: rotate(-22deg);"></div>
+        <div class="ribbon r-green"  style="top: 52%;  height: 16%; transform: rotate(-22deg);"></div>
+        <div class="ribbon r-blue"   style="top: 70%;  height: 18%; transform: rotate(-22deg);"></div>
+      </div>
+
+      
+      <h1 class="hero tall" style="margin:0"><span>みちる</span></h1>
+      <div class="lockup tall" style="--tall:1.2"><span>次にやること、くっきり。</span></div>
+      <div class="specs">
+        <div class="spec"><span class="box checked"></span><span>だれが</span></div>
+        <div class="spec"><span class="box checked"></span><span>いつまでに</span></div>
+        <div class="spec"><span class="box"></span><span>そのうち</span></div>
+        <div class="spec"><span class="box"></span><span>だれかが</span></div>
+      </div>
+      <div class="cfooter">
+        <div class="made"><span class="jp">試用版</span>3チーム・24人・8週間</div>
+        <div class="nr"><span>会議メモ：</span><span class="opt"><span class="b fill"></span><span>走り書き</span></span><span class="opt"><span class="b"></span><span>清書</span></span></div>
+        <div class="seal">26</div>
+        <div class="stamp"><div class="lab2">サービスも数字も</div><div>架空の見本</div></div>
+      </div>
+      <div class="pagenum">01 / 05</div>
+    </section>
+
+    <!-- 2 課題：斜めの帯と、貼り紙 -->
+    <section class="slide s-stripe">
+      <div class="ribbon-stack" aria-hidden="true"><div class="rib r1"></div><div class="rib r2"></div><div class="rib r3"></div><div class="rib r4"></div><div class="rib r5"></div></div>
+      <div class="quote-wrap">
+        <div class="qkicker">会議室に貼っておきたい一枚</div>
+        <h2 class="qbody tall" style="--tall:1.22"><span>「あとでやる」は、<br>だいたい誰もやらない。</span></h2>
+        <div class="qattr">決めたことの59%が、期日までに終わらなかった（試用前の4週間・会議126件・架空の例）</div>
+      </div>
+      <div class="pagenum">02 / 05</div>
+    </section>
+
+    <!-- 3 数字とグラフ：音量計のような積み上げ -->
+    <section class="slide s-data">
+      <div class="frame">
+        <div class="topbar"><h2 class="ttl tall" style="margin:0;--tall:1.2"><span>期日どおりが、増えていく</span></h2><div class="lab">期日までに終わった割合（%）・1目盛りは10%</div></div>
+        <div class="body">
+          <div class="col-a">
+            <div class="stat"><div class="vbig">78<sub>%</sub></div><div class="lab-tag">8週目に期日どおり終わった件</div><div class="desc">1週目は41%。担当と期日を、その場で埋めるようにしただけです。</div></div>
+            <div class="stat"><div class="vbig" style="color:var(--blue);font-size:100px">1.6<span style="font:400 32px/1 'Dela Gothic One',sans-serif;color:var(--ink);margin-left:8px;letter-spacing:0">時間</span></div><div class="lab-tag">1人が週にメモを整える時間</div><div class="desc">試用前は5.2時間。空いた分は、決めたことを進める時間に回せました。</div></div>
+          </div>
+          <div class="eq"><div class="bars" role="img" aria-label="期日どおりの割合。1週目41%から8週目78%へ増加">
+              <div class="bcol" data-c="b"><div class="seg on" style="--n:0"></div><div class="seg on" style="--n:1"></div><div class="seg on" style="--n:2"></div><div class="seg on" style="--n:3"></div><div class="seg" style="--n:4"></div><div class="seg" style="--n:5"></div><div class="seg" style="--n:6"></div><div class="seg" style="--n:7"></div><div class="seg" style="--n:8"></div><div class="seg" style="--n:9"></div></div>
+              <div class="bcol" data-c="g"><div class="seg on" style="--n:1"></div><div class="seg on" style="--n:2"></div><div class="seg on" style="--n:3"></div><div class="seg on" style="--n:4"></div><div class="seg" style="--n:5"></div><div class="seg" style="--n:6"></div><div class="seg" style="--n:7"></div><div class="seg" style="--n:8"></div><div class="seg" style="--n:9"></div><div class="seg" style="--n:10"></div></div>
+              <div class="bcol" data-c="y"><div class="seg on" style="--n:2"></div><div class="seg on" style="--n:3"></div><div class="seg on" style="--n:4"></div><div class="seg on" style="--n:5"></div><div class="seg on" style="--n:6"></div><div class="seg" style="--n:7"></div><div class="seg" style="--n:8"></div><div class="seg" style="--n:9"></div><div class="seg" style="--n:10"></div><div class="seg" style="--n:11"></div></div>
+              <div class="bcol" data-c="o"><div class="seg on" style="--n:3"></div><div class="seg on" style="--n:4"></div><div class="seg on" style="--n:5"></div><div class="seg on" style="--n:6"></div><div class="seg on" style="--n:7"></div><div class="seg on" style="--n:8"></div><div class="seg" style="--n:9"></div><div class="seg" style="--n:10"></div><div class="seg" style="--n:11"></div><div class="seg" style="--n:12"></div></div>
+              <div class="bcol" data-c="o"><div class="seg on" style="--n:4"></div><div class="seg on" style="--n:5"></div><div class="seg on" style="--n:6"></div><div class="seg on" style="--n:7"></div><div class="seg on" style="--n:8"></div><div class="seg on" style="--n:9"></div><div class="seg" style="--n:10"></div><div class="seg" style="--n:11"></div><div class="seg" style="--n:12"></div><div class="seg" style="--n:13"></div></div>
+              <div class="bcol" data-c="p"><div class="seg on" style="--n:5"></div><div class="seg on" style="--n:6"></div><div class="seg on" style="--n:7"></div><div class="seg on" style="--n:8"></div><div class="seg on" style="--n:9"></div><div class="seg on" style="--n:10"></div><div class="seg on" style="--n:11"></div><div class="seg" style="--n:12"></div><div class="seg" style="--n:13"></div><div class="seg" style="--n:14"></div></div>
+              <div class="bcol" data-c="p"><div class="seg on" style="--n:6"></div><div class="seg on" style="--n:7"></div><div class="seg on" style="--n:8"></div><div class="seg on" style="--n:9"></div><div class="seg on" style="--n:10"></div><div class="seg on" style="--n:11"></div><div class="seg on" style="--n:12"></div><div class="seg" style="--n:13"></div><div class="seg" style="--n:14"></div><div class="seg" style="--n:15"></div></div>
+              <div class="bcol" data-c="r"><div class="seg on" style="--n:7"></div><div class="seg on" style="--n:8"></div><div class="seg on" style="--n:9"></div><div class="seg on" style="--n:10"></div><div class="seg on" style="--n:11"></div><div class="seg on" style="--n:12"></div><div class="seg on" style="--n:13"></div><div class="seg on" style="--n:14"></div><div class="seg" style="--n:15"></div><div class="seg" style="--n:16"></div></div>
+            </div><div class="ticks"><div class="ticklab"><b>41</b>1週</div><div class="ticklab"><b>44</b>2週</div><div class="ticklab"><b>52</b>3週</div><div class="ticklab"><b>58</b>4週</div><div class="ticklab"><b>63</b>5週</div><div class="ticklab"><b>69</b>6週</div><div class="ticklab"><b>74</b>7週</div><div class="ticklab"><b>78</b>8週</div></div></div>
+        </div>
+      </div>
+      <div class="pagenum">03 / 05</div>
+    </section>
+
+    <!-- 4 進め方：商品カタログの4枚札 -->
+    <section class="slide s-catalogue">
+      <div class="frame">
+        <div class="topbar"><h2 class="ttl tall" style="margin:0;--tall:1.2"><span>使い方は、4つの動作</span></h2><div class="lab">会議1回につき、手を動かすのは約4分</div></div>
+        <div class="grid">
+          <div class="card c-red">
+            <div class="topstrip">STEP 1</div>
+            <div class="body">
+              <div class="nm tall"><span>貼る</span></div>
+              <div class="desc">走り書きのメモを、<br>そのまま貼り付ける。<br>誤字も、切れた文も、<br>直さなくていい。</div>
+              <div class="extras"><div>写真に撮ったホワイトボードでも読み取れます。</div></div>
+              <div class="specs"><div class="row"><span class="k">いつ</span><span>会議が終わったら</span></div><div class="row"><span class="k">時間</span><span>1分</span></div><div class="row"><span class="k">だれが</span><span>書いた人</span></div></div>
+            </div>
+          </div>
+          <div class="card c-pink">
+            <div class="topstrip">STEP 2</div>
+            <div class="body">
+              <div class="nm tall"><span>分ける</span></div>
+              <div class="desc">決まったこと、やること、<br>まだのこと。<br>3つに分かれて並び、<br>元の場所もわかる。</div>
+              <div class="extras"><div>違うと思ったら、つまんで隣へ動かすだけ。</div></div>
+              <div class="specs"><div class="row"><span class="k">いつ</span><span>貼ったすぐあと</span></div><div class="row"><span class="k">時間</span><span>待つだけ</span></div><div class="row"><span class="k">だれが</span><span>みちる</span></div></div>
+            </div>
+          </div>
+          <div class="card c-orange">
+            <div class="topstrip">STEP 3</div>
+            <div class="body">
+              <div class="nm tall"><span>決める</span></div>
+              <div class="desc">担当と期日の空いている<br>ところに印がつく。<br>その場の全員で見て、<br>ひとつずつ埋める。</div>
+              <div class="extras"><div>「なるべく早く」は期日として数えません。</div></div>
+              <div class="specs"><div class="row"><span class="k">いつ</span><span>席を立つ前</span></div><div class="row"><span class="k">時間</span><span>3分</span></div><div class="row"><span class="k">だれが</span><span>全員</span></div></div>
+            </div>
+          </div>
+          <div class="card c-blue">
+            <div class="topstrip">STEP 4</div>
+            <div class="body">
+              <div class="nm tall"><span>つなぐ</span></div>
+              <div class="desc">終わっていない件が、<br>次の議題の先頭に並ぶ。<br>前回の続きから、<br>話を始められる。</div>
+              <div class="extras"><div>3回残った件は、やめるかどうかを尋ねます。</div></div>
+              <div class="specs"><div class="row"><span class="k">いつ</span><span>次の会議の前日</span></div><div class="row"><span class="k">時間</span><span>待つだけ</span></div><div class="row"><span class="k">だれが</span><span>みちる</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pagenum">04 / 05</div>
+    </section>
+
+    <!-- 5 締め：表紙を裏返した構図 -->
+    <section class="slide s-colophon">
+      <div class="ribbons" aria-hidden="true">
+        <div class="ribbon r-blue"   style="bottom: 0%;   height: 18%; transform: rotate(22deg);"></div>
+        <div class="ribbon r-green"  style="bottom: 18%;  height: 16%; transform: rotate(22deg);"></div>
+        <div class="ribbon r-yellow" style="bottom: 35%;  height: 16%; transform: rotate(22deg);"></div>
+        <div class="ribbon r-orange" style="bottom: 52%;  height: 16%; transform: rotate(22deg);"></div>
+        <div class="ribbon r-pink"   style="bottom: 70%;  height: 18%; transform: rotate(22deg);"></div>
+      </div>
+
+      
+      <div class="col-petals" aria-hidden="true"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div></div>
+      <div class="seal-stack"><div class="seal"><span><span style="font-size:50px">4</span><br><span style="font:700 21px/1 'M PLUS 1',sans-serif">週間</span></span></div><div class="red-stamp">まず試す</div></div>
+      <div class="titlewrap"><div class="ktag">みちる・カタログ 2026年冬号</div><h2 class="ttl tall" style="--tall:1.22"><span>次の会議で、<br>使ってみよう。</span></h2></div>
+      <div class="col-footer">
+        <div><div class="ftag">はじめる単位</div><div class="ftxt">1チーム、4週間から。<br>設定は30分です。</div></div>
+        <div><div class="ftag">用意するもの</div><div class="ftxt">いつもの会議のメモを、<br>1枚だけ。</div></div>
+        <div><div class="ftag">おことわり</div><div class="ftxt">サービス、人数、数字は<br>すべて架空の例です。</div></div>
+      </div>
+      <div class="pagenum">05 / 05</div>
+    </section>
+
+    <nav class="nav" aria-label="ページ送り"><button type="button" data-key="ArrowLeft" aria-label="前のページ">←</button><button type="button" data-key="ArrowRight" aria-label="次のページ">→</button></nav>
+  </div>
+</div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-key="ArrowLeft" aria-label="前のページ">←</button><span id="pager-n" aria-live="polite">1 / 5</span><button type="button" data-key="ArrowRight" aria-label="次のページ">→</button></nav>
+
+<script>
+  // ページ送りボタンは矢印キーと同じ処理を呼ぶ
+  function syncPager(i, n) {
+    document.getElementById('pager-n').textContent = (i + 1) + ' / ' + n;
+    document.querySelectorAll('[data-key="ArrowLeft"]').forEach(function (b) { b.disabled = i === 0; });
+    document.querySelectorAll('[data-key="ArrowRight"]').forEach(function (b) { b.disabled = i === n - 1; });
+  }
+  document.querySelectorAll('[data-key]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); document.dispatchEvent(new KeyboardEvent('keydown', { key: b.dataset.key, bubbles: true })); });
+  });
+
+  // 1440×810の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() {
+    var s = Math.min(window.innerWidth / 1440, window.innerHeight / 810);
+    document.querySelector('.stage').style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // Plain vanilla navigation: arrows, space, home/end, swipe.
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+  function show(i) {
+    if (i < 0) i = 0;
+    if (i > slides.length - 1) i = slides.length - 1;
+    slides[current].classList.remove('active');
+    slides[i].classList.add('active');
+    current = i;
+    syncPager(i, slides.length);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp')               { e.preventDefault(); show(current - 1); }
+    else if (e.key === 'Home')                                            { e.preventDefault(); show(0); }
+    else if (e.key === 'End')                                             { e.preventDefault(); show(slides.length - 1); }
+  });
+  let tx = null;
+  document.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  show(0);
+</script>
+</body>
+</html>

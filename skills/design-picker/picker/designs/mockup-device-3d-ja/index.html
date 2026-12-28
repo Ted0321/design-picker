@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- 元の見本：Device 3D Showcase / OpenDesign (nexu-io)。日本語版は構図と色の考え方を受け継ぎ、文章、絵、動きを作り直したもの。出典は SOURCE.md -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>そらみ｜空を、手に。</title>
+<meta name="description" content="架空の道具「そらみ」の製品サイト（Device 3D Showcase 日本語版）">
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+JP+N&amp;family=BIZ+UDPGothic:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset,blockquote{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;overflow-x:clip;-webkit-font-smoothing:antialiased}h1,h2,h3{font-weight:400}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}canvas,svg{display:block}
+.y{display:inline-block;margin-right:-.45em}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+:root{--bg:#6b1233;--bg2:#a32a4c;--fg:#ffdcc4;--ac:#ffb23e;--on-ac:#3a0719;--panel:#4d0a23;--line:rgba(255,220,196,.38);--body:#4fdcae;--knob:#ff6f3c}
+[data-theme=a]{--bg:#f3b12c;--bg2:#ffd468;--fg:#1c1c55;--ac:#1f3fd0;--on-ac:#fff;--panel:#ffdf8b;--line:rgba(28,28,85,.4);--body:#2f55e6;--knob:#ff5a5f}
+[data-theme=b]{--bg:#a9bdf4;--bg2:#d9e3ff;--fg:#17235e;--ac:#e8481f;--on-ac:#fff;--panel:#c9d6fb;--line:rgba(23,35,94,.36);--body:#ff7a45;--knob:#17235e}
+body{background:var(--bg);color:var(--fg);font-family:'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',sans-serif;font-size:18px;line-height:1.85}
+h1,h2,h3,.f{font-family:'WDXL Lubrifont JP N','BIZ UDPGothic',sans-serif;line-height:1.05}
+.back{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 62% at 50% 46%,var(--bg2),var(--bg))}#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}main,header,footer{position:relative;z-index:2}
+.top{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:36px;padding:26px 4vw;z-index:4}.top b{font-size:30px;margin-right:auto;font-weight:400}.top a{text-decoration:none;font-weight:700;font-size:17px}.top a:hover{text-decoration:underline;text-underline-offset:7px}
+.btn{background:var(--ac);color:var(--on-ac);font-weight:700;border-radius:10px;padding:14px 28px;display:inline-block;text-decoration:none;transition:filter .2s,transform .2s}.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.hero{height:max(100svh,660px);position:relative}.hero h1 span{position:absolute;top:44%;translate:0 -50%;font-size:min(19.6vw,45vh);letter-spacing:-.05em;white-space:nowrap}.hero h1 .l{left:3.4vw}.hero h1 .r{right:3.4vw}.hero h1 .r i{font-style:normal;margin-right:-.42em}
+.drag{position:absolute;left:33vw;right:33vw;top:8vh;bottom:12vh;cursor:grab;touch-action:pan-y}.drag:active{cursor:grabbing}
+.lead{position:absolute;left:4vw;bottom:6.5vh;width:21em}.hint{position:absolute;right:4vw;bottom:6.5vh;text-align:right;width:18em}.hint .sp{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}.dot{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid transparent;outline:2px solid var(--line);outline-offset:2px}.dot[aria-pressed=true]{outline:3px solid var(--fg)}
+.see{min-height:105vh;padding:12vh 4vw;display:grid;align-content:center;justify-items:end}.see>div{width:47vw}h2{font-size:clamp(52px,8vw,128px);letter-spacing:-.03em}
+.modes{margin-top:34px;border-top:2px solid var(--line)}.modes button{width:100%;display:grid;grid-template-columns:4.2em 1fr;gap:20px;align-items:baseline;padding:20px 6px;border-bottom:2px solid var(--line);transition:padding .25s}.modes b{font-size:44px;font-weight:400}.modes span{display:block}.modes button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);padding-left:24px}.modes button:hover{padding-left:24px}
+.spec{min-height:105vh;padding:12vh 4vw;display:grid;align-content:center}.spec>div{width:45vw}.spec dl{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}.spec dt{font-weight:700}.spec dd.f{font-size:clamp(50px,5.6vw,88px)}.spec dd small{font-size:.42em;margin-left:.1em}
+.order{padding:9vh 4vw 5vh;background:var(--panel)}.order .in{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:end}.opts{display:grid;gap:12px}.opts label{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:16px 20px;cursor:pointer}.opts label:has(:checked){border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}.opts input{width:22px;height:22px;accent-color:var(--ac)}.opts b{font-size:19px}.pay{display:flex;align-items:center;justify-content:space-between;margin-top:22px}.pay .f{font-size:58px}
+.order output{display:block;min-height:3.8em;margin-top:14px}footer{background:var(--panel);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 4vw 34px;font-size:16px}
+.no3d .fall{display:block}.fall{display:none;position:absolute;left:50%;top:46%;translate:-50% -50%;width:250px;height:390px;border-radius:46px;background:var(--body)}
+@media(max-width:760px){body{font-size:16.5px}.top{padding:18px 20px}.top a{display:none}.top a.btn{display:inline-block;padding:10px 18px}.hero{height:max(100svh,760px)}.hero h1 span{font-size:35vw;translate:0 0;top:78px}.hero h1 .r{top:auto;bottom:196px}.drag{left:10vw;right:10vw;top:24vh;bottom:36vh}.lead{left:20px;right:20px;width:auto;bottom:86px;font-size:16px;line-height:1.7}.hint{left:20px;right:20px;width:auto;bottom:20px;text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:15px}.hint .sp{margin:0}
+.see,.spec{padding:46vh 20px 40px;align-content:end}.see>div,.spec>div{width:100%}h2{font-size:15vw}.modes{margin-top:18px}.modes button{padding:13px 6px;grid-template-columns:3.6em 1fr;gap:10px}.modes b{font-size:32px}.see>div,.spec>div{background:var(--panel);margin:0 -20px;padding:26px 20px;width:auto}.see,.spec{padding-bottom:0}.spec dl{gap:14px 20px;margin-top:20px}.order{padding:60px 20px 20px}.order .in{grid-template-columns:minmax(0,1fr);gap:26px}.opts label{padding:14px}footer{padding:20px}}
+.nb{white-space:nowrap}
+html:not(.wf) .hero h1 span{font-size:min(12.6vw,45vh)}html:not(.wf) .hero h1 .r i{margin-right:-.25em}html:not(.wf) h2{font-size:clamp(46px,6.8vw,110px)}.pay{gap:12px}.pay .btn{white-space:nowrap}
+@media(max-width:760px){html:not(.wf) .hero h1 span{font-size:27vw}html:not(.wf) .hero h1 .r i{margin-right:-.1em}html:not(.wf) h2{font-size:13.6vw}.pay .f{font-size:54px}html:not(.wf) .pay .f{font-size:36px}.pay .btn{padding:14px 20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+// 見出しの書体が届いたら html に wf を付ける。付くまでは、幅の広い手元の書体でも切れない大きさで出す
+(() => { const c = () => { if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'WDXL Lubrifont JP N' && f.status === 'loaded')) document.documentElement.classList.add('wf'); }; document.fonts.addEventListener('loadingdone', c); document.fonts.ready.then(c); addEventListener('load', c); })();
+</script>
+<div class="back"></div><canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><b class="f">そらみ</b><a href="#see">見えるもの</a><a href="#spec">大きさ</a><a class="btn" href="#order">注文する</a></header>
+<main>
+<section class="hero" id="top" data-pose="0 .02 1 -.42 .1">
+  <h1 aria-label="空を、手に。"><span class="l" aria-hidden="true">空を</span><span class="r" aria-hidden="true">手に<i>。</i></span></h1><div class="fall"></div>
+  <div class="drag" id="drag" role="slider" tabindex="0" aria-label="端末の向き" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></div>
+  <p class="lead">次の雨、いまの風、今夜の星。手のひらに乗る気象台「そらみ」。商品も数字も、<span class="nb">架空の例です。</span></p>
+  <div class="hint"><span>つかんで、回せます</span><div class="sp" id="dots" role="group" aria-label="本体の色"></div></div>
+</section>
+<section class="see" id="see" data-pose="-.5 0 1.16 .34 .06"><div><h2>見えるのは、<br>3つだけ。</h2><div class="modes" id="modes"></div></div></section>
+<section class="spec" id="spec" data-pose=".5 0 1.1 2.72 .16"><div><h2>ポケットに、<br>すっと入る。</h2><dl><div><dt>重さ</dt><dd class="f">96<small>g</small></dd></div><div><dt>厚み</dt><dd class="f">14<small>mm</small></dd></div><div><dt>一度の充電で</dt><dd class="f">21<small>日</small></dd></div><div><dt>雨に当たっても</dt><dd class="f">平気</dd></div></dl></div></section>
+<section class="order" id="order"><div class="in"><div><h2>どれに、<br>しますか。</h2></div><form id="f"><fieldset class="opts"><legend class="sr">組み合わせ</legend>
+  <label><input type="radio" name="k" value="14800" checked><span><b>そらみ</b><br>本体と、充電のひも</span><b>14,800円</b></label>
+  <label><input type="radio" name="k" value="17600"><span><b>そらみと、革の首ひも</b><br>両手があきます</span><b>17,600円</b></label>
+  <label><input type="radio" name="k" value="28000"><span><b>ふたり分</b><br>離れた町の空も、映せます</span><b>28,000円</b></label></fieldset>
+  <div class="pay"><span class="f" id="sum">14,800円</span><button class="btn" type="submit">かごに入れる</button></div><output id="o">送料は無料です。見本の画面なので、注文は送信されません。</output></form></div></section>
+</main>
+<footer><span>そらみ（架空の製品の例）</span><a href="#top">いちばん上へ</a></footer>
+<script src="assets/three.min.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 画面に映す3つ。場面の絵は draw が描く
+const M = [['雨', 'あと18分で降りだして、40分でやみます。', '18', '分後に、雨'], ['風', '北西から4メートル。帽子は押さえて。', '4', 'メートルの風'], ['星', '今夜は雲がなく、20時に木星が昇ります。', '20', '時に、木星']];
+let mode = 0, api = null;
+M.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b class="f">${m[0]}</b><span>${m[1]}</span>`; b.onclick = () => setMode(i); $('#modes').append(b); });
+function setMode(i) { mode = i; $$('#modes button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); api && api.kick(); }
+const COL = [[cssv('--body'), 'いまの色'], ['#f4efe2', '生成り'], ['#3a3f58', '夜']]; COL.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dot'; b.style.setProperty('--c', c[0]); b.setAttribute('aria-label', '本体の色：' + c[1]); b.setAttribute('aria-pressed', i === 0); b.onclick = () => { $$('.dot').forEach(x => x.setAttribute('aria-pressed', x === b)); api && api.color(c[0]); }; $('#dots').append(b); });
+$('#f').onchange = () => $('#sum').textContent = (+$('#f').k.value).toLocaleString('ja-JP') + '円';
+$('#f').onsubmit = e => { e.preventDefault(); $('#o').textContent = `かごに入れました。${$('#sum').textContent}、2日後に届く予定です。（見本なので、注文はしていません）`; };
+setMode(0);
+try { api = stage(); } catch (e) { document.documentElement.classList.add('no3d'); }
+
+function stage() {
+  const R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
+  const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 100); cam.position.z = 13;
+  // 光る板を並べた小部屋を映り込みに使う
+  const env = new THREE.Scene(); env.background = new THREE.Color(.16, .15, .17); const lamp = (w, h, x, y, z, v) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  lamp(9, 5, 0, 9, 2, 5); lamp(3, 10, -9, 1, 4, 5); lamp(2, 9, 9, 0, 2, 3); lamp(8, 3, 0, -8, 4, .8); lamp(6, 6, 2, 3, 11, .9); lamp(6, 8, 0, 0, -10, 2);
+  const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(env, .03).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-4, 6, 7); S.add(key);
+  const G = new THREE.Group(); S.add(G);
+  const rr = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5 - .03); return s; };
+  const ex = (s, d, b, seg = 10) => { const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: seg, curveSegments: 40 }); g.translate(0, 0, -d / 2); return g; };
+  const add = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); G.add(o); return o; };
+  const body = new THREE.MeshPhysicalMaterial({ color: cssv('--body'), roughness: .34, clearcoat: .7, clearcoatRoughness: .18 }), dark = new THREE.MeshPhysicalMaterial({ color: 0x15131a, roughness: .22, clearcoat: 1 }), knob = new THREE.MeshPhysicalMaterial({ color: cssv('--knob'), roughness: .3, clearcoat: .8 }), metal = new THREE.MeshStandardMaterial({ color: 0xe9e4da, metalness: 1, roughness: .22 });
+  add(ex(rr(2.42, 3.98, .52), .3, .15), body);                                    // 本体
+  add(ex(rr(2.12, 2.36, .34), .02, .02, 4), dark, 0, .56, .31);                     // 画面のふち
+  const cv = document.createElement('canvas'); cv.width = 800; cv.height = 900; const c = cv.getContext('2d'), tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const sg = new THREE.ShapeGeometry(rr(1.96, 2.2, .27), 24), uv = sg.attributes.uv, ps = sg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, ps.getX(i) / 1.96 + .5, ps.getY(i) / 2.2 + .5);
+  add(sg, new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }), 0, .56, .345);
+  const cyl = (r, h, m, x, y, z, s = 64) => { const o = add(new THREE.CylinderGeometry(r, r * 1.03, h, s), m, x, y, z); o.rotation.x = Math.PI / 2; return o; };
+  cyl(.5, .1, metal, .56, -1.3, .32); const dial = cyl(.43, .3, knob, .56, -1.3, .42); cyl(.035, .02, new THREE.MeshBasicMaterial({ color: 0xffffff }), .56, -.99, .575, 20);   // つまみ
+  for (let i = 0; i < 18; i++) cyl(.035, .02, dark, -.92 + (i % 6) * .15, -1.08 - (i / 6 | 0) * .17, .302, 16);                                                                         // 音の穴
+  cyl(.1, .06, metal, -.86, -1.72, .32, 32); cyl(.1, .06, metal, -.54, -1.72, .32, 32);
+  const loop = add(new THREE.TorusGeometry(.2, .05, 16, 48), metal, 0, 2.17, 0); loop.rotation.y = Math.PI / 2;
+  // 裏側：丸い窓と名前
+  const bk = document.createElement('canvas'); bk.width = bk.height = 512; const bx = bk.getContext('2d'); const bt = new THREE.CanvasTexture(bk); bt.colorSpace = THREE.SRGBColorSpace; const back = add(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshBasicMaterial({ map: bt, transparent: true }), 0, -.7, -.306); back.rotation.y = Math.PI;
+  const name = () => { bx.clearRect(0, 0, 512, 512); bx.fillStyle = 'rgba(20,16,30,.72)'; bx.textAlign = 'center'; bx.font = "150px 'WDXL Lubrifont JP N',sans-serif"; bx.fillText('そらみ', 256, 270); bx.font = "700 34px 'BIZ UDPGothic',sans-serif"; bx.fillText('てのひら気象台', 256, 340); bt.needsUpdate = true; };
+  const w1 = cyl(.56, .06, metal, 0, .86, -.31), w2 = cyl(.48, .08, dark, 0, .86, -.32), w3 = cyl(.2, .1, knob, 0, .86, -.33);
+  // 足もとの影
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d'), sgd = sx.createRadialGradient(64, 64, 4, 64, 64, 62); sgd.addColorStop(0, 'rgba(0,0,0,.5)'); sgd.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = sgd; sx.fillRect(0, 0, 128, 128); const sh = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })); S.add(sh);
+  const SKY = [['#1d3f8f', '#5f9fe8'], ['#0f7d74', '#9fe3b8'], ['#0c0b34', '#5a2f8e']], stars = Array.from({ length: 70 }, (_, i) => [(i * 197.3) % 800, (i * 91.7) % 560, 1 + (i * 7 % 5) * .7]);
+  function draw(t) {
+    const g = c.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, SKY[mode][0]); g.addColorStop(1, SKY[mode][1]); c.fillStyle = g; c.fillRect(0, 0, 800, 900); c.lineCap = 'round';
+    const cloud = (x, y, s, col) => { c.fillStyle = col; c.beginPath(); for (const [a, b, r] of [[0, 0, 70], [80, -40, 92], [180, -14, 76], [240, 14, 52]]) { c.moveTo(x + (a + r) * s, y + b * s); c.arc(x + a * s, y + b * s, r * s, 0, 7); } c.rect(x, y - 10 * s, 240 * s, 74 * s); c.fill(); };
+    if (mode === 0) { c.strokeStyle = 'rgba(255,255,255,.72)'; c.lineWidth = 7; c.beginPath(); for (let i = 0; i < 34; i++) { const x = (i * 367 + (i * i * 53) % 211) % 860, y = 330 + ((i * i * 71 + i * 29 + t * 420) % 600); c.moveTo(x, y); c.lineTo(x - 16, y + 54); } c.stroke(); cloud(110, 250, 1.35, '#dfeaff'); cloud(420, 190, 1.2, '#ffffff'); }
+    if (mode === 1) { c.strokeStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 7; i++) { const y = 110 + i * 62, o = Math.sin(t * 1.6 + i) * 40; c.lineWidth = 8 + i % 3 * 5; c.beginPath(); c.moveTo(60 + o, y); c.bezierCurveTo(260 + o, y - 60, 420 + o, y + 60, 620 + o + i * 14, y - 6); if (i % 2) c.arc(620 + o + i * 14, y - 46, 40, Math.PI / 2, -Math.PI * .8, true); c.stroke(); } }
+    if (mode === 2) { c.fillStyle = '#fff'; for (const s of stars) { c.globalAlpha = .55 + .45 * Math.sin(t * 2 + s[0]); c.beginPath(); c.arc(s[0], s[1], s[2] * 1.6, 0, 7); c.fill(); } c.globalAlpha = 1; const pg = c.createLinearGradient(420, 100, 640, 360); pg.addColorStop(0, '#ffe2a8'); pg.addColorStop(1, '#e0743f'); c.fillStyle = pg; c.beginPath(); c.arc(530, 250, 128, 0, 7); c.fill(); c.save(); c.clip(); c.strokeStyle = 'rgba(150,50,30,.42)'; for (const [y, w] of [[190, 18], [240, 30], [300, 16]]) { c.lineWidth = w; c.beginPath(); c.moveTo(390, y); c.lineTo(670, y - 30); c.stroke(); } c.restore(); }
+    c.fillStyle = '#fff'; c.font = "330px 'WDXL Lubrifont JP N',sans-serif"; c.textAlign = 'left'; c.fillText(M[mode][2], 54, 760); c.font = "700 56px 'BIZ UDPGothic',sans-serif"; c.fillText(M[mode][3], 62, 842); tx.needsUpdate = true;
+  }
+  // 節ごとの姿勢（横 縦 大きさ 向き 傾き）をスクロールでつなぐ
+  const secs = $$('[data-pose]'), pose = secs.map(s => s.dataset.pose.split(' ').map(Number)); let spin = 0, vel = 0, grab = null, live = !calm;
+  function at() { const vh = innerHeight, y = scrollY; let i = 0; while (i < secs.length - 1 && y > secs[i + 1].offsetTop) i++; const n = Math.min(i + 1, secs.length - 1), a = secs[i].offsetTop, b = secs[n].offsetTop; let k = n === i ? 0 : Math.max(0, Math.min(1, (y - a) / (b - a))); k = k * k * (3 - 2 * k); const o = $('#order').offsetTop - vh; return [pose[i].map((v, j) => v + (pose[n][j] - v) * k), Math.max(0, y - o) / vh]; }
+  function size() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  function frame(t) {
+    const [p, out] = at(), nar = innerWidth < 760, vw = 6 * cam.aspect; if (!grab) { spin += vel; vel *= .94; if (scrollY > innerHeight * .4) spin *= .92; }
+    const k = Math.min(1, scrollY / innerHeight / .7), fade = nar && (document.querySelector('.hero').style.opacity = Math.max(0, 1 - k * 2.6)), y = nar ? .42 + k * 1.03 : p[1] * 6; G.position.set(nar ? 0 : p[0] * vw * .5 * .94, y + (calm ? 0 : Math.sin(t * 1.1) * .05) + out * 6, 0); G.scale.setScalar(p[2] * (nar ? .56 + k * .16 : 1.02)); G.rotation.set(p[4] + (calm ? 0 : Math.sin(t * .7) * .03), p[3] + spin + (calm ? 0 : Math.sin(t * .5) * .16), nar ? 0 : -.05); dial.rotation.y = t * (calm ? 0 : .2);
+    sh.position.set(G.position.x, G.position.y - 2.62 * G.scale.x, -.4); sh.scale.setScalar(G.scale.x); draw(calm ? 1 : t); R.render(S, cam); }
+  let raf = 0; const t0 = performance.now() - 2000, once = () => { size(); frame((performance.now() - t0) / 1000); };
+  size(); (function loop() { if (live && !document.hidden) frame((performance.now() - t0) / 1000); if (live) raf = requestAnimationFrame(loop); })(); once();
+  addEventListener('resize', once); if (calm) addEventListener('scroll', once, { passive: true }); document.fonts.ready.then(() => { name(); once(); }); Promise.all([document.fonts.load("20px 'WDXL Lubrifont JP N'", 'そらみ18分後に雨'), document.fonts.load("700 20px 'BIZ UDPGothic'", 'てのひら気象台分後に、雨')]).then(() => { name(); once(); }).catch(() => {}); addEventListener('load', () => setTimeout(() => { name(); once(); }, 1200));
+  const d = $('#drag'); d.onpointerdown = e => { grab = e.clientX; d.setPointerCapture(e.pointerId); }; d.onpointermove = e => { if (grab === null) return; vel = (e.clientX - grab) * .009; spin += vel; grab = e.clientX; if (calm) once(); }; d.onpointerup = d.onpointercancel = () => { grab = null; if (calm) vel = 0; };
+  d.onkeydown = e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s) return; e.preventDefault(); spin += s * .3; d.setAttribute('aria-valuenow', Math.round(((spin * 57.3 + 180) % 360 + 360) % 360 - 180)); once(); };
+  return { kick: once, color: v => { body.color.set(v); once(); }, get spin() { return spin; } };
+}
+})();
+</script>
+</body>
+</html>

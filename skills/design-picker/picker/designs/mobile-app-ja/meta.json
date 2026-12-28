@@ -1,0 +1,33 @@
+{
+  "id": "mobile-app",
+  "name": "集中タイマー",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "残り時間が背景いっぱいに",
+  "use": "時計、記録、道具の小さなアプリ",
+  "themes": [
+    {
+      "id": "",
+      "name": "煉瓦の午前",
+      "tone": "#f5eee6"
+    },
+    {
+      "id": "a",
+      "name": "夜ふけの机",
+      "tone": "#0d172f"
+    },
+    {
+      "id": "b",
+      "name": "朝の畑",
+      "tone": "#cfe59b"
+    }
+  ],
+  "source": {
+    "name": "Mobile App",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/mobile-app",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

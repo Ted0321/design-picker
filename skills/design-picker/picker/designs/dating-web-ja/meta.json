@@ -1,0 +1,33 @@
+{
+  "id": "dating-web",
+  "name": "新聞風ダッシュボード",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "日曜の新聞のような記録帳",
+  "use": "毎週見る記録、ふり返り、読ませたい管理画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "新聞の生成り",
+      "tone": "#f5ede0"
+    },
+    {
+      "id": "a",
+      "name": "夜の書斎",
+      "tone": "#18211e"
+    },
+    {
+      "id": "b",
+      "name": "青いインク",
+      "tone": "#ecf1f6"
+    }
+  ],
+  "source": {
+    "name": "Dating Web",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

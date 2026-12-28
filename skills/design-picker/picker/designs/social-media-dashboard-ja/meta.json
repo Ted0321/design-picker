@@ -1,0 +1,33 @@
+{
+  "id": "social-media-dashboard",
+  "name": "ダークダッシュボード",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "月食の光が縁どる夜の計器",
+  "use": "発信の振り返り、広報の数字の確認",
+  "themes": [
+    {
+      "id": "",
+      "name": "月食の金",
+      "tone": "#16171a"
+    },
+    {
+      "id": "a",
+      "name": "夜明け",
+      "tone": "#eff2f8"
+    },
+    {
+      "id": "b",
+      "name": "極光",
+      "tone": "#2a174b"
+    }
+  ],
+  "source": {
+    "name": "Social Media Dashboard",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/social-media-dashboard",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

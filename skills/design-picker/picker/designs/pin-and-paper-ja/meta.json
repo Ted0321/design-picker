@@ -1,0 +1,32 @@
+{
+  "id": "pin-and-paper-ja",
+  "name": "安全ピン",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "大きなピンで、紙を留める",
+  "use": "約束ごとの共有、手順の紹介、小さな会の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "黄と青",
+      "tone": "#f0e65e"
+    },
+    {
+      "id": "a",
+      "name": "桃とえんじ",
+      "tone": "#f2bac1"
+    },
+    {
+      "id": "b",
+      "name": "深緑と蜜柑",
+      "tone": "#1d5948"
+    }
+  ],
+  "source": {
+    "name": "Pin & Paper",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/pin-and-paper",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

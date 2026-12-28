@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨をつくる百年｜玄珠堂の社史</title>
+<meta name="description" content="架空の墨の会社「玄珠堂」の社史（布張りの本 日本語版）">
+<!-- 原案: huashu-design の見本 east/01（花叔 alchaincyf, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Mai&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Yuji+Mai&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+:root{--bg:#cdc2ae;--pp:#f7f2e7;--ed:#e3dac6;--ink:#231f1a;--sub:#5b5247;--red:#ab2c1c;--cl:#24304a;--th:#e9dfc9;--lab:#f7f2e7;--labt:#231f1a;--ip:#f1e4c8;--dark:#1d1a18;--fire:#f2933a;--gold:#c9a24a;--case:#a8422f;--room:#cdc2ae;--pager:#231f1a}
+#view{background:var(--bg);color:var(--ink);font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+h1,h2,.k{font-family:"Yuji Mai","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400}b{font-weight:700}.v{writing-mode:vertical-rl;white-space:nowrap}
+.weave{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px)}
+.bk{position:absolute;left:44px;top:34px;width:1352px;height:724px;background:linear-gradient(90deg,var(--pp) 0 45%,var(--ed) 50%,var(--pp) 55%);box-shadow:0 22px 40px -18px rgba(20,14,6,.55),0 0 0 1px rgba(0,0,0,.08),6px 5px 0 -1px var(--ed),9px 9px 0 -2px var(--pp)}
+.bk p{font-size:23px;line-height:2}.art{position:absolute}.fol{position:absolute;bottom:22px;font-size:19px;color:var(--sub);letter-spacing:.1em}
+.nt{position:absolute;font-size:20px;line-height:1.75;color:var(--sub);border-right:2px solid var(--red);padding-right:12px}.nt b{color:var(--red)}
+@keyframes fl{50%{transform:scaleY(.82) skewX(5deg)}}.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.5s ease-in-out infinite;animation-delay:calc(var(--n)*-.31s)}
+.navs{font-weight:700;background:var(--pp);color:var(--ink);padding:4px 5px;right:66px;bottom:62px}#view .navs button{border-width:1.5px;width:44px;height:44px}
+#view .go{font-family:"Yuji Mai","Yu Mincho",serif;border:0;background:var(--red);color:var(--pp);font-size:30px;padding:20px 38px}
+.sp{position:absolute;top:76px;height:560px}.sp .k{font-size:44px;line-height:1.3;display:block}.sp p{font-size:22px;line-height:1.6;margin-right:16px}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#0c1220;--pp:#1c2840;--ed:#121b2e;--ink:#f3e9d4;--sub:#c3bca9;--red:#e2aa45;--cl:#8f2a22;--case:#d8c7a0;--dark:#0a0e18;--room:#0c1220;--pager:#f3e9d4}
+:root[data-theme=a] #view .go{color:#1c2840}
+:root[data-theme=b]{--bg:#9dbcae;--pp:#fdfbf2;--ed:#e4e8d8;--ink:#17362c;--sub:#466055;--red:#c04e22;--cl:#e8b83e;--th:#17362c;--case:#17362c;--dark:#17362c;--room:#9dbcae;--pager:#17362c}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section><div class="weave"></div>
+  <div class="abs" style="left:610px;top:92px;width:520px;height:650px;background:var(--case);transform:rotate(7deg);box-shadow:0 26px 44px -20px rgba(20,14,6,.6)"></div>
+  <div class="abs" style="left:500px;top:60px;width:500px;height:690px;background:var(--cl);box-shadow:0 30px 50px -18px rgba(20,14,6,.7),inset 0 0 60px rgba(0,0,0,.18)" data-a><div class="weave"></div><svg class="art" style="left:0;top:0" width="500" height="690" viewBox="0 0 500 690" aria-hidden="true"><path d="M452 0V690" stroke="var(--th)" stroke-width="3"/><path d="M452 60H500" stroke="var(--th)" stroke-width="3"/><circle cx="452" cy="60" r="4" fill="var(--th)"/><path d="M452 220H500" stroke="var(--th)" stroke-width="3"/><circle cx="452" cy="220" r="4" fill="var(--th)"/><path d="M452 470H500" stroke="var(--th)" stroke-width="3"/><circle cx="452" cy="470" r="4" fill="var(--th)"/><path d="M452 630H500" stroke="var(--th)" stroke-width="3"/><circle cx="452" cy="630" r="4" fill="var(--th)"/></svg>
+    <div class="abs" style="left:44px;top:44px;width:132px;height:470px;background:var(--lab);color:var(--labt);box-shadow:0 0 0 7px var(--cl),0 0 0 9px var(--lab)"><span class="k v abs" style="left:28px;top:34px;font-size:66px;line-height:1.15;letter-spacing:.04em" data-fith="410">玄珠堂百年史</span></div></div>
+  <svg class="art" style="left:852px;top:560px" width="420" height="170" viewBox="0 0 420 170" aria-hidden="true"><g transform="rotate(-8 210 85)"><rect x="24" y="42" width="370" height="92" rx="5" fill="#0b0a0a"/><path d="M24 47q0-5 5-5h360q5 0 5 5v14H24z" fill="#34302d"/><rect x="44" y="70" width="330" height="50" fill="none" stroke="var(--gold)" stroke-width="2.5"/><text x="209" y="108" text-anchor="middle" font-size="36" letter-spacing="30" fill="var(--gold)" class="k">玄珠堂</text></g></svg>
+  <h1 class="abs v" style="left:1148px;top:62px;font-size:104px;line-height:1.24;letter-spacing:.02em" data-fith="650" data-a>墨をつくる<br>百年</h1>
+  <p class="abs" style="left:66px;top:66px;font-size:24px;line-height:1.9;font-weight:700" data-a>創業百年の記念に<br>一冊だけつくった社史</p>
+  <p class="abs" style="left:66px;top:560px;width:380px;font-size:23px;line-height:1.95" data-a>煤と膠と、少しの香り。混ぜるものは百年変わらない。変わったのは、誰のためにつくるかだった。</p>
+  <p class="abs" style="left:66px;bottom:26px;font-size:19px;line-height:1.4">会社も出来事も架空の例です</p>
+</section>
+<section><div class="weave"></div><div class="bk">
+  <span class="k abs" style="left:74px;top:36px;font-size:190px;line-height:1;color:var(--red)" data-a>壱</span>
+  <h2 class="abs v" style="left:410px;top:60px;font-size:66px;line-height:1.35" data-fith="560" data-a>火をともして<br>煤をとる</h2>
+  <div class="abs" style="left:62px;top:288px;width:330px;height:332px;background:var(--dark)" data-a><svg class="art" style="inset:14px 0 0 0" width="330" height="310" viewBox="0 -20 440 380" aria-hidden="true"><g transform="translate(52 56)"><path class="fl" style="--n:0" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(136 56)"><path class="fl" style="--n:5" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(220 56)"><path class="fl" style="--n:3" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(304 56)"><path class="fl" style="--n:1" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(388 56)"><path class="fl" style="--n:6" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(52 138)"><path class="fl" style="--n:3" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(136 138)"><path class="fl" style="--n:1" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(220 138)"><path class="fl" style="--n:6" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(304 138)"><path class="fl" style="--n:4" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(388 138)"><path class="fl" style="--n:2" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(52 220)"><path class="fl" style="--n:6" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(136 220)"><path class="fl" style="--n:4" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(220 220)"><path class="fl" style="--n:2" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(304 220)"><path class="fl" style="--n:0" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(388 220)"><path class="fl" style="--n:5" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(52 302)"><path class="fl" style="--n:2" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(136 302)"><path class="fl" style="--n:0" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(220 302)"><path class="fl" style="--n:5" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(304 302)"><path class="fl" style="--n:3" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g><g transform="translate(388 302)"><path class="fl" style="--n:1" d="M0-34q16 20 0 34q-16-14 0-34z" fill="var(--fire)"/><path d="M-24 0h48q-4 18-24 18t-24-18z" fill="var(--ip)"/><path d="M-32-46q32-22 64 0" fill="none" stroke="var(--ip)" stroke-width="5"/></g></svg></div>
+  <p class="abs" style="left:62px;top:632px;font-size:19px;line-height:1.5">煤とりの部屋。灯は二百</p>
+  <div class="abs v" style="right:56px;top:64px;height:440px" data-a><p>煤とりの部屋には窓がない。風が入ると<br>炎がゆれて、煤の粒がそろわなくなる。</p><p>菜種の油に灯をともし、かぶせた皿の<br>裏に煤がつくのを待つ。皿は二十分ごと<br>に四分の一だけ回す。回す音で、祖父は<br>誰の番かがわかったという。</p></div>
+  <div class="nt v" style="left:746px;top:64px;height:300px" data-a><b>注一</b>　皿一枚から<br>とれる煤は、耳かき<br>に三杯ほど。</div>
+  <div class="nt v" style="left:746px;top:392px;height:250px" data-a><b>注二</b>　灯の番は<br>朝の四時に代わる。</div>
+  <span class="fol" style="left:62px">十四</span>
+</div></section>
+<section><div class="weave"></div><div class="bk"><h2 class="sr">百年の出来事</h2>
+  <div class="abs v" style="left:1188px;top:178px;--n:0" data-a><b class="k" style="font-size:37px;line-height:1.4;display:block">奈良の裏通りで創業</b><p style="font-size:21px;line-height:1.6;color:var(--sub)">職人は四人</p></div><i class="abs" style="left:1240px;top:136px;width:2px;height:32px;background:var(--ink)"></i><b class="abs" style="left:1206px;top:90px;font-size:25px;width:70px;text-align:center">1926</b><div class="abs v" style="left:955px;top:300px;--n:1" data-a><b class="k" style="font-size:37px;line-height:1.4;display:block">学校の書き方に採用</b><p style="font-size:21px;line-height:1.6;color:var(--sub)">一日に二千本</p></div><i class="abs" style="left:1007px;top:136px;width:2px;height:154px;background:var(--ink)"></i><b class="abs" style="left:973px;top:90px;font-size:25px;width:70px;text-align:center">1948</b><div class="abs v" style="left:711px;top:178px;--n:2" data-a><b class="k" style="font-size:37px;line-height:1.4;display:block">工場の火を絶やさない</b><p style="font-size:21px;line-height:1.6;color:var(--sub)">煤とりを三交代に</p></div><i class="abs" style="left:763px;top:136px;width:2px;height:32px;background:var(--ink)"></i><b class="abs" style="left:729px;top:90px;font-size:25px;width:70px;text-align:center">1971</b><div class="abs v" style="left:467px;top:300px;--n:3" data-a><b class="k" style="font-size:37px;line-height:1.4;display:block">注文が十分の一に</b><p style="font-size:21px;line-height:1.6;color:var(--sub)">絵の具と印刷へ広げる</p></div><i class="abs" style="left:519px;top:136px;width:2px;height:154px;background:var(--ink)"></i><b class="abs" style="left:485px;top:90px;font-size:25px;width:70px;text-align:center">1994</b><div class="abs v" style="left:287px;top:178px;--n:4" data-a><b class="k" style="font-size:37px;line-height:1.4;display:block">海の外から文が届く</b><p style="font-size:21px;line-height:1.6;color:var(--sub)">いまは十九の国へ</p></div><i class="abs" style="left:339px;top:136px;width:2px;height:32px;background:var(--ink)"></i><b class="abs" style="left:305px;top:90px;font-size:25px;width:70px;text-align:center">2011</b><div class="abs v" style="left:128px;top:300px;--n:5" data-a><b class="k" style="font-size:37px;line-height:1.4;display:block">百年</b><p style="font-size:21px;line-height:1.6;color:var(--sub)">職人は二十一人</p></div><i class="abs" style="left:180px;top:136px;width:2px;height:154px;background:var(--ink)"></i><b class="abs" style="left:146px;top:90px;font-size:25px;width:70px;text-align:center">2026</b><i class="abs" style="left:150px;right:110px;top:134px;height:5px;background:var(--red)"></i>
+  <p class="abs k" style="left:62px;top:30px;font-size:36px;line-height:1.3">百年を右から左へ読む</p>
+  <span class="fol" style="left:62px">三十二</span>
+</div></section>
+<section><div class="weave"></div><div class="bk">
+  <div class="abs" style="left:0;top:0;width:530px;height:724px;background:var(--dark)" data-a><svg class="art" style="left:-15px;top:0" width="560" height="724" viewBox="0 0 560 724" aria-hidden="true"><g transform="rotate(9 280 362)"><rect x="170" y="56" width="220" height="612" rx="8" fill="#050505"/><path d="M170 64q0-8 8-8h26v612h-26q-8 0-8-8z" fill="#3b3632"/><rect x="222" y="86" width="146" height="552" fill="none" stroke="var(--gold)" stroke-width="4"/><g class="k" font-size="106" fill="var(--gold)" text-anchor="middle"><text x="295" y="220">百</text><text x="295" y="356">年</text><text x="295" y="492">墨</text></g><circle cx="295" cy="574" r="30" fill="none" stroke="var(--gold)" stroke-width="4"/></g></svg></div>
+  <h2 class="abs v" style="right:48px;top:64px;font-size:72px;line-height:1.3" data-fith="600" data-a>一本に四年かかる</h2>
+<div class="sp v" style="right:176px;--n:0" data-a><span class="k">練る</span><p>煤に膠を混ぜ、<br>足と手で四十分</p></div><div class="sp v" style="right:322px;--n:1" data-a><span class="k">型に入れる</span><p>梨の木の型で、<br>一晩だけ押さえる</p></div><div class="sp v" style="right:468px;--n:2" data-a><span class="k">灰で乾かす</span><p>湿った灰から<br>乾いた灰へ三十日</p></div><div class="sp v" style="right:614px;--n:3" data-a><span class="k">吊るして待つ</span><p>藁で編んで軒に下げ、<br>四つの冬を越す</p></div>
+</div></section>
+<section><div class="weave"></div><div class="bk">
+  <div class="abs" style="left:112px;top:128px;width:420px;height:420px;background:var(--red);color:var(--pp)" data-a><span class="k abs" style="right:36px;top:34px;font-size:176px;line-height:1">玄</span><span class="k abs" style="right:36px;top:212px;font-size:176px;line-height:1">珠</span><span class="k v abs" style="left:34px;top:52px;font-size:148px;line-height:1.05;letter-spacing:.02em">堂印</span></div>
+  <h2 class="abs v" style="right:70px;top:66px;font-size:88px;line-height:1.3" data-fith="580" data-a>次の頁は<br>白いまま</h2>
+  <div class="abs v" style="right:340px;top:72px;height:520px" data-a><p>この本の終わりには、何も刷っていない紙が<br>百枚ついている。続きは、これから入る人が<br>自分の手ですった墨で書く。</p></div>
+  <div class="abs v" style="right:530px;top:72px;font-size:21px;line-height:1.9;color:var(--sub)" data-a>二〇二六年十月　発行<br>三百部のうち　第七号</div>
+  <button type="button" class="go abs" style="left:112px;top:600px" data-go="first" data-a>表紙へ戻る</button>
+</div></section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
+    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "cobalt-grid-ja",
+  "name": "コバルト",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "青一色の、静かな調査誌",
+  "use": "調査の報告、白書、読みものとして配る資料",
+  "themes": [
+    {
+      "id": "",
+      "name": "青と生成り",
+      "tone": "#efe9de"
+    },
+    {
+      "id": "a",
+      "name": "夜の方眼",
+      "tone": "#10152b"
+    },
+    {
+      "id": "b",
+      "name": "紅梅の便箋",
+      "tone": "#f6d2d4"
+    }
+  ],
+  "source": {
+    "name": "Cobalt Grid",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/cobalt-grid",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

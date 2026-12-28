@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決めたことを、育てる。｜みちる（架空の例）</title>
+<!-- 原案: Editorial Forest / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&family=Kaisei+Opti:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&family=Kaisei+Opti:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --green: #2e4a2a;
+    --green-deep: #243a21;
+    --green-lite: #3a5a36;
+    --pink: #e89cb1;
+    --pink-deep: #d27e96;
+    --cream: #efe7d4;
+    --cream-2: #e6dcc4;
+    --ink: #1a1a17;
+    --serif: 'Source Serif 4','Kaisei Opti','Hiragino Mincho ProN','Yu Mincho',serif;
+    --mono: 'JetBrains Mono','Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+  }
+  html, body { margin: 0; padding: 0; background: #111; }
+  .deck { font-family: var(--serif); color: var(--ink); }
+
+  section {
+    box-sizing: border-box;
+    width: 1920px;
+    height: 1080px;
+    padding: 96px 120px;
+    background: var(--cream);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ============ 01 — Cover ============ */
+  .cover {
+    background: var(--green);
+    color: var(--pink);
+    padding: 100px 140px;
+  }
+  .cover .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--pink);
+  }
+  .cover .topbar .label { color: var(--pink); }
+  .cover .mark {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 220px;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin: 40px 0 0 0;
+  }
+  .cover .footline {
+    position: absolute;
+    bottom: 80px;
+    left: 140px;
+    right: 140px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 28px;
+    color: var(--pink);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ============ 02 — Agenda (tiles) ============ */
+  .agenda {
+    background: var(--cream);
+    padding: 90px 120px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 36px;
+  }
+  .agenda .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 40px;
+  }
+  .agenda h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 96px;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--green);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .agenda .head .label { color: var(--green); white-space: nowrap; }
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 24px;
+  }
+  .topic {
+    border-radius: 6px;
+    position: relative;
+    padding: 40px 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+  .topic.t-green { background: var(--green); color: var(--pink); grid-row: span 2; }
+  .topic.t-pink { background: var(--pink); color: var(--green-deep); }
+  .topic.t-greenLite { background: var(--green-lite); color: var(--pink); }
+  .topic.t-cream { background: var(--cream-2); color: var(--green); border: 2px solid var(--green); }
+  .topic .num {
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+  .topic h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    margin: 28px 0 0 0;
+  }
+  .topic.t-green h3 { font-size: 84px; }
+  .topic p {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.32;
+    margin: 16px 0 0 0;
+    max-width: 100%;
+    font-weight: 400;
+  }
+  .topic .foot {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 20px;
+  }
+
+  /* ============ 03 — Statement (big idea) ============ */
+  .statement {
+    background: var(--pink);
+    color: var(--green-deep);
+    padding: 130px 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .statement .label { color: var(--green-deep); }
+  .statement blockquote {
+    margin: 48px 0 0 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 140px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 1560px;
+  }
+  .statement .attrib {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 60px;
+    font-family: var(--mono);
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    gap: 60px;
+  }
+  .statement .attrib > div { display: flex; flex-direction: column; gap: 14px; white-space: nowrap; }
+  .statement .attrib .name {
+    font-family: var(--serif);
+    font-size: 44px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* ============ 04 — Two-column with image ============ */
+  .two-col {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 880px 1fr;
+    gap: 100px;
+    align-items: stretch;
+    padding: 110px 120px;
+  }
+  .two-col .col-img {
+    background: var(--green);
+    color: var(--pink);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .two-col .col-img .figure {
+    font-family: var(--serif);
+    font-size: 56px;
+    color: var(--pink);
+    font-weight: 500;
+    text-align: center;
+    padding: 0 40px;
+    line-height: 1.05;
+  }
+  .two-col .col-img .caption {
+    position: absolute;
+    bottom: 36px;
+    left: 36px;
+    right: 36px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--pink);
+  }
+  .two-col .col-text { display: flex; flex-direction: column; padding-top: 8px; }
+  .two-col .eyebrow {
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+  .two-col h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 96px;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--green);
+    margin: 0 0 40px 0;
+  }
+  .two-col p {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.38;
+    color: var(--ink);
+    margin: 0 0 24px 0;
+    max-width: 760px;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+  .two-col .meta {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    border-top: 2px solid var(--green);
+    padding-top: 32px;
+  }
+  .two-col .meta dt {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .two-col .meta dd {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--ink);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  /* ============ 05 — Data / chart ============ */
+  .data { background: var(--green); color: var(--cream); padding: 100px 120px; }
+  .data .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+  }
+  .data .head .label { color: var(--pink); }
+  .data h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 84px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin: 16px 0 0 0;
+    max-width: 1200px;
+  }
+  .data .legend {
+    display: flex;
+    gap: 36px;
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .data .legend .sw {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    margin-right: 12px;
+    vertical-align: -4px;
+    border-radius: 2px;
+  }
+  .chart {
+    margin-top: 110px;
+    height: 520px;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: 1fr 60px;
+    column-gap: 24px;
+  }
+  .chart .yaxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 26px;
+    color: var(--cream);
+    text-align: right;
+    padding-right: 8px;
+    font-weight: 500;
+  }
+  .chart .plot {
+    position: relative;
+    border-left: 2px solid var(--cream);
+    border-bottom: 2px solid var(--cream);
+    padding: 0 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  .chart .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), rgba(239,231,212,0.18) calc(25% - 1px) 25%);
+    pointer-events: none;
+  }
+  .bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; gap: 8px; }
+  .bar-pair { display: flex; align-items: flex-end; gap: 12px; height: 100%; width: 100%; justify-content: center; }
+  .bar { width: 56px; border-radius: 3px 3px 0 0; position: relative; }
+  .bar.a { background: var(--pink); }
+  .bar.b { background: var(--cream); }
+  .bar .val {
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .chart .xlabel-row {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 30px 0;
+    font-family: var(--mono);
+    font-size: 26px;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .chart .xlabel { flex: 1; text-align: center; }
+  .data .footnote {
+    position: absolute;
+    bottom: 60px;
+    left: 120px;
+    right: 120px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 26px;
+    color: var(--pink);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ============ 06 — Framework / 4 steps ============ */
+  .framework { background: var(--cream); padding: 100px 120px; }
+  .framework .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 40px;
+  }
+  .framework .head .label { color: var(--green); white-space: nowrap; }
+  .framework h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 96px;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--green);
+    margin: 24px 0 0 0;
+    max-width: 1500px;
+  }
+  .flow {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+  .step {
+    border-radius: 8px;
+    padding: 40px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    min-height: 470px;
+    border: 2.5px solid var(--green);
+    background: var(--cream);
+    color: var(--green);
+  }
+  .step.fill { background: var(--green); color: var(--pink); border-color: var(--green); }
+  .step.pinkfill { background: var(--pink); color: var(--green-deep); border-color: var(--pink-deep); }
+  .step .num {
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-size: 68px;
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    margin: 24px 0 24px 0;
+  }
+  .step p {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.34;
+    margin: 0;
+    font-weight: 400;
+  }
+  .step .marker {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 24px;
+    border-top: 2px solid currentColor;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ============ 07 — Big stats / KPI callouts ============ */
+  .stats { background: var(--green); color: var(--cream); padding: 100px 120px; }
+  .stats .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 40px;
+  }
+  .stats .head .label { color: var(--pink); white-space: nowrap; }
+  .stats h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 80px;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin: 18px 0 0 0;
+    max-width: 1400px;
+  }
+  .kpi-row {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    border-top: 2px solid var(--pink);
+    padding-top: 56px;
+  }
+  .kpi { display: flex; flex-direction: column; gap: 16px; }
+  .kpi .tag {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+  }
+  .kpi .big {
+    font-family: var(--serif);
+    font-size: 220px;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--pink);
+    font-weight: 500;
+  }
+  .kpi .big .unit {
+    font-size: 110px;
+    color: var(--cream);
+    margin-left: 4px;
+  }
+  .kpi .desc {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.32;
+    color: var(--cream);
+    margin: 8px 0 0 0;
+    font-weight: 400;
+  }
+
+  /* ============ 08 — Summary / closing ============ */
+  .summary { background: var(--green); color: var(--cream); padding: 110px 140px; }
+  .summary .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .summary .topbar .label { color: var(--pink); }
+  .summary h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 220px;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    color: var(--pink);
+    margin: 50px 0 0 0;
+  }
+  .summary .grid-cols {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    border-top: 2px solid var(--pink);
+    padding-top: 36px;
+  }
+  .summary .grid-cols h4 {
+    font-family: var(--mono);
+    font-size: 26px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin: 0 0 18px 0;
+    font-weight: 500;
+  }
+  .summary .grid-cols p {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.32;
+    margin: 0;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+  .y { letter-spacing: -.32em; margin-right: .1em; } /* 見出しの読点・句点の空きを詰める */
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ 日本語版の調整 ══ */
+  :root { --stage: var(--green); }
+  :root[data-theme="a"] { --green:#1D2C54; --green-deep:#141F3E; --green-lite:#2C4075; --pink:#F4A56A; --pink-deep:#D98645; --cream:#F6EBD8; --cream-2:#EBDCC0; --ink:#14192B; } /* 藍と杏 */
+  :root[data-theme="b"] { --green:#7C2F1D; --green-deep:#5A1F12; --green-lite:#944430; --pink:#A9D3E3; --pink-deep:#7FB5CA; --cream:#F8F0E2; --cream-2:#EADBC2; --ink:#2A1510; } /* 煉瓦と空 */
+  .deck h1, .deck h2, .deck h3 { font-feature-settings: "palt"; }
+  .label, .footline, .legend, .footnote, .attrib, .marker, .num, .summary h4 { letter-spacing: .06em !important; }
+  .cover { padding: 90px 130px; } .cover h1 { font-size: 228px; line-height: 1.1; letter-spacing: -.03em; margin-top: -14px; font-weight: 500; }
+  .sprig { position: absolute; right: 250px; top: 190px; height: 760px; color: var(--pink); }
+  .active .sprig path { stroke-dasharray: 1200; animation: draw 1.6s ease-out both; } @keyframes draw { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+  .cover .mark { width: 120px; height: 120px; } .cover .footline { bottom: 72px; left: 136px; }
+  .statement { padding: 110px 130px 90px; } .statement .q { margin: 56px 0 0; font-weight: 500; font-size: 142px; line-height: 1.32; letter-spacing: -.035em; white-space: nowrap; }
+  .statement .attrib { display: block; margin: 0; border-top: 2px solid var(--green-deep); padding-top: 34px; position: relative; }
+  .statement dl { margin: 0; display: flex; gap: 70px; } .statement dl div { display: flex; align-items: baseline; gap: 18px; } .statement dt { font: 500 78px/1 var(--serif); letter-spacing: -.02em; } .statement dd { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: 0; }
+  .statement .attrib .src { display: block; position: absolute; right: 0; top: 54px; font-size: 24px; letter-spacing: 0; }
+  .data { padding: 84px 120px; } .data h2 { max-width: none; white-space: nowrap; font-size: 88px; line-height: 1.22; } .data .legend { letter-spacing: .02em !important; } .chart { margin-top: 74px; height: 540px; } .bar { width: 74px; } .bar .val { font-size: 28px; top: -42px; } .bar.a .val { color: var(--pink); }
+  .chart .xlabel-row { letter-spacing: 0; } .data .footnote { bottom: 52px; } .chart .grid-lines { background-image: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), color-mix(in srgb, var(--cream) 18%, transparent) calc(25% - 1px) 25%); }
+  .active .bar { transform-origin: bottom; animation: growY .8s cubic-bezier(.2,.8,.2,1) both; }
+  .framework { padding: 90px 120px; } .framework h2 { font-size: 104px; line-height: 1.24; } .flow { margin-top: 56px; } .step { min-height: 492px; padding: 40px 36px 32px; } .step h3 { font-size: 88px; line-height: 1.1; margin: 26px 0; } .step p { font-size: 30px; line-height: 1.6; } .step .marker { letter-spacing: 0 !important; font-size: 26px; }
+  .summary { padding: 100px 130px; } .summary h2 { font-size: 190px; line-height: 1.2; letter-spacing: -.045em; white-space: nowrap; margin-top: 56px; } .summary .grid-cols { margin-top: 64px; } .summary .grid-cols p { line-height: 1.6; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙 -->
+<section class="active cover">
+  <div class="topbar"><span class="label">みちる 導入のご提案</span><div class="mark">01</div></div>
+  <h1>決めた<br>ことを、<br>育てる。</h1>
+  <svg class="sprig" viewBox="0 0 400 640" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M200 640V90"/><path d="M200 500C90 500 60 420 56 350c90 0 140 50 144 150ZM200 500"/><path d="M200 400c110 0 140-80 144-150-90 0-140 50-144 150Z"/><path d="M200 290c-90 0-120-66-124-126 76 0 120 42 124 126Z"/><path d="M200 200c76 0 104-58 108-110-66 0-104 36-108 110Z"/><path d="M200 100c-34-30-34-70 0-100 34 30 34 70 0 100Z" fill="currentColor"/></g></svg>
+  <div class="footline"><span>2026年 冬</span><span>架空のサービスの例</span></div>
+</section>
+
+<!-- 2 課題：桃色の一面に、長い一文 -->
+<section class="statement">
+  <div><span class="label">いま起きていること</span>
+  <h2 class="q">会議で決めたことの6割が、<br>芽を出さないまま、<br>土の中で忘れられている。</h2></div>
+  <div class="attrib"><dl><div><dt>38%</dt><dd>担当の名前がない</dd></div><div><dt>34%</dt><dd>期日があいまい</dd></div><div><dt>28%</dt><dd>誰もメモを開いていない</dd></div></dl><div class="src">試用前の4週間、会議126件</div></div>
+</section>
+
+<!-- 3 数字とグラフ -->
+<section class="data">
+  <div class="head"><div><div class="label">8週間の育ちぐあい</div><h2>期日どおりに終わる割合が、<br>41%から78%へ。</h2></div>
+  <div class="legend"><span><span class="sw" style="background:var(--pink)"></span>使ったチーム</span><span><span class="sw" style="background:var(--cream)"></span>使わなかったチーム</span></div></div>
+  <div class="chart">
+    <div class="yaxis"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+    <div class="plot"><div class="grid-lines"></div>
+      <div class="bar-group"><div class="bar-pair"><div class="bar a" style="height:41%"><span class="val">41</span></div><div class="bar b" style="height:41%"><span class="val">41</span></div></div></div>
+      <div class="bar-group"><div class="bar-pair"><div class="bar a" style="height:52%"><span class="val">52</span></div><div class="bar b" style="height:42%"><span class="val">42</span></div></div></div>
+      <div class="bar-group"><div class="bar-pair"><div class="bar a" style="height:58%"><span class="val">58</span></div><div class="bar b" style="height:44%"><span class="val">44</span></div></div></div>
+      <div class="bar-group"><div class="bar-pair"><div class="bar a" style="height:69%"><span class="val">69</span></div><div class="bar b" style="height:42%"><span class="val">42</span></div></div></div>
+      <div class="bar-group"><div class="bar-pair"><div class="bar a" style="height:78%"><span class="val">78</span></div><div class="bar b" style="height:43%"><span class="val">43</span></div></div></div>
+    </div>
+    <div class="xlabel-row"><span class="xlabel">1週目</span><span class="xlabel">3週目</span><span class="xlabel">4週目</span><span class="xlabel">6週目</span><span class="xlabel">8週目</span></div>
+  </div>
+  <div class="footnote"><span>各3チーム・24人（架空の例）</span><span>単位は%</span></div>
+</section>
+
+<!-- 4 進め方 -->
+<section class="framework">
+  <div class="head"><span class="label">進め方</span><span class="label">会議1回につき、5分ほど</span></div>
+  <h2>種まきから収穫まで、<br>4つの手入れ。</h2>
+  <div class="flow">
+    <div class="step"><div class="num">その1</div><h3>まく</h3><p>会議のメモを、そのまま貼る。走り書きのままでいい。</p><div class="marker"><span>会議の直後</span><span>1分</span></div></div>
+    <div class="step pinkfill"><div class="num">その2</div><h3>わける</h3><p>決まったこと、やること、まだのことに、自動で分かれる。</p><div class="marker"><span>貼ったら</span><span>すぐ</span></div></div>
+    <div class="step fill"><div class="num">その3</div><h3>支える</h3><p>担当と期日が空いていれば、その場の全員で埋める。</p><div class="marker"><span>席を立つ前</span><span>3分</span></div></div>
+    <div class="step"><div class="num">その4</div><h3>つなぐ</h3><p>終わっていない件を、次の会議の最初の議題にする。</p><div class="marker"><span>次の会議</span><span>1分</span></div></div>
+  </div>
+</section>
+
+<!-- 5 締め -->
+<section class="summary">
+  <div class="topbar"><span class="label">おわりに</span><span class="label">ありがとうございました</span></div>
+  <h2>ひとつの会議から、<br>はじめる。</h2>
+  <div class="grid-cols"><div><h4>期間</h4><p>まず1チーム、4週間。合わなければ、そこでやめられます。</p></div><div><h4>準備</h4><p>設定は30分。メモの書き方は、いまのままで大丈夫です。</p></div><div><h4>おことわり</h4><p>「みちる」とこの資料の数字は、すべて架空の例です。</p></div></div>
+</section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false">拡大</button></nav>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1920, H = 1080, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-pressed', on); if (!on) scr.scrollLeft = 0; }
+    function go(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; var bar = document.getElementById('progress'); if (bar) bar.style.width = ((cur + 1) / pages.length * 100) + '%';
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    addEventListener('resize', fit); fit(); go(0);
+  })();
+</script>
+</body>
+</html>

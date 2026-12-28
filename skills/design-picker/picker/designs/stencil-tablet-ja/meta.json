@@ -1,0 +1,32 @@
+{
+  "id": "stencil-tablet-ja",
+  "name": "型ぬき",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "切れ目の字と、色の型",
+  "use": "方針や型の紹介、教材、工作や手仕事の催し",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと6色",
+      "tone": "#e6dbc5"
+    },
+    {
+      "id": "a",
+      "name": "空と積み木",
+      "tone": "#9dcbeb"
+    },
+    {
+      "id": "b",
+      "name": "葡萄酒",
+      "tone": "#6a1e3a"
+    }
+  ],
+  "source": {
+    "name": "Stencil & Tablet",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/stencil-tablet",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

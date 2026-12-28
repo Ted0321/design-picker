@@ -1,0 +1,41 @@
+{
+  "id": "kami-landing",
+  "name": "折り紙",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "折り目のある紙に、縦の題字",
+  "use": "読み物、工芸や和の店の案内、冊子のような紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成り",
+      "tone": "#e7dcc4"
+    },
+    {
+      "id": "a",
+      "name": "藍",
+      "tone": "#28427e"
+    },
+    {
+      "id": "b",
+      "name": "柿渋",
+      "tone": "#d4794e"
+    }
+  ],
+  "source": {
+    "name": "Kami Landing",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/kami-landing",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  },
+  "parts": [
+    {
+      "name": "Kami",
+      "url": "https://github.com/tw93/kami",
+      "license": "MIT",
+      "file": "LICENSE-kami"
+    }
+  ]
+}

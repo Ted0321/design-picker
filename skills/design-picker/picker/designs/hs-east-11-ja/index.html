@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>のの海苔店｜印のつかいかた</title>
+<meta name="description" content="架空の「のの海苔店」のブランド説明書（ひと文字の印 日本語版）">
+<!-- 原案: huashu-design の見本 east/11（花叔 alchaincyf, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+:root{--bg:#fff;--ink:#101512;--sub:#4b544e;--key:#00a551;--on:#fff;--blk:#101512;--sal:#ff9d86;--pap:#fff;--shade:#d9dedb;--wood:#8a5a34;--soft:#eef4ef;--sky:#ffd9cf;--room:#fff;--pager:#101512}
+#view{background:var(--bg);color:var(--ink);font-family:"LINE Seed JP","Hiragino Sans","Yu Gothic UI",sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}h2{font-size:72px;line-height:1.3}h3{font-size:34px;line-height:1.35}p{font-size:23px;line-height:1.75}b{font-weight:800}
+.art{position:absolute;inset:0;width:1440px;height:810px}
+@keyframes dw{from{stroke-dashoffset:620}}.active .dw path{stroke-dasharray:620;animation:dw 1.3s .1s cubic-bezier(.6,0,.2,1) both}
+.fx{position:absolute;left:836px;right:64px;bottom:118px;display:grid;grid-template-columns:repeat(3,1fr)}.fx div{border-top:10px solid;padding-top:16px;font-size:20px;line-height:1.5}.fx b{display:block;font-size:40px;line-height:1.25}
+.cc{position:absolute;top:0;bottom:86px;padding:48px 36px;display:flex;flex-direction:column;justify-content:space-between}.cc .r{font-weight:800;font-size:100px;line-height:1;letter-spacing:-.05em}.cc p{font-size:21px;line-height:1.6}
+.tl{position:absolute;overflow:hidden}.tl p{position:absolute;left:32px;bottom:22px;font-weight:800;font-size:26px;line-height:1.3}.tl svg{position:absolute;overflow:visible}
+@keyframes sw{50%{transform:skewX(2deg)}}.nr{transform-box:fill-box;transform-origin:top;animation:sw 4s ease-in-out infinite;animation-delay:calc(var(--n)*-.7s)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}[data-pop]{transform-box:fill-box;transform-origin:center}.active [data-pop]{animation:pop .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n)*.06s)}
+.navs{font-weight:700;background:var(--bg);color:var(--ink);border-radius:99px;padding:5px;right:40px;bottom:20px}#view .navs button{border-radius:50%}
+#view .go{border:0;border-radius:99px;background:var(--blk);color:var(--key);font-size:26px;font-weight:800;padding:24px 40px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;font-size:23px;line-height:1.6}dt{font-weight:800;font-size:27px;line-height:1.4}dd{margin:0}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#17191c;--ink:#fff;--sub:#b7bcc2;--key:#ff5b2e;--on:#17191c;--blk:#fff;--sal:#ffc93c;--pap:#f3efe6;--shade:#c7c1b4;--soft:#24272c;--sky:#3a2a26;--room:#17191c;--pager:#fff}
+:root[data-theme=a] .inv{--blk:#17191c}
+:root[data-theme=a] #view .go{color:#17191c}
+:root[data-theme=b]{--bg:#e9e2ff;--ink:#21124f;--sub:#54467f;--key:#5a35e0;--on:#fff;--blk:#21124f;--sal:#ffcf33;--pap:#fff;--shade:#cfc4f2;--soft:#d9ceff;--sky:#fff0b8;--room:#e9e2ff;--pager:#21124f}
+:root[data-theme=b] #view .go{color:#ffcf33}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section>
+  <div class="abs" style="left:0;top:0;width:768px;height:810px;background:var(--key)"></div>
+  <svg class="art dw" viewBox="0 0 1440 810" aria-hidden="true"><g transform="translate(74 95) scale(3.1)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></svg>
+  <p class="abs" style="left:836px;top:50px;font-weight:800;font-size:26px;line-height:1.4">のの海苔店</p><p class="abs" style="right:64px;top:52px;font-size:21px;line-height:1.5">印のつかいかた 第1版</p>
+  <h1 class="abs" style="left:832px;top:170px;font-size:104px;line-height:1.22;white-space:nowrap" data-fit="545" data-a>ひと文字で<br>海苔とわかる</h1>
+  <p class="abs" style="left:836px;top:452px" data-a>店の名前を読む前に「の」が目に入る。<br>袋にも車にも、この印をひとつだけ置きます。</p>
+  <div class="fx"><div style="border-color:var(--key)" data-a><b>1つ</b>使う印</div><div style="border-color:var(--ink)" data-a><b>4色</b>使う色</div><div style="border-color:var(--sal)" data-a><b>38店</b>掲げる店</div></div>
+</section>
+<section style="background:var(--soft)">
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><g transform="translate(20 36)"><g transform="translate(60 60) scale(3.1)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--ink)" stroke-width="27" stroke-linejoin="round"/></g><path d="M60 60V680M60 60H680M122 60V680M60 122H680M184 60V680M60 184H680M246 60V680M60 246H680M308 60V680M60 308H680M370 60V680M60 370H680M432 60V680M60 432H680M494 60V680M60 494H680M556 60V680M60 556H680M618 60V680M60 618H680M680 60V680M60 680H680" stroke="var(--key)" stroke-width="1.5" opacity=".45"/><circle cx="372" cy="370" r="258" fill="none" stroke="var(--key)" stroke-width="3" stroke-dasharray="10 8"/><path d="M372 60V680M60 370H680" stroke="var(--key)" stroke-width="3"/></g></svg>
+  <h2 class="abs" style="left:776px;top:96px;font-size:66px" data-a>一筆で引いた<br>太さの変わらない線</h2>
+  <dl class="abs" style="left:780px;top:342px;width:620px" data-a><dt>線の太さ</dt><dd>印の幅の 13% で変えない</dd><dt>まわりの余白</dt><dd>線の太さと同じだけ空ける</dd><dt>いちばん小さく</dt><dd>印刷は 8mm、画面は 24px まで</dd><dt>向き</dt><dd>模様のときだけ 90度ずつ回す</dd></dl>
+</section>
+<section style="background:var(--soft)">
+  <div class="cc" style="left:0;width:792px;background:var(--key);color:var(--on)"><h2 data-a>面積も決めておく</h2><div data-a><div class="r" style="font-size:300px;letter-spacing:-.07em">55</div><h3>主役の色</h3><p>壁、袋、車。まずこの色を大きく敷く</p></div></div>
+  <div class="cc" style="left:792px;width:288px;background:var(--pap);color:#101512"><span></span><div data-a><div class="r">20</div><h3>下地の色</h3><p>印のまわりと<br>袋の裏</p></div></div>
+  <div class="cc" style="left:1080px;width:216px;background:var(--blk);color:var(--bg);padding:48px 26px" ><span></span><div data-a><div class="r">15</div><h3>文字の色</h3><p>見出しと<br>値札</p></div></div>
+  <div class="cc" style="left:1296px;width:144px;background:var(--sal);color:#101512;padding:48px 20px"><span></span><div data-a><div class="r" style="font-size:80px">10</div><h3 style="font-size:26px;white-space:nowrap">差し色</h3><p>季節の<br>知らせ</p></div></div>
+</section>
+<section>
+  <h2 class="sr">印を置く場所</h2>
+  <div class="tl" style="left:0;top:0;width:840px;height:430px;background:var(--sky)" data-a><svg style="left:130px;top:34px;width:580px;height:340px" viewBox="0 0 580 340" aria-hidden="true"><path d="M10 40h560" stroke="var(--wood)" stroke-width="16" stroke-linecap="round"/><g class="nr" style="--n:0"><path d="M34 40h122v250q-61 -10-122 0z" fill="var(--key)"/></g><g class="nr" style="--n:1"><path d="M164 40h122v250q-61 14-122 0z" fill="var(--key)"/></g><g class="nr" style="--n:2"><path d="M294 40h122v250q-61 -10-122 0z" fill="var(--key)"/></g><g class="nr" style="--n:3"><path d="M424 40h122v250q-61 14-122 0z" fill="var(--key)"/></g><g transform="translate(190 58) scale(1.08)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></svg><p>のれんは布の境目をまたぐ</p></div>
+  <div class="tl inv" style="left:840px;top:0;width:600px;height:430px;background:var(--key);color:var(--on)" data-a><svg style="left:44px;top:42px;width:520px;height:320px" viewBox="0 0 520 320" aria-hidden="true"><g><rect x="30" y="70" width="330" height="190" rx="14" fill="var(--on)"/><path d="M360 120h70q14 0 22 14l34 56q6 10 6 22v48H360z" fill="var(--on)"/><path d="M384 142h40q8 0 12 8l24 44h-76z" fill="var(--blk)"/><g transform="translate(115 85) scale(0.8)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g><path d="M30 236h462v24H30z" fill="var(--blk)"/><g fill="var(--blk)" stroke="var(--key)" stroke-width="9"><circle cx="120" cy="266" r="40"/><circle cx="405" cy="266" r="40"/></g></g></svg><p>車は横だけ</p></div>
+  <div class="tl" style="left:0;top:430px;width:480px;height:380px;background:var(--soft)" data-a><svg style="left:200px;top:24px;width:250px;height:330px" viewBox="50 20 240 320" aria-hidden="true"><g><path d="M70 60h200v250q-100 34-200 0z" fill="var(--key)"/><ellipse cx="170" cy="60" rx="100" ry="26" fill="var(--blk)"/><path d="M70 60v26q100 34 200 0V60q-100 34-200 0z" fill="var(--blk)"/><g transform="translate(95 125) scale(0.75)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></svg><p>缶は正面に<br>ひとつ</p></div>
+  <div class="tl" style="left:480px;top:430px;width:480px;height:380px;background:var(--sal);color:#101512" data-a><svg style="left:180px;top:20px;width:290px;height:330px" viewBox="40 10 320 340" aria-hidden="true"><g style="--blk:#101512"><g><path d="M120 90q0-70 60-70t60 70" fill="none" stroke="var(--blk)" stroke-width="10"/><path d="M50 90h260v250H50z" fill="var(--pap)"/><path d="M310 90l40 26v204l-40 20z" fill="var(--shade)"/><g transform="translate(90 125) scale(0.9)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--blk)" stroke-width="27" stroke-linejoin="round"/></g></g></g></svg><p>紙袋は<br>一色で刷る</p></div>
+  <div class="tl" style="left:960px;top:430px;width:480px;height:380px;background:var(--blk);color:var(--bg)" data-a><h3 class="abs" style="left:34px;top:36px;font-size:50px;line-height:1.35">置くのは<br>一面に<br>ひとつだけ</h3></div>
+</section>
+<section>
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><g data-pop style="--n:0"><rect x="-90" y="0" width="270" height="270" fill="var(--key)"/><g transform="rotate(0 45 135)"><g transform="translate(-72 18) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:1"><rect x="180" y="0" width="270" height="270" fill="var(--blk)"/><g transform="rotate(270 315 135)"><g transform="translate(198 18) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:2"><rect x="450" y="0" width="270" height="270" fill="var(--sal)"/><g transform="rotate(180 585 135)"><g transform="translate(468 18) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--blk)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:3"><rect x="720" y="0" width="270" height="270" fill="var(--bg)"/><g transform="rotate(90 855 135)"><g transform="translate(738 18) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:4"><rect x="990" y="0" width="270" height="270" fill="var(--key)"/><g transform="rotate(0 1125 135)"><g transform="translate(1008 18) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:5"><rect x="1260" y="0" width="270" height="270" fill="var(--blk)"/><g transform="rotate(270 1395 135)"><g transform="translate(1278 18) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:1"><rect x="-90" y="270" width="270" height="270" fill="var(--key)"/><g transform="rotate(270 45 405)"><g transform="translate(-72 288) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:2"><rect x="180" y="270" width="270" height="270" fill="var(--blk)"/><g transform="rotate(180 315 405)"><g transform="translate(198 288) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:3"><rect x="450" y="270" width="270" height="270" fill="var(--sal)"/><g transform="rotate(90 585 405)"><g transform="translate(468 288) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--blk)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:4"><rect x="720" y="270" width="270" height="270" fill="var(--bg)"/><g transform="rotate(0 855 405)"><g transform="translate(738 288) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:5"><rect x="990" y="270" width="270" height="270" fill="var(--key)"/><g transform="rotate(270 1125 405)"><g transform="translate(1008 288) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:6"><rect x="1260" y="270" width="270" height="270" fill="var(--blk)"/><g transform="rotate(180 1395 405)"><g transform="translate(1278 288) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:2"><rect x="-90" y="540" width="270" height="270" fill="var(--key)"/><g transform="rotate(180 45 675)"><g transform="translate(-72 558) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:3"><rect x="180" y="540" width="270" height="270" fill="var(--blk)"/><g transform="rotate(90 315 675)"><g transform="translate(198 558) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:4"><rect x="450" y="540" width="270" height="270" fill="var(--sal)"/><g transform="rotate(0 585 675)"><g transform="translate(468 558) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--blk)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:5"><rect x="720" y="540" width="270" height="270" fill="var(--bg)"/><g transform="rotate(270 855 675)"><g transform="translate(738 558) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:6"><rect x="990" y="540" width="270" height="270" fill="var(--key)"/><g transform="rotate(180 1125 675)"><g transform="translate(1008 558) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--on)" stroke-width="27" stroke-linejoin="round"/></g></g></g><g data-pop style="--n:7"><rect x="1260" y="540" width="270" height="270" fill="var(--blk)"/><g transform="rotate(90 1395 675)"><g transform="translate(1278 558) scale(1.17)" ><path d="M106 34C102 92 84 152 58 152C36 152 24 131 24 106C24 62 60 30 104 30C148 30 178 62 178 102C178 140 154 165 118 171" fill="none" stroke="var(--key)" stroke-width="27" stroke-linejoin="round"/></g></g></g></svg>
+  <div class="abs" style="left:0;right:0;bottom:0;height:86px;background:var(--soft)"></div>
+  <div class="abs" style="left:180px;top:86px;width:830px;height:560px;background:var(--bg);border-radius:0;padding:58px 64px" data-a><h2 style="font-size:84px;line-height:1.24">迷ったら<br>大きく、ひとつ</h2><p style="margin:26px 0 34px;font-size:25px">困ったときは広報室へ。袋の見本と印のデータを、<br>その日のうちに送ります。店も印も架空の例です。</p><button type="button" class="go" data-go="first">印をもう一度見る</button></div>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
+    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

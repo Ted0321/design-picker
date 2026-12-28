@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>みちる｜会議のメモが、そのまま次の一歩になる</title>
+<meta name="description" content="架空のサービス「みちる」の紹介ページ（Taste Soft 日本語版）" />
+<!-- 原案: Web Prototype Taste Soft / OpenDesign (nexu-io, MIT). 日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え：?theme=a または ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=LINE+Seed+JP:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=LINE+Seed+JP:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<style>
+    :root {
+      --canvas: #F2F2F0;
+      --canvas-2: #E8E8E5;
+      --ink: #0A0A0A;
+      --ink-2: #18181B; /* zinc-900 */
+      --muted: #57575A;
+      --hairline: rgba(10,10,10,0.08);
+      --hairline-strong: rgba(10,10,10,0.12);
+      --innerlight: rgba(255,255,255,0.65);
+      --accent: #1F4D3F;       /* deep sage */
+      --accent-glow: #5A8C7A;
+      --sans: 'Plus Jakarta Sans', 'LINE Seed JP', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'LINE Seed JP', ui-monospace, monospace;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-spring: cubic-bezier(0.16, 1.16, 0.3, 1);
+      --shell-radius: 2.25rem;
+      --core-radius: calc(2.25rem - 0.4rem);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+    /* ============ AMBIENT MESH (fixed, pointer-events-none) ============ */
+    .mesh {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .mesh::before, .mesh::after {
+      content: ''; position: absolute; border-radius: 50%; filter: blur(90px);
+      opacity: 0.18; will-change: transform;
+    }
+    .mesh::before {
+      width: 720px; height: 720px;
+      background: radial-gradient(circle at 30% 30%, var(--accent-glow), transparent 60%);
+      top: -180px; left: -160px;
+      animation: drift1 28s var(--ease) infinite alternate;
+    }
+    .mesh::after {
+      width: 560px; height: 560px;
+      background: radial-gradient(circle at 60% 60%, var(--warm), transparent 60%);
+      top: 120px; right: -140px;
+      animation: drift2 36s var(--ease) infinite alternate;
+    }
+    @keyframes drift1 { from { transform: translate3d(0,0,0); } to { transform: translate3d(80px, 60px, 0); } }
+    @keyframes drift2 { from { transform: translate3d(0,0,0); } to { transform: translate3d(-60px, 40px, 0); } }
+    @media (prefers-reduced-motion: reduce) { .mesh::before, .mesh::after { animation: none; } }
+
+    main, header, footer { position: relative; z-index: 1; }
+
+    /* ============ FLOATING PILL NAV ============ */
+    .nav-shell {
+      position: sticky; top: 24px; z-index: 50;
+      margin: 24px auto 0;
+      padding: 6px;
+      width: max-content; max-width: calc(100% - 56px);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--glass) 42%, transparent);
+      backdrop-filter: saturate(160%) blur(22px);
+      -webkit-backdrop-filter: saturate(160%) blur(22px);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, var(--glass) 45%, transparent) inset,
+        0 0 0 1px color-mix(in srgb, var(--ink) 5%, transparent),
+        0 12px 36px -18px rgba(0,0,0,0.18);
+    }
+    .nav {
+      display: flex; align-items: center; gap: 18px;
+      padding: 6px 8px 6px 18px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--glass) 55%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass) 60%, transparent);
+    }
+    .nav .brand { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 8px; }
+    .nav .brand-mark {
+      width: 22px; height: 22px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-glow) 100%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass) 35%, transparent), 0 1px 2px rgba(0,0,0,0.18);
+    }
+    .nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+    .nav ul a {
+      display: inline-block; padding: 9px 14px; border-radius: 999px;
+      color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 500;
+      transition: background 300ms var(--ease);
+    }
+    .nav ul a:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 7px 7px 16px;
+      border-radius: 999px;
+      background: var(--ink); color: var(--canvas);
+      font: 600 13px/1 var(--sans); cursor: pointer; border: none;
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass) 12%, transparent);
+      transition: transform 300ms var(--ease);
+    }
+    .pill .icon-wrap {
+      width: 26px; height: 26px; border-radius: 999px;
+      background: color-mix(in srgb, var(--glass) 14%, transparent);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 360ms var(--ease-spring), background 300ms var(--ease);
+    }
+    .pill:hover .icon-wrap { transform: translate(2px, -1px) scale(1.06); background: rgba(254,254,254,0.22); }
+    .pill:active { transform: scale(0.98); }
+    .pill svg { width: 12px; height: 12px; stroke: currentColor; fill: none; }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100dvh;
+      padding: 96px 0 120px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: color-mix(in srgb, var(--glass) 60%, transparent);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .hero h1 {
+      font-size: clamp(48px, 7vw, 92px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.038em;
+      margin: 22px 0 28px;
+      max-width: 14ch;
+    }
+    .hero h1 .soft { color: var(--muted); font-weight: 500; }
+    .hero p.lede {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 52ch;
+      margin: 0 0 34px;
+      line-height: 1.55;
+    }
+    .hero .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px;
+      background: color-mix(in srgb, var(--glass) 50%, transparent);
+      box-shadow: inset 0 0 0 1px var(--hairline-strong);
+      font: 500 13.5px/1 var(--sans); color: var(--ink); cursor: pointer; border: none;
+      transition: background 300ms var(--ease), transform 300ms var(--ease);
+    }
+    .ghost:hover { background: color-mix(in srgb, var(--glass) 85%, transparent); }
+    .ghost:active { transform: scale(0.98); }
+
+    /* ============ HERO PREVIEW (DOUBLE-BEZEL CARD) ============ */
+    .hero-preview {
+      position: relative;
+      padding: 10px;
+      border-radius: var(--shell-radius);
+      background: color-mix(in srgb, var(--glass) 45%, transparent);
+      box-shadow:
+        inset 0 1px 0 var(--innerlight),
+        0 0 0 1px var(--hairline),
+        0 30px 60px -28px rgba(0,0,0,0.22),
+        0 12px 24px -16px rgba(0,0,0,0.10);
+    }
+    .hero-preview .core {
+      position: relative;
+      border-radius: var(--core-radius);
+      background: linear-gradient(180deg, var(--card) 0%, var(--canvas-2) 100%);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass) 85%, transparent), inset 0 0 0 1px var(--hairline);
+      padding: 22px;
+      overflow: hidden;
+    }
+    .preview-bar {
+      display: flex; gap: 6px; margin-bottom: 18px;
+    }
+    .preview-bar span { width: 10px; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pv-cell {
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--glass) 80%, transparent);
+      box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 color-mix(in srgb, var(--glass) 80%, transparent);
+      padding: 14px;
+    }
+    .pv-cell.span2 { grid-column: span 2; }
+    .pv-cell h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+    .pv-cell p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .pv-cell .meta { font-family: var(--mono); font-size: 9.5px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+    .pv-cell .num { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; }
+    .pv-cell .num small { font-size: 12px; color: var(--muted); margin-left: 4px; font-weight: 500; }
+    .ring {
+      width: 38px; height: 38px; border-radius: 999px;
+      background: conic-gradient(var(--accent) 0 67%, color-mix(in srgb, var(--ink) 8%, transparent) 67% 100%);
+      mask: radial-gradient(circle 14px, transparent 12px, black 13px);
+      -webkit-mask: radial-gradient(circle 14px, transparent 12px, black 13px);
+      margin-top: 6px;
+    }
+    .pv-cell .row { display: flex; align-items: center; gap: 10px; }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 999px; background: var(--accent);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent);
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent); }
+      70%  { box-shadow: 0 0 0 10px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    /* ============ SECTION DEFAULTS ============ */
+    section.block { padding: 112px 0; position: relative; }
+    .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+    .section-head h2 {
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      margin: 16px 0 0;
+      max-width: 14ch;
+    }
+    .section-head p { color: var(--muted); font-size: 16.5px; max-width: 46ch; margin: 0; line-height: 1.55; }
+
+    /* ============ BENTO (double-bezel cards) ============ */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .b-card {
+      padding: 8px;
+      border-radius: var(--shell-radius);
+      background: color-mix(in srgb, var(--glass) 50%, transparent);
+      box-shadow:
+        inset 0 1px 0 var(--innerlight),
+        0 0 0 1px var(--hairline),
+        0 24px 48px -28px rgba(0,0,0,0.18);
+      transition: transform 600ms var(--ease), box-shadow 600ms var(--ease);
+    }
+    .b-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 var(--innerlight),
+        0 0 0 1px var(--hairline),
+        0 30px 70px -22px rgba(0,0,0,0.22);
+    }
+    .b-card .core {
+      border-radius: var(--core-radius);
+      background: var(--card);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass) 85%, transparent), inset 0 0 0 1px var(--hairline);
+      padding: 32px;
+      height: 100%;
+      display: flex; flex-direction: column;
+    }
+    .b-card.dark .core {
+      background: linear-gradient(180deg, var(--deep-1) 0%, var(--deep-2) 100%);
+      color: var(--on-deep);
+    }
+    .b-card.dark .core .meta { color: rgba(254,254,254,0.55); }
+    .b-card.dark .core p { color: rgba(254,254,254,0.6); }
+    .b-card .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .b-card h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 10px; }
+    .b-card.dark h3 { color: #fefefe; }
+    .b-card p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; max-width: 36ch; }
+
+    .span-3 { grid-column: span 3; }
+    .span-2 { grid-column: span 2; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .row-2 { grid-row: span 2; }
+
+    .stat { display: flex; align-items: baseline; gap: 8px; margin-top: 24px; }
+    .stat .big { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .stat .unit { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .codeblock {
+      margin-top: auto; padding: 18px;
+      border-radius: 18px;
+      background: var(--deep-2); color: var(--on-deep);
+      font-family: var(--mono); font-size: 12px; line-height: 1.65;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--glass) 5%, transparent);
+      overflow: hidden;
+    }
+    .codeblock .k { color: var(--accent-glow); }
+    .codeblock .s { color: var(--warm); }
+    .codeblock .c { color: color-mix(in srgb, var(--on-deep) 40%, transparent); }
+
+    /* ============ MARQUEE ============ */
+    .marquee {
+      padding: 56px 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    }
+    .marquee-track {
+      display: flex; gap: 64px; width: max-content;
+      animation: track 32s linear infinite;
+      will-change: transform;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes track { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--ink);
+      opacity: 0.55;
+      white-space: nowrap;
+    }
+    .marquee-item em { font-style: normal; color: var(--muted); margin: 0 12px; }
+
+    /* ============ CLOSING (inverted soft surface) ============ */
+    .closing {
+      padding: 112px 0;
+      margin: 56px 28px 28px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, var(--deep-1) 0%, var(--deep-2) 100%);
+      color: var(--on-deep);
+      position: relative; overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--glass) 8%, transparent),
+        0 30px 80px -40px rgba(0,0,0,0.6);
+    }
+    .closing::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(700px 360px at 30% 0%, color-mix(in srgb, var(--accent-glow) 32%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .closing-inner { position: relative; max-width: 1040px; padding: 0 32px; margin: 0 auto; text-align: center; }
+    .closing h2 { font-size: clamp(40px, 5.5vw, 76px); font-weight: 700; letter-spacing: -0.035em; line-height: 1; margin: 0 0 18px; max-width: 18ch; margin-inline: auto; }
+    .closing p { color: color-mix(in srgb, var(--on-deep) 65%, transparent); font-size: 17px; margin: 0 auto 32px; max-width: 48ch; line-height: 1.55; }
+    .closing .pill { background: var(--canvas); color: var(--ink); }
+    .closing .pill .icon-wrap { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+
+    /* ============ FOOTER ============ */
+    footer {
+      padding: 36px 28px 28px;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    /* ============ RESPONSIVE COLLAPSE ============ */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 64px; padding-bottom: 80px; }
+      .nav ul { display: none; }
+      .section-head { grid-template-columns: 1fr; gap: 18px; }
+      .bento { grid-template-columns: 1fr; }
+      .span-3, .span-2, .span-4, .span-6 { grid-column: span 1; }
+      .row-2 { grid-row: auto; }
+      .closing { margin: 28px 16px; padding: 80px 0; }
+    }
+
+    /* ============ MOTION ENTRY ============ */
+    .reveal { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity 800ms var(--ease), transform 800ms var(--ease), filter 800ms var(--ease); }
+    .reveal.is-in { opacity: 1; transform: none; filter: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; filter: none; transition: none; } }
+  
+  /* ── 日本語の組版：文節で改行し、行末の1文字残りを避ける ── */
+  body { word-break: auto-phrase; line-break: strict; text-wrap: pretty; overflow-wrap: anywhere; }
+  .nb { display: inline-block; }          /* 途中で折らない語のまとまり */
+  .y  { margin-right: -.42em; }           /* 大きな見出しの読点・句点の後ろを詰める */
+
+    /* ══ 日本語版の調整 ══ */
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    body { letter-spacing: 0; }
+    button, a, input, textarea, select { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .nav .brand { font-size: 18px; font-weight: 800; }
+    .nav ul a { font-size: 14px; } .pill { font-size: 14.5px; font-weight: 700; } .pill, .ghost { min-height: 44px; } .ghost { font-size: 14.5px; font-weight: 700; padding: 0 20px; }
+    .nav .pill { min-height: 40px; }
+    .eyebrow { font-size: 13px; letter-spacing: .04em; padding: 8px 15px 8px 13px; font-weight: 500; }
+    .hero { padding: 40px 28px 90px; min-height: calc(100dvh - 86px); }
+    .hero h1 { font-size: clamp(42px, 6.1vw, 86px); font-weight: 800; line-height: 1.2; letter-spacing: -.065em; margin: 24px 0 26px; max-width: none; white-space: nowrap; }
+    .hero h1 .soft { font-weight: 400; }
+    .hero p.lede { font-size: 17.5px; line-height: 1.9; max-width: 30em; margin-bottom: 32px; }
+    .pv-cell { padding: 16px 18px; }
+    .pv-cell .meta { font-size: 12px; letter-spacing: .03em; } .pv-cell h4 { font-size: 17px; font-weight: 700; } .pv-cell p { font-size: 13px; } .pv-cell .num { font-size: 34px; font-weight: 800; } .pv-cell .num small { font-size: 13px; }
+    .ring { width: 54px; height: 54px; margin: 0; background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), color-mix(in srgb, var(--ink) 9%, transparent) 0); mask: radial-gradient(circle, transparent 18px, black 19px); -webkit-mask: radial-gradient(circle, transparent 18px, black 19px); }
+    .tasks { list-style: none; margin: 2px -8px -6px; padding: 0; }
+    .tasks label { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: background 300ms var(--ease); }
+    .tasks label:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); } .tasks label span:last-child { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .tasks input { appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 8px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 28%, transparent); cursor: pointer; display: grid; place-items: center; transition: background 240ms var(--ease); }
+    .tasks input:checked { background: var(--accent); box-shadow: none; } .tasks input:checked::after { content: ""; width: 10px; height: 5px; border: solid var(--glass); border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -1px); }
+    .tasks input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+
+    section.block { padding: 84px 0; }
+    .section-head { margin-bottom: 44px; align-items: end; }
+    .section-head h2, .closing h2 { font-weight: 800; line-height: 1.3; letter-spacing: -.055em; max-width: none; }
+    .section-head h2 { font-size: clamp(32px, 4.3vw, 60px); margin-top: 22px; }
+    .section-head p { font-size: 16.5px; line-height: 1.9; max-width: 28em; padding-bottom: 8px; }
+    .b-card .meta { font-size: 13px; letter-spacing: .02em; margin-bottom: 16px; }
+    .b-card h3 { font-size: 28px; font-weight: 800; line-height: 1.45; letter-spacing: -.04em; } .span-2 h3 { font-size: 23px; }
+    .b-card p { font-size: 15.5px; line-height: 1.85; max-width: 30em; }
+    .b-card.dark .core p { color: rgba(254,254,254,.75); } .b-card.dark .core .meta { color: rgba(254,254,254,.65); }
+    .stat { margin-top: auto; padding-top: 20px; } .stat .big { font-size: 74px; font-weight: 800; } .stat .unit { font-size: 14px; letter-spacing: 0; }
+    .codeblock { font-size: 14px; line-height: 2; padding: 22px 24px; margin-top: 30px; } .codeblock .k { color: var(--deep-accent); font-weight: 700; } .codeblock .c { color: color-mix(in srgb, var(--on-deep) 62%, transparent); }
+    .codeblock .hit { background: color-mix(in srgb, var(--deep-accent) 22%, transparent); border-radius: 5px; padding: 2px 5px; }
+
+    .demo { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; }
+    .demo textarea { flex: 1; width: 100%; min-height: 250px; resize: vertical; word-break: normal; border: 0; border-radius: 18px; background: var(--deep-2); color: var(--on-deep); padding: 20px 22px; font-size: 16px; line-height: 1.95; }
+    .demo .bar { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+    .out { display: grid; gap: 20px; align-content: start; }
+    .out h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; } .out h4 i { width: 9px; height: 9px; border-radius: 9px; background: var(--dot); }
+    .out ul { list-style: none; margin: 0; padding: 0; } .out li { padding: 11px 0; border-top: 1px solid var(--hairline); font-size: 15.5px; line-height: 1.6; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .out li > span:first-child { flex: 1 1 11em; }
+    .tag { font-size: 12.5px; line-height: 1; padding: 7px 11px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); white-space: nowrap; } .tag.none { background: var(--warn-bg); color: var(--warn); }
+    .none-yet { color: var(--muted); font-size: 14px; }
+
+    .marquee { padding: 34px 0 50px; } .marquee-track { gap: 0; } .marquee-item { font-size: 24px; font-weight: 800; letter-spacing: -.03em; opacity: .6; }
+    .closing-inner { max-width: 1100px; } .closing h2 { font-size: clamp(32px, 4.9vw, 70px); margin-bottom: 22px; } .closing p { color: color-mix(in srgb, var(--on-deep) 78%, transparent); line-height: 1.9; max-width: 34em; }
+    footer { font-size: 13px; letter-spacing: 0; line-height: 1.7; }
+
+    dialog { border: 0; padding: 10px; border-radius: var(--shell-radius); background: color-mix(in srgb, var(--glass) 70%, transparent); box-shadow: 0 40px 90px -30px rgba(0,0,0,.5); width: min(480px, calc(100vw - 32px)); color: var(--ink); }
+    dialog::backdrop { background: rgba(20,24,22,.42); backdrop-filter: blur(8px); }
+    dialog form, dialog .done { background: var(--card); border-radius: var(--core-radius); padding: 30px; } dialog h2 { margin: 0 0 8px; font-size: 27px; font-weight: 800; letter-spacing: -.04em; } dialog p { margin: 0 0 18px; font-size: 15px; line-height: 1.8; color: var(--muted); }
+    dialog label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 16px; } dialog input, dialog select { display: block; width: 100%; height: 50px; margin-top: 7px; border: 0; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); padding: 0 15px; font-size: 16px; color: inherit; }
+    dialog .bar { display: flex; gap: 10px; margin-top: 22px; }
+
+    @media (max-width: 1180px) and (min-width: 981px) { .hero { gap: 28px; } }
+    @media (max-width: 980px) {
+      .hero { padding: 48px 28px 60px; gap: 40px; min-height: 0; } .demo { grid-template-columns: 1fr; } section.block { padding: 60px 0; }
+      .section-head { margin-bottom: 30px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 20px; } .hero { padding: 44px 20px 60px; } .demo textarea { min-height: 330px; } .nav-shell { width: calc(100% - 32px); max-width: none; top: 12px; margin-top: 12px; } .nav { justify-content: space-between; }
+      .hero h1 { font-size: 12.1vw; } .hero p.lede { font-size: 16px; } .b-card .core { padding: 26px 22px; } .b-card h3 { font-size: 24px; } .hero-preview .core { padding: 14px; }
+      .closing { margin: 20px 12px; border-radius: 32px; padding: 64px 0; } .closing-inner { padding: 0 20px; } footer .row { padding: 0; }
+      .codeblock { padding: 18px 16px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .marquee-track, .pulse { animation: none; } .pill, .b-card, .icon-wrap { transition: none; } }
+
+  /* ══ 配色：既定「霧の白と深緑」。色を変えるときは、この変数だけを替える ══ */
+  :root { --glass:#ffffff; --card:#fcfcfa; --deep-1:#161616; --deep-2:#0b0b0b; --on-deep:#efefec; --deep-accent:#8fc4b0; --warm:#c9b79a; --warn-bg:#f6e4d3; --warn:#8a4a12; --warn-dot:#c98a4b; }
+  /* 夜の静けさ */
+  :root[data-theme="a"] { color-scheme:dark; --canvas:#15181d; --canvas-2:#1b1f26; --ink:#f3efe6; --ink-2:#e6e1d6; --muted:#a9adb5; --hairline:rgba(255,255,255,.09); --hairline-strong:rgba(255,255,255,.17); --innerlight:rgba(255,255,255,.06); --accent:#f0b866; --accent-glow:#c98f3e; --glass:#31363f; --card:#1e2229; --deep-1:#2c2518; --deep-2:#0d0f12; --on-deep:#f3efe6; --deep-accent:#f0b866; --warm:#8a6a3a; --warn-bg:#4a2b22; --warn:#ffb59c; --warn-dot:#ff9474; }
+  /* 桃と葡萄 */
+  :root[data-theme="b"] { --canvas:#f9ece7; --canvas-2:#f3ddd6; --ink:#35122b; --ink-2:#45203a; --muted:#7a5269; --hairline:rgba(53,18,43,.09); --hairline-strong:rgba(53,18,43,.15); --accent:#b3265e; --accent-glow:#e37a9c; --card:#fffaf7; --deep-1:#4c1a3e; --deep-2:#2a0b22; --on-deep:#fdeee9; --deep-accent:#ffabc3; --warm:#f2b48c; --warn-bg:#ffe0b8; --warn:#7d4300; --warn-dot:#e08a2c; }
+  :root[data-theme="a"] .closing .pill { background: var(--ink); color: var(--canvas); }
+</style>
+</head>
+<body>
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="nav-shell">
+    <header class="nav">
+      <span class="brand"><span class="brand-mark"></span>みちる</span>
+      <ul><li><a href="#demo">ためす</a></li><li><a href="#bento">できること</a></li><li><a href="#start">はじめかた</a></li></ul>
+      <button class="pill" type="button" data-open><span>使ってみる</span><span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></button>
+    </header>
+  </div>
+
+  <main>
+    <section class="wrap hero reveal">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>会議メモの整理道具（架空のサービスの例）</span>
+        <h1>会議のメモが、<br>そのまま<br><span class="soft">次の一歩になる。</span></h1>
+        <p class="lede">走り書きのメモを貼るだけ。「みちる」が、誰が、いつまでに、何をするかを取り出して並べます。議事録を清書する時間は、もう要りません。</p>
+        <div class="actions"><button class="pill" type="button" data-open><span>4週間、無料で使う</span><span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></button><a class="ghost" href="#demo" style="text-decoration:none">先にためす</a></div>
+      </div>
+
+      <aside class="hero-preview" aria-label="画面の見本">
+        <div class="core">
+          <div class="preview-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="preview-grid">
+            <div class="pv-cell span2">
+              <div class="row" style="justify-content:space-between">
+                <div><div class="meta">11月18日（水）10:00</div><h4>秋の新製品　週の定例</h4><div class="row"><span class="pulse"></span><p id="hero-state" aria-live="polite"></p></div></div>
+                <div class="ring" id="ring" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="pv-cell"><div class="meta">今週、期日どおり</div><div class="num">78<small>%</small></div></div>
+            <div class="pv-cell"><div class="meta">この会議の残り</div><div class="num"><span id="left">2</span><small>件</small></div></div>
+            <div class="pv-cell span2">
+              <div class="meta">次にやること（押すと終わりにできます）</div>
+              <ul class="tasks" id="tasks">
+                <li><label><input type="checkbox" checked><span>店頭パネルの校正を戻す</span><span>森田・火曜</span></label></li>
+                <li><label><input type="checkbox"><span>予約ページの文面を直す</span><span>佐伯・木曜</span></label></li>
+                <li><label><input type="checkbox"><span>2社に見積もりを頼む</span><span>小野寺・金曜</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="block reveal" id="demo" style="padding-top:40px">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow"><span class="dot"></span>ためす</span><h2>散らかったままで、<br>だいじょうぶ。</h2></div><p>左のメモは書き換えられます。「整理する」を押すと、3つに分かれます。見本用の簡単な仕分けなので、書いた内容はどこにも送られません。</p></div>
+        <div class="demo">
+          <div class="b-card"><div class="core">
+            <label class="meta" for="memo">会議メモ</label>
+            <textarea id="memo" spellcheck="false">発売日は12月3日に決定
+予約ページの文面、佐伯さんが木曜まで
+見積もり2社ぶん　小野寺さん
+価格どうする？ 来週もう一度
+パネルの色は紺で決まり
+店舗への連絡、森田さん 11/24まで</textarea>
+            <div class="bar"><button class="pill" type="button" id="run"><span>整理する</span><span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></button><button class="ghost" type="button" id="reset">元に戻す</button></div>
+          </div></div>
+          <div class="b-card"><div class="core"><div class="out" id="out" aria-live="polite"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="bento">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow"><span class="dot"></span>できること</span><h2>片づけは、<br><span style="font-weight:400;color:var(--muted)">地味なほどいい。</span></h2></div><p>新しい会議も、新しい書き方も増やしません。いつものメモの、いちばん面倒なところだけを引き受けます。</p></div>
+        <div class="bento">
+          <div class="b-card span-3 row-2"><div class="core">
+            <div class="meta">取り出す</div><h3>書いた人にしか<br>読めないメモでも。</h3>
+            <p>略した言葉も、途中で切れた文も、そのまま貼ってください。担当と期日を見つけて、元のどの行から取ったかも残します。</p>
+            <div class="codeblock"><span class="c">メモの4行目</span><br>予約ページ <span class="hit">佐伯さん</span> <span class="hit">木曜まで</span> 文面なおす<br><br><span class="c">取り出した結果</span><br><span class="k">やること</span>　予約ページの文面を直す<br><span class="k">担当</span>　　　佐伯<br><span class="k">期日</span>　　　11月19日（木）</div>
+          </div></div>
+          <div class="b-card span-3"><div class="core"><div class="meta">時間</div><h3>議事録に使っていた時間を、<span class="nb">返します。</span></h3><p>1人あたり週5.2時間だった整理が、8週間で1.6時間に。3チーム24人で試した、架空の結果です。</p><div class="stat"><span class="big">3.6</span><span class="unit">時間／週が空いた</span></div></div></div>
+          <div class="b-card span-3 dark"><div class="core"><div class="meta">たしかめる</div><h3>勝手に決めません。</h3><p>担当も期日も、出すのは案まで。空いているところには印をつけて、会議の終わりに全員で確かめてから確定します。</p></div></div>
+          <div class="b-card span-2"><div class="core"><div class="meta">つなぐ</div><h3>次の会議は、残りから。</h3><p>終わっていない件が、議題の先頭に並びます。</p></div></div>
+          <div class="b-card span-2"><div class="core"><div class="meta">知らせる</div><h3>通知は、朝に1回。</h3><p>その日が期日の件だけを、まとめて届けます。</p></div></div>
+          <div class="b-card span-2"><div class="core"><div class="meta">やめる</div><h3>やらないことも決める。</h3><p>3回残った件は、続けるかどうかを尋ねます。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee reveal" aria-label="使われている会議の例"><div class="marquee-track"><span class="marquee-item">週の定例<em>·</em>商談のふり返り<em>·</em>一対一の面談<em>·</em>採用の打ち合わせ<em>·</em>企画会議<em>·</em>障害のふり返り<em>·</em>店長会議<em>·</em>年度の計画づくり<em>·</em></span><span class="marquee-item" aria-hidden="true">週の定例<em>·</em>商談のふり返り<em>·</em>一対一の面談<em>·</em>採用の打ち合わせ<em>·</em>企画会議<em>·</em>障害のふり返り<em>·</em>店長会議<em>·</em>年度の計画づくり<em>·</em></span></div></section>
+
+    <section class="closing reveal" id="start"><div class="closing-inner">
+      <h2>次の会議のメモを、<br>1枚だけ持ってきてください。</h2>
+      <p>設定は30分、最初の4週間は無料です。合わなければ、メモを持ち帰ってそのままやめられます。</p>
+      <button class="pill" type="button" data-open><span>使ってみる</span><span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></button>
+    </div></section>
+  </main>
+
+  <footer><div class="row"><span>みちる ・ サービス、人名、数字、料金はすべて架空の例です</span><span><a href="#demo">ためす</a> ・ <a href="#bento">できること</a> ・ <a href="#start">はじめかた</a></span></div></footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-t">
+    <form id="form"><h2 id="dlg-t">4週間、使ってみる</h2><p>見本の画面です。入力した内容は送信されません。</p>
+      <label>チームの名前<input name="team" required autocomplete="off" placeholder="例：秋の新製品チーム"></label>
+      <label>人数<select name="size"><option>1〜5人</option><option selected>6〜15人</option><option>16人以上</option></select></label>
+      <div class="bar"><button class="pill" type="submit"><span>申し込む</span><span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></button><button class="ghost" type="button" data-close>やめる</button></div></form>
+    <div class="done" hidden><h2 id="done-t"></h2><p>これは見本なので、申し込みは行われていません。本物なら、ここで最初の会議を選びます。</p><button class="ghost" type="button" data-close>閉じる</button></div>
+  </dialog>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+
+    // 見えたところから、ふわりと出す
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // 表紙の見本：チェックと残り件数、円を連動させる
+    const boxes = [...document.querySelectorAll('#tasks input')];
+    function count() {
+      const done = boxes.filter((b) => b.checked).length, left = boxes.length - done;
+      $('#left').textContent = left; $('#ring').style.setProperty('--p', done / boxes.length * 100);
+      $('#hero-state').textContent = left ? `3件のうち${done}件が終わりました` : 'すべて終わりました';
+    }
+    boxes.forEach((b) => b.addEventListener('change', count)); count();
+
+    // ためす：1行ずつ、言葉の手がかりで3つに分ける（見本用の簡単な規則）
+    const first = $('#memo').value;
+    function sort(line) {
+      const who = line.match(/([^\s、。,　]+?)(?:さん|が担当|担当)/), due = line.match(/((?:来週の?|今週の?)?[月火水木金土日]曜日?|\d{1,2}[\/月]\d{1,2}日?|明日|今日|来週|月末)(?:まで|に(?!決))/);
+      if (/決定|決まり|決まった|に決め/.test(line)) return { k: 'decided', text: line.replace(/(で|に)?(決定|決まりました|決まり|決まった)$/, '') };
+      if (/[？?]|未定|もう一度|保留|検討/.test(line) || (!who && !due)) return { k: 'open', text: line };
+      let text = line; if (who) text = text.replace(who[0], ''); if (due) text = text.replace(due[0], '');
+      text = text.replace(/^[\sが、　]+|[\sが、　]+$/g, '').replace(/[、　\s]{2,}/g, '　');
+      return { k: 'todo', text: text || line, who: who && who[1], due: due && due[1] };
+    }
+    function render() {
+      const items = $('#memo').value.split('\n').map((l) => l.trim()).filter(Boolean).map(sort), out = $('#out'); out.textContent = '';
+      for (const [k, name, dot] of [['todo', 'やること', 'var(--accent)'], ['decided', '決まったこと', 'var(--accent-glow)'], ['open', 'まだ決まっていないこと', 'var(--warn-dot)']]) {
+        const box = document.createElement('div'), h = document.createElement('h4'), i = document.createElement('i'), ul = document.createElement('ul'), hit = items.filter((x) => x.k === k);
+        i.style.setProperty('--dot', dot); h.append(i, `${name}　${hit.length}件`); box.append(h, ul); out.append(box);
+        if (!hit.length) { const p = document.createElement('li'); p.className = 'none-yet'; p.textContent = 'ありません'; ul.append(p); }
+        for (const x of hit) {
+          const li = document.createElement('li'), t = document.createElement('span'); t.textContent = x.text; li.append(t);
+          if (k === 'todo') for (const [v, none] of [[x.who, '担当が空き'], [x.due, '期日が空き']]) { const s = document.createElement('span'); s.className = v ? 'tag' : 'tag none'; s.textContent = v || none; li.append(s); }
+          ul.append(li);
+        }
+      }
+    }
+    $('#run').addEventListener('click', () => { render(); if (innerWidth < 981) $('#out').scrollIntoView({ block: 'center' }); });
+    $('#reset').addEventListener('click', () => { $('#memo').value = first; render(); }); render();
+
+    // 申し込みの見本（送信しない）
+    const dlg = $('#dlg'), form = $('#form'), done = $('#dlg .done');
+    document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { form.hidden = false; done.hidden = true; dlg.showModal(); }));
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    form.addEventListener('submit', (e) => { e.preventDefault(); $('#done-t').textContent = form.team.value + '、準備できました'; form.hidden = true; done.hidden = false; form.reset(); });
+  </script>
+</body>
+</html>

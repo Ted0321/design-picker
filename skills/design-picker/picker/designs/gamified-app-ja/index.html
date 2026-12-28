@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ひびのクエスト｜暮らしを冒険にする</title>
+<meta name="description" content="架空の習慣アプリの試作（ゲーム風モバイル 日本語版）" />
+<!-- 原案: Gamified App / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Kaisei+Decol:wght@400;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Kaisei+Decol:wght@400;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700;900&display=swap" rel="stylesheet" /></noscript>
+<style>
+:root{
+  --stage:#0E0D0C;--glow:rgba(233,132,37,.24);--glow2:rgba(255,255,255,.04);--stage-ink:#F5EFE4;--stage-mut:#A99F90;--shell:#050403;--rim:rgba(255,255,255,.09);
+  --cover:#1A1714;--cover2:#2A241D;--cover-ink:#FEF9EE;--cover-mut:#BDB3A2;
+  --paper:#FFFFFF;--ink:#1A1714;--muted:#6C6660;--line:#EBE6DD;--dark:#1A1714;--dark2:#2B251F;--on-dark:#F5EFE4;--on-dark-mut:#B9AE9D;
+  --accent:#E98425;--accent2:#FF6B3D;--on-acc:#1A1714;--acc-t:#A95208;
+  --t1:#FFE1D9;--t2:#FFE9BF;--t3:#F3E6FF;--t4:#D2EECB;--t5:#FFD6F1;--t6:#D6E7FF;
+  --serif:'Kaisei Decol','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;--mono:'IBM Plex Mono','Zen Kaku Gothic Antique','Yu Gothic UI',monospace}
+/* a 晴れの草原 */
+[data-theme=a]{--stage:#9FD9EE;--glow:rgba(255,252,225,.95);--glow2:rgba(86,170,86,.75);--stage-ink:#10382F;--stage-mut:#1F5247;--shell:#FFFFFF;--rim:rgba(16,56,47,.16);
+  --cover:#12604C;--cover2:#0C4B3B;--cover-ink:#FFFBE6;--cover-mut:#C4E2CF;--paper:#FFFDF2;--ink:#10382F;--muted:#4F6D62;--line:#DDE6CF;--dark:#12604C;--dark2:#1C7E5F;--on-dark:#FFFBE6;--on-dark-mut:#C4E2CF;--accent:#FFC53A;--accent2:#FF8A3A;--on-acc:#10382F;--acc-t:#8A5A00;
+  --t1:#FFD3BF;--t2:#FFEBA3;--t3:#DDD5FA;--t4:#C2E8A8;--t5:#FFCCD9;--t6:#BDE3F5}
+/* b 夜の遊技場 */
+[data-theme=b]{--stage:#140634;--glow:rgba(255,58,160,.42);--glow2:rgba(40,220,230,.26);--stage-ink:#FFEAFB;--stage-mut:#BFA6EC;--shell:#05010F;--rim:rgba(255,120,220,.45);
+  --cover:#2A0C63;--cover2:#3D1690;--cover-ink:#FFF0FC;--cover-mut:#D3BDF7;--paper:#1B0C44;--ink:#FBEFFF;--muted:#BBA6E6;--line:#3A2577;--dark:#FF4FA8;--dark2:#A63BFF;--on-dark:#1B0433;--on-dark-mut:#3A0A55;--accent:#3DF3D0;--accent2:#FFE45C;--on-acc:#120532;--acc-t:#3DF3D0;
+  --t1:#7A2348;--t2:#6B4712;--t3:#4B2A96;--t4:#1B5F4B;--t5:#82277F;--t6:#1F4A95}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--stage-ink);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse 80% 55% at 50% -8%,var(--glow),transparent 72%),radial-gradient(ellipse 90% 50% at 50% 112%,var(--glow2),transparent 72%),var(--stage)}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 36px 10px;font-size:13px;color:var(--stage-mut)}
+.stage span:last-child{text-align:right}.word{font-family:var(--serif);font-weight:700;font-size:23px;color:var(--stage-ink);line-height:1.3}.word i{font-style:normal;color:var(--accent)}
+[data-theme=a] .word i{color:#E0562B}
+.phones{display:flex;gap:32px;justify-content:center;padding:4px 32px 22px;flex-wrap:wrap}
+.phone{width:364px;height:clamp(716px,calc(100vh - 82px),780px);background:var(--shell);border-radius:54px;padding:11px;box-shadow:0 34px 64px rgba(0,0,0,.42),inset 0 0 0 2px var(--rim);flex:none;position:relative}
+[data-theme=a] .phone{box-shadow:0 26px 54px rgba(20,80,70,.32),inset 0 0 0 2px var(--rim)}
+.phone::before{content:'';position:absolute;top:21px;left:50%;margin-left:-54px;width:108px;height:28px;background:#050403;border-radius:99px;z-index:5}
+.screen{height:100%;background:var(--paper);border-radius:44px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);position:relative}
+.st{display:flex;justify-content:space-between;padding:14px 28px 4px;font:600 14px/1.4 var(--sans);flex:none}
+/* 1 表紙 */
+.cover{background:var(--cover);color:var(--cover-ink)}
+.cover .bd{flex:1;padding:18px 28px 0;display:flex;flex-direction:column;min-height:0}
+.eyb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;line-height:1;padding:7px 12px;border:1px solid color-mix(in srgb,var(--cover-ink) 32%,transparent);border-radius:99px;align-self:flex-start;color:var(--cover-mut)}.eyb i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.cover h1{font:700 54px/1.24 var(--serif);letter-spacing:-.05em;margin:20px 0 14px -2px;white-space:nowrap;transform:skewX(-6deg);transform-origin:0 100%}.cover h1 em{font-style:normal;color:var(--accent)}
+.cover p{color:var(--cover-mut);font-size:14.5px;line-height:1.85;margin:0;word-break:auto-phrase}
+.trail{margin:auto -28px 0;display:block;width:calc(100% + 56px);height:196px}
+.peek{display:flex;align-items:center;gap:14px;background:var(--cover2);padding:15px 24px 22px;width:100%;flex:none}
+.peek .gl{width:42px;height:42px}.peek small{display:block;font-size:12.5px;color:var(--cover-mut);line-height:1.4}.peek b{font-size:15.5px;line-height:1.4}.peek u{margin-left:auto;text-decoration:none;font-size:20px;color:var(--accent)}
+/* 2 今日 */
+.hd{padding:10px 22px 4px;display:flex;justify-content:space-between;align-items:center;flex:none}.hd h2{margin:0;font:700 21px/1.4 var(--serif);letter-spacing:-.02em}
+.fire{display:flex;align-items:center;gap:4px;font:600 14px/1 var(--mono);color:var(--acc-t);background:color-mix(in srgb,var(--accent) 17%,transparent);padding:7px 11px;border-radius:99px}
+.rib{margin:6px 14px 8px;padding:12px 14px;background:linear-gradient(135deg,var(--dark),var(--dark2));color:var(--on-dark);border-radius:18px;display:grid;grid-template-columns:44px 1fr auto;gap:0 12px;align-items:center;flex:none}
+.rib .lv{width:44px;height:44px;border-radius:13px;background:var(--accent);display:grid;place-items:center;font:600 19px/1 var(--mono);color:var(--on-acc)}
+.rib small{display:block;font-size:12px;color:var(--on-dark-mut);line-height:1.4}.rib b{font-size:15.5px;line-height:1.35}.rib .xp{font:600 13px/1 var(--mono);color:var(--on-dark)}
+.rib .bar{grid-column:1/-1;height:8px;background:color-mix(in srgb,var(--on-dark) 18%,transparent);border-radius:99px;overflow:hidden;margin-top:11px}.rib .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .7s cubic-bezier(.2,.9,.3,1)}
+.sub{padding:0 22px 8px;font-size:13.5px;color:var(--muted);flex:none}.sub b{font:600 13px/1 var(--mono);color:var(--on-dark);background:var(--dark);padding:4px 9px;border-radius:99px;margin:0 3px}
+.view{flex:1;overflow-y:auto;min-height:0;scrollbar-width:none}
+.qs{padding:2px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px;grid-auto-rows:minmax(112px,1fr);min-height:100%}
+.q{border-radius:19px;padding:11px 12px;position:relative;display:flex;flex-direction:column;transition:transform .16s;overflow:hidden}
+.q:hover{transform:translateY(-2px)}.q:active{transform:scale(.97)}.q.sel{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.gl{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}.gl svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q b{font-size:15.5px;line-height:1.4;margin-top:6px}.q span.m{font-size:12.5px;line-height:1.45;color:var(--ink);opacity:.82;padding-right:0;word-break:auto-phrase}
+.q .x{position:absolute;top:13px;right:11px;font:600 12.5px/1 var(--mono);padding:5px 9px;border-radius:99px;background:var(--dark);color:var(--on-dark)}
+.q .dt{margin-top:auto;display:flex;gap:5px}.q .dt i{height:6px;flex:1;border-radius:9px;background:color-mix(in srgb,var(--ink) 15%,transparent)}.q .dt i.f{background:var(--ink)}.q.done{filter:saturate(.55)}.q.done b{text-decoration:line-through;text-decoration-thickness:2px}.q.done .x{background:var(--accent);color:var(--on-acc)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:8px 12px 16px;border-top:1px solid var(--line);background:var(--paper);flex:none}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.3;color:var(--muted);min-height:46px;justify-content:center}.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs [aria-current=true]{color:var(--acc-t);font-weight:700}.tabs .c i{width:42px;height:42px;border-radius:50%;background:var(--dark);color:var(--on-dark);display:grid;place-items:center}
+.pan{padding:4px 22px 18px}.pan h3{font:700 19px/1.5 var(--serif);margin:8px 0 10px}
+.sk{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:8px 0;font-weight:700}.sk i{display:block;height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.sk i u{display:block;height:100%}.sk em{font:600 13px/1 var(--mono)}
+.wk{display:flex;gap:9px;align-items:flex-end;height:210px;margin:10px 0 18px}.wk div{flex:1;text-align:center;font-size:13px;color:var(--muted)}.wk i{display:block;border-radius:9px;background:linear-gradient(var(--accent),var(--accent2));margin-bottom:6px}.wk b{font:600 12px/1.6 var(--mono);color:var(--ink)}
+.li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;width:100%;align-items:center}.li b{font-weight:700}.li button{background:var(--dark);color:var(--on-dark);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}.li button:disabled{background:var(--line);color:var(--muted)}
+/* 3 詳細 */
+.tb{display:flex;align-items:center;gap:10px;padding:8px 20px 2px;font-size:13.5px;color:var(--muted);flex:none}.tb button{width:36px;height:36px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:17px}
+.hr{margin:8px 14px 6px;padding:18px 20px 20px;border-radius:25px;color:#1A1714;position:relative;overflow:hidden;flex:none;min-height:206px}
+.hr .art{position:absolute;right:-34px;top:34px;width:104px;height:104px;color:#fff;opacity:.38}.hr .art svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hr .bg{display:inline-block;font-size:12.5px;font-weight:700;line-height:1;padding:6px 11px;border-radius:99px;background:rgba(0,0,0,.12)}.hr .sp{position:absolute;right:16px;top:16px;font:600 13px/1 var(--mono);padding:7px 11px;background:rgba(255,255,255,.82);border-radius:99px}
+.hr h2{font:700 31px/1.32 var(--serif);letter-spacing:-.045em;margin:12px 0 6px;transform:skewX(-6deg);transform-origin:0 100%;position:relative}.hr p{margin:0;font-size:13.5px;line-height:1.7;max-width:21em;position:relative;word-break:auto-phrase;font-weight:500}
+.sts{padding:0 22px;flex:1;overflow-y:auto;min-height:0;scrollbar-width:none}.sts h3{font-size:13px;color:var(--muted);margin:6px 0 4px;font-weight:700}
+.s{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);width:100%;font-size:15px;min-height:46px}.s i{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);flex:none;display:grid;place-items:center;font:700 13px/1 var(--sans);color:transparent}.s em{margin-left:auto;font:600 13px/1 var(--mono);color:var(--muted)}
+.s[aria-pressed=true] i{background:var(--accent);border-color:var(--accent);color:var(--on-acc)}.s[aria-pressed=true] span{color:var(--muted);text-decoration:line-through}
+.go{margin:6px 18px 12px;border-radius:99px;background:var(--dark);color:var(--on-dark);text-align:center;font-weight:700;font-size:15.5px;min-height:50px;flex:none;transition:transform .15s}.go:active{transform:scale(.98)}
+.up{position:absolute;inset:0;background:color-mix(in srgb,var(--cover) 94%,transparent);color:var(--cover-ink);z-index:4;display:none;place-content:center;justify-items:center;text-align:center;padding:26px}.up.on{display:grid;animation:in .5s}.up strong{font:600 104px/1 var(--mono);color:var(--accent);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}.up h2{font:700 33px/1.4 var(--serif);margin:14px 0 8px}.up p{margin:0 0 22px;color:var(--cover-mut);font-size:14.5px;line-height:1.8}.up button{background:var(--accent);color:var(--on-acc);font-weight:700;padding:13px 28px;border-radius:99px;min-height:48px}
+@keyframes in{from{opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (max-width:1190px){.phones{gap:20px;padding-inline:16px}.phone{width:340px}.cover h1{font-size:49px}}
+@media (max-width:760px){.stage{grid-template-columns:auto 1fr;padding:12px 18px}.stage span:first-child{display:none}.stage .word{font-size:21px}.phones{padding-inline:0;gap:26px}.phone{width:min(364px,calc(100vw - 20px));height:760px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage"><span>試作の画面　押すと動きます</span><span class="word">ひびのクエスト<i>。</i></span><span>架空のアプリです</span></div>
+<main class="phones">
+ <section class="phone" aria-label="表紙"><div class="screen cover"><div class="st"><span>7:41</span><span>82%</span></div><div class="bd"><span class="eyb"><i></i>暮らしを冒険にするアプリ</span><h1>毎日が、<br><em>クエスト</em><br>になる。</h1><p>体を動かす、本を読む、友だちに電話する。やろうと思っていたことを今日の6つに並べて、終えるたびに少し強くなります。</p><svg class="trail" id="trail" viewBox="0 0 342 196" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div><button class="peek" id="peek"></button></div></section>
+ <section class="phone" aria-label="今日のクエスト" id="home"><div class="screen"><div class="st"><span>7:41</span><span>82%</span></div><div class="hd"><h2 id="ttl">おはよう、なぎさん</h2><span class="fire" title="続いている日数"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M7 0c1 4 6 5 6 10a6 6 0 01-12 0c0-2 1-3 2-4 0 2 1 3 2 3C5 6 5 3 7 0z"/></svg>12日</span></div>
+  <div class="rib"><div class="lv" id="lv">14</div><div><small>いまの称号</small><b id="nm">見習い旅人</b></div><div class="xp" id="xp"></div><div class="bar"><i id="xb"></i></div></div><div class="sub" id="sub"></div><div class="view" id="view"></div><nav class="tabs" aria-label="画面の切り替え"></nav><div class="up" id="up" role="status"><strong>15</strong><h2>ひとつ、<br>強くなった。</h2><p>今日の6つを、ぜんぶ終えました。<br>新しい称号は「峠の旅人」です。</p><button id="upx">旅をつづける</button></div></div></section>
+ <section class="phone" aria-label="クエストの中身" id="det"><div class="screen"><div class="st"><span>7:41</span><span>82%</span></div><div class="tb"><button id="bk" aria-label="前のクエスト">←</button><span id="no"></span></div><div class="hr" id="hr"></div><div class="sts" id="sts"></div><button class="go" id="go"></button><nav class="tabs" aria-label="画面の切り替え"></nav></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I={body:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',read:'<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>',ear:'<path d="M4 14v-2a8 8 0 0116 0v2"/><path d="M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1z"/>',eat:'<path d="M4 11h16a8 8 0 01-16 0zM9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4M8 21h8"/>',mind:'<path d="M12 20c-5 0-8-3-9-7 3 0 5 1 6 2-1-4 0-8 3-11 3 3 4 7 3 11 1-1 3-2 6-2-1 4-4 7-9 7z"/>',tel:'<path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/>',walk:'<path d="M4 20l6-14 4 8 2-4 4 10z"/>'};
+const Q=[['body','からだ','20分の筋力づくり','#F0643A','#FFD2BB','#FF7A52','水曜を変える、<br>20分。','腕立てと体幹、おまけを1つ。道具はいりません。今月はもう11回続いています。',[['マットを敷く',5],['腕立て 12回を3組',30],['体幹 45秒を3回',30],['おまけ：足の曲げのばし',25]]],
+['read','よむ','『灯台守の休日』30頁','#C98A1B','#FFEBB5','#F4B63C','つづきは、<br>灯台の下から。','きのうは嵐が来る手前まで読みました。電車を降りるころには、朝になっています。',[['しおりの頁を開く',5],['30頁すすむ',40],['好きな一行を写す',15]]],
+['ear','きく','ねむりの話　第8回','#8D63DA','#EBDDFF','#B08BF2','耳だけ、<br>旅に出る。','皿を洗うあいだに聞ける長さです。眠りが浅い日の、夕方のすごし方について。',[['飲みものを用意する',5],['24分、聞く',30],['ひとつ試すことを決める',15]]],
+['eat','たべる','豆と卵の昼ごはん','#4F9A3E','#DDF3CF','#84C872','昼を、<br>自分でつくる。','冷蔵庫の残りでかまいません。豆か卵がひとつ入れば、このクエストは達成です。',[['豆か卵を出す',10],['火にかける',30],['座って食べる',30]]],
+['mind','しずまる','10分、息を数える','#CE4B90','#FFD9EE','#F08CC2','10まで数えて、<br>また1から。','途中で考えごとをしても、気づいたらやり直すだけ。うまくやる必要はありません。',[['通知を切る',5],['10分、数える',35]]],
+['tel','つながる','姉に電話をかける','#3872D8','#D3E5FF','#79A9F5','用事のない、<br>電話を。','最後に話したのは3週間前。「元気？」だけで切っても、ちゃんと数えます。',[['かける時間を決める',5],['声を聞く',25]]]].map(q=>({k:q[0],n:q[1],m:q[2],c:q[3],g:[q[4],q[5]],h:q[6],p:q[7],s:q[8].map(s=>({n:s[0],x:s[1],d:0}))}));
+Q[0].s[0].d=1;const X=Q.slice();const EX={k:'walk',n:'あるく',m:'ひと駅ぶん歩く',c:'#1D8C8C',g:['#CFF1EC','#5CC3BC'],h:'ひと駅、<br>手前で降りる。',p:'知らない角をひとつ曲がれば、もう冒険です。',s:[{n:'手前の駅で降りる',x:10,d:0},{n:'知らない道を通る',x:30,d:0}]};
+let cur=0,tab=0,up=false;const base=2145,cap=2480;
+const sum=q=>q.s.reduce((a,s)=>a+s.x,0),fin=q=>q.s.every(s=>s.d),got=()=>X.reduce((a,q)=>a+q.s.reduce((b,s)=>b+(s.d?s.x:0),0),0);
+const gl=q=>`<span class="gl" style="background:${q.c}"><svg viewBox="0 0 24 24">${I[q.k]}</svg></span>`;
+const TB=[['今日','<path d="M4 11l8-7 8 7v9H4z"/>'],['得意','<path d="M12 3l2.6 6 6.4.6-4.8 4.2L17.6 20 12 16.7 6.4 20l1.4-6.2L3 9.6 9.4 9z"/>'],['','<path d="M12 5v14M5 12h14"/>'],['記録','<path d="M5 20V11M12 20V4M19 20v-7"/>'],['わたし','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>']];
+$$('.tabs').forEach(n=>{n.innerHTML=TB.map((t,i)=>`<button${i==2?' class="c" aria-label="クエストをたす"':''}>${i==2?`<i><svg viewBox="0 0 24 24">${t[1]}</svg></i>`:`<svg viewBox="0 0 24 24">${t[1]}</svg>${t[0]}`}</button>`).join('');[...n.children].forEach((b,i)=>b.onclick=()=>{tab=i;draw();if(innerWidth<760)$('#home').scrollIntoView({block:'center'})})});
+function draw(){const g=got()+base,lv=g>=cap,left=X.filter(q=>!fin(q)),n=X.indexOf(left[0]);
+ $('#lv').textContent=lv?15:14;$('#nm').textContent=lv?'峠の旅人':'見習い旅人';$('#xp').textContent=lv?`${g-cap} / 2900`:`${g} / ${cap}`;$('#xb').style.width=(lv?(g-cap)/2900:g/cap)*100+'%';
+ $('#ttl').textContent=['おはよう、なぎさん','得意なこと','クエストをたす','この1週間','なぎさんのこと'][tab];
+ $('#sub').innerHTML=left.length?`残り${left.length}つ。ぜんぶ終えると<b>+${left.reduce((a,q)=>a+q.s.reduce((b,s)=>b+(s.d?0:s.x),0),0)}</b>`:'今日の分は、ぜんぶ終わりました。';
+ const v=$('#view');if(tab==0){v.innerHTML=`<div class="qs">${X.map((q,i)=>`<button class="q${fin(q)?' done':''}${i==cur?' sel':''}" style="background:var(--t${i%6+1})">${gl(q)}<b>${q.n}</b><span class="m">${q.m}</span><span class="dt" aria-label="${q.s.length}のうち${q.s.filter(s=>s.d).length}">${q.s.map(s=>`<i class="${s.d?'f':''}"></i>`).join('')}</span><span class="x">${fin(q)?'✓':'+'+sum(q)}</span></button>`).join('')}</div>`;$$('.q').forEach((b,i)=>b.onclick=()=>{cur=i;draw();if(innerWidth<760)$('#det').scrollIntoView({block:'center'})})}
+ else if(tab==1)v.innerHTML=`<div class="pan">${X.map((q,i)=>{const w=[78,54,32,61,24,45,20][i]+(fin(q)?14:0);return `<div class="sk">${gl(q)}<div>${q.n}<i><u style="width:${w}%;background:${q.c}"></u></i></div><em>Lv ${[9,7,4,8,3,5,1][i]}</em></div>`}).join('')}</div>`;
+ else if(tab==2){v.innerHTML=`<div class="pan"><p style="margin:0 0 12px;color:var(--muted)">もう少しやれる日に、おまけをひとつ。</p><div class="li"><span><b>${EX.n}</b><br>${EX.m}</span><button ${X.includes(EX)?'disabled':''}>${X.includes(EX)?'追加ずみ':'+40 たす'}</button></div></div>`;v.querySelector('button').onclick=()=>{X.push(EX);cur=X.length-1;tab=0;draw()}}
+ else if(tab==3)v.innerHTML=`<div class="pan"><div class="wk">${[['木',210],['金',150],['土',335],['日',280],['月',120],['火',260],['水',got()]].map(d=>`<div><b>${d[1]}</b><i style="height:${Math.max(6,d[1]/335*160)}px"></i>${d[0]}</div>`).join('')}</div><div class="li"><span>続いている日</span><b>12日</b></div><div class="li"><span>いちばん続いた</span><b>31日</b></div></div>`;
+ else v.innerHTML=`<div class="pan"><div class="li"><span>名前</span><b>早瀬 なぎ</b></div><div class="li"><span>旅をはじめた日</span><b>2026年3月4日</b></div><div class="li"><span>終えたクエスト</span><b>${486+X.filter(fin).length}</b></div><div class="li"><span>知らせる時刻</span><b>朝 7:40</b></div></div>`;
+ $$('.tabs').forEach(n=>[...n.children].forEach((b,i)=>b.setAttribute('aria-current',i==tab)));
+ const q=X[cur],nx=q.s.find(s=>!s.d);$('#no').textContent=`クエスト ${cur+1} / ${X.length}`;$('#hr').style.background=`linear-gradient(160deg,${q.g[0]},${q.g[1]})`;$('#hr').innerHTML=`<span class="sp">+${sum(q)}</span><span class="art"><svg viewBox="0 0 24 24">${I[q.k]}</svg></span><span class="bg">${q.n}</span><h2>${q.h}</h2><p>${q.p}</p>`;
+ $('#sts').innerHTML='<h3>小さく分けると</h3>'+q.s.map(s=>`<button class="s" aria-pressed="${!!s.d}"><i>✓</i><span>${s.n}</span><em>+${s.x}</em></button>`).join('');$$('.s').forEach((b,i)=>b.onclick=()=>{q.s[i].d=!q.s[i].d;draw();chk();$$('.s')[i].focus()});
+ $('#go').textContent=nx?(q.s.some(s=>s.d)?`「${nx.n}」を終えた`:'このクエストをはじめる'):left.length?'つぎのクエストへ →':'今日はここまで';
+ const pk=left[0]||X[0];$('#peek').innerHTML=`${gl(pk)}<span><small>${left.length?'つぎのクエスト':'今日の旅は、おしまい'}</small><b>${left.length?pk.m:'また明日の朝に'}</b></span><u>→</u>`;$('#peek').onclick=()=>{if(n>=0)cur=n;tab=0;draw();if(innerWidth<760)$('#det').scrollIntoView({block:'center'})};
+ const P=[[30,164],[88,140],[146,152],[196,112],[246,92],[292,48]],dn=Q.map(fin);$('#trail').innerHTML=`<path d="M0 196V150l58-46 38 26 58-74 48 44 46-68 94 90v74z" fill="var(--cover2)" opacity=".75"/><path d="M0 196v-22l84-22 60 14 70-44 60-22 68-12v108z" fill="var(--cover2)"/><path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="var(--cover-mut)" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>${P.map((p,i)=>{const d=dn[i],c=X.indexOf(left[0])==i;return `<circle cx="${p[0]}" cy="${p[1]}" r="${c?11:8}" fill="${d||c?'var(--accent)':'var(--cover)'}" stroke="${d||c?'var(--accent)':'var(--cover-mut)'}" stroke-width="2.5"/>${c?`<circle cx="${p[0]}" cy="${p[1]}" r="18" fill="none" stroke="var(--accent)" opacity=".5" stroke-width="2"/>`:''}`}).join('')}<path d="M292 38V8l26 9-26 9" fill="var(--accent2)" stroke="var(--cover-ink)" stroke-width="2.5" stroke-linejoin="round"/>`}
+function chk(){if(!up&&got()+base>=cap){up=true;$('#up').classList.add('on');if(innerWidth<760)$('#home').scrollIntoView({block:'center'})}}
+$('#go').onclick=()=>{const q=X[cur],s=q.s.find(s=>!s.d);if(s)s.d=1;else{const i=X.findIndex(q=>!fin(q));if(i>=0)cur=i}draw();chk()};
+$('#bk').onclick=()=>{cur=(cur+X.length-1)%X.length;draw()};$('#upx').onclick=()=>$('#up').classList.remove('on');draw();
+</script>
+</body></html>

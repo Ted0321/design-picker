@@ -1,0 +1,33 @@
+{
+  "id": "black-stage-ja",
+  "name": "黒い舞台",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "暗い舞台に、一言だけ",
+  "use": "大勢の前での発表、数字を1つ覚えてほしい場面",
+  "themes": [
+    {
+      "id": "",
+      "name": "黒にオレンジ",
+      "tone": "#020202"
+    },
+    {
+      "id": "a",
+      "name": "白い会場に赤",
+      "tone": "#f5f4ef"
+    },
+    {
+      "id": "b",
+      "name": "藍に金",
+      "tone": "#0c1a3d"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

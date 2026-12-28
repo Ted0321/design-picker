@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜ふかし&本｜深夜の本屋をひらく計画</title>
+<meta name="description" content="架空の書店「夜ふかし&本」の開店計画（トライトーン 日本語版）">
+<!-- 原案: editorial-tri-tone（Zara Zhang / beautiful-html-templates, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif&family=JetBrains+Mono:wght@500&family=RocknRoll+One&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif&family=JetBrains+Mono:wght@500&family=RocknRoll+One&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 元のデザインのCSS（画面単位を固定の紙面 1920×1080 の px に直したもの） ══ */
+
+  :root{
+    --pink:#F2B6C6;
+    --pink-deep:#F2B6C6;
+    --cream:#F2D86A;
+    --navy:#7A1F35;
+    --forest:#7A1F35;
+    --burgundy:#7A1F35;
+    --lime:#F2D86A;
+    --sky:#F2B6C6;
+    --terracotta:#F2D86A;
+    --butter:#F2D86A;
+    --ink:#7A1F35;
+  }
+  html, body { margin:0; padding:0; background:#7A1F35; }
+  body { font-family: "Bricolage Grotesque", sans-serif; color: var(--ink); }
+  #deck > section {
+    width:1920px; height:1080px;
+    position:relative;
+    overflow:hidden;
+    box-sizing:border-box;
+  }
+  .mono { font-family:"JetBrains Mono", monospace; }
+  .serif { font-family:"Instrument Serif", serif; font-weight:400; }
+  .grotesk { font-family:"Bricolage Grotesque", sans-serif; }
+  .pill {
+    display:inline-flex; align-items:center; justify-content:center;
+    padding: 0.35em 0.9em;
+    border-radius: 999px;
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:500;
+    line-height:1;
+    white-space:nowrap;
+  }
+  .label {
+    font-family:"JetBrains Mono", monospace;
+    font-size:24px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .footer {
+    position:absolute; left:64px; right:64px; bottom:36px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono", monospace;
+    font-size:16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity:0.75;
+  }
+  .footer .dotrow { display:flex; gap:8px; }
+  .footer .dotrow i { width:8px; height:8px; border-radius:999px; background: currentColor; opacity:0.3; display:inline-block; }
+  .footer .dotrow i.on { opacity:1; }
+  /* ========== SLIDE 1: COVER ========== */
+  .s-cover { background: var(--pink); color: var(--ink); }
+  .s-cover .pill-cluster {
+    position:absolute;
+    top:120px; left:64px; right:64px;
+    display:flex; flex-wrap:wrap; gap: 22px;
+    max-width: 1500px;
+  }
+  .s-cover .pill-cluster .pill { font-size: 44px; padding: 16px 38px; }
+  .s-cover .wordmark {
+    position:absolute;
+    left:64px; right:64px; bottom:80px;
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:800;
+    font-size: 300px;
+    line-height: 0.82;
+    letter-spacing:-0.04em;
+    color: var(--burgundy);
+    display:flex;
+    align-items:flex-end;
+    flex-wrap:nowrap;
+  }
+  .s-cover .wordmark .amp { font-family:"Instrument Serif", serif; font-weight:400; font-stretch:normal; }
+  .s-cover .meta {
+    position:absolute; top:64px; left:64px; right:64px;
+    display:flex; justify-content:space-between;
+    font-family:"JetBrains Mono", monospace;
+    font-size:24px; letter-spacing:0.15em; text-transform:uppercase;
+  }
+  /* ========== SLIDE 2: MANIFESTO ========== */
+  .s-manifesto { background: var(--cream); color: var(--ink); display:grid; grid-template-columns: 1fr 1fr; }
+  .s-manifesto .left { padding: 96px 64px; display:flex; flex-direction:column; justify-content:space-between; }
+  .s-manifesto .right {
+    background: var(--forest); color: var(--cream);
+    padding: 96px 80px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative;
+  }
+  .s-manifesto .chapter {
+    font-family:"Instrument Serif", serif; 
+    font-size: 240px; line-height:0.9;
+    color: var(--burgundy);
+  }
+  .s-manifesto .chapter sup { font-size: 0.35em; vertical-align: super; opacity:0.6; }
+  .s-manifesto .lede {
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-size: 56px; line-height:1.05;
+    font-weight:500; letter-spacing:-0.02em;
+    max-width: 720px;
+  }
+  .s-manifesto .lede em { font-family:"Instrument Serif", serif; font-weight:400; color:var(--terracotta); }
+  .s-manifesto .right h3 {
+    font-family:"JetBrains Mono", monospace;
+    font-size: 24px; letter-spacing:0.18em; text-transform:uppercase;
+    margin: 0 0 32px; color: var(--butter); font-weight:500;
+  }
+  .s-manifesto .right p {
+    font-size: 28px; line-height:1.45; max-width:540px; margin:0 0 24px;
+  }
+  .s-manifesto .right .signature {
+    font-family:"Instrument Serif", serif; 
+    font-size: 64px; line-height:1;
+    color: var(--lime);
+  }
+  /* ========== SLIDE 3: GRID OF VALUES ========== */
+  .s-grid { background: var(--pink); padding: 72px 64px 80px; }
+  .s-grid h2 {
+    margin:0 0 32px; font-size: 76px; line-height:1;
+    font-family:"Bricolage Grotesque", sans-serif; font-weight:700;
+    letter-spacing:-0.02em; color: var(--burgundy);
+    max-width: 1100px;
+  }
+  .s-grid h2 em { font-family:"Instrument Serif", serif; font-weight:400; color: var(--navy); }
+  .s-grid .grid {
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .s-grid .card {
+    border-radius: 28px;
+    padding: 28px 28px 30px;
+    height: 340px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .s-grid .card .num {
+    font-family:"JetBrains Mono", monospace;
+    font-size: 24px; letter-spacing:0.15em;
+    opacity:0.7;
+  }
+  .s-grid .card h4 {
+    font-size: 40px; line-height:1; margin: 0;
+    font-weight:600; letter-spacing:-0.02em;
+  }
+  .s-grid .card p { font-size: 24px; line-height:1.4; margin:0; opacity:0.85; }
+  .s-grid .c1, .s-grid .c3, .s-grid .c5, .s-grid .c7 { background: var(--burgundy); color: var(--butter); }
+  .s-grid .c2, .s-grid .c4, .s-grid .c6, .s-grid .c8 { background: var(--butter); color: var(--burgundy); }
+  /* ========== SLIDE 4: BIG STAT / EDITORIAL ========== */
+  .s-stat { background: var(--burgundy); color: var(--cream); padding: 96px 64px; position:relative; }
+  .s-stat .toprow { display:flex; justify-content:space-between; align-items:flex-start; }
+  .s-stat .kicker { font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.18em; text-transform:uppercase; color: var(--butter); }
+  .s-stat .swatches { display:flex; gap:10px; }
+  .s-stat .swatches i { width:36px; height:36px; border-radius:999px; display:block; }
+  .s-stat .figure {
+    margin-top: 20px;
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:700;
+    font-size: 540px;
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    color: var(--pink);
+    display:flex; align-items:flex-start;
+  }
+  .s-stat .figure .pct { font-family:"Instrument Serif", serif; font-weight:400; font-size:220px; color: var(--lime); margin-top: 60px; margin-left: 20px; }
+  .s-stat .breakdown {
+    position:absolute; right:64px; bottom:80px;
+    width: 600px;
+  }
+  .s-stat .breakdown .row {
+    display:grid; grid-template-columns: 150px 1fr 90px;
+    gap: 16px; align-items:center; padding: 14px 0;
+    border-top: 1px solid rgba(246,237,220,0.25);
+    font-size: 24px;
+  }
+  .s-stat .breakdown .row:last-child { border-bottom: 1px solid rgba(246,237,220,0.25); }
+  .s-stat .breakdown .row .lbl { font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; }
+  .s-stat .breakdown .row .bar { height:10px; border-radius:999px; background: rgba(246,237,220,0.15); position:relative; overflow:hidden; }
+  .s-stat .breakdown .row .bar i { display:block; height:100%; border-radius:999px; }
+  .s-stat .breakdown .row .val { font-family:"JetBrains Mono", monospace; font-size:24px; text-align:right; }
+  /* ========== SLIDE 5: TIMELINE ========== */
+  .s-timeline { background: var(--butter); padding: 96px 80px; }
+  .s-timeline .head { display:flex; justify-content:space-between; align-items:flex-start; gap: 48px; margin-bottom: 48px; }
+  .s-timeline .head h2 {
+    margin:0; font-size: 76px; line-height:0.95;
+    font-weight:700; letter-spacing:-0.02em; color: var(--burgundy);
+    max-width: 1100px;
+  }
+  .s-timeline .head h2 em { font-family:"Instrument Serif", serif; font-weight:400; color: var(--burgundy); }
+  .s-timeline .head .meta { font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.15em; text-transform:uppercase; text-align:right; line-height:1.5; color: var(--burgundy); flex-shrink:0; }
+  .s-timeline .head .meta span { display:block; opacity:0.55; margin-top: 4px; }
+  .s-timeline .track {
+    position:relative;
+    padding: 60px 0 40px;
+  }
+  .s-timeline .axis {
+    position:absolute; left:0; right:0; top: 110px;
+    height: 4px; background: var(--ink); opacity:0.15;
+  }
+  .s-timeline .stops {
+    display:grid; grid-template-columns: repeat(5, 1fr);
+    gap: 24px; position:relative;
+  }
+  .s-timeline .stop { position:relative; padding-top: 90px; }
+  .s-timeline .stop .dot {
+    position:absolute; top: 90px; left: 0;
+    width: 28px; height: 28px; border-radius: 999px;
+    transform: translateY(-50%);
+    border: 4px solid var(--butter);
+    background: var(--burgundy);
+    display: none;
+  }
+  .s-timeline .stop .yr {
+    font-family:"Instrument Serif", serif; 
+    font-size: 56px; line-height:1; margin-bottom: 12px;
+    color: var(--burgundy);
+  }
+  .s-timeline .stop h5 {
+    margin:0 0 12px; font-size:28px; font-weight:600; letter-spacing:-0.01em; color: var(--burgundy);
+  }
+  .s-timeline .stop p { margin:0; font-size:24px; line-height:1.45; color: var(--burgundy); opacity:0.8; }
+  .s-timeline .ribbon {
+    margin-top: 56px;
+    background: var(--burgundy); color: var(--butter);
+    border-radius: 999px;
+    padding: 24px 44px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono", monospace; font-size: 24px; letter-spacing:0.15em; text-transform:uppercase;
+  }
+  .s-timeline .ribbon strong { font-family:"Instrument Serif", serif; font-weight:400; font-size:30px; letter-spacing:0; text-transform:none; color: var(--pink); }
+  /* ========== SLIDE 6: CHART ========== */
+  .s-chart { background: var(--navy); color: var(--cream); padding: 88px 64px; display:grid; grid-template-columns: 1.1fr 1fr; gap:64px; }
+  .s-chart .l h2 {
+    margin:0 0 24px; font-size: 84px; line-height:0.95;
+    font-weight:700; letter-spacing:-0.02em;
+  }
+  .s-chart .l h2 em { font-family:"Instrument Serif", serif; font-weight:400; color: var(--butter); }
+  .s-chart .l .lede { font-size: 24px; line-height:1.5; max-width: 640px; opacity:0.85; }
+  .s-chart .l .legend {
+    margin-top: 56px;
+    display:flex; flex-direction:column; gap: 16px;
+  }
+  .s-chart .l .legend .item { display:flex; align-items:center; gap: 14px; font-size:24px; }
+  .s-chart .l .legend .item i { width:14px; height:14px; border-radius:4px; display:block; }
+  .s-chart .l .legend .item .cat { font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-left:auto; }
+  .s-chart .r {
+    background: var(--cream); color: var(--ink);
+    border-radius: 32px;
+    padding: 48px 48px 56px;
+    display:flex; flex-direction:column;
+    position:relative;
+  }
+  .s-chart .r .head { display:flex; justify-content:space-between; align-items:center; margin-bottom: 32px; }
+  .s-chart .r .head .ttl { font-family:"Instrument Serif", serif; font-size: 40px; }
+  .s-chart .r .head .unit { font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.6; }
+  .s-chart svg.chart { width:100%; flex:0 0 auto; max-height: 480px; }
+  .s-chart .r .xax { display:grid; grid-template-columns: repeat(6, 1fr); margin-top: 12px; font-family:"JetBrains Mono", monospace; font-size:24px; opacity:0.6; letter-spacing:0.1em; }
+  /* ========== SLIDE 7: QUOTE / EDITORIAL SPLIT ========== */
+  .s-quote { background: var(--lime); color: var(--ink); padding: 0; display:grid; grid-template-columns: 0.95fr 1fr; }
+  .s-quote .l { padding: 80px 56px 80px 80px; display:flex; flex-direction:column; justify-content:space-between; gap: 24px; position:relative; }
+  .s-quote .l .top { display:flex; flex-direction:column; gap: 12px; }
+  .s-quote .l .mark { font-family:"Instrument Serif", serif; font-size: 200px; line-height:0.6; color: var(--burgundy); margin: 80px 0 0 0; }
+  .s-quote .l blockquote {
+    margin: 0;
+    font-family:"Instrument Serif", serif; 
+    font-size: 64px; line-height:1.1;
+    color: var(--ink);
+    max-width: 760px;
+  }
+  .s-quote .l blockquote b { font-family:"Bricolage Grotesque", sans-serif; font-style:normal; font-weight:600; color: var(--burgundy); }
+  .s-quote .l .attribution { display:flex; align-items:center; gap:20px; }
+  .s-quote .l .avatar { width:72px; height:72px; border-radius:999px; background: var(--burgundy); border:3px solid var(--burgundy); }
+  .s-quote .l .who { font-size:26px; font-weight:600; }
+  .s-quote .l .who small { display:block; font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.65; font-weight:400; margin-top:4px; }
+  .s-quote .r {
+    background: var(--burgundy); color: var(--butter);
+    padding: 96px 80px;
+    display:flex; flex-direction:column; gap: 28px;
+    position:relative;
+  }
+  .s-quote .r h3 { margin:0; font-size: 56px; font-weight:600; line-height:1; letter-spacing:-0.02em; }
+  .s-quote .r .endorsements { display:flex; flex-direction:column; gap: 20px; margin-top: 8px; }
+  .s-quote .r .endorsements .row {
+    display:grid; grid-template-columns: 80px 1fr;
+    gap: 20px; align-items:center;
+    padding: 20px 0; border-top: 1px solid rgba(246,237,220,0.3);
+  }
+  .s-quote .r .endorsements .row:last-child { border-bottom: 1px solid rgba(246,237,220,0.3); }
+  .s-quote .r .endorsements .num { font-family:"Instrument Serif", serif; font-size: 56px; line-height:1; color: var(--pink); }
+  .s-quote .r .endorsements .txt { font-size: 26px; line-height:1.4; }
+  .s-quote .r .endorsements .txt strong { font-weight:600; display:block; margin-bottom: 4px; }
+  /* ========== SLIDE 8: CLOSER / INDEX ========== */
+  .s-closer { background: var(--ink); color: var(--cream); padding: 96px 64px; position:relative; }
+  .s-closer .top { display:flex; justify-content:space-between; align-items:flex-start; }
+  .s-closer .top .kicker { font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:0.18em; text-transform:uppercase; color: var(--lime); }
+  .s-closer .big {
+    margin-top: 40px;
+    font-family:"Bricolage Grotesque", sans-serif;
+    font-weight:700;
+    font-size: 320px;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: var(--pink);
+    max-width: 800px;
+  }
+  .s-closer .big em { display:inline-block; margin-left: -20px; }
+  .s-closer .big em { font-family:"Instrument Serif", serif; font-weight:400; color: var(--butter); }
+  .s-closer .grid {
+    position:absolute; left:64px; right:64px; bottom: 120px;
+    display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .s-closer .grid .col h6 {
+    margin: 0 0 16px;
+    font-family:"JetBrains Mono", monospace;
+    font-size:24px; letter-spacing:0.15em; text-transform:uppercase;
+    color: var(--lime); font-weight:500;
+  }
+  .s-closer .grid .col p { margin:0; font-size: 24px; line-height:1.45; }
+  .s-closer .grid .col p + p { margin-top: 8px; }
+  .s-closer .corner-pills {
+    position:absolute; right:64px; top: 200px;
+    display:flex; flex-direction:column; gap: 12px; align-items:flex-end;
+  }
+  .s-closer .corner-pills .pill { font-size:22px; padding: 10px 24px; }
+
+</style>
+<style>
+/* ══ 共通の土台（紙面の拡大縮小・ページ送り） ══ */
+:root{--W:1920px;--H:1080px}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+
+/* ══ 日本語版の調整 ══ */
+:root{--gr:"Bricolage Grotesque","RocknRoll One","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;--se:"Instrument Serif","Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;--bd:"Bricolage Grotesque","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;--mo:"JetBrains Mono","Zen Kaku Gothic New","Yu Gothic UI",sans-serif;--room:var(--burgundy);--rise:30px}
+#view{background:var(--burgundy);font-family:var(--bd);color:var(--ink)}
+.mono,.label,#deck .meta,.kicker{font-family:var(--mo)!important;letter-spacing:.06em!important;font-weight:500}
+.wordmark span:not(.amp),.big{-webkit-text-stroke:.03em currentColor;paint-order:stroke fill}.lede,#deck h2:not(.big){-webkit-text-stroke:.022em currentColor}.s-chart .lede{-webkit-text-stroke:0}
+.pill{font-family:var(--gr);font-weight:600}
+.s-cover .pill-cluster{max-width:1372px;gap:20px}.s-cover .pill-cluster .pill{font-size:42px;padding:18px 38px}
+.s-cover .wordmark{font-family:var(--gr);font-size:304px;letter-spacing:-.08em;line-height:1;bottom:64px;left:44px;align-items:baseline;white-space:nowrap}.s-cover .wordmark .amp{font-family:var(--se);font-size:1.12em;letter-spacing:0}
+.s-manifesto .left,.s-manifesto .right{padding:84px 80px}.s-manifesto .chapter{font-family:var(--se);font-size:300px;letter-spacing:-.03em;line-height:.8;margin-top:54px}.s-manifesto .chapter small{font-size:.45em}
+.s-manifesto .lede{font-family:var(--gr);font-weight:600;font-size:78px;line-height:1.32;max-width:none;letter-spacing:-.05em}
+.s-manifesto .right h3{font-family:var(--mo);letter-spacing:.06em}.s-manifesto .right p{font-size:31px;line-height:1.85;max-width:none;margin-bottom:30px;font-weight:500}.s-manifesto .right .signature{font-family:var(--se);font-size:62px;line-height:1.3;color:var(--pink)}
+.s-chart{grid-template-columns:.92fr 1.08fr;gap:56px;padding:84px 72px}.s-chart .l{display:flex;flex-direction:column}.s-chart .l h2{font-family:var(--gr);font-weight:600;font-size:88px;line-height:1.26;letter-spacing:-.05em}.s-chart .l .lede{font-size:29px;line-height:1.8;max-width:none;opacity:1;margin:0;font-weight:500}
+.s-chart .fig{font:800 260px/.8 var(--gr);letter-spacing:-.06em;color:var(--pink);margin-top:auto;display:flex;align-items:baseline;gap:18px}.s-chart .fig small{font:400 72px/1 var(--se);letter-spacing:0;color:var(--cream)}
+.s-chart .r{padding:44px 48px 40px;color:var(--burgundy)}.s-chart .r .head{margin-bottom:22px}.s-chart .r .head .ttl{font-family:var(--se);font-size:46px}.s-chart .r .head .unit{font-family:var(--mo);letter-spacing:.02em;opacity:.85}
+.s-chart svg.chart{max-height:none;height:650px}.s-chart svg text{font-family:var(--mo);font-size:24px;fill:var(--burgundy)}
+.key{display:flex;gap:34px;margin-top:18px;font-size:25px;font-weight:700}.key span{display:flex;align-items:center;gap:12px}.key i{width:26px;height:26px;border-radius:7px;border:3px solid var(--burgundy)}
+.s-timeline{padding:88px 80px}.s-timeline .head h2{font-family:var(--gr);font-weight:600;font-size:100px;line-height:1.24;letter-spacing:-.05em;max-width:none}.s-timeline .head{margin-bottom:62px}.s-timeline .head .meta span{opacity:.85}
+.s-timeline .axis{height:5px;opacity:1;top:88px}.s-timeline .track{padding:40px 0 30px}.s-timeline .stop{padding-top:98px}.s-timeline .stop .dot{display:block;top:50px;width:34px;height:34px;border:0}.s-timeline .stops{gap:34px}
+.s-timeline .stop .yr{font-family:var(--se);font-size:78px;margin-bottom:20px}.s-timeline .stop .yr small{font-size:.55em}.s-timeline .stop h5{font:600 38px/1.35 var(--gr);letter-spacing:-.03em}.s-timeline .stop p{font-size:25px;line-height:1.7;opacity:1;font-weight:500}
+.s-timeline .ribbon{margin-top:66px;font-family:var(--mo);letter-spacing:.04em;padding:26px 48px}.s-timeline .ribbon strong{font-family:var(--se);font-size:38px}
+.s-closer{padding:84px 72px}.s-closer .big{font-family:var(--gr);font-size:330px;max-width:none;letter-spacing:-.09em;line-height:1;margin:46px 0 0 -14px;white-space:nowrap}
+.s-closer .grid{left:72px;right:72px;bottom:112px}.s-closer .grid .col h6{font-family:var(--mo);letter-spacing:.06em;color:var(--pink)}.s-closer .grid .col p{font-size:29px;line-height:1.65;font-weight:500}
+.s-closer .corner-pills{position:static}.sr{font-family:var(--se);font-weight:400}
+.navs{position:absolute;right:56px;bottom:26px;z-index:20;display:flex;align-items:center;gap:4px;font:500 20px/1 var(--mo);color:var(--nav,var(--burgundy))}#view .navs button{width:48px;height:44px;border:0;background:none;color:inherit;font-size:22px}
+#view:has(.s-manifesto.active,.s-chart.active,.s-closer.active) .navs{--nav:var(--cream)}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--pink:#A9E3CF;--pink-deep:#A9E3CF;--sky:#A9E3CF;--cream:#FF9466;--lime:#FF9466;--terracotta:#FF9466;--butter:#FF9466;--burgundy:#0E2F55;--navy:#0E2F55;--forest:#0E2F55;--ink:#0E2F55}
+:root[data-theme=b]{--pink:#CDBBFF;--pink-deep:#CDBBFF;--sky:#CDBBFF;--cream:#DDF54B;--lime:#DDF54B;--terracotta:#DDF54B;--butter:#DDF54B;--burgundy:#241036;--navy:#241036;--forest:#241036;--ink:#241036}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1920" data-h="1080">
+<div id="deck" class="">
+<!-- 1 表紙 -->
+<section class="S s-cover">
+  <div class="meta"><span>深夜の本屋をひらく計画</span><span>架空の店の例</span><span>2026年 冬</span></div>
+  <div class="pill-cluster" style="top:132px">
+    <span class="pill" data-a style="background:var(--burgundy);color:var(--pink)">22時から朝5時</span><span class="pill" data-a style="--n:1;background:var(--butter);color:var(--burgundy)">一杯で朝まで</span><span class="pill" data-a style="--n:2;background:var(--burgundy);color:var(--butter)">駅から3分</span><span class="pill" data-a style="--n:3;background:var(--butter);color:var(--burgundy)">私語は小声で</span>
+    <span class="pill" data-a style="--n:4;background:var(--butter);color:var(--burgundy)">古本</span><span class="pill" data-a style="--n:5;background:var(--burgundy);color:var(--butter)">焙じ茶ラテ</span><span class="pill" data-a style="--n:6;background:var(--butter);color:var(--burgundy)">読みかけ預かり</span><span class="pill" data-a style="--n:7;background:var(--burgundy);color:var(--pink)">ひとり席38</span>
+    <span class="pill" data-a style="--n:8;background:var(--burgundy);color:var(--butter)">始発まで</span><span class="pill" data-a style="--n:9;background:var(--butter);color:var(--burgundy)">選書の自販機</span><span class="pill" data-a style="--n:10;background:var(--burgundy);color:var(--pink)">眠ってもいい</span><span class="pill" data-a style="--n:11;background:var(--butter);color:var(--burgundy)">貸し毛布</span>
+  </div>
+  <h1 class="wordmark" style="margin:0" data-a><span>夜ふかし</span><span class="amp" style="color:var(--butter);margin:0 26px 0 34px">&amp;</span><span>本</span></h1>
+</section>
+<!-- 2 課題 -->
+<section class="S s-manifesto">
+  <div class="left"><div><div class="label">いま、足りないもの</div><div class="chapter" data-a>23<small>時</small></div></div>
+    <div class="lede" data-a style="--n:1">帰りたくない夜に、<br>静かに座れる場所が<br>ひとつもない。</div>
+    <div class="mono" style="font-size:24px">駅前を30夜歩いて数えた。架空の調査です</div></div>
+  <div class="right"><div><h3>深夜の駅前にあったもの</h3>
+      <p data-a style="--n:2">居酒屋が41軒、カラオケが6軒、コンビニが9軒。どこも明るくて、ひとりで本を開くには向かない。</p>
+      <p data-a style="--n:3">改札の前のベンチには、毎晩おなじ顔があった。文庫本を読む人、参考書を広げる人、ただ始発を待つ人。</p>
+      <p data-a style="--n:4">街でいちばん本を読んでいたのは、本屋が閉まったあとの人たちだった。</p></div>
+    <div data-a style="--n:5"><div class="signature">だから、夜だけひらく。</div></div></div>
+</section>
+<!-- 3 数字とグラフ -->
+<section class="S s-chart">
+  <div class="l"><div class="label" style="color:var(--butter);margin-bottom:22px">試しに10夜ひらいた結果</div><h2 data-a>いちばん混むのは、<br>終電のあと。</h2>
+    <p class="lede" data-a style="--n:1">店の一角を借りて、10夜だけ開けてみた。<br>人が増えたのは、終電が出た0時台から。<br>4時になっても、6割の人が残っていた。</p>
+    <div class="fig" data-a style="--n:2">34<small>人、午前1時</small></div></div>
+  <div class="r" data-a style="--n:1"><div class="head"><span class="ttl">時間ごとの、店にいた人</span><span class="unit">1夜の平均・人</span></div>
+    <svg class="chart" viewBox="0 0 860 650" role="img" aria-label="店にいた人の平均。22時8人、23時15人、0時27人、1時34人、2時31人、3時26人、4時21人、5時12人。うち本を買った人は3、6、12、16、14、11、9、7人">
+      <g stroke="var(--burgundy)" stroke-opacity=".25" stroke-width="2"><path d="M60 40H850M60 175H850M60 310H850M60 445H850"/></g><path d="M60 580H850" stroke="var(--burgundy)" stroke-width="4"/>
+      <text x="0" y="48">40</text><text x="0" y="183">30</text><text x="0" y="318">20</text><text x="0" y="453">10</text><text x="14" y="588">0</text>
+      <path d="M100 472L200 377.500L300 215.500L400 121L500 161.500L600 229L700 296.500L800 418V580H100Z" fill="var(--pink)"/>
+      <path d="M100 472L200 377.500L300 215.500L400 121L500 161.500L600 229L700 296.500L800 418" fill="none" stroke="var(--burgundy)" stroke-width="6" stroke-linejoin="round"/>
+      <g fill="var(--burgundy)" id="buy"><rect data-y x="82" y="539.500" width="36" height="40.500" rx="6"/><rect data-y x="182" y="499" width="36" height="81" rx="6"/><rect data-y x="282" y="418" width="36" height="162" rx="6"/><rect data-y x="382" y="364" width="36" height="216" rx="6"/><rect data-y x="482" y="391" width="36" height="189" rx="6"/><rect data-y x="582" y="431.500" width="36" height="148.500" rx="6"/><rect data-y x="682" y="458.500" width="36" height="121.500" rx="6"/><rect data-y x="782" y="485.500" width="36" height="94.500" rx="6"/></g>
+      <circle cx="400" cy="121" r="14" fill="var(--cream)" stroke="var(--burgundy)" stroke-width="6"/><text x="400" y="88" text-anchor="middle" style="font:800 58px var(--gr)">34</text>
+      <g text-anchor="middle"><text x="100" y="626">22時</text><text x="200" y="626">23時</text><text x="300" y="626">0時</text><text x="400" y="626">1時</text><text x="500" y="626">2時</text><text x="600" y="626">3時</text><text x="700" y="626">4時</text><text x="800" y="626">5時</text></g>
+    </svg>
+    <div class="key"><span><i style="background:var(--pink)"></i>店にいた人</span><span><i style="background:var(--burgundy)"></i>本を買った人</span></div></div>
+</section>
+<!-- 4 進め方 -->
+<section class="S s-timeline">
+  <div class="head"><h2 data-a>ひらくまでの、5か月。</h2><div class="meta" style="padding-top:16px">2027年1月から5月<span>棚は、街の人と埋める</span></div></div>
+  <div class="track"><div class="axis" data-x></div><div class="stops">
+    <div class="stop" data-a style="--n:1"><span class="dot"></span><div class="yr">1<small>月</small></div><h5>場所を借りる</h5><p>駅裏の元写真館、28坪。<br>暗室はそのまま残す。</p></div>
+    <div class="stop" data-a style="--n:2"><span class="dot"></span><div class="yr">2<small>月</small></div><h5>本を集める</h5><p>「夜に読んだ一冊」を、<br>街の人から1,200冊。</p></div>
+    <div class="stop" data-a style="--n:3"><span class="dot"></span><div class="yr">3<small>月</small></div><h5>灯りを決める</h5><p>席ごとに手元だけ照らす。<br>天井の灯りは使わない。</p></div>
+    <div class="stop" data-a style="--n:4"><span class="dot"></span><div class="yr">4<small>月</small></div><h5>もう一度、試す</h5><p>値段と席の間隔を、<br>来た人の声で直す。</p></div>
+    <div class="stop" data-a style="--n:5"><span class="dot"></span><div class="yr">5<small>月</small></div><h5>ひらく</h5><p>最初の夜は、<br>22時に鍵を開ける。</p></div>
+  </div></div>
+  <div class="ribbon" data-a style="--n:6"><span>開店の費用 1,480万円</span><strong>うち400万円を、応援で集めます。</strong><span>数字は架空の例</span></div>
+</section>
+<!-- 5 締め -->
+<section class="S s-closer">
+  <div class="top"><div><div class="kicker" style="color:var(--butter)">深夜の本屋をひらく計画　おわり</div><div class="sr" data-a style="font-size:56px;color:var(--pink);margin-top:22px">読みかけのまま、来てください。</div></div>
+    <div class="corner-pills"><span class="pill" style="background:var(--lime);color:var(--ink);font-size:28px;padding:14px 30px">5月 開店予定</span><span class="pill" style="background:var(--pink);color:var(--ink);font-size:28px;padding:14px 30px">応援 受付中</span></div></div>
+  <h2 class="big" data-a style="--n:1">また、夜に<span style="color:var(--butter)">。</span></h2>
+  <div class="grid"><div class="col" data-a style="--n:2"><h6>応援のお礼</h6><p>名前入りの貸出カードと、<br>一年分の焙じ茶</p></div><div class="col" data-a style="--n:3"><h6>本の持ちこみ</h6><p>一冊から、毎週土曜。<br>ひとこと添えて</p></div><div class="col" data-a style="--n:4"><h6>場所</h6><p>月見坂駅 裏口から3分、<br>元・写真館の1階</p></div><div class="col" data-a style="--n:5"><h6>おことわり</h6><p>店、駅、人、数字は<br>すべて架空の例です</p></div></div>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div>
+</div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

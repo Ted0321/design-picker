@@ -1,0 +1,32 @@
+{
+  "id": "hs-east-12-ja",
+  "name": "入社の手引き誌",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "地図と吹き出しで、初日がわかる",
+  "use": "入社案内、新人研修の資料、施設や催しの歩きかた",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と黄",
+      "tone": "#fbfafa"
+    },
+    {
+      "id": "a",
+      "name": "紺と黄",
+      "tone": "#152b4f"
+    },
+    {
+      "id": "b",
+      "name": "桃色と赤",
+      "tone": "#ffcfc1"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 east/12",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

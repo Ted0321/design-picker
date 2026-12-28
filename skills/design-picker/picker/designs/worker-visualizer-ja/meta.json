@@ -1,0 +1,33 @@
+{
+  "id": "worker-visualizer-ja",
+  "name": "粒の監視",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "1万2千の粒が、群れになって動く",
+  "use": "見守りの画面、機械や人の流れの監視、展示の大画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の草むら",
+      "tone": "#0f3028"
+    },
+    {
+      "id": "a",
+      "name": "蜂蜜",
+      "tone": "#efa81d"
+    },
+    {
+      "id": "b",
+      "name": "薄桃と臙脂",
+      "tone": "#f3c6c0"
+    }
+  ],
+  "source": {
+    "name": "Worker Visualizer",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/worker-visualizer",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

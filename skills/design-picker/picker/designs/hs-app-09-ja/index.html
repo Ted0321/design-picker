@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>みなと輪輪｜貸し自転車の見守り</title>
+<meta name="description" content="架空の貸し自転車の管理画面（日本語版）" />
+<!-- 原案: Health Color Code / huashu-design (花叔). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=RocknRoll+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=RocknRoll+One&display=swap" rel="stylesheet" /></noscript>
+<style>
+*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--bg:#35122F;--bg2:#4C1D43;--tx:#FFEFE4;--sub:#E3BFD0;--tr:#6A335C;--ok:#5FF0A0;--mid:#FFC93A;--low:#FF6470;--fr:#FFEFE4;--fl:#250A21;--on:#35122F}
+[data-theme=a]{--bg:#DDF0B4;--bg2:#C5E08D;--tx:#17382C;--sub:#3F6150;--tr:#AFCB7A;--ok:#006B42;--mid:#A34400;--low:#C00D43;--fr:#17382C;--fl:#ECF8D0;--on:#fff}
+[data-theme=b]{--bg:#0A4C8B;--bg2:#1361A8;--tx:#fff;--sub:#CFE4FA;--tr:#2F79BE;--ok:#7CF5DC;--mid:#FFDC4D;--low:#FFB0B0;--fr:#fff;--fl:#073B6E;--on:#07305A}
+html,body{margin:0;min-height:100%}body{font:400 16px/1.6 'Lexend','RocknRoll One','Yu Gothic UI','Hiragino Sans',sans-serif;color:var(--tx);background:var(--bg);word-break:auto-phrase}.n{font-weight:800;letter-spacing:-.05em}:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+main{position:relative;height:100vh;min-height:780px;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) 176px}.hr{position:relative;min-height:0}#bk{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;left:46px;top:30px;margin:0;font-weight:400;font-size:clamp(34px,3.300vw,48px);line-height:1.3}h1 small{display:block;font-size:16px;margin-bottom:6px}
+.ac{position:absolute;right:46px;top:34px;width:250px;display:grid;gap:10px}.ac button{border:0;border-radius:18px;min-height:58px;font-size:18px;background:var(--bg2);color:var(--tx);text-align:left;padding:0 20px;display:flex;justify-content:space-between;align-items:center}.ac button.p{background:var(--c);color:var(--on)}.ac button:disabled{opacity:1;background:none;box-shadow:inset 0 0 0 2px var(--tr);color:var(--sub);cursor:default}
+#bk text{fill:var(--tx);font-family:'Lexend','RocknRoll One','Yu Gothic UI',sans-serif}.ar{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.3,1),stroke .4s}
+.fl{background:var(--fl);display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px 40px}.fl button{border:0;background:none;border-radius:20px;color:inherit;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.35;font-size:15px}.fl button[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 3px var(--tx)}.fl svg{width:100%;max-width:142px;height:84px}
+@media (max-width:1050px){main{display:block;height:auto;min-height:0}.hr{padding:20px 18px}h1{position:static;font-size:33px}#bk{position:static;height:236px;margin:14px 0}.ac{position:static;width:auto}.fl{grid-template-columns:1fr 1fr;padding:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main><section class="hr"><h1 id="h1" aria-live="polite"></h1><svg id="bk" role="img"></svg><div class="ac" id="ac"></div></section><nav class="fl" id="fl" aria-label="自転車をえらぶ"></nav></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const B=[['桟橋',87,72],['灯台下',18,64],['魚市場',55,31],['坂の上',94,90],['朝市',42,80],['造船所',9,22],['フェリー口',76,58],['展望台',63,47]].map((a,i)=>({id:'輪'+String(i*7+12),p:a[0],e:a[1],a:a[2],off:0}));let sel=1;
+const c=v=>v>=60?'var(--ok)':v>=30?'var(--mid)':'var(--low)',w=v=>v>=60?'よし':v>=30?'そろそろ':'すぐに',st=b=>b.off?'貸し出し休み':w(Math.min(b.e,b.a));
+const sm=()=>innerWidth<=1050;
+function ring(x,y,r,v,k,col){const C=2*Math.PI*r;return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--tr)" stroke-width="${k}"/><circle class="ar" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col||c(v)}" stroke-width="${k}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 ${x} ${y})"/>`}
+const mini=b=>`<svg viewBox="0 0 150 86" aria-hidden="true" opacity="${b.off?.5:1}"><g fill="none">${ring(36,54,25,b.e,8)}${ring(114,54,25,b.a,8)}<path d="M36 54L56 20H100M56 20L72 54H36M72 54L100 20M114 54L97 10H86M46 16H62" stroke="var(--fr)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+function build(){const s=sm();$('#bk').setAttribute('viewBox',s?'150 150 1080 580':'60 0 1440 634');$('#bk').innerHTML=`<path d="M-900 ${s?694:600}H2600" stroke="var(--tr)" stroke-width="5"/><g id="g" transform="translate(0 ${s?94:0})"><g id="rg"></g><g fill="none" stroke="var(--fr)" stroke-linecap="round" stroke-linejoin="round"><path d="M392 386L560 168H888M560 168L664 406H392M664 406L888 168" stroke-width="20"/><path d="M1012 386L872 96H790" stroke-width="20"/><path d="M790 96q-34 0-34 30" stroke-width="20"/><path d="M560 168L536 108" stroke-width="18"/><path d="M482 104H590" stroke-width="30"/><circle cx="664" cy="406" r="42" stroke-width="12"/><path d="M664 406l38 66M682 474h44" stroke-width="13"/><path d="M884 118h104l-14 76H902z" stroke-width="9"/><path d="M890 144h94M897 168h84M918 120l6 72M952 120l-5 72" stroke-width="5"/></g><g id="nm"></g></g>`}
+function big(){const b=B[sel],s=sm();if(!$('#rg').children.length)$('#rg').innerHTML=ring(392,386,196,b.e,42)+ring(392,386,150,b.t||0,14,'var(--fr)')+ring(1012,386,196,b.a,42);const A=$$('#rg .ar');[[196,b.e,c(b.e)],[150,b.e*.9,c(b.e)],[196,b.a,c(b.a)]].forEach((r,i)=>{A[i].style.strokeDashoffset=2*Math.PI*r[0]*(1-r[1]/100);A[i].style.stroke=r[2]});A[1].parentNode.children[2].style.display=A[1].style.display='none';
+ $('#nm').innerHTML=[[392,b.e,'電池'],[1012,b.a,'空気']].map(q=>`<circle cx="${q[0]}" cy="386" r="142" fill="var(--bg)"/><circle cx="${q[0]}" cy="386" r="138" fill="none" stroke="var(--fr)" stroke-width="9"/><text x="${q[0]}" y="428" text-anchor="middle" style="font-weight:800;font-size:${q[1]>99?112:138}px;letter-spacing:-.06em">${q[1]}</text><text x="${q[0]}" y="${476}" text-anchor="middle" font-size="${s?44:23}">${q[2]}${s?'':'　'+w(q[1])}</text>`).join('');$('#bk').setAttribute('aria-label',`${b.id}。電池${b.e}パーセント、${w(b.e)}。空気${b.a}パーセント、${w(b.a)}`)}
+function rest(){const b=B[sel],bad=B.filter(x=>!x.off&&Math.min(x.e,x.a)<30).length;$('#h1').innerHTML=`<small>みなと輪輪（架空の貸し自転車の例）</small>${b.p}の${b.id}<br>${b.off?'貸し出し休み':Math.min(b.e,b.a)>=60?'すぐ走れます':b.e<b.a?(b.e<30?'電池を替えて':'電池は半分ほど'):(b.a<30?'空気を入れて':'空気がへりぎみ')}`;
+ $('#ac').innerHTML=`<button class="${b.e<60?'p':''}" style="--c:${c(b.e)}" ${b.e>=100?'disabled':''}>${b.e>=100?'電池は満タン':'電池を替える'}</button><button class="${b.a<60?'p':''}" style="--c:${c(b.a)}" ${b.a>=100?'disabled':''}>${b.a>=100?'空気は満タン':'空気を入れる'}</button><button>${b.off?'貸し出しにもどす':'貸し出しを休む'}</button><span style="text-align:right">${bad?`すぐ見たい自転車はあと${bad}台`:'すぐ見たい自転車はありません'}</span>`;
+ $$('#ac button').forEach((e,i)=>e.onclick=()=>{if(i===0)b.e=100;if(i===1)b.a=100;if(i===2)b.off=!b.off;all();($$('#ac button')[i].disabled?$$('#ac button')[2]:$$('#ac button')[i]).focus()});
+ $('#fl').innerHTML=B.map((x,i)=>`<button aria-pressed="${i===sel}" aria-label="${x.p} ${x.id}、電池${x.e}、空気${x.a}、${st(x)}">${mini(x)}<span>${x.p}</span><span style="color:${x.off?'var(--sub)':c(Math.min(x.e,x.a))}">${st(x)}</span></button>`).join('');$$('#fl button').forEach((e,i)=>e.onclick=()=>{sel=i;all();$$('#fl button')[i].focus({preventScroll:!sm()});if(sm())scrollTo({top:0})})}
+const all=()=>{big();rest()};let o=sm();addEventListener('resize',()=>{if(o!==sm()){o=sm();build();all()}});build();all();
+</script>
+</body>
+
+</html>

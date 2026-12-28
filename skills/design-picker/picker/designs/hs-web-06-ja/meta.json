@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-06-ja",
+  "name": "ふた文字",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "画面を割る、巨大な筆文字2つ",
+  "use": "制作会社、職人の仕事、専門店、展示の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "桜色と海老茶",
+      "tone": "#f6b8c3"
+    },
+    {
+      "id": "a",
+      "name": "若草色と群青",
+      "tone": "#d9e85b"
+    },
+    {
+      "id": "b",
+      "name": "深緑と橙",
+      "tone": "#0e4a42"
+    }
+  ],
+  "source": {
+    "name": "Bold Big Type",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

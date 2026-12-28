@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-16-ja",
+  "name": "砂時計の端末",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "命令を打って試せる、道具の紹介",
+  "use": "開発者向けの道具、社内の仕組み、技術の説明",
+  "themes": [
+    {
+      "id": "",
+      "name": "深緑と琥珀色",
+      "tone": "#053736"
+    },
+    {
+      "id": "a",
+      "name": "生成りと藍緑",
+      "tone": "#e8d8b4"
+    },
+    {
+      "id": "b",
+      "name": "紫と桃色",
+      "tone": "#39157d"
+    }
+  ],
+  "source": {
+    "name": "Terminal Core",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

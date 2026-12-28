@@ -1,0 +1,32 @@
+{
+  "id": "bold-poster-ja",
+  "name": "ボールドポスター",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "傾いた赤が、目に飛びこむ",
+  "use": "発表の冒頭、キャンペーンの提案、短い演説の資料",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と赤",
+      "tone": "#fefefe"
+    },
+    {
+      "id": "a",
+      "name": "レモンと青",
+      "tone": "#fed649"
+    },
+    {
+      "id": "b",
+      "name": "深夜の映画館",
+      "tone": "#1a1430"
+    }
+  ],
+  "source": {
+    "name": "Bold Poster",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/bold-poster",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

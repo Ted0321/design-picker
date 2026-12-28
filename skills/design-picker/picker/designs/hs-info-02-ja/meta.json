@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-02-ja",
+  "name": "紙の山",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "量を、絵を積んで見せる",
+  "use": "働き方の見直し、費用の説明、社内への呼びかけ",
+  "themes": [
+    {
+      "id": "",
+      "name": "黄",
+      "tone": "#fed11f"
+    },
+    {
+      "id": "a",
+      "name": "薄荷",
+      "tone": "#79d2b0"
+    },
+    {
+      "id": "b",
+      "name": "群青",
+      "tone": "#2a3fbe"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

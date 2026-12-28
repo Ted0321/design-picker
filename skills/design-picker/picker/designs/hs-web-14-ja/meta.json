@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-14-ja",
+  "name": "斜めの朝焼け",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "斜めに切れた、流れる色の帯",
+  "use": "お金や予約の法人向けサービス、新しい事業の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "朝焼けの赤と金",
+      "tone": "#fdeecf"
+    },
+    {
+      "id": "a",
+      "name": "若葉の緑",
+      "tone": "#0c3b35"
+    },
+    {
+      "id": "b",
+      "name": "夜明け前の青",
+      "tone": "#dfe3ff"
+    }
+  ],
+  "source": {
+    "name": "Angled Fluid Gradient",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

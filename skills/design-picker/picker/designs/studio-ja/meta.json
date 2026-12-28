@@ -1,0 +1,32 @@
+{
+  "id": "studio-ja",
+  "name": "大文字",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "ひとことを、画面いっぱいに",
+  "use": "短い提案、看板や広告の案、発表の冒頭",
+  "themes": [
+    {
+      "id": "",
+      "name": "黄と黒",
+      "tone": "#fed800"
+    },
+    {
+      "id": "a",
+      "name": "桃と松",
+      "tone": "#0b4434"
+    },
+    {
+      "id": "b",
+      "name": "紫と若葉",
+      "tone": "#d6fe50"
+    }
+  ],
+  "source": {
+    "name": "Studio",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/studio",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

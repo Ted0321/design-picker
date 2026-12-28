@@ -1,0 +1,32 @@
+{
+  "id": "webgl-neon-grid",
+  "name": "ネオングリッド",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "光の道が、水平線へ走る",
+  "use": "催しの案内、協賛の募集、発表の告知",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の紫と黄の太陽",
+      "tone": "#140b28"
+    },
+    {
+      "id": "a",
+      "name": "深緑と琥珀",
+      "tone": "#061a14"
+    },
+    {
+      "id": "b",
+      "name": "朝焼け",
+      "tone": "#fde9d7"
+    }
+  ],
+  "source": {
+    "name": "Neon Grid",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-neon-grid",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

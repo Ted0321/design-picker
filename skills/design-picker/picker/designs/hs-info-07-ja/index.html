@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電話の待ち時間はなぜ9分になったか（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; } .deck table { border-collapse: collapse; } .deck th { text-align: left; font-weight: inherit; }
+  .active .gy { transform-box: fill-box; transform-origin: bottom; animation: growY .7s cubic-bezier(.2,.8,.2,1) both; } .active .gx { transform-box: fill-box; transform-origin: left; animation: growX .7s cubic-bezier(.2,.8,.2,1) both; }
+  .active .dr { stroke-dasharray: 1; animation: draw 1.1s cubic-bezier(.4,.1,.2,1) both; } @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  :root { --bg:#19124A; --ink:#F4F2FF; --sub:#B5AEDD; --ac:#FFE14A; --lo:#4C5BD6; --mi:#8E86E8; --ln:#3B3378; --on:#19124A; --card:#251C63; --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#DAD7CE; --ink:#201D1A; --sub:#57514A; --ac:#C4201B; --lo:#A79F92; --mi:#7F776B; --ln:#BDB7AA; --on:#FFFFFF; --card:#E9E7E0; } /* 石と赤 */
+  :root[data-theme="b"] { --bg:#F08A4B; --ink:#231038; --sub:#4C2440; --ac:#231038; --lo:#FFC79B; --mi:#C75A2B; --ln:#D97338; --on:#FFE9D6; --card:#F7A46D; } /* 夕方の橙 */
+  .deck section { background: var(--bg); color: var(--ink); font: 400 21px/1.75 'IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; } .t { font-weight: 700 !important; line-height: 1.32; letter-spacing: -.02em; }
+  .st { position: absolute; left: 64px; top: 64px; width: 400px; height: 650px; } .st::before { content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 3px; background: var(--ln); } .st li { position: absolute; left: 0; padding-left: 44px; color: var(--sub); font-size: 20px; line-height: 1.5; width: 400px; } .st li::before { content: ""; position: absolute; left: 0; top: 5px; width: 21px; height: 21px; border-radius: 50%; background: var(--bg); border: 3px solid var(--mi); box-sizing: border-box; }
+  .st li.on { color: var(--ink); } .st li.on::before { background: var(--ac); border-color: var(--ac); top: 13px; box-shadow: 0 0 0 7px var(--bg), 0 0 0 9px var(--ac); } .st li.on h2 { font-size: 37px; } .st li.on p { margin-top: 12px; font-size: 21px; line-height: 1.75; }
+  .ft { position: absolute; left: 64px; right: 64px; bottom: 28px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--sub); }
+  svg text { font: 500 20px 'IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--ink); } svg .s { fill: var(--sub); font-size: 18px; } svg .n { font: 700 30px 'IBM Plex Sans Condensed','IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; } svg .a { fill: var(--ac); font-weight: 700; } svg .big { font-size: 130px; letter-spacing: -.03em; } svg .on { fill: var(--on); font-weight: 700; }
+  .lo { fill: var(--lo); } .mi { fill: var(--mi); } .ac { fill: var(--ac); } .cd { fill: var(--card); } .ax { stroke: var(--ln); stroke-width: 1.5; fill: none; } .la { stroke: var(--ac); fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; } .lm { stroke: var(--mi); fill: none; stroke-width: 5; stroke-linejoin: round; } .ds { stroke-dasharray: 4 9; }
+  .p1 h1 { position: absolute; left: 62px; top: 58px; font-size: 92px; line-height: 1.24; } .p1 .ld { left: 66px; top: 316px; width: 470px; font-size: 22px; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 何が起きたか -->
+<section class="active p1"><h1 class="t" data-w="980">電話の待ち時間は<br>なぜ9分になったか</h1><p class="ld ab">水道の受付センター「みずのわ」の10か月を、同じ順番でたどる。</p>
+<svg class="ab " style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="月ごとの平均の待ち時間。1月2.0分から10月9.0分へ伸びた"><rect x="66" y="572" width="119" height="134" class="lo gy"/><text x="125" y="738" class="s" text-anchor="middle">1月</text><text x="125" y="558" class="n" text-anchor="middle">2.0</text><rect x="197" y="565.3" width="119" height="140.7" class="lo gy"/><text x="256" y="738" class="s" text-anchor="middle">2月</text><text x="256" y="551.3" class="n" text-anchor="middle">2.1</text><rect x="328" y="551.9" width="119" height="154.1" class="lo gy"/><text x="387" y="738" class="s" text-anchor="middle">3月</text><text x="387" y="537.9" class="n" text-anchor="middle">2.3</text><rect x="459" y="558.6" width="119" height="147.4" class="lo gy"/><text x="518" y="738" class="s" text-anchor="middle">4月</text><text x="518" y="544.6" class="n" text-anchor="middle">2.2</text><rect x="590" y="518.4" width="119" height="187.6" class="lo gy"/><text x="649" y="738" class="s" text-anchor="middle">5月</text><text x="649" y="504.4" class="n" text-anchor="middle">2.8</text><rect x="721" y="478.2" width="119" height="227.8" class="lo gy"/><text x="780" y="738" class="s" text-anchor="middle">6月</text><text x="780" y="464.2" class="n" text-anchor="middle">3.4</text><rect x="852" y="438" width="119" height="268" class="lo gy"/><text x="911" y="738" class="s" text-anchor="middle">7月</text><text x="911" y="424" class="n" text-anchor="middle">4.0</text><rect x="983" y="364.3" width="119" height="341.7" class="mi gy"/><text x="1042" y="738" class="s" text-anchor="middle">8月</text><text x="1042" y="350.3" class="n" text-anchor="middle">5.1</text><rect x="1114" y="230.3" width="119" height="475.7" class="mi gy"/><text x="1173" y="738" class="s" text-anchor="middle">9月</text><text x="1173" y="216.3" class="n" text-anchor="middle">7.1</text><rect x="1245" y="103" width="119" height="603" class="ac gy"/><text x="1304" y="738" class="s" text-anchor="middle">10月</text><text x="1304" y="225" class="n on big" text-anchor="middle" style="font-size:130px">9</text><text x="1304" y="267" class="on" text-anchor="middle" style="font-size:30px">分</text></svg>
+<div class="ft"><span>数字は平均の待ち時間（分）。すべて架空の例</span><span>1 / 5</span></div></section>
+<!-- 2 数のせいではない -->
+<section class="p2"><ol class="st"><li style="top:0px">待ち時間は9分になった</li><li class="on" style="top:56px"><h2 class="t">電話の数は、<br>ほとんど<br>変わっていない</h2><p>かかってくる数は10か月で6%増えただけ。人の数も48人のまま。それでも待ち時間は4.5倍になった。</p></li><li style="top:486px">1件が1分12秒のびた</li><li style="top:542px">席が埋まると急にのびる</li><li style="top:598px">画面をまとめて戻す</li></ol>
+<svg class="ab " style="left:500px;top:96px" width="900" height="610" viewBox="0 0 900 610" role="img" aria-label="1月を100とした指数。待ち時間は450、電話の数は106"><path d="M70 560L772 560" class="ax"/><text x="56" y="567" class="s" text-anchor="end">100</text><path d="M70 418L772 418" class="ax"/><text x="56" y="425" class="s" text-anchor="end">200</text><path d="M70 276L772 276" class="ax"/><text x="56" y="283" class="s" text-anchor="end">300</text><path d="M70 134L772 134" class="ax"/><text x="56" y="141" class="s" text-anchor="end">400</text><path d="M70.0 560.0L148.0 552.9L226.0 538.7L304.0 545.8L382.0 503.2L460.0 460.6L538.0 418.0L616.0 339.9L694.0 197.9L772.0 63.0" class="la dr" pathLength="1"/><path d="M70.0 560.0L148.0 558.6L226.0 560.0L304.0 557.2L382.0 555.7L460.0 554.3L538.0 554.3L616.0 552.9L694.0 551.5L772.0 551.5" class="lm"/><text x="786" y="67" class="a" style="font-size:22px">待ち時間</text><text x="786" y="99" class="n a">4.5倍</text><text x="786" y="505.5" style="font-size:22px">電話の数</text><text x="786" y="539.5" class="n">6%増</text><text x="70" y="18" class="s">1月を100としたとき</text><text x="70" y="598" class="s" text-anchor="middle">1月</text><text x="148" y="598" class="s" text-anchor="middle">2月</text><text x="226" y="598" class="s" text-anchor="middle">3月</text><text x="304" y="598" class="s" text-anchor="middle">4月</text><text x="382" y="598" class="s" text-anchor="middle">5月</text><text x="460" y="598" class="s" text-anchor="middle">6月</text><text x="538" y="598" class="s" text-anchor="middle">7月</text><text x="616" y="598" class="s" text-anchor="middle">8月</text><text x="694" y="598" class="s" text-anchor="middle">9月</text><text x="772" y="598" class="s" text-anchor="middle">10月</text></svg>
+<div class="ft"><span>平日の昼間、月ごとの平均（架空の例）</span><span>2 / 5</span></div></section>
+<!-- 3 1件の中身 -->
+<section class="p3"><ol class="st"><li style="top:0px">待ち時間は9分になった</li><li style="top:56px">電話の数はほぼ同じ</li><li class="on" style="top:112px"><h2 class="t">画面を探す<br>時間だけが<br>のびていた</h2><p>1件の長さは6.2分から7.4分へ。<br>増えた1分12秒は、すべて画面を行き来する時間だった。</p></li><li style="top:542px">席が埋まると急にのびる</li><li style="top:598px">画面をまとめて戻す</li></ol>
+<svg class="ab " style="left:500px;top:96px" width="880" height="650" viewBox="0 0 880 650" role="img" aria-label="1件の電話の内訳。画面を探す時間が1.4分から2.6分に増え、ほかは同じ"><rect x="0" y="70" width="220" height="150" class="lo gx"/><text x="112" y="157" class="n" text-anchor="middle">2.0</text><text x="112" y="54" text-anchor="middle">用件を聞く</text><rect x="0" y="340" width="220" height="150" class="lo gx"/><text x="112" y="427" class="n" text-anchor="middle">2.0</text><path d="M0 224L0 336" class="ax"/><rect x="224" y="70" width="130.4" height="150" class="lo gx"/><text x="291.2" y="157" class="n" text-anchor="middle">1.2</text><text x="291.2" y="54" text-anchor="middle">本人の確認</text><rect x="224" y="340" width="130.4" height="150" class="lo gx"/><text x="291.2" y="427" class="n" text-anchor="middle">1.2</text><path d="M224.0 224L224.0 336" class="ax"/><rect x="358.4" y="70" width="152.8" height="150" class="mi gx"/><text x="436.8" y="157" class="n" text-anchor="middle" style="font-size:38px">1.4</text><text x="436.8" y="54" class="a" text-anchor="middle">画面を探す</text><rect x="358.4" y="340" width="287.2" height="150" class="ac gx"/><text x="504" y="427" class="n on" text-anchor="middle" style="font-size:38px">2.6</text><path d="M358.4 224L358.4 336" class="ax"/><rect x="515.2" y="70" width="175.2" height="150" class="lo gx"/><text x="604.8" y="157" class="n" text-anchor="middle">1.6</text><text x="604.8" y="54" text-anchor="middle">記録を書く</text><rect x="649.6" y="340" width="175.2" height="150" class="lo gx"/><text x="739.2" y="427" class="n" text-anchor="middle">1.6</text><path d="M515.1999999999999 224L649.5999999999999 336" class="ax"/><path d="M690.4 224L824.8 336" class="ax"/><text x="710.4" y="134" class="s">1月</text><text x="710.4" y="168" class="n">6.2分</text><text x="0" y="526" class="n">10月は7.4分</text><rect x="0" y="548" width="880" height="92" class="cd"/><text x="24" y="586" style="font-size:21px">7月に開く画面が3つから5つに増えた。</text><text x="24" y="620" class="s" style="font-size:19px">住所、契約、請求、履歴、工事がそれぞれ別の画面にある。</text></svg>
+<div class="ft"><span>録音 420件を聞いて測った。単位は分（架空の例）</span><span>3 / 5</span></div></section>
+<!-- 4 山場 -->
+<section class="p4"><ol class="st"><li style="top:0px">待ち時間は9分になった</li><li style="top:56px">電話の数はほぼ同じ</li><li style="top:112px">1件が1分12秒のびた</li><li class="on" style="top:168px"><h2 class="t">1分の差が、<br>9分の行列に<br>なる</h2><p>話し中の席が85%を超えると、次の人を受ける余りがなくなる。そこからは少しのびただけで、待ち時間が跳ね上がる。</p></li><li style="top:598px">画面をまとめて戻す</li></ol>
+<svg class="ab " style="left:500px;top:70px" width="900" height="650" viewBox="0 0 900 650" role="img" aria-label="話し中の席の割合と待ち時間の関係。74%で2分、85%で4分、93%で9分と急に上がる"><rect x="690" y="40" width="186" height="530" class="cd"/><path d="M70 570L876 570" class="ax"/><text x="56" y="577" class="s" text-anchor="end">0</text><path d="M70 466L876 466" class="ax"/><text x="56" y="473" class="s" text-anchor="end">2</text><path d="M70 362L876 362" class="ax"/><text x="56" y="369" class="s" text-anchor="end">4</text><path d="M70 258L876 258" class="ax"/><text x="56" y="265" class="s" text-anchor="end">6</text><path d="M70 154L876 154" class="ax"/><text x="56" y="161" class="s" text-anchor="end">8</text><path d="M70 50L876 50" class="ax"/><text x="56" y="57" class="s" text-anchor="end">10</text><path d="M70.0 486.3L77.8 485.3L85.5 484.3L93.2 483.2L101.0 482.2L108.8 481.1L116.5 480.0L124.2 478.9L132.0 477.7L139.8 476.6L147.5 475.4L155.2 474.2L163.0 473.0L170.8 471.7L178.5 470.5L186.2 469.2L194.0 467.9L201.8 466.5L209.5 465.2L217.2 463.8L225.0 462.4L232.8 460.9L240.5 459.4L248.2 457.9L256.0 456.4L263.8 454.8L271.5 453.2L279.2 451.6L287.0 449.9L294.8 448.2L302.5 446.4L310.2 444.6L318.0 442.8L325.8 440.9L333.5 439.0L341.2 437.0L349.0 435.0L356.8 433.0L364.5 430.9L372.2 428.7L380.0 426.5L387.8 424.2L395.5 421.9L403.2 419.5L411.0 417.0L418.8 414.5L426.5 411.9L434.2 409.3L442.0 406.5L449.8 403.7L457.5 400.9L465.2 397.9L473.0 394.8L480.8 391.7L488.5 388.4L496.2 385.1L504.0 381.6L511.8 378.1L519.5 374.4L527.2 370.6L535.0 366.7L542.8 362.6L550.5 358.4L558.2 354.1L566.0 349.6L573.8 344.9L581.5 340.1L589.2 335.1L597.0 329.9L604.8 324.5L612.5 318.8L620.2 313.0L628.0 306.9L635.8 300.5L643.5 293.9L651.2 286.9L659.0 279.7L666.8 272.1L674.5 264.2L682.2 255.8L690.0 247.1L697.8 237.9L705.5 228.2L713.2 218.0L721.0 207.2L728.8 195.8L736.5 183.8L744.2 171.0L752.0 157.4L759.8 142.9L767.5 127.5L775.2 111.0L783.0 93.3L790.8 74.3" class="la dr" pathLength="1"/><circle cx="194" cy="466" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="225" cy="460.8" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="287" cy="450.4" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="256" cy="455.6" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="380" cy="424.4" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="473" cy="393.2" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="535" cy="362" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="628" cy="304.8" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="721" cy="200.8" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:4"/><circle cx="783" cy="102" r="13" class="ac"/><text x="70" y="606" class="s" text-anchor="middle">70%</text><text x="225" y="606" class="s" text-anchor="middle">75%</text><text x="380" y="606" class="s" text-anchor="middle">80%</text><text x="535" y="606" class="s" text-anchor="middle">85%</text><text x="690" y="606" class="s" text-anchor="middle">90%</text><text x="845" y="606" class="s" text-anchor="middle">95%</text><text x="70" y="22" class="s">待ち時間（分）</text><text x="876" y="640" class="s" text-anchor="end">話し中の席の割合</text><text x="188" y="438">1月</text><text x="757" y="106" class="a" text-anchor="end" style="font-size:26px">10月　9分</text><text x="702" y="512.8">席の余りが</text><text x="702" y="541.4">1割を切った</text><path d="M225 278.8h310" style="stroke:var(--ink);stroke-width:2"/><text x="225" y="258">85%までは10ポイントで2分の差</text><text x="225" y="307.4" class="a">その先は8ポイントで5分の差</text></svg>
+<div class="ft"><span>丸は1か月。線は席の割合から計算した目安（架空の例）</span><span>4 / 5</span></div></section>
+<!-- 5 打ち手 -->
+<section class="p5"><ol class="st"><li style="top:0px">待ち時間は9分になった</li><li style="top:56px">電話の数はほぼ同じ</li><li style="top:112px">1件が1分12秒のびた</li><li style="top:168px">席が埋まると急にのびる</li><li class="on" style="top:224px"><h2 class="t">画面を1つに<br>まとめて、<br>3月に2分台へ</h2><p>人を増やすより先に、1件を短くする。費用は1,400万円。今日は11月の画面の作り直しを決めたい。</p></li></ol>
+<svg class="ab " style="left:500px;top:90px" width="880" height="610" viewBox="0 0 880 610" role="img" aria-label="待ち時間の見通し。10月9.0、11月9.0、12月7.5、1月4.5、2月2.8、3月2.1分"><path d="M0 272L880 272" style="stroke:var(--ink);stroke-width:2.5;stroke-dasharray:3 8"/><text x="880" y="258" text-anchor="end" style="font-size:22px">目標　3分未満</text><rect x="0" y="56" width="108" height="324" class="mi gy"/><text x="54" y="44" class="n" text-anchor="middle">9.0</text><text x="54" y="410" class="s" text-anchor="middle">10月</text><rect x="122" y="56" width="108" height="324" class="mi gy"/><text x="176" y="44" class="n" text-anchor="middle">9.0</text><text x="176" y="410" class="s" text-anchor="middle">11月</text><rect x="244" y="110" width="108" height="270" class="ac gy" style="opacity:.9"/><text x="298" y="148" class="n on" text-anchor="middle">7.5</text><text x="298" y="410" class="s" text-anchor="middle">12月</text><rect x="366" y="218" width="108" height="162" class="ac gy" style="opacity:.9"/><text x="420" y="256" class="n on" text-anchor="middle">4.5</text><text x="420" y="410" class="s" text-anchor="middle">1月</text><rect x="488" y="279.2" width="108" height="100.8" class="ac gy" style="opacity:.9"/><text x="542" y="317.2" class="n on" text-anchor="middle">2.8</text><text x="542" y="410" class="s" text-anchor="middle">2月</text><rect x="610" y="304.4" width="108" height="75.6" class="ac gy" style="opacity:.9"/><text x="664" y="342.4" class="n on" text-anchor="middle">2.1</text><text x="664" y="410" class="s" text-anchor="middle">3月</text><rect x="0" y="446" width="284" height="160" class="cd"/><text x="20" y="484" class="a">11月</text><text x="20" y="524" style="font-weight:700;font-size:20px">5つの画面を1つに</text><text x="20" y="560" class="s" style="font-size:17px">探す時間を2.6分から1.2分へ</text><rect x="300" y="446" width="284" height="160" class="cd"/><text x="320" y="484" class="a">12月</text><text x="320" y="524" style="font-weight:700;font-size:20px">夕方の2時間だけ3席増やす</text><text x="320" y="560" class="s" style="font-size:17px">空きを1割より多く保つ</text><rect x="600" y="446" width="284" height="160" class="cd"/><text x="620" y="484" class="a">1月</text><text x="620" y="524" style="font-weight:700;font-size:20px">折り返しの予約を始める</text><text x="620" y="560" class="s" style="font-size:17px">待たずに切れるようにする</text></svg>
+<div class="ft"><span>12月からは見通し（架空の例）</span><span>5 / 5</span></div></section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

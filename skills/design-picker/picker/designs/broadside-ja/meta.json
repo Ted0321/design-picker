@@ -1,0 +1,32 @@
+{
+  "id": "broadside",
+  "name": "ブロードサイド",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "言い切る、極太のポスター",
+  "use": "提案の冒頭、方針の発表、呼びかけ",
+  "themes": [
+    {
+      "id": "",
+      "name": "炎のオレンジ",
+      "tone": "#e85d26"
+    },
+    {
+      "id": "a",
+      "name": "白地に群青",
+      "tone": "#2035f0"
+    },
+    {
+      "id": "b",
+      "name": "深緑に桃色",
+      "tone": "#fe9db9"
+    }
+  ],
+  "source": {
+    "name": "Broadside",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

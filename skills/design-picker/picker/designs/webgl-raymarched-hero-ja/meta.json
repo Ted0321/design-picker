@@ -1,0 +1,40 @@
+{
+  "id": "webgl-raymarched-hero",
+  "name": "3Dオブジェ",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "溶け合う球が、ゆっくり動く",
+  "use": "新しいサービスの紹介、発表の告知",
+  "themes": [
+    {
+      "id": "",
+      "name": "暗闇に蛍光の緑",
+      "tone": "#0a0e19"
+    },
+    {
+      "id": "a",
+      "name": "夕焼けの赤",
+      "tone": "#1a0711"
+    },
+    {
+      "id": "b",
+      "name": "朝の空",
+      "tone": "#d9e6fb"
+    }
+  ],
+  "source": {
+    "name": "Raymarched Hero",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  },
+  "parts": [
+    {
+      "name": "Inigo Quilez, technical articles",
+      "url": "https://iquilezles.org/articles/smin/",
+      "license": "MIT",
+      "file": "LICENSE-inigo-quilez"
+    }
+  ]
+}

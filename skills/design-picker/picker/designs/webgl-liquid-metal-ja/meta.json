@@ -1,0 +1,32 @@
+{
+  "id": "webgl-liquid-metal",
+  "name": "リキッドメタル",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "溶けた金属が、うねる",
+  "use": "素材や製造の紹介、強い告知",
+  "themes": [
+    {
+      "id": "",
+      "name": "紫と緑のクロム",
+      "tone": "#51526b"
+    },
+    {
+      "id": "a",
+      "name": "溶けた銅",
+      "tone": "#2e1611"
+    },
+    {
+      "id": "b",
+      "name": "真珠",
+      "tone": "#ecebf2"
+    }
+  ],
+  "source": {
+    "name": "Liquid Metal",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-liquid-metal",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

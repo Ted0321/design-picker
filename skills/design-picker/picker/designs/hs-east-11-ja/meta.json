@@ -1,0 +1,32 @@
+{
+  "id": "hs-east-11-ja",
+  "name": "ひと文字の印",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "大きな「の」が、店の顔になる",
+  "use": "ブランドの説明書、店や商品の印の案内、社内の使い方の手引き",
+  "themes": [
+    {
+      "id": "",
+      "name": "緑と白",
+      "tone": "#fdfdfd"
+    },
+    {
+      "id": "a",
+      "name": "黒と朱橙",
+      "tone": "#18191d"
+    },
+    {
+      "id": "b",
+      "name": "藤色と紫",
+      "tone": "#ede8fe"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 east/11",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

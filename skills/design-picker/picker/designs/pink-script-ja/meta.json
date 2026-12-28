@@ -1,0 +1,32 @@
+{
+  "id": "pink-script-ja",
+  "name": "ミッドナイト",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "夜に光る、一本の糸",
+  "use": "店や作り手の紹介、夜の催し、物語のある提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "真夜中",
+      "tone": "#110a10"
+    },
+    {
+      "id": "a",
+      "name": "藤の朝",
+      "tone": "#cdbaf3"
+    },
+    {
+      "id": "b",
+      "name": "緋の幕",
+      "tone": "#a9152e"
+    }
+  ],
+  "source": {
+    "name": "Pink Script — After Hours",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/pink-script",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

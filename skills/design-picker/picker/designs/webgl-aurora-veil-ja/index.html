@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>とばり｜夜が、ほどける。</title>
+<meta name="description" content="架空の眠りの宿「とばり」の紹介。動く背景つき（Aurora Veil 日本語版）" />
+<!-- 原案: Aurora Veil / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>/* ?theme=a / ?theme=b で配色を替える */
+const T = new URLSearchParams(location.search).get('theme'); if (T === 'a' || T === 'b') document.documentElement.dataset.theme = T;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;500;800&family=Zen+Old+Mincho:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;500;800&family=Zen+Old+Mincho:wght@400;500;700;900&display=swap" rel="stylesheet" /></noscript>
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; word-break: auto-phrase; line-break: strict; text-wrap: pretty; overflow-wrap: anywhere; }
+  .nb { display: inline-block; }
+  .y { margin-right: -.45em; }            /* 大きな見出しの読点の後ろを詰める */
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; } ol, ul { list-style: none; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .no-gl #gl { background: var(--fallback); }
+  main { position: relative; z-index: 2; }
+  section { position: relative; min-height: 100vh; min-height: 100svh; }
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .brand { color: inherit; text-decoration: none; }
+  .badge { font: 600 13px/1 var(--font); letter-spacing: .06em; color: var(--ink); background: var(--chip); border: 1px solid var(--line); padding: 12px 18px; border-radius: 999px; backdrop-filter: blur(6px); cursor: pointer; }
+  .badge:hover { border-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .cta { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 17px; line-height: 1; padding: 20px 28px; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  :root { color-scheme: dark; --bg: #03040c; --ink: #eafff6; --soft: rgba(234,255,246,.86); --line: rgba(234,255,246,.26); --accent: #7cffb2; --on-accent: #05201a; --chip: rgba(3,4,12,.32); --curve1: #7cffb2; --curve2: #a98bff; --shade: 3,4,12;
+    --font: 'Albert Sans', 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --fallback: radial-gradient(ellipse 22% 80% at 32% 25%, #2f9c92, transparent), radial-gradient(ellipse 20% 70% at 78% 20%, #5b3f8f, transparent), #070b1e; }
+  [data-theme=a] { --bg: #14040f; --ink: #fff1e4; --soft: rgba(255,241,228,.87); --line: rgba(255,225,205,.3); --accent: #ffb35c; --on-accent: #2a0b12; --chip: rgba(30,6,20,.35); --curve1: #ffcf6b; --curve2: #ff5d7e; --shade: 20,4,15;
+    --fallback: radial-gradient(ellipse 22% 80% at 32% 25%, #d8643a, transparent), radial-gradient(ellipse 20% 70% at 78% 20%, #9c2358, transparent), #1b0616; }
+  [data-theme=b] { color-scheme: light; --bg: #edf0f3; --ink: #17283f; --soft: rgba(23,40,63,.88); --line: rgba(23,40,63,.28); --accent: #17283f; --on-accent: #fff; --chip: rgba(255,255,255,.5); --curve1: #3f9fae; --curve2: #8a6fc4; --shade: 240,243,246;
+    --fallback: radial-gradient(ellipse 22% 80% at 32% 25%, #a6dcd6, transparent), radial-gradient(ellipse 20% 70% at 78% 20%, #cdbfec, transparent), #edf0f3; }
+
+  .top { padding: 38px 5vw; }
+  .brand { font-weight: 500; font-size: 20px; letter-spacing: .3em; } .brand::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); margin-right: 14px; vertical-align: .15em; }
+  .badge { font-family: inherit; font-weight: 500; }
+  h1, h2 { font-weight: 900; }
+  h1 { font-size: clamp(58px, 12.4vw, 200px); line-height: 1.04; letter-spacing: -.06em; }
+  h1 .thin, h2 .thin { font-weight: 400; }
+  h2 { font-size: clamp(34px, 5.6vw, 92px); line-height: 1.28; letter-spacing: -.05em; }
+  .label { font-size: clamp(14px, 1.1vw, 16px); letter-spacing: .3em; font-weight: 500; color: var(--soft); }
+  .body { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.95; color: var(--soft); font-weight: 500; }
+
+  .cover { padding: 5vw; display: flex; flex-direction: column; justify-content: flex-end; }
+  .cover .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw; margin-top: 26px; } .cover .body { max-width: 31em; }
+  .hint { font-size: 14px; letter-spacing: .08em; border: 1px solid var(--line); background: var(--chip); padding: 11px 18px; border-radius: 999px; white-space: nowrap; }
+
+  /* 1 課題：問いを空の真ん中に置く。事実は一番下に小さく */
+  .ask { display: grid; grid-template-rows: 1fr auto; padding: 110px 5vw 5vw; }
+  .ask h2 { align-self: center; text-align: center; font-size: clamp(33px, 6.4vw, 106px); font-weight: 900; }
+  .ask dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; }
+  .ask dl div { display: flex; align-items: baseline; gap: 18px; } .ask dt { font-size: clamp(34px, 3.4vw, 56px); font-weight: 200; letter-spacing: -.04em; white-space: nowrap; } .ask dt small { font-size: .42em; font-weight: 500; letter-spacing: 0; margin-left: .15em; } .ask dd { font-size: 15px; line-height: 1.7; color: var(--soft); font-weight: 500; }
+
+  /* 2 数字：画面の幅いっぱいの曲線 */
+  .curve { overflow: hidden; }
+  .curve .head { position: absolute; left: 5vw; top: 112px; } .curve .head h2 { margin-top: 16px; } .curve .head .body { margin-top: 18px; max-width: 24em; }
+  .curve svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 72%; display: block; }
+  .pt { position: absolute; top: var(--t); transform: translate(-50%, 0); text-align: center; white-space: nowrap; font-size: 15px; line-height: 1.5; color: var(--soft); font-weight: 500; }
+  .pt b { display: block; font-weight: 300; font-size: clamp(26px, 3vw, 48px); line-height: 1.2; letter-spacing: -.04em; color: var(--ink); } .pt b small { font-size: .45em; font-weight: 500; margin-left: .15em; letter-spacing: 0; }
+  .pt.max b { font-size: clamp(64px, 10vw, 164px); font-weight: 200; line-height: 1; } .pt.max b small { font-size: .2em; }
+  .note { position: absolute; left: 5vw; bottom: 28px; font-size: 13px; color: var(--soft); }
+
+  /* 3 過ごし方：縦書きの時刻表。夜の幕のように並ぶ */
+  .night { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4vw; padding: 112px 5vw 5vw; }
+  .night > div { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .night h2 { margin-top: 16px; }
+  .folds { display: grid; grid-template-columns: repeat(5, 1fr); direction: rtl; }
+  .folds li { direction: ltr; border-left: 1px solid var(--line); padding: 0 0 0 1.3vw; display: flex; flex-direction: column; gap: 28px; background: linear-gradient(90deg, rgba(var(--shade), .34), transparent 70%); }
+  .folds time { font-size: clamp(26px, 2.7vw, 42px); font-weight: 200; letter-spacing: -.04em; line-height: 1; }
+  .folds div { writing-mode: vertical-rl; text-orientation: mixed; font-size: clamp(16px, 1.2vw, 18px); line-height: 2; color: var(--soft); font-weight: 500; letter-spacing: .06em; height: 24em; align-self: flex-end; margin-right: 1vw; } .folds b { font-size: clamp(24px, 2.2vw, 34px); font-weight: 900; color: var(--ink); letter-spacing: .02em; line-height: 1.7; display: block; }
+  .cta { border-radius: 999px; font-weight: 700; margin-top: 28px; }
+
+  @media (max-width: 760px) {
+    .top { padding: 18px 24px; } .badge { font-size: 12px; padding: 13px 15px; }
+    .cover { padding: 96px 24px 40px; } .cover .row { display: block; } .hint { display: inline-block; margin-top: 20px; } h1 { font-size: 17.2vw; }
+    .ask { padding: 96px 24px 40px; } .ask h2 { font-size: 10.4vw; text-align: left; } .ask dl { grid-template-columns: 1fr; gap: 14px; justify-content: stretch; } .ask dl div { display: grid; grid-template-columns: 7.4em 1fr; gap: 12px; } .ask dt { font-size: 34px; } 
+    .curve .head { left: 24px; right: 24px; top: 96px; } .pt b { font-size: 22px; } .pt { font-size: 13px; top: var(--m); } .pt b small { font-size: 13px; } .pt.max b { font-size: 68px; } .pt.max { transform: translate(-78%, 0); } .pt.max b small { font-size: .3em; } .curve svg { height: 58%; } .note { left: 24px; }
+    .night { grid-template-columns: 1fr; padding: 96px 24px 40px; } .folds { grid-template-columns: 1fr; direction: ltr; } .folds li { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0; display: grid; grid-template-columns: 5em 1fr; gap: 12px; background: none; } .folds div { writing-mode: horizontal-tb; height: auto; margin: 0; align-self: auto; letter-spacing: 0; line-height: 1.75; }
+  }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="brand" href="#cover">とばり</a><button class="badge" id="motion" type="button" aria-pressed="false">動きを止める</button></header>
+<main>
+  <!-- data-scene = 幕の横位置 幕の広がり 明るさ 高さ -->
+  <section class="cover" id="cover" data-scene="0 1 1 0">
+    <h1>夜が<span class="y">、</span><br><span class="thin">ほどける。</span></h1>
+    <div class="row"><p class="body">「とばり」は、眠ることだけを目的にした8室の宿です。宿も数字も、すべて架空の例です。</p><span class="hint">カーソルや指を動かすと、光が揺れます</span></div>
+  </section>
+
+  <section class="ask" data-scene="0 1.5 .62 .1">
+    <h2><span class="thin">「よく寝た」と</span><br>最後に言ったのは、<br>いつですか。</h2>
+    <dl>
+      <div><dt>5.7<small>時間</small></dt><dd>平日の睡眠。<br>泊まる前の平均です。</dd></div>
+      <div><dt>2.3<small>回</small></dt><dd>ひと晩に<br>目が覚める回数。</dd></div>
+      <div><dt>61<small>%</small></dt><dd>寝る直前まで<br>画面を見ている人。</dd></div>
+    </dl>
+  </section>
+
+  <section class="curve" data-scene=".5 .7 .8 .35">
+    <div class="head"><p class="label">4泊した人の記録</p><h2>日ごとに、<br><span class="thin">眠りが深くなる。</span></h2><p class="body">時計も、予定もない部屋で、体が自分の長さを思い出していきます。</p></div>
+    <svg viewBox="0 0 1440 580" preserveAspectRatio="none" role="img" aria-label="睡眠時間。1泊目5.9時間、2泊目6.8時間、3泊目7.6時間、4泊目8.4時間">
+      <defs><linearGradient id="cg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--curve2)"/><stop offset="1" style="stop-color:var(--curve1)"/></linearGradient><linearGradient id="cm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><mask id="m"><rect width="1440" height="580" fill="url(#cm)"/></mask></defs>
+      <path mask="url(#m)" fill="url(#cg)" d="M0 455 C90 452 150 440 230 415 C360 375 430 345 560 330 C700 312 760 265 890 235 C1030 200 1090 150 1240 120 C1320 105 1380 100 1440 98 V580 H0Z"/>
+      <path fill="none" stroke="url(#cg)" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 455 C90 452 150 440 230 415 C360 375 430 345 560 330 C700 312 760 265 890 235 C1030 200 1090 150 1240 120 C1320 105 1380 100 1440 98"/>
+    </svg>
+    <p class="pt" style="left:16%;--t:82%;--m:85%"><b>5.9<small>時間</small></b>1泊目</p>
+    <p class="pt" style="left:38.9%;--t:72%;--m:77%"><b>6.8<small>時間</small></b>2泊目</p>
+    <p class="pt" style="left:61.8%;--t:60%;--m:68%"><b>7.6<small>時間</small></b>3泊目</p>
+    <p class="pt max" style="left:86%;--t:47%;--m:57%"><b>8.4<small>時間</small></b>4泊目</p>
+    <p class="note">4泊した42人の平均。架空の例</p>
+  </section>
+
+  <section class="night" data-scene="-.35 .9 .8 -.1">
+    <div><div><p class="label">ひと晩の流れ</p><h2>なにも<br>しない<br><span class="thin">ための夜。</span></h2></div><a class="cta" href="#cover">はじめから見る</a></div>
+    <ol class="folds">
+      <li><time>16:00</time><div><b>時計を預ける</b>着いたら、時計と携帯を<br>帳場の箱にしまいます。</div></li>
+      <li><time>18:30</time><div><b>早い夕食</b>消化のよいものを少しだけ。<br>お酒は出していません。</div></li>
+      <li><time>20:00</time><div><b>ぬるい湯</b>38度のお湯に15分。<br>体の熱を、ゆっくり逃がします。</div></li>
+      <li><time>21:30</time><div><b>灯りを落とす</b>廊下も客室も、<br>月明かりほどの暗さにします。</div></li>
+      <li><time>朝</time><div><b>起こさない</b>朝食は、起きた時間に。<br>何時でも用意します。</div></li>
+    </ol>
+  </section>
+</main>
+<script>
+const START = 14;
+const PALETTES = { // 空の下, 空の上, 幕1, 幕2, 幕3, 星
+  base: ['#05081a', '#080f2b', '#1ae673', '#26ccd9', '#9959f2', '#e6f2ff'],
+  a:    ['#12061a', '#200a2c', '#ff8a2a', '#ff3d55', '#d42a9a', '#ffe9c9'],
+  b:    ['#e6ebf0', '#f4f6f8', '#7fd6c2', '#7fbfe8', '#b69ae8', '#ffffff'] };
+const FRAG = `#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 res;    // 画面の大きさ
+uniform float t;     // 時間（秒）
+uniform vec4 S;      // 節ごとの場面（data-scene）
+uniform vec2 mouse;  // カーソルの位置 0..1
+uniform vec3 rip;    // 押した位置と、押してからの秒数
+uniform vec3 C[6];   // 配色
+float hash(vec2 p){ // 整数で計算し、GPUごとの丸め誤差による継ぎ目を防ぐ
+  uvec2 q = uvec2(ivec2(floor(p))) * uvec2(1597334677u, 3812015801u); uint n = (q.x ^ q.y) * 1597334677u; n ^= n >> 16; n *= 2246822519u; n ^= n >> 13; return float(n >> 8) / 16777216.0; }
+float noise(vec2 p){ vec2 i=floor(p),f=fract(p); vec2 u=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y); }
+float fbm(vec2 p){ float v=0.0,a=0.5; mat2 m=mat2(.8,-.6,.6,.8); for(int i=0;i<5;i++){ v+=a*noise(p); p=m*p*1.9+3.0; a*=0.55; } return v; }
+
+void main(){
+  vec2 uv=gl_FragCoord.xy/res, p=(gl_FragCoord.xy-0.5*res)/res.y;
+  float light=step(0.6, dot(C[0], vec3(.33))), narrow=min(1.0, res.x/res.y/1.5);
+  float sway=(mouse.x-0.5)*0.9;
+  vec3 col=mix(C[0], C[1], uv.y);
+  // 星
+  vec2 g=p*55.0, id=floor(g); float h=hash(id);
+  float star=step(0.93,h)*smoothstep(0.09,0.0,length(fract(g)-.5-(vec2(hash(id+3.),hash(id+9.))-.5)*.7));
+  col+=C[5]*star*(0.3+0.7*hash(id+5.0))*(0.75+0.25*sin(t*1.7+h*80.0))*smoothstep(0.1,0.7,uv.y)*(1.0-light)*0.9;
+  // 光の幕：3枚の薄い布。高さと時間で中心がうねり、縦の筋が流れる
+  float tt=t*0.15; vec3 add=vec3(0.0); float cover=0.0;
+  for(int i=0;i<3;i++){
+    float fi=float(i);
+    float cx=((fi-1.0)*0.62*S.y + S.x)*narrow + sway*(0.35+fi*0.2)
+      + sin(p.y*1.7+tt*2.0+fi*2.1)*0.2 + (fbm(vec2(p.y*1.3+fi*3.0,tt*1.5))-0.5)*0.75;
+    float dx=p.x-cx, w=0.17+0.12*fbm(vec2(p.y*2.4+fi,tt));
+    float side=dx<0.0 ? w*0.5 : w*1.5;                     // 片側だけくっきり
+    float band=exp(-pow(dx/side,2.0));
+    float rays=0.5+0.75*fbm(vec2(dx*16.0+fi*9.0+sin(p.y*2.0+fi)*0.8, p.y*0.8-tt*1.2));
+    float vert=smoothstep(-0.7+S.w*0.3,0.45,p.y)*rays;
+    float a=band*vert*(1.0-fi*0.1)*S.z;
+    vec3 c=mix(C[2+i], C[2+((i+1)%3)], smoothstep(-0.35,0.65,p.y+0.25*sin(tt*3.0+fi)));
+    add+=c*a; cover+=a;
+  }
+  if(light>.5){ vec3 tint=add/max(cover,1e-3); col=mix(col,tint,1.0-exp(-cover*0.85)); }
+  else { col+=add*1.15; col*=0.75+0.45*smoothstep(1.5,0.1,length(p*vec2(0.6,1.0))); col=col/(col+0.72)*1.12; }
+  col+=(hash(gl_FragCoord.xy+ floor(fract(t)*61.0))-0.5)*0.018;
+  o=vec4(pow(max(col,0.0),vec3(mix(0.92,1.0,light))),1.0);
+}`;
+(() => {
+  const canvas = document.getElementById('gl'), btn = document.getElementById('motion');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+  if (!gl) { document.documentElement.classList.add('no-gl'); btn.hidden = true; return; }
+
+  // 背景の色は配色ごとに6つ。theme が無ければ元に近い色
+  const pal = (PALETTES[document.documentElement.dataset.theme] || PALETTES.base)
+    .flatMap(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
+
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = {}; for (const n of ['res', 't', 'S', 'mouse', 'rip', 'C']) u[n] = gl.getUniformLocation(prog, n);
+  gl.uniform3fv(u.C, pal);
+
+  // 節ごとの場面（data-scene の4つの値）を、スクロール位置でなめらかにつなぐ
+  const sections = [...document.querySelectorAll('[data-scene]')];
+  const scenes = sections.map(s => s.dataset.scene.split(' ').map(Number));
+  function sceneAt() {
+    const mid = scrollY + innerHeight / 2, c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+    if (mid <= c[0]) return scenes[0];
+    for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) {
+      let k = (mid - c[i]) / (c[i + 1] - c[i]); k = k * k * (3 - 2 * k);
+      return scenes[i].map((v, j) => v + (scenes[i + 1][j] - v) * k);
+    }
+    return scenes[scenes.length - 1];
+  }
+
+  const mouse = [.5, .5], target = [.5, .5], rip = [.5, .5, 99];
+  function draw(time) {
+    // 重くしないため、解像度は1.5倍（スマホは1倍）までに抑える
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1 : 1.5);
+    const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+    if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(u.res, w, h); gl.uniform1f(u.t, time);
+    gl.uniform4fv(u.S, sceneAt()); gl.uniform2fv(u.mouse, mouse); gl.uniform3fv(u.rip, rip);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  let time = START, last = 0, running = false, raf = 0;
+  function tick(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now; time += dt; rip[2] += dt;
+    for (const i of [0, 1]) mouse[i] += (target[i] - mouse[i]) * .05;
+    draw(time); raf = requestAnimationFrame(tick);
+  }
+  function play(on) {
+    running = on; cancelAnimationFrame(raf);
+    btn.textContent = on ? '動きを止める' : '動かす'; btn.setAttribute('aria-pressed', String(!on));
+    if (on) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(time);
+  }
+  btn.addEventListener('click', () => play(!running));
+  const still = () => { if (!running) requestAnimationFrame(() => draw(time)); };
+  addEventListener('scroll', still, { passive: true }); addEventListener('resize', still);
+  addEventListener('pointermove', e => { target[0] = e.clientX / innerWidth; target[1] = 1 - e.clientY / innerHeight; }, { passive: true });
+  addEventListener('pointerdown', e => { if (running) { rip[0] = e.clientX / innerWidth; rip[1] = 1 - e.clientY / innerHeight; rip[2] = 0; } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (running) play(true); });
+  calm.addEventListener('change', () => play(!calm.matches));
+  play(!calm.matches);
+})();
+</script>
+</body>
+</html>

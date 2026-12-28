@@ -1,0 +1,32 @@
+{
+  "id": "peoples-platform-ja",
+  "name": "ピープルズ",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "版ずれの、熱い呼びかけ",
+  "use": "社内への呼びかけ、催しの告知、企画の発表",
+  "themes": [
+    {
+      "id": "",
+      "name": "青とだいだい",
+      "tone": "#2f2ddc"
+    },
+    {
+      "id": "a",
+      "name": "純喫茶",
+      "tone": "#114b3e"
+    },
+    {
+      "id": "b",
+      "name": "夜市",
+      "tone": "#3b1352"
+    }
+  ],
+  "source": {
+    "name": "Peoples Platform",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/peoples-platform",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "design-picker",
+  "version": "1.0.0",
+  "description": "Pick a finished HTML design in the browser, then have Codex build your slide deck, report, landing page or dashboard on top of it. Sample designs are in Japanese.",
+  "author": { "name": "Ted0321", "url": "https://github.com/Ted0321" },
+  "homepage": "https://github.com/Ted0321/design-picker",
+  "repository": "https://github.com/Ted0321/design-picker",
+  "license": "MIT",
+  "keywords": ["design", "slides", "landing-page", "dashboard", "html"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Design Picker",
+    "shortDescription": "Pick a finished design, then build on it",
+    "developerName": "Ted0321",
+    "category": "Design",
+    "capabilities": [],
+    "defaultPrompt": ["この内容で資料を作って", "Let me pick a design for a landing page"]
+  }
+}

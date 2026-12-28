@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- 元の見本：Kami Landing / OpenDesign (nexu-io)。日本語版は構図と色の考え方を受け継ぎ、文章、絵、動きを作り直したもの。出典は SOURCE.md -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>折り目｜紙の読み物</title>
+<meta name="description" content="架空の読み物サイト「折り目」（Kami Landing 日本語版）">
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&amp;family=Klee+One:wght@600&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset,blockquote{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;overflow-x:clip;-webkit-font-smoothing:antialiased}h1,h2,h3{font-weight:400}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}canvas,svg{display:block}
+.y{display:inline-block;margin-right:-.45em}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+:root{--bg:#eadfc6;--ink:#1d2f5c;--ac:#c4391f;--sheet:#f8f1df;--c1:#2c4a8f;--c2:#1d3468;--c3:#4c70bd;--c4:#f6eeda;--fib:60,40,10;--line:rgba(29,47,92,.42);--shade:rgba(70,45,10,.34);--mark:rgba(240,150,60,.42)}
+[data-theme=a]{--bg:#1e3a78;--ink:#f8ecd0;--ac:#ff9b6a;--sheet:#2a4a90;--c1:#e4553a;--c2:#b93522;--c3:#ff8a63;--c4:#fbeed2;--fib:255,255,255;--line:rgba(248,236,208,.46);--shade:rgba(4,10,40,.55);--mark:rgba(255,155,106,.42)}
+[data-theme=b]{--bg:#d97b4f;--ink:#34110a;--ac:#5c1022;--sheet:#f0a578;--c1:#1f6a5a;--c2:#124a40;--c3:#3f957f;--c4:#ffe9cf;--fib:80,20,0;--line:rgba(52,17,10,.5);--shade:rgba(80,20,0,.42);--mark:rgba(255,240,170,.6)}
+body{background:var(--bg);color:var(--ink);font-family:'Klee One','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:600;font-size:19px;line-height:2}
+h1,h2,h3,.f{font-family:'Yuji Syuku','Klee One','Yu Mincho',serif;line-height:1.3}
+.top{position:absolute;inset:0 0 auto;z-index:4;display:flex;gap:32px;align-items:center;padding:26px 5vw}.top b{font-size:30px;font-weight:400;margin-right:22px}.top a{text-decoration:none;font-size:18px}.top a:hover,footer a:hover{text-decoration:underline;text-underline-offset:7px}
+.hero{position:relative;height:max(100svh,680px);overflow:hidden}
+.crease{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.1%,rgba(var(--fib),.13) 33.3%,rgba(255,255,255,.22) 33.42%,transparent 36%),linear-gradient(90deg,transparent 66.4%,rgba(255,255,255,.24) 66.6%,rgba(var(--fib),.12) 66.72%,transparent 69%),linear-gradient(180deg,transparent 49.6%,rgba(var(--fib),.11) 50%,rgba(255,255,255,.26) 50.2%,transparent 54%),linear-gradient(90deg,rgba(var(--fib),.05),transparent 33%,rgba(255,255,255,.07) 34%,transparent 66%,rgba(var(--fib),.07))}
+.hero h1{position:absolute;right:5vw;top:9.5vh;writing-mode:vertical-rl;font-size:min(15.6vh,12vw);line-height:1.14;letter-spacing:-.02em;white-space:nowrap}
+.hero .lead{position:absolute;right:calc(5vw + min(37vh,29vw));top:12vh;writing-mode:vertical-rl;height:19.5em;max-height:62vh;font-size:19px;line-height:2.1}
+.crane{position:absolute;left:3vw;bottom:5vh;width:min(54vw,92vh);overflow:visible}.crane .body{animation:sway 7s ease-in-out infinite;transform-origin:55% 95%;transform-box:fill-box}@keyframes sway{50%{transform:rotate(-2.2deg) translateY(-7px)}}
+.go{position:absolute;right:5vw;bottom:5.5vh}.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:9px 28px;font-size:19px;transition:translate .2s,box-shadow .2s;box-shadow:0 3px 0 var(--shade)}.btn:hover{translate:0 -3px;box-shadow:0 8px 12px var(--shade)}
+.read{padding:7vw 5vw}.read h2,.fold h2{font-size:clamp(44px,5.6vw,88px)}.bar{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:space-between;margin:26px 0 22px}.seg{display:flex;gap:2px;flex-wrap:wrap}.seg button{padding:7px 20px;border:2px solid var(--ink);margin-right:-2px;font-size:18px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sheet{position:relative;background:var(--sheet);padding:46px 54px;box-shadow:0 1px 1px var(--shade),0 26px 50px -18px var(--shade);background-image:linear-gradient(90deg,transparent 49.8%,rgba(var(--fib),.1) 50%,rgba(255,255,255,.2) 50.2%,transparent 53%)}.sheet::after{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 58px 58px 0;border-color:transparent var(--bg) rgba(0,0,0,.12) transparent;filter:drop-shadow(-4px 4px 4px var(--shade))}
+.text{writing-mode:vertical-rl;height:min(56vh,480px);overflow-x:auto;overflow-y:hidden;font-size:var(--fs,21px);line-height:2.15;width:100%;padding-bottom:12px;scrollbar-color:var(--ink) transparent}.text h3{font-size:2.3em;line-height:1.3;margin:0 0 0 .7em;color:var(--ac)}.text p{text-indent:1em;margin-left:.5em}.text.yoko{writing-mode:horizontal-tb;height:auto;max-height:58vh;overflow:auto;max-width:40em;margin:auto}.text.yoko h3{margin:0 0 .5em}.text.yoko p{margin:0 0 .7em}
+.s{cursor:pointer;border-radius:3px;transition:background .2s}.s:hover{background:color-mix(in srgb,var(--mark) 45%,transparent)}.s[aria-pressed=true]{background:var(--mark)}.memo{margin-top:20px;min-height:2em}
+.fold{padding:3vw 5vw 7vw;display:grid;grid-template-columns:1.35fr 1fr;gap:3vw;align-items:center}.fold .fig{width:100%;overflow:visible}.fold .n{font-size:clamp(90px,12vw,190px);line-height:1;color:var(--ac)}.fold p{min-height:4.2em;font-size:21px}.ctl{display:flex;gap:12px;align-items:center;margin-top:18px}.ctl .btn:disabled{opacity:.35;cursor:default}
+.fig g{transition:opacity .45s;opacity:0}.fig g.on{opacity:1}footer{border-top:2px solid var(--line);margin:0 5vw;padding:22px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:17px}
+@media(max-width:760px){body{font-size:17px}.top{padding:16px 20px;gap:18px}.top b{font-size:25px;margin-right:auto}.top a{font-size:16px}.hero{height:max(100svh,780px)}.hero h1{right:16px;top:82px;font-size:19.4vw}.hero .lead{right:calc(16px + 46vw);top:92px;height:19em;max-height:none;font-size:16.5px;line-height:1.95}.crane{width:88vw;left:-4vw;bottom:76px}.go{right:20px;bottom:24px}.read,.fold{padding:56px 20px}.read h2,.fold h2{font-size:11.4vw}.sheet{padding:44px 20px 26px;margin:0 -8px}.text{height:430px}.seg button{padding:6px 14px;font-size:16px}.fold{grid-template-columns:minmax(0,1fr)}footer{margin:0 20px}}
+.nb{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .7" numOctaves="3" seed="4" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.1" result="l"><feDistantLight azimuth="50" elevation="62"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply"/></filter>
+  <filter id="soft" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+  <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><linearGradient id="d2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+  <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="11" cy="11" r="5.5" fill="var(--c4)"/><circle cx="33" cy="33" r="5.5" fill="var(--c4)"/></pattern>
+  <g id="crane"><path d="M470 430L690 92L604 452Z" fill="var(--c2)"/><path d="M690 92L604 452L648 440Z" fill="var(--c4)"/><path d="M590 452L878 214L668 498Z" fill="var(--c1)"/><path d="M590 452L878 214L668 498Z" fill="url(#d2)"/><path d="M878 214L668 498L636 506Z" fill="var(--c2)"/>
+    <path d="M330 470L176 168L268 500Z" fill="var(--c3)"/><path d="M176 168L268 500L236 474Z" fill="var(--c2)"/><path d="M176 168L74 246L196 222Z" fill="var(--c1)"/><path d="M176 168L74 246L130 212Z" fill="var(--ac)"/><path d="M176 168L196 222L206 262Z" fill="var(--c2)"/>
+    <path d="M268 500L452 424L668 498L470 616Z" fill="var(--c1)"/><path d="M268 500L470 616L468 520Z" fill="url(#d2)"/><path d="M468 520L470 616L668 498Z" fill="url(#d1)"/><path d="M268 500L468 520L668 498L470 616Z" fill="url(#dots)" opacity=".85"/>
+    <path d="M286 492L388 28L468 522Z" fill="var(--c3)"/><path d="M286 492L388 28L468 522Z" fill="url(#dots)"/><path d="M286 492L388 28L468 522Z" fill="url(#d1)"/><path d="M388 28L468 522L620 494Z" fill="var(--c1)"/><path d="M388 28L468 522L620 494Z" fill="url(#dots)" opacity=".8"/><path d="M388 28L468 522L620 494Z" fill="url(#d2)"/><path d="M388 28L468 522" stroke="#fff" stroke-opacity=".4" stroke-width="2.5"/></g></defs></svg>
+<header class="top"><b class="f">折り目</b><a href="#read">読む</a><a href="#fold">折る</a></header>
+<main>
+<section class="hero" id="top"><div class="crease"></div>
+  <svg class="crane" viewBox="40 0 860 700" role="img" aria-label="水玉の和紙で折った鶴"><path d="M210 640L500 590L880 630L560 690Z" fill="var(--shade)" filter="url(#soft)"/><g class="body" filter="url(#grain)"><use href="#crane"/></g></svg>
+  <h1>折り目は、<br>忘れない。</h1><p class="lead">一度ついた折り目は、ひらいても残ります。紙と、紙をさわる人の話を、三つ集めました。書き手も話も、<span class="nb">架空の例です。</span></p>
+  <a class="btn go" href="#read">読みはじめる</a></section>
+<section class="read" id="read"><h2>三つの話</h2>
+  <div class="bar"><div class="seg" id="pick" role="group" aria-label="話を選ぶ"></div><div style="display:flex;gap:18px;flex-wrap:wrap"><div class="seg" id="dir" role="group" aria-label="組み方"><button type="button" aria-pressed="true">たて</button><button type="button" aria-pressed="false">よこ</button></div><div class="seg" id="fs" role="group" aria-label="字の大きさ"><button type="button" aria-pressed="false">小</button><button type="button" aria-pressed="true">中</button><button type="button" aria-pressed="false">大</button></div></div></div>
+  <div class="sheet"><div class="text" id="text" tabindex="0" aria-label="本文"></div></div><p class="memo" id="memo" role="status"></p></section>
+<section class="fold" id="fold"><svg class="fig" viewBox="90 20 780 610" id="fig" role="img" aria-label="鶴を折る途中の形"><g filter="url(#grain)"><path d="M450 60L710 320L450 580L190 320Z" fill="var(--c1)"/><path d="M450 60L710 320L450 580L190 320Z" fill="url(#dots)"/><path d="M450 60V580M190 320H710" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="12 10"/></g>
+  <g filter="url(#grain)"><path d="M150 460L450 160L750 460Z" fill="var(--c4)"/><path d="M150 460L450 160L468 178L186 460Z" fill="var(--c1)"/><path d="M450 160L750 460H450Z" fill="url(#d2)"/></g>
+  <g filter="url(#grain)"><path d="M450 110L640 300L450 540L260 300Z" fill="var(--c1)"/><path d="M450 110L640 300L450 540L260 300Z" fill="url(#dots)"/><path d="M450 110L640 300L450 540Z" fill="url(#d2)"/><path d="M450 540L640 300L560 380Z" fill="var(--c4)"/><path d="M450 540L260 300L340 380Z" fill="var(--c3)"/></g>
+  <g filter="url(#grain)"><path d="M450 50L560 330L450 600L340 330Z" fill="var(--c1)"/><path d="M450 50L560 330H340Z" fill="url(#dots)"/><path d="M450 50L560 330L450 600Z" fill="url(#d2)"/><path d="M450 330L340 330L432 600L450 600Z" fill="var(--c3)"/><path d="M450 330V600L468 600L560 330Z" fill="var(--c2)"/></g>
+  <g filter="url(#grain)"><use href="#crane" transform="translate(20 -30) scale(.96)"/></g></svg>
+  <div><h2>一枚から、折る。</h2><div class="n f" id="num">一</div><p id="cap" aria-live="polite"></p><div class="ctl"><button type="button" class="btn" id="pv">ひとつ戻す</button><button type="button" class="btn" id="nx">次を折る</button></div></div></section>
+</main>
+<footer><span>折り目（架空の読み物サイトの例）</span><a href="#top">はじめへ</a></footer>
+<script>
+(() => {
+const $ = s => document.querySelector(s), R = document.documentElement;
+// 紙の地：細かなざらつきと繊維を描いて、背景に敷く
+const cv = document.createElement('canvas'), N = 620; cv.width = cv.height = N; const c = cv.getContext('2d'), F = getComputedStyle(R).getPropertyValue('--fib').trim(); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 15000; i++) { c.fillStyle = `rgba(${rnd() > .5 ? F : '255,255,255'},${rnd() * .075})`; c.fillRect(rnd() * N, rnd() * N, 1 + rnd() * 2, 1 + rnd() * 2); }
+c.lineCap = 'round'; for (let i = 0; i < 210; i++) { const x = rnd() * N, y = rnd() * N, a = rnd() * 6.3, l = 14 + rnd() * 50, b = a + (rnd() - .5) * 1.8; c.strokeStyle = `rgba(${rnd() > .45 ? F : '255,255,255'},${.08 + rnd() * .17})`; c.lineWidth = .5 + rnd() * 1; for (const [p, q] of [[0, 0], [N, 0], [0, N], [-N, 0], [0, -N]]) { c.beginPath(); c.moveTo(x + p, y + q); c.quadraticCurveTo(x + p + Math.cos(a) * l * .5, y + q + Math.sin(a) * l * .5, x + p + Math.cos(b) * l, y + q + Math.sin(b) * l); c.stroke(); } }
+document.body.style.backgroundImage = `url(${cv.toDataURL()})`;
+const seg = (id, f) => { const b = [...$(id).children]; b.forEach((x, i) => x.onclick = () => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); f(i); }); };
+// 話はここを書き換える（1行が1段落。文は「。」で区切る）
+const T = [['手紙の折りかた', '祖母は手紙を、かならず三つに折った。二つでは、ひらいた時に文がまんなかで割れてしまう。三つなら、いちばん言いたいことが内側に入る。', '封を切る人は、まず白い背を見る。それから上をひらき、最後に下をひらく。言葉は、その順に届くのだという。', 'わたしは長いあいだ、折り目を直すものだと思っていた。アイロンを当て、重い本にはさんだ。それでも光にかざすと、細い線は残っていた。', '先月、祖母の手紙を一通ひらいた。四十年まえの折り目は、まだ指の腹に触れた。紙のほうが、わたしよりよく覚えている。'], ['襖の裏', '古い家の襖をはがすと、裏から帳面が出てくる。昔の人は、書き終えた紙を捨てずに、下張りに使った。', '米が三升、油が少々。知らない家の夕飯が、壁のなかに七十年しまわれていた。', '職人の辰巳さんは、それを一枚ずつ乾かして箱に入れる。売るわけでも、飾るわけでもない。', '「読んでしまったからね」と言う。読んだ人が、次の置き場所になる。'], ['濡れた地図', '山で雨にあい、地図が濡れた。あわてて拭くと、道が一本、指についてきた。', '紙は水を吸うと、いったん木に戻ろうとする。漉いた人にそう聞いた。だから触らずに、待つ。', '火のそばで三十分。地図は波を打って乾き、折り目だけが、もとの場所に戻った。', '帰り道は、その波の谷にあった。']];
+T.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t[0]; b.setAttribute('aria-pressed', !i); $('#pick').append(b); });
+const memo = () => { const m = [...document.querySelectorAll('.s[aria-pressed=true]')]; $('#memo').textContent = m.length ? `印をつけた文：${m.length}つ。最後は「${m.at(-1).textContent}」` : '気に入った文を押すと、印がつきます。'; };
+function story(i) { const x = $('#text'); x.innerHTML = `<h3 class="f">${T[i][0]}</h3>` + T[i].slice(1).map(p => '<p>' + p.replace(/[^。]+。(」[^。]*。)?/g, m => `<span class="s" role="button" tabindex="0" aria-pressed="false">${m}</span>`) + '</p>').join(''); x.scrollLeft = 0; x.scrollTop = 0; x.querySelectorAll('.s').forEach(s => { s.onclick = () => { s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') !== 'true'); memo(); }; s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); } }; }); memo(); }
+seg('#pick', story); seg('#dir', i => { $('#text').classList.toggle('yoko', !!i); $('#text').scrollLeft = 0; }); seg('#fs', i => $('#text').style.setProperty('--fs', [18, 21, 26][i] + 'px')); story(0);
+$('#text').addEventListener('wheel', e => { const x = $('#text'); if (x.classList.contains('yoko') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const b = x.scrollLeft; x.scrollLeft -= e.deltaY; if (x.scrollLeft !== b) e.preventDefault(); }, { passive: false });
+const S = [['一', '四角い紙を、角を上にして置きます。真ん中に、たてとよこの筋をつけておきます。'], ['二', '下の角を上へ合わせて、三角に。角と角を先に合わせ、それから指を滑らせます。'], ['三', '左右をひらいて、小さな四角につぶします。裏も同じように。'], ['四', '両脇を真ん中へ折って、細長いひし形に。ここがいちばん、紙の厚みを感じるところ。'], ['五', '首と尾を内側へ折り上げ、羽をひらけば、鶴です。']]; let k = 4;
+function step(n) { k = Math.max(0, Math.min(4, n)); [...$('#fig').children].forEach((g, i) => g.classList.toggle('on', i === k)); $('#num').textContent = S[k][0]; $('#cap').textContent = S[k][1]; $('#pv').disabled = !k; $('#nx').textContent = k === 4 ? '紙に戻す' : '次を折る'; }
+$('#pv').onclick = () => step(k - 1); $('#nx').onclick = () => step(k === 4 ? 0 : k + 1); step(0);
+})();
+</script>
+</body>
+</html>

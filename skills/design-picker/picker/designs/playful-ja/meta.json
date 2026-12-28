@@ -1,0 +1,32 @@
+{
+  "id": "playful-ja",
+  "name": "らくがき",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "まんまる文字と、いきもの",
+  "use": "子どもや家族の催し、学校、地域のお知らせ",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃色の紙",
+      "tone": "#f3c49a"
+    },
+    {
+      "id": "a",
+      "name": "青緑と紺",
+      "tone": "#64cdb8"
+    },
+    {
+      "id": "b",
+      "name": "夜の体育館",
+      "tone": "#4e2ba0"
+    }
+  ],
+  "source": {
+    "name": "Playful",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/playful",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

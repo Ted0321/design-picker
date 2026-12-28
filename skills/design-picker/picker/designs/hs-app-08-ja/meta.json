@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-08-ja",
+  "name": "命令の窓",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "文字と余白",
+  "catch": "キーだけで動かす、夜の見張り",
+  "use": "開発や運用の監視、社内システムの操作、管理者向けの道具",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃色の夜番",
+      "tone": "#fe84b3"
+    },
+    {
+      "id": "a",
+      "name": "深緑の夜番",
+      "tone": "#08362e"
+    },
+    {
+      "id": "b",
+      "name": "空色の夜番",
+      "tone": "#c4dcfa"
+    }
+  ],
+  "source": {
+    "name": "Command Palette",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

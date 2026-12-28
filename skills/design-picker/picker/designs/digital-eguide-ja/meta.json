@@ -1,0 +1,33 @@
+{
+  "id": "digital-eguide",
+  "name": "ひらく本",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "机の上の本を、めくって読む",
+  "use": "電子書籍や冊子の販売、手引きの配布、講座の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "深緑の机",
+      "tone": "#fff7e4"
+    },
+    {
+      "id": "a",
+      "name": "珊瑚の机",
+      "tone": "#fcf2ea"
+    },
+    {
+      "id": "b",
+      "name": "群青の机",
+      "tone": "#fceec7"
+    }
+  ],
+  "source": {
+    "name": "Digital Eguide",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/digital-eguide",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

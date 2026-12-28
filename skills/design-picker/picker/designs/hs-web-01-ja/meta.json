@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-01-ja",
+  "name": "一面大見出し",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "画面を埋める、新聞の大見出し",
+  "use": "採用サイト、会社の発表、社内報、特集ページ",
+  "themes": [
+    {
+      "id": "",
+      "name": "あんず色の紙面",
+      "tone": "#ffc9a3"
+    },
+    {
+      "id": "a",
+      "name": "深い緑の紙面",
+      "tone": "#0f3d3a"
+    },
+    {
+      "id": "b",
+      "name": "空色と紺の紙面",
+      "tone": "#c9d6ff"
+    }
+  ],
+  "source": {
+    "name": "Editorial Brutalism",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

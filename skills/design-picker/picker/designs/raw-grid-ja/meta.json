@@ -1,0 +1,32 @@
+{
+  "id": "raw-grid-ja",
+  "name": "ローグリッド",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "太い線で、言い切る",
+  "use": "製品の説明、比較の資料、短時間の提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃と若草",
+      "tone": "#f1d4ce"
+    },
+    {
+      "id": "a",
+      "name": "駄菓子屋",
+      "tone": "#fed02f"
+    },
+    {
+      "id": "b",
+      "name": "夜の工事現場",
+      "tone": "#5a2a9c"
+    }
+  ],
+  "source": {
+    "name": "Raw Grid",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/raw-grid",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

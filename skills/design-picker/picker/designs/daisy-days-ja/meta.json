@@ -1,0 +1,33 @@
+{
+  "id": "daisy-days-ja",
+  "name": "ひなぎく",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "花びら7枚が、一週間になる",
+  "use": "家族の予定、園や学校のお知らせ、子ども向けの習慣アプリ",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃色の庭",
+      "tone": "#f9b3c7"
+    },
+    {
+      "id": "a",
+      "name": "空と蜜柑の庭",
+      "tone": "#65c5bd"
+    },
+    {
+      "id": "b",
+      "name": "月夜の庭",
+      "tone": "#37338a"
+    }
+  ],
+  "source": {
+    "name": "Daisy Days",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "orbit-general-ja",
+  "name": "朝のまとめ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "太陽の道すじで見る、きょう一日",
+  "use": "朝の確認画面、訪問の仕事の予定、小さな職場の一日の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "杏色の朝",
+      "tone": "#f4b585"
+    },
+    {
+      "id": "a",
+      "name": "霧の朝",
+      "tone": "#aaccd6"
+    },
+    {
+      "id": "b",
+      "name": "夜明けまえ",
+      "tone": "#352b66"
+    }
+  ],
+  "source": {
+    "name": "Orbit General",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/orbit-general",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

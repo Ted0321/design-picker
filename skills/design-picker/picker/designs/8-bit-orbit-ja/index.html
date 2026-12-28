@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星町クエスト｜商店街を、もう一度あそぶ。</title>
+<meta name="description" content="架空の商店街「星町」のスタンプラリー企画書（ドット絵 日本語版）">
+<!-- 原案: 8-bit-orbit（Zara Zhang / beautiful-html-templates, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+
+/* ══ このデザインの見た目 ══ */
+:root{--sky:#0b1030;--sky2:#1a2160;--sky3:#3b2a86;--ink:#0b1030;--lt:#fff6d8;--c1:#5ce1ff;--c2:#ff8fc7;--c3:#ffd84a;--c4:#9d7bff;--c5:#ff5a5f;--c6:#4ee08a;--p2:#ff9fce;--p3:#62dbf5;--p4:#cbb8ff;--room:#0b1030;--pager:#fff6d8;--title:#5ce1ff;--ts1:#ff8fc7;--ts2:#ffd84a;--hud:#fff6d8}
+#view{background:var(--sky);color:var(--lt);font-family:"Silkscreen","DotGothic16","MS Gothic",monospace;-webkit-font-smoothing:none}
+.jp,#view p,#view h2,#view li{font-family:"DotGothic16","MS Gothic",monospace}
+/* 1マス=6px の低い解像度で描いて、そのまま拡大する */
+#px{position:absolute;inset:0;width:1440px;height:810px;image-rendering:pixelated}
+.t1{position:absolute;left:60px;top:124px;white-space:nowrap;font-family:"DotGothic16","MS Gothic",monospace;font-size:184px;line-height:1;letter-spacing:-.02em;color:var(--title);-webkit-text-stroke:8px var(--title);text-shadow:12px 12px 0 var(--ts1),24px 24px 0 var(--ts2)}
+.hud{position:absolute;left:48px;right:48px;top:32px;display:flex;justify-content:space-between;font-size:24px;color:var(--hud)}
+.hud b{font-weight:400;color:var(--c3)}
+.sub{position:absolute;left:66px;top:364px;font-size:32px;line-height:1.5;background:var(--ink);color:var(--lt);padding:4px 18px}
+.win{position:absolute;background:var(--ink);color:var(--lt);border:6px solid var(--lt);box-shadow:0 0 0 6px var(--ink),12px 12px 0 6px rgba(0,0,0,.28);padding:30px 34px}
+.dk{color:var(--ink)}
+h2{font-size:66px;line-height:1.28;-webkit-text-stroke:2.5px currentColor}
+.win p{font-size:26px;line-height:1.7}
+.num{font-size:260px;line-height:1;-webkit-text-stroke:10px currentColor;letter-spacing:-.06em}.num small{margin-left:16px;font-size:.38em;-webkit-text-stroke:4px currentColor}
+.tag{display:inline-block;background:var(--ink);color:var(--lt);font-size:24px;padding:8px 18px}
+.hp{height:36px;border:6px solid var(--lt);background:var(--ink);position:relative}.hp i{position:absolute;inset:0 auto 0 0;background:var(--c5)}
+.blk{position:absolute;bottom:0;width:90px;background:repeating-linear-gradient(0deg,var(--ink) 0 6px,var(--bc) 6px 42px);border:6px solid var(--ink);border-top:0}
+.bl{position:absolute;font-size:28px;text-align:center;width:120px;color:var(--ink)}
+.st{position:absolute;width:290px;color:var(--ink)}.st b{display:block;font:400 40px/1.3 "DotGothic16",monospace;-webkit-text-stroke:1.5px currentColor}.st p{font-size:24px;line-height:1.6}
+#view .yes{font-family:"DotGothic16",monospace;font-size:40px;background:none;border:0;color:var(--c3);padding:6px 12px}
+@keyframes blink{50%{opacity:0}}.cur{animation:blink 1s steps(1) infinite;display:inline-block}
+.active [data-a]{animation-timing-function:steps(5)}
+#view .navs{right:48px;bottom:24px}#view .navs button{border-width:4px;font-family:"DotGothic16",monospace;font-size:26px;background:var(--ink);color:var(--lt);border-color:var(--lt)}.navs span{font-size:24px;background:var(--ink);color:var(--lt);padding:8px;min-width:90px}
+/* 小数点は書体の点だと細くて消えるので、四角で描く */
+.dot{display:inline-block;width:36px;height:36px;margin:0 20px 0 26px;background:currentColor;overflow:hidden;text-indent:99px;-webkit-text-stroke:0;font-size:36px;line-height:1;vertical-align:baseline}
+#view .navs{background:var(--ink);padding:8px;right:40px;bottom:16px}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--sky:#c9d56a;--sky2:#b4c455;--sky3:#8fa83c;--ink:#1c3a24;--lt:#eef3bd;--c1:#5c7d2e;--c2:#7c9a37;--c3:#e6ef9a;--c4:#46682c;--c5:#2d5128;--c6:#90ab3e;--p2:#dbe48a;--p3:#a9bd4d;--p4:#c9d56a;--room:#c9d56a;--pager:#1c3a24;--title:#1c3a24;--ts1:#7c9a37;--ts2:#e6ef9a;--hud:#1c3a24}
+:root[data-theme=a] .hud b{color:#46682c}
+:root[data-theme=b]{--sky:#ff6a3d;--sky2:#ff8f4a;--sky3:#ffbf5e;--ink:#3a0f3d;--lt:#fff3dc;--c1:#ffe27a;--c2:#d6246e;--c3:#ffe27a;--c4:#8a2a7a;--c5:#e01e4f;--c6:#2fb8a6;--p2:#ffc55c;--p3:#ff9a76;--p4:#f5a9c8;--room:#ff6a3d;--pager:#3a0f3d;--title:#fff3dc;--ts1:#d6246e;--ts2:#3a0f3d;--hud:#3a0f3d}
+:root[data-theme=b] .hud b{color:#3a0f3d}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<canvas id="px" width="240" height="135" aria-hidden="true"></canvas>
+<div id="deck">
+<section>
+  <div class="hud"><span class="jp">星町商店街　企画書</span><span>STAGE <b>1-1</b></span><span class="jp">2027年 春</span></div>
+  <h1 class="t1" data-a>星町クエスト</h1>
+  <p class="sub" data-a style="--n:3">商店街を、まるごと一本のゲームにする。</p>
+</section>
+<section class="dk">
+  <p class="tag abs" style="left:700px;top:84px" data-a>シャッター怪人が あらわれた！</p>
+  <h2 class="abs" style="left:700px;top:156px" data-a>61軒のうち、<br>23軒が閉じたまま。</h2>
+  <div class="win" style="left:706px;top:366px;width:660px" data-a>
+    <p style="display:flex;justify-content:space-between"><span>星町の げんき</span><span>38 / 61</span></p>
+    <div class="hp" style="margin:8px 0 18px"><i style="width:62.3%"></i></div>
+    <p>「歩く人は 10年で 半分に へった」<br>「子どもは 駅前で まがってしまう」<span class="cur">▼</span></p>
+  </div>
+</section>
+<section class="dk">
+  <p class="tag abs" style="left:72px;top:60px" data-a>ためしに 半年 やってみた</p>
+  <h2 class="abs" style="left:72px;top:122px" data-a>週末の人どおりが、ふえた。</h2>
+  <div class="num jp abs" style="left:60px;top:262px" data-a>2<i class="dot">.</i>4<small>倍</small></div>
+  <p class="abs" style="left:76px;top:530px;font-size:28px;line-height:1.7" data-a>4月　1,200人<br>9月　2,900人<br>（土日の平均）</p>
+  <div class="abs" style="left:660px;bottom:132px;width:700px;height:440px">
+<div class="blk" data-y style="--n:0;left:0px;height:156px;--bc:var(--c4)"></div><div class="bl" style="left:-15px;bottom:164px">1,200</div><div class="bl jp" style="left:-15px;bottom:-50px">4月</div><div class="blk" data-y style="--n:1;left:118px;height:176px;--bc:var(--c4)"></div><div class="bl" style="left:103px;bottom:184px">1,350</div><div class="bl jp" style="left:103px;bottom:-50px">5月</div><div class="blk" data-y style="--n:2;left:236px;height:221px;--bc:var(--c2)"></div><div class="bl" style="left:221px;bottom:229px">1,700</div><div class="bl jp" style="left:221px;bottom:-50px">6月</div><div class="blk" data-y style="--n:3;left:354px;height:266px;--bc:var(--c2)"></div><div class="bl" style="left:339px;bottom:274px">2,050</div><div class="bl jp" style="left:339px;bottom:-50px">7月</div><div class="blk" data-y style="--n:4;left:472px;height:325px;--bc:var(--c3)"></div><div class="bl" style="left:457px;bottom:333px">2,500</div><div class="bl jp" style="left:457px;bottom:-50px">8月</div><div class="blk" data-y style="--n:5;left:590px;height:377px;--bc:var(--c5)"></div><div class="bl" style="left:575px;bottom:385px">2,900</div><div class="bl jp" style="left:575px;bottom:-50px">9月</div>
+  </div>
+</section>
+<section class="dk">
+  <h2 class="abs" style="left:262px;top:72px" data-a>4つの面を、順にクリア。</h2>
+  <div class="st" style="left:72px;top:446px" data-a><b>地図をくばる</b><p>駅と学校で 3,000枚。<br>店の数だけ マスがある。</p></div>
+  <div class="st" style="left:420px;top:244px" data-a><b>店が出題する</b><p>「うちの コロッケは<br>何グラム？」など 38問。</p></div>
+  <div class="st" style="left:776px;top:446px" data-a><b>宝箱がひらく</b><p>10問で 商品券。<br>空き店舗が 交換所。</p></div>
+  <div class="st" style="left:1130px;top:244px" data-a><b>店がもどる</b><p>交換所を そのまま<br>新しい店に 貸し出す。</p></div>
+</section>
+<section>
+  <h2 class="abs" style="left:0;right:0;top:92px;text-align:center;font-size:124px;line-height:1.24;color:var(--title);-webkit-text-stroke:5px var(--title);text-shadow:9px 9px 0 var(--ts1)" data-a>つづきから、<br>はじめますか？</h2>
+  <div class="win" style="left:420px;top:438px;width:600px;text-align:center" data-a><button type="button" class="yes" data-go="first"><span class="cur">▶</span>はい（最初へ）</button>
+  <p style="font-size:24px">つぎの面：4月の 理事会で 決定</p></div>
+  <p class="abs" style="left:48px;bottom:30px;font-size:22px;background:var(--ink);color:var(--lt);padding:6px 14px">商店街も 数字も 架空の例です</p>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<script>
+(function () {
+  // 240×135 マスのドット絵を、ページごとに計算で描く
+  var c = document.getElementById('px'), g = c.getContext('2d'), page = 0, t = 0, cs = getComputedStyle(document.documentElement);
+  var K = {}; ['sky', 'sky2', 'sky3', 'ink', 'lt', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'p2', 'p3', 'p4'].forEach(function (k) { K[k] = cs.getPropertyValue('--' + k).trim(); });
+  function R(x, y, w, h, k) { g.fillStyle = K[k]; g.fillRect(x | 0, y | 0, w, h); }
+  function rnd(i) { var s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+  // 市松の網で2色をつなぐ
+  function dith(y0, y1, a, b) { for (var y = y0; y < y1; y++) for (var x = 0; x < 240; x++) { var p = (y - y0) / (y1 - y0), m = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]][y & 3][x & 3] / 16; g.fillStyle = K[p > m ? b : a]; g.fillRect(x, y, 1, 1); } }
+  function sky() { R(0, 0, 240, 135, 'sky'); dith(48, 82, 'sky', 'sky2'); dith(82, 112, 'sky2', 'sky3'); for (var i = 0; i < 70; i++) { var x = rnd(i) * 240, y = rnd(i + 99) * 88, on = (Math.floor(t * 2) + i) % 7; if (on && y > 14) { R(x, y, 1, 1, i % 5 ? 'lt' : 'c3'); if (i % 13 === 0) { R(x - 1, y, 3, 1, 'lt'); R(x, y - 1, 1, 3, 'lt'); } } } }
+  function disc(cx, cy, r, f) { for (var y = -r; y <= r; y++) for (var x = -r; x <= r; x++) if (x * x + y * y <= r * r) { var k = f(x, y, r); if (k) R(cx + x, cy + y, 1, 1, k); } }
+  function planet(cx, cy, r) {
+    function ring(front) { for (var a = 0; a < 700; a++) { var th = a / 700 * 6.283; if ((Math.sin(th) > 0) !== front) continue; for (var q = 0; q < 5; q++) { if (q === 2) continue; var rr = r * (1.45 + q * .075), x = Math.cos(th) * rr, y = Math.sin(th) * rr * .26 - x * .16; R(cx + x, cy + y, 1, 1, q < 2 ? 'c3' : 'c2'); } } }
+    ring(false); disc(cx, cy, r, function (x, y) { var s = (x * .7 + y * .7) / r, d = ((x + y) & 1) * .16; return s + d > .5 ? 'c4' : Math.floor((y + x * .2 + 40) / 5) % 3 === 0 ? 'c5' : 'c2'; }); ring(true); }
+  var M = { hero: ['..5555..', '.555555.', '.5LLLLK.'.replace('K', 'L'), '.LILLIL.', '.LLLLLL.', '..3333..', '.333333.', 'L.3333.L', '..1111..', '..1..1..', '..I..I..'], chest: ['.IIIIIIIIII.', 'I3333333333I', 'I3555555553I', 'I35555555 3I'.replace(' ', '5'), 'IIIII33IIIII', 'I3555335553I'.slice(0, 12), 'I3555555553I', 'I3333333333I', 'IIIIIIIIIIII'], star: ['....3....', '....3....', '...333...', '333333333', '.3333333.', '..33333..', '..33333..', '.333.333.', '.3.....3.'] };
+  var KEY = { '1': 'c1', '2': 'c2', '3': 'c3', '4': 'c4', '5': 'c5', '6': 'c6', I: 'ink', L: 'lt' };
+  function S(m, x, y, z) { z = z || 1; M[m].forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (KEY[r[i]]) R(x + i * z, y + j * z, z, z, KEY[r[i]]); }); }
+  // 店1軒。kind で屋根と窓を変え、shut ならシャッターを下ろす
+  function shop(x, base, w, h, k, shut, i) {
+    var y = base - h; R(x - 1, y - 1, w + 2, h + 1, 'ink'); R(x, y, w, h, k);
+    if (i % 3 === 0) { for (var q = 0; q < w / 2; q++) R(x + q, y - q * .7 - 1, w - q * 2, 1, q % 3 ? 'c5' : 'ink'); }
+    else if (i % 3 === 1) { R(x + 2, y - 5, w - 4, 5, 'ink'); R(x + 3, y - 4, w - 6, 3, 'lt'); }
+    for (var r = 0; r < Math.floor((h - 20) / 8); r++) for (var n = 0; n < Math.floor((w - 4) / 6); n++) { R(x + 3 + n * 6, y + 4 + r * 8, 4, 5, 'ink'); if (rnd(i * 31 + r * 7 + n + Math.floor(t / 3) * (n === 1)) > .35) R(x + 3 + n * 6, y + 4 + r * 8, 4, 4, 'c3'); }
+    for (n = 0; n < w; n++) { R(x + n, base - 15, 1, 4, n >> 2 & 1 ? 'lt' : 'c5'); } R(x, base - 11, w, 1, 'ink');
+    if (shut) for (n = 0; n < 10; n++) R(x + 2, base - 10 + n, w - 4, 1, n & 1 ? 'lt' : 'ink'); else { R(x + 2, base - 10, w - 4, 10, 'ink'); R(x + 3, base - 9, w - 11, 6, 'c3'); R(x + w - 7, base - 9, 4, 9, 'c1'); } }
+  function town(b) { var x = -4, i = 0, cols = ['c1', 'c2', 'c4', 'c6', 'c1', 'c4', 'c2']; for (var k = 0; k < 16; k++) { var hh = 14 + rnd(k + 5) * 26; R(k * 16 - 6, b - hh - 14, 15, hh + 14, 'sky2'); } while (x < 240) { var w = 18 + Math.floor(rnd(i + 3) * 10), h = 24 + Math.floor(rnd(i + 40) * 20); shop(x, b, w, h, cols[i % 7], i % 5 === 3, i); x += w + 2; i++; } R(0, b, 240, 135 - b, 'ink'); for (x = 0; x < 240; x += 12) R(x, b + 5, 6, 1, 'c3'); R(0, b, 240, 1, 'lt'); }
+  function grid(k) { R(0, 0, 240, 135, k); g.globalAlpha = .13; for (var x = 0; x < 240; x += 8) R(x, 0, 1, 135, 'ink'); for (var y = 0; y < 135; y += 8) R(0, y, 240, 1, 'ink'); g.globalAlpha = 1; }
+  // シャッター怪人
+  function boss(x, y) { var b = Math.floor(t * 2) % 2; y += b; R(x - 2, y + 22, 76, 66, 'ink'); for (var i = 0; i < 16; i++) { R(x, y + 24 + i * 4, 72, 3, 'lt'); R(x, y + 26 + i * 4, 72, 1, 'c1'); }
+    R(x - 8, y, 88, 24, 'ink'); for (i = 0; i < 84; i++) { var k = Math.floor(i / 12) & 1; R(x - 6 + i, y + 2, 1, k ? 17 : 19, k ? 'lt' : 'c5'); }
+    [[12, 0], [44, 1]].forEach(function (e) { R(x + e[0] - 2, y + 32, 20, 20, 'ink'); R(x + e[0], y + 34, 16, 16, 'c3'); R(x + e[0] + 6 + b * 2, y + 40, 6, 8, 'ink'); for (var q = 0; q < 12; q++) R(x + e[0] - 2 + (e[1] ? 19 - q * 1.6 : q * 1.6), y + 27 + (e[1] ? 12 - q : q) * 0 + q * .7, 3, 3, 'ink'); });
+    R(x + 14, y + 60, 44, 16, 'ink'); for (i = 0; i < 6; i++) { R(x + 16 + i * 7, y + 60, 5, 5, 'lt'); R(x + 19 + i * 7, y + 71, 5, 5, 'lt'); }
+    R(x - 16, y + 40 - b * 4, 14, 8, 'ink'); R(x - 20, y + 28 - b * 4, 10, 16, 'ink'); R(x - 18, y + 30 - b * 4, 6, 12, 'c5'); R(x + 74, y + 40 + b * 2, 14, 8, 'ink'); R(x + 82, y + 28 + b * 2, 10, 16, 'ink'); R(x + 84, y + 30 + b * 2, 6, 12, 'c5'); R(x + 10, 104, 18, 8, 'ink'); R(x + 44, 104, 18, 8, 'ink'); }
+  function draw() {
+    if (page === 0) { sky(); planet(212, 36, 17); disc(150, 66, 5, function (x) { return x > 1 ? 'c4' : 'c1'; }); town(118); S('hero', 20 + (t * 14) % 200, 118 - 22 + (Math.floor(t * 6) % 2), 2); }
+    if (page === 1) { grid('p2'); R(0, 112, 240, 23, 'ink'); R(0, 112, 240, 2, 'lt'); boss(20, 14); S('hero', 98, 118 - 28, 2); }
+    if (page === 2) { grid('p3'); R(0, 113, 240, 22, 'ink'); R(0, 113, 240, 1, 'lt'); S('hero', 84, 113 - 22 + (Math.floor(t * 4) % 2), 2); S('star', 214, 6, 2); }
+    if (page === 3) { grid('p4'); var P = [[30, 52], [89, 92], [148, 52], [207, 92]], i, q; for (i = 0; i < 3; i++) for (q = 0; q < 14; q++) { var f = q / 14, x = P[i][0] + (P[i + 1][0] - P[i][0]) * f, y = P[i][1] + (P[i + 1][1] - P[i][1]) * (f < .5 ? 0 : 1); if (q === 7) for (var v = 0; v < 40; v += 4) R(x, Math.min(P[i][1], P[i + 1][1]) + v, 2, 2, 'ink'); R(x, y, 2, 2, 'ink'); }
+      P.forEach(function (p, i) { R(p[0] - 18, p[1] - 18, 38, 38, 'ink'); R(p[0] - 16, p[1] - 16, 34, 34, 'lt'); R(p[0] - 14, p[1] - 14, 30, 30, ['c1', 'c2', 'c3', 'c6'][i]); }); R(20, 42, 21, 19, 'lt'); R(27, 42, 1, 19, 'c1'); R(34, 42, 1, 19, 'c1'); for (i = 0; i < 8; i++) R(22 + i * 2, 56 - Math.abs(i - 3) * 2, 1, 1, 'c5'); R(35, 45, 3, 3, 'c5'); S('hero', 26, 14 + Math.floor(t * 3) % 2, 2);
+      R(80, 82, 19, 22, 'ink'); R(81, 83, 17, 20, 'lt'); for (i = 0; i < 5; i++) R(83, 86 + i * 3, i === 4 ? 7 : 13, 1, 'ink'); R(91, 97, 4, 4, 'c5'); S('chest', 137, 44, 2); S('star', 218, 10 + Math.floor(t * 3) % 2, 1);
+      R(197, 86, 22, 19, 'ink'); R(198, 87, 20, 17, 'lt'); for (i = 0; i < 22; i++) R(197 + i, 81, 1, 7, i >> 2 & 1 ? 'lt' : 'c5'); R(204, 94, 7, 10, 'ink'); R(209, 98, 1, 1, 'c3'); }
+    if (page === 4) { sky(); town(122); for (var k = 0; k < 5; k++) { var u = (t * .45 + k * .37) % 1, fx = 22 + k * 49, fy = 36 + rnd(k) * 40; for (i = 0; i < 16; i++) { var a = i / 16 * 6.283, rr = u * 17; if (u < .85) R(fx + Math.cos(a) * rr, fy + Math.sin(a) * rr, 2, 2, ['c1', 'c2', 'c3', 'c6', 'c5'][k]); } } S('hero', 40, 100, 2); }
+  }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('page', function (e) { page = e.detail; draw(); });
+  if (still) { t = 1.1; draw(); } else setInterval(function () { if (!document.hidden) { t += .125; draw(); } }, 125);
+})();
+</script>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

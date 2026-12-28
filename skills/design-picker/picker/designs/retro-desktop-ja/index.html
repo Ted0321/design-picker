@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>かどや商店｜店番の画面</title>
+<meta name="description" content="架空の駄菓子屋の店番の画面（昔のパソコン風 日本語版）" />
+<!-- 出典と、日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet" /></noscript>
+<style>
+*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--desk:#0E8580;--desk2:#0B716D;--word:#A3EADE;--face:#D6D0C4;--hi:#FFFFFF;--sh:#77726A;--dk:#15130F;--ink:#1B1A17;--sub:#4E4A43;--t1:#10107E;--t2:#2C5BC9;--on:#FFFFFF;--off1:#66625A;--off2:#7D786F;--field:#FFFFFF;--fink:#1B1A17;--acc:#10107E;--hot:#B3122A;--bar1:#10107E;--bar2:#0E8580;--sel:#FFE27A}
+[data-theme=a]{--desk:#FFB59A;--desk2:#F9A084;--word:#A02A1F;--face:#FBE7C6;--hi:#FFFBEF;--sh:#B98B68;--dk:#4B1B1B;--ink:#4B1B1B;--sub:#7B4A3C;--t1:#B8322A;--t2:#E8703A;--on:#FFF8E6;--off1:#8A614C;--off2:#A27A63;--field:#FFFCF2;--fink:#4B1B1B;--acc:#A82A24;--hot:#A82A24;--bar1:#C6402F;--bar2:#E59A1F;--sel:#FFD35C}
+[data-theme=b]{--desk:#2B1650;--desk2:#23103F;--word:#FF6FC4;--face:#4A3A78;--hi:#8E78CF;--sh:#21153F;--dk:#0F0722;--ink:#F6EDFF;--sub:#CDBBF0;--t1:#C42585;--t2:#7B35D8;--on:#FFFFFF;--off1:#5F4C93;--off2:#6D5AA3;--field:#190C33;--fink:#8CFFDA;--acc:#FFD84F;--hot:#FF9BD5;--bar1:#FF6FC4;--bar2:#57E6D0;--sel:#6C2C86}
+html,body{height:100%;margin:0}body{font:16px/1.5 'DotGothic16','MS Gothic','Osaka-Mono',monospace;color:var(--ink);background:conic-gradient(var(--desk2) 25%,var(--desk) 0 50%,var(--desk2) 0 75%,var(--desk) 0) 0 0/4px 4px;overflow:hidden}
+:focus-visible{outline:2px dotted var(--ink);outline-offset:-5px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px)}
+.word{position:absolute;left:150px;bottom:52px;margin:0;font-weight:400;line-height:1;color:var(--word);user-select:none}.word b{display:block;font-weight:400;font-size:212px;letter-spacing:-.06em;margin-left:-14px;text-shadow:8px 8px 0 var(--desk2)}.word small{color:#fff;font-size:22px;display:block;margin:0 0 2px 6px}
+.up{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--sh)}.dn{border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh)}
+.b{background:var(--face);padding:5px 16px;min-height:38px;color:var(--ink)}.b:active,.b[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:none}.b:disabled{color:var(--sh);cursor:default}
+#icons{position:absolute;left:18px;top:26px;display:grid;gap:14px;width:104px}#icons button{border:0;background:none;color:var(--word);text-align:center;font-size:15px;padding:6px 0;line-height:1.3}#icons span{background:var(--desk2);color:#fff;padding:1px 6px}[data-theme=a] #icons span{background:var(--word)}#icons button:hover span{background:var(--t1)}
+.px{image-rendering:pixelated;display:block;margin:0 auto 5px}
+.w{position:absolute;background:var(--face);display:flex;flex-direction:column;padding:3px}.w.hide{display:none}
+.tb{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--off1),var(--off2));color:var(--on);padding:3px 4px 3px 9px;cursor:grab;touch-action:none;user-select:none;font-size:17px;min-height:32px}.w.on .tb{background:linear-gradient(90deg,var(--t1),var(--t2))}.tb h2{font:inherit;margin:0 auto 0 0;white-space:nowrap}
+.tb button{width:26px;height:24px;padding:0;background:var(--face);color:var(--ink);font-size:14px;line-height:1}.bd{flex:1;padding:12px;min-height:0;display:flex;flex-direction:column}
+.menu{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}.menu .b{padding:3px 13px;min-height:34px}
+.goods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1}.goods button{background:var(--field);color:var(--fink);padding:5px 4px 3px;text-align:center;line-height:1.35;position:relative}.goods button:hover{background:var(--sel)}[data-theme=b] .goods button:hover{color:#fff}.goods em{font-style:normal;color:var(--hot);font-size:18px}.goods i{display:block;font-style:normal;font-size:14px;color:var(--fink);opacity:.85}
+.tape{background:var(--field);color:var(--fink);flex:1;overflow:auto;padding:8px 10px;min-height:0}.tape div{display:flex;gap:8px;align-items:center;border-bottom:1px dotted var(--sh);padding:3px 0}.tape span{margin-right:auto}.tape button{border:0;background:none;color:var(--hot);min-width:28px;min-height:26px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 4px}.sum b{font:400 58px/1.1 'DotGothic16',monospace;letter-spacing:-.05em;color:var(--acc)}.sum b small{font-size:22px;letter-spacing:0}.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pay .b{padding:5px 0}.say{margin:8px 2px 0;min-height:24px}
+.bars{flex:1;display:flex;gap:7px;align-items:flex-end;background:var(--field);color:var(--fink);padding:10px 10px 6px;font-size:14px}.bars div{flex:1;text-align:center;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i{display:block;background:repeating-linear-gradient(0deg,var(--bar1) 0 5px,transparent 5px 7px)}.bars div:nth-child(even) i{background:repeating-linear-gradient(0deg,var(--bar2) 0 5px,transparent 5px 7px)}
+textarea{flex:1;width:100%;resize:none;background:var(--field);color:var(--fink);padding:9px 11px;line-height:1.7;border-radius:0}textarea:focus{outline:0}
+.kj{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.kj button{background:var(--sel);height:52px;font-size:20px;padding:0}.kj button.o{background:var(--field);color:var(--hot);font-size:15px}
+#bar{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--face);display:flex;gap:6px;align-items:center;padding:4px 6px;z-index:500;border-width:2px 0 0;overflow-x:auto}#bar .b{padding:3px 12px;min-height:34px;white-space:nowrap;text-align:left}#tasks{display:flex;gap:5px;flex:1}#tasks .b{min-width:128px}#clk{padding:4px 12px;white-space:nowrap}#go{color:var(--acc)}
+#sm{position:absolute;left:6px;bottom:48px;background:var(--face);z-index:501;display:none;padding:4px;width:270px}#sm.on{display:flex}#sm s{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;background:var(--t1);color:var(--on);padding:10px 5px;font-size:20px}#sm div{flex:1}#sm button{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 12px}#sm button:hover{background:var(--t1);color:var(--on)}#sm p{margin:8px 12px;font-size:14px;color:var(--sub);border-top:1px solid var(--sh);padding-top:8px}
+@media (max-width:900px){body{overflow:auto;height:auto}#icons{display:none}.word{position:static;padding:22px 16px 14px}.word b{font-size:112px;margin-left:-8px}.w{position:static!important;width:auto!important;height:auto!important;margin:0 10px 14px}.tb{cursor:default}.goods{grid-template-columns:repeat(2,1fr)}.tape{min-height:120px}.bars{flex:none;height:210px}.bars i{min-height:0}textarea{min-height:150px}#bar{position:fixed}main{padding-bottom:60px}#clk{margin-left:auto}#sm{position:fixed}.bx{display:none}}
+[data-theme=a] .word small{color:#74190F}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="desk"><h1 class="word"><small>駄菓子とおもちゃ</small><b>かどや</b></h1><nav id="icons" aria-label="道具"></nav></main>
+<div id="sm" class="up"><s>かどや 店番</s><div id="sml"></div></div>
+<footer id="bar" class="up"><button class="b up" id="go" aria-expanded="false">■ はじめる</button><div id="tasks"></div><span id="clk" class="dn"></span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={k:'#1d1a1a',w:'#fff',r:'#d8263c',y:'#ffd23c',g:'#2f9e5b',b:'#2b62c9',p:'#ff9fbb',o:'#f0822c',n:'#8a4b2a',t:'#35b7b0',l:'#c9ecf2',c:'#f3dcae'};
+const A={ramune:'....kkkk.... ....klbk.... ....kllk.... ...kkllkk... ...klttlk... ....kllk.... ...kllllk... ..kllwlllk.. ..kttttttk.. ..krrrrrrk.. ..kttttttk.. ..kkkkkkkk..',
+ame:'............ ............ .k........k. .kpk.kk.kpk. .kppkrrkppk. .kppkwrwkpk. .kpkrwrwkpk .kppkrrkppk. .kpk.kk.kpk. .k........k. ............ ............',
+senbei:'............ ...kkkkkk... ..koooooook. .kooyooooook kooooookkook koyooookkook kooooookkook koooyookkook .kooooooook. ..koooyook.. ...kkkkkk... ............',
+fugashi:'........kk.. .......knnk. ......knonnk .....knonnnk ....knonnnk. ...knonnnk.. ..knonnnk... .knonnnk.... knonnnk..... knnnnk...... .knnk....... ..kk........',
+choco:'.kkkkkkkkkk. .knnnknnnnk. .knonknonnk. .knnnknnnnk. .kkkkkkkkkk. .knnnknnnnk. .krrrrrrrrk. .krywrywrrk. .krrrrrrrrk. .kryrryrrrk. .krrrrrrrrk. .kkkkkkkkkk.',
+fusen:'...kkkkk.... ..krrrrrkk.. .krwwrrrrrk. .krwrrrrrrk. .krrrrrrrrk. .krrrrrrrrk. ..krrrrrrk.. ...krrrrk... ....krrk.... .....kk..... .....k...... ....k.......',
+koma:'.....kk..... .....kk..... .....kk..... .kkkkkkkkkk. krrrrrrrrrrk kyyyyyyyyyyk .kggggggggk. ..kbbbbbbk.. ...kyyyyk... ....krrk.... .....kk..... ............',
+hikoki:'..........kk ........kkwk ......kkwwwk ....kkwwllk. ..kkwwllwwk. kkwwwllwwk.. .kkkllwwwk.. ...kklwwk... ...kbkkwk... ...kbk.kk... ...kk....... ............',
+shop:'..kkkkkkkk.. .krwrwrwrwk. krwrwrwrwrwk krwrwrwrwrwk kkkkkkkkkkkk .kccccccccck .kcllkccnnck .kcllkccnnck .kcllkccnyck .kcccccccnck .kkkkkkkkkkk ............',
+reji:'...kkkkkk... ...kgggwk... ...kkkkkk... .....kk..... .kkkkkkkkkk. .klrlylgllk. .kllllllllk. .klrlylgllk. kkkkkkkkkkkk kccccykccccc kccccccccccc kkkkkkkkkkkk',
+graph:'k........... k.......rr.. k.......rr.. k....yy.rr.. k....yy.rr.. k.gg.yy.rr.. k.gg.yy.rr.. k.gg.yy.rr.. k.gg.yy.rr.. k.gg.yy.rr.. kkkkkkkkkkkk ............',
+memo:'.kkkkkkkk... .kwwwwwwkk.. .kwbbbbwwkk. .kwwwwwwwwk. .kwbbbbbbwk. .kwwwwwwwwk. .kwbbbbbbwk. .kwwwwwwwwk. .kwbbbwwwwk. .kwwwwwwwwk. .kkkkkkkkkk. ............',
+kuji:'............ .kkkkkkkkkk. .kyyyyyyyyk. .kyrrrrrryk. .kyyyyyyryk. .kyyyyrryyk. .kyyyrryyyk. .kyyyyyyyyk. .kyyyrryyyk. .kyyyyyyyyk. .kkkkkkkkkk. ............'};
+const px=(n,z)=>{let r='';A[n].split(' ').forEach((l,y)=>[...l].forEach((c,x)=>{if(P[c]&&x<12)r+=`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${P[c]}"/>`}));return `<svg class="px" width="${z}" height="${z}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+const G=[['ramune','びんラムネ',90,0,12],['ame','いちご飴',10,0,64],['senbei','のり煎餅',30,1,28],['fugashi','黒糖ふ菓子',40,0,17],['choco','あたり付チョコ',50,0,21],['fusen','ゴム風船',20,2,40],['koma','五色ごま',120,2,6],['hikoki','紙ひこうき',60,2,9]].map(a=>({k:a[0],n:a[1],p:a[2],c:a[3],s:a[4]}));
+const W={shop:['売り場','shop',142,24,602,446],reji:['レジ','reji',648,166,384,470],graph:['売れ行き','graph',1052,30,364,330],memo:['メモ帳','memo',1034,430,386,280],kuji:['十円くじ','kuji',470,330,330,268]};
+let cat=-1,cart=[],z=10,opn=new Set(['shop','graph','memo','reji']),tp='reji',H=[420,980,310,1240,860,0],msg='品物を押すと、ここに並びます。',paid=0;
+$('#desk').insertAdjacentHTML('beforeend',Object.entries(W).map(([k,w])=>`<section class="w up" id="w-${k}" aria-label="${w[0]}" style="left:${w[2]}px;top:${w[3]}px;width:${w[4]}px;height:${w[5]}px"><div class="tb"><h2>${w[0]}</h2><button class="up bx" data-m="${k}" aria-label="${w[0]}を下げる">_</button><button class="up" data-c="${k}" aria-label="${w[0]}を閉じる">×</button></div><div class="bd" id="b-${k}"></div></section>`).join(''));
+function wins(){for(const k in W){const e=$('#w-'+k);e.classList.toggle('hide',!opn.has(k));e.classList.toggle('on',k===tp)}
+ $('#tasks').innerHTML=[...opn].map(k=>`<button class="b up" data-t="${k}" aria-pressed="${k===tp}">${W[k][0]}</button>`).join('')}
+function raise(k){opn.add(k);tp=k;$('#w-'+k).style.zIndex=++z;wins()}
+function shut(k){opn.delete(k);if(tp===k)tp=[...opn].sort((a,b)=>($('#w-'+a).style.zIndex||0)-($('#w-'+b).style.zIndex||0)).pop();wins()}
+const sum=()=>cart.reduce((a,c)=>a+c.g.p*c.q,0);
+function shop(){$('#b-shop').innerHTML=`<div class="menu">${['全部','おかし','しょっぱい','おもちゃ'].map((t,i)=>`<button class="b up" aria-pressed="${cat===i-1}">${t}</button>`).join('')}</div><div class="goods">${G.map((g,i)=>cat<0||g.c===cat?`<button class="up" data-g="${i}" ${g.s?'':'disabled'}>${px(g.k,76)}${g.n}<br><em>${g.p}円</em><i>${g.s?'のこり'+g.s:'売り切れ'}</i></button>`:'').join('')}</div>`;
+ $$('#b-shop .menu button').forEach((b,i)=>b.onclick=()=>{cat=i-1;shop()});$$('[data-g]').forEach(b=>b.onclick=()=>{const g=G[b.dataset.g];if(!g.s)return;g.s--;const c=cart.find(c=>c.g===g);c?c.q++:cart.push({g,q:1});msg=`${g.n}を足しました。`;const i=b.dataset.g;shop();reji();$(`[data-g="${i}"]`)?.focus({preventScroll:true})})}
+function reji(){$('#b-reji').innerHTML=`<div class="tape dn">${cart.map((c,i)=>`<div><span>${c.g.n} ×${c.q}</span>${c.g.p*c.q}円<button data-r="${i}" aria-label="${c.g.n}を1つ戻す">戻</button></div>`).join('')||'<p style="margin:4px 0">いらっしゃいませ。</p>'}</div><div class="sum"><span>合計</span><b>${sum()}<small>円</small></b></div><div class="pay">${[100,500,1000].map(v=>`<button class="b up" data-p="${v}" ${sum()&&v>=sum()?'':'disabled'}>${v}円</button>`).join('')}<button class="b up" data-p="0" ${sum()?'':'disabled'}>ちょうど</button></div><p class="say" role="status">${msg}</p>`;
+ $$('[data-r]').forEach(b=>b.onclick=()=>{const c=cart[b.dataset.r];c.g.s++;if(!--c.q)cart=cart.filter(x=>x!==c);msg=`${c.g.n}を棚に戻しました。`;shop();reji()});
+ $$('[data-p]').forEach(b=>b.onclick=()=>{const s=sum(),v=+b.dataset.p||s;H[5]+=s;cart=[];msg=v>s?`おつりは${v-s}円です。まいど。`:'ちょうど、いただきます。';reji();graph()})}
+function graph(){const m=Math.max(1500,...H);$('#b-graph').innerHTML=`<div class="bars dn">${H.map((v,i)=>`<div>${v}<i style="height:${v/m*72}%"></i>${10+i}時</div>`).join('')}</div><p style="margin:8px 2px 0">きょうは ${H.reduce((a,b)=>a+b,0).toLocaleString()}円。${H[5]?'いまも売れています。':'つぎは15時の山。'}</p>`}
+let win=Math.floor(Math.random()*10),drawn=[];
+function kuji(){$('#b-kuji').innerHTML=`<p style="margin:0 0 10px">1枚めくってください。当たりは1つ。</p><div class="kj">${Array.from({length:10},(_,i)=>`<button class="up ${drawn.includes(i)?'o':''}" ${drawn.includes(i)||drawn.includes(win)?'disabled':''} aria-label="${i+1}枚目${drawn.includes(i)?i===win?' 当り':' はずれ':''}">${drawn.includes(i)?i===win?'当り':'はずれ':'？'}</button>`).join('')}</div><p class="say">${drawn.includes(win)?'大当たり。風船を1つどうぞ。':drawn.length?'ざんねん。もう1枚。':''}</p>`;$$('.kj button').forEach((b,i)=>b.onclick=()=>{drawn.push(i);kuji()})}
+$('#b-memo').innerHTML='<textarea class="dn" aria-label="メモ" spellcheck="false">・三時に小学校が終わる\n・ラムネを冷やしておく\n・五円玉がたりない\n・かどや商店も値段も架空です</textarea>';
+const ic=Object.entries(W).map(([k,w])=>[k,w[0],w[1]]);$('#icons').innerHTML=ic.map(i=>`<button data-o="${i[0]}">${px(i[2],54)}<span>${i[1]}</span></button>`).join('');$('#sml').innerHTML=ic.map(i=>`<button data-o="${i[0]}">${i[1]}をひらく</button>`).join('')+'<button id="tidy">窓をならべなおす</button><p>架空の店の見本です</p>';
+const place=()=>{for(const k in W){const e=$('#w-'+k),w=W[k];Object.assign(e.style,{left:w[2]+'px',top:w[3]+'px'})}};$('#tidy').onclick=()=>{place();menu(0)};
+const menu=o=>{$('#sm').classList.toggle('on',!!o);$('#go').setAttribute('aria-expanded',!!o)};$('#go').onclick=e=>{e.stopPropagation();menu(!$('#sm').classList.contains('on'))};
+addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){raise(o.dataset.o);menu(0);if(innerWidth<900)$('#w-'+o.dataset.o).scrollIntoView();return}const c=e.target.closest('[data-c],[data-m]');if(c)return shut(c.dataset.c||c.dataset.m);const t=e.target.closest('[data-t]');if(t){raise(t.dataset.t);if(innerWidth<900)$('#w-'+t.dataset.t).scrollIntoView()}if(!e.target.closest('#sm'))menu(0)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(0)});
+for(const k in W){const e=$('#w-'+k),t=e.querySelector('.tb');e.addEventListener('pointerdown',()=>{if(tp!==k)raise(k)});let d=null;t.onpointerdown=v=>{if(v.target.closest('button')||innerWidth<900)return;d=[v.clientX-e.offsetLeft,v.clientY-e.offsetTop];t.setPointerCapture(v.pointerId)};t.onpointermove=v=>{if(d){e.style.left=Math.max(-200,Math.min(innerWidth-90,v.clientX-d[0]))+'px';e.style.top=Math.max(0,Math.min(innerHeight-90,v.clientY-d[1]))+'px'}};t.onpointerup=t.onpointercancel=()=>d=null}
+const tick=()=>$('#clk').textContent=new Date().toTimeString().slice(0,5);tick();setInterval(tick,9e3);
+cart=[{g:G[0],q:2},{g:G[4],q:1}];G[0].s-=2;G[4].s--;msg='つぎの人が、待っています。';shop();reji();graph();kuji();['shop','graph','memo','reji'].forEach(raise);
+</script>
+</body>
+
+</html>

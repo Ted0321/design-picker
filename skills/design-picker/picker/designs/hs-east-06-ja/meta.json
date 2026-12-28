@@ -1,0 +1,33 @@
+{
+  "id": "hs-east-06-ja",
+  "name": "看板の通り",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "通りに重なる看板が、そのまま案内",
+  "use": "店や商店街、催し、職人の仕事の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "日暮れの通り",
+      "tone": "#2f1535"
+    },
+    {
+      "id": "a",
+      "name": "真昼の通り",
+      "tone": "#d7b38e"
+    },
+    {
+      "id": "b",
+      "name": "緑の夜の通り",
+      "tone": "#09302c"
+    }
+  ],
+  "source": {
+    "name": "Street Signs",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

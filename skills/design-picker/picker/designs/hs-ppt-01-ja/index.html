@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼ばれてから8.4分｜上半期の事業報告</title>
+<meta name="description" content="架空の昇降機保守会社「あかつき昇降機」の上半期事業報告（数字の看板 日本語版）">
+<!-- 原案: huashu-design の見本 ppt/01（花叔 alchaincyf, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+/* Archivo が届かないときの代わり。上下の寸法を合わせ、数字の位置がずれないようにする */
+@font-face{font-family:"NumFB";src:local("Arial Black"),local("Arial-Black"),local("Arial Bold"),local("Arial-BoldMT");ascent-override:88%;descent-override:21%;line-gap-override:0%;size-adjust:100%}
+:root{--bg:#fff;--ink:#0a0a0a;--sub:#4a4d55;--ac:#1f4dff;--on:#fff;--line:#0a0a0a;--dk:#0a0a0a;--dkt:#fff;--dka:#6f8dff;--pale:#e6e9f2;--room:#fff;--pager:#0a0a0a}
+#view{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;font-weight:500}
+h1,h2,b{font-weight:700}.n{font-family:"Archivo","NumFB","IBM Plex Sans JP",sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.07em;line-height:.72;white-space:nowrap}
+.hd{position:absolute;left:56px;right:56px;top:34px;display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding-bottom:14px;border-bottom:4px solid var(--line)}
+h2{font-size:72px;line-height:1.24;letter-spacing:-.04em}p{font-size:23px;line-height:1.7}.art{position:absolute;inset:0;width:1440px;height:810px}
+.bar{position:absolute;left:0;height:196px;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding-right:34px;white-space:nowrap}.bar .n{font-size:170px}.bar small{font-size:44px;font-weight:700;align-self:flex-end;padding-bottom:28px}
+.q{position:absolute;width:720px;height:356px;padding:36px 56px;display:flex;flex-direction:column;justify-content:space-between}.q .n{font-size:182px;padding-top:12px}.q .n small{font-size:.42em;letter-spacing:-.02em;margin-left:.12em}.q p{font-size:25px;line-height:1.5}.q p b{font-size:30px}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}[data-pop]{transform-box:fill-box;transform-origin:center}.active [data-pop]{animation:pop .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n)*.1s + .2s)}
+.navs{font-weight:700;background:var(--bg);color:var(--ink);padding:6px;right:50px;bottom:22px}
+#view .go{border:0;background:var(--dka);color:var(--dk);font-size:28px;font-weight:700;padding:22px 38px}
+ol{counter-reset:a}li{counter-increment:a;display:flex;gap:26px;align-items:baseline;font-size:29px;font-weight:700;line-height:1.4;padding:19px 0;border-top:3px solid var(--dkt)}li:before{content:counter(a);font:900 30px "Archivo","NumFB",sans-serif;font-stretch:125%;color:var(--dka)}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#15181d;--ink:#fff;--sub:#b9bec8;--ac:#ffb700;--on:#15181d;--line:#fff;--dk:#ffb700;--dkt:#15181d;--dka:#15181d;--pale:#2b3038;--room:#15181d;--pager:#fff}
+:root[data-theme=a] #view .go{color:#ffb700}
+:root[data-theme=b]{--bg:#ffc4d0;--ink:#3a0716;--sub:#6d2438;--ac:#d3103f;--on:#fff;--line:#3a0716;--dk:#3a0716;--dkt:#ffe6eb;--dka:#ff7d97;--pale:#ffdce3;--room:#ffc4d0;--pager:#3a0716}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section>
+  <div class="hd"><span>あかつき昇降機　2026年度 上半期の事業報告</span><span>架空の会社の例です</span></div>
+  <div class="abs" style="left:34px;top:148px;display:flex;align-items:flex-end;color:var(--ac);font-size:640px" data-fit="1390"><span class="n" style="font-size:1em" data-a>8.4</span><b style="font-size:.4em;line-height:1;margin:0 0 -.07em .16em" data-a>分</b></div>
+  <h1 class="abs" style="left:56px;top:612px;font-size:66px;line-height:1.26;letter-spacing:-.04em" data-fit="860" data-a>人は増やしていない。<br>待つ場所を変えた。</h1>
+  <p class="abs" style="left:830px;top:616px;font-size:24px" data-a>エレベーターが止まり、<br>呼ばれてから着くまでの平均時間。<br>半年前は 23.1分 でした。</p>
+</section>
+<section>
+  <div class="hd"><span>到着までの時間</span><span>2026年3月と9月</span></div>
+  <h2 class="abs" style="left:56px;top:112px" data-a>半年で14.7分短くなった</h2>
+  <div class="bar" style="top:246px;width:1384px;background:var(--pale);color:var(--ink)" data-x><span class="n">23.1</span><small>分</small></div>
+  <p class="abs" style="left:56px;top:318px;font-size:28px;font-weight:700">3月　本社から向かう</p>
+  <div class="bar" style="top:460px;width:503px;background:var(--ac);color:var(--on);--n:4" data-x><span class="n">8.4</span><small>分</small></div>
+  <p class="abs" style="left:540px;top:532px;font-size:28px;font-weight:700" data-a>9月　近くの待機所から向かう</p>
+  <p class="abs" style="left:56px;top:692px;color:var(--sub)" data-a>長くかかっていたのは、修理ではなく道のりでした。棒の長さは、かかった分の長さに合わせています。</p>
+</section>
+<section style="background:var(--ac);color:var(--on)">
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><path d="M1055.9 709.1h.01M1398 244h.01M1193.5 614.6h.01M131.2 683.7h.01M707.6 287h.01M236.1 443.3h.01M620.6 212.6h.01M474 246.8h.01M1007.6 542.3h.01M263.2 557.7h.01M548.5 279.9h.01M422.3 489.2h.01M1172.1 479.5h.01M624.1 240h.01M822.1 449.8h.01M564 259.9h.01M589.8 760.3h.01M122.5 472.2h.01M188.8 714.8h.01M830.3 245.2h.01M846 282.1h.01M354.5 525.5h.01M1044.3 351h.01M506.6 741.2h.01M945.1 355.7h.01M542.4 367.1h.01M790.4 433.2h.01M1059.2 725.4h.01M1058.2 412.3h.01M833.2 655.3h.01M284 687.3h.01M743.5 551.4h.01M1151.3 271.2h.01M1340.7 422.9h.01M884.3 369.1h.01M936 563.5h.01M463.1 183.5h.01M512.6 646.4h.01M395.7 540.7h.01M812 412.1h.01M1188.3 273.7h.01M968 415.6h.01M590.4 346.6h.01M279.6 357.7h.01M602.5 279.8h.01M815.8 220.8h.01M607 735.4h.01M607.2 417.2h.01M1212.6 550.6h.01M919.8 264.5h.01M834.2 513h.01M946.4 725h.01M583.3 453.7h.01M528 739.6h.01M693.6 519.7h.01M548.4 484.4h.01M90.3 586h.01M574.4 487.7h.01M953.2 447.9h.01M622.1 728.6h.01M747.2 485.2h.01M1144.4 334.5h.01M492.5 593.1h.01M508 413.6h.01M848 387.4h.01M1240.6 224.3h.01M868.5 570.1h.01M512 484.1h.01M1226.2 482.1h.01M540.8 411.6h.01M1317.6 445.4h.01M442.3 270.2h.01M944.4 319.2h.01M620.2 425.6h.01M873.8 367h.01M759.1 466.9h.01M174.3 511.8h.01M769.9 610.5h.01M757.2 460.6h.01M1305 201.9h.01M153.9 528.8h.01M525.9 576.7h.01M1028.4 703.7h.01M313.3 387.3h.01M1127.8 270h.01M346.9 215.3h.01M622.1 269h.01M711.8 460.4h.01M982.4 428.6h.01M949.9 562.2h.01M967.1 682h.01M332.3 305.7h.01M1118.7 423.7h.01M386.4 242.6h.01M508.5 613.1h.01M746.5 571.8h.01M659.5 634.6h.01M1161.6 215.2h.01M713 628.7h.01M1012 342.6h.01M645.8 750.4h.01M252.6 655.2h.01M451 195.3h.01M747.9 239.6h.01M315 566.6h.01M524.3 585.3h.01M636.1 576.9h.01M526.9 744.9h.01M1067.1 597.8h.01M876.8 642.5h.01M1228.7 293.7h.01M716.4 232.6h.01M689.4 356.3h.01M1283.1 394.6h.01M246.5 569.9h.01M713.6 247h.01M926.8 288h.01M510.7 578.6h.01M1079.7 541.8h.01M463.7 357.7h.01M234.8 534.8h.01M1206.4 320.7h.01M846.1 285.9h.01M278.4 705.1h.01M234.2 494.4h.01M602.9 480.2h.01M371.7 218h.01M553.8 337.7h.01M1155.3 667h.01M224.1 696.6h.01M241.7 387.7h.01M530.1 303.8h.01M1145.9 224.2h.01M1219.4 330.9h.01M1211.5 433.3h.01M1074.6 293.6h.01M971.1 561.2h.01M162.1 530.4h.01M565.8 602.1h.01M557.6 198.7h.01M935.8 489.4h.01M1174.2 416.9h.01M304.6 595.2h.01M941 625.8h.01M742.1 344.6h.01M1226.5 621.2h.01M353.5 414.2h.01M818.6 240.4h.01M401.9 648.3h.01M893.5 259.4h.01M930.7 717.9h.01M560.2 748.4h.01M675.8 489.8h.01M1322.2 170.7h.01M1094.9 369h.01M1253.2 634.9h.01M462.3 175.1h.01M327.3 578.3h.01M651.9 346h.01M794.7 225.3h.01M666.3 366.7h.01M1159.7 536.5h.01M926.6 378.2h.01M637.3 380.2h.01M920.8 416h.01M713.6 449.4h.01M1261.9 427.2h.01M160.9 692.4h.01M796.5 545.7h.01M1086.7 345.6h.01M590.1 409.8h.01M544.2 638.6h.01M634.5 335.2h.01M1066.8 645.2h.01M1009.3 237.4h.01M1202.3 416.5h.01M825.7 693h.01M913.1 417.7h.01M1259.9 337.3h.01M881.8 673h.01M129.7 589.4h.01M1217 320.9h.01M1153.2 433.6h.01M1024.2 639.3h.01M263.5 724.4h.01M289.2 543.2h.01M383.4 189.5h.01M410.4 609.8h.01M843.7 374.5h.01M327.2 535h.01M1133.5 293.7h.01M406.1 654.8h.01M319.8 193.4h.01M376.5 206.6h.01M486.3 623h.01M784.6 319.4h.01M337.2 506.9h.01M1022.2 198.3h.01M1143 663.8h.01M267.6 467.2h.01M831 399.5h.01M98.8 587.3h.01M1027.1 295.7h.01M798.2 674.3h.01M202.8 402.8h.01M681.1 574h.01M509.7 732.6h.01M368.2 469.6h.01M352 240.1h.01M1365.1 335.2h.01M293.2 454.8h.01M422.3 399.3h.01M457.1 463.1h.01M786.8 641.9h.01M1221.5 289.3h.01M414.2 528.1h.01M989.6 172.9h.01M1203.7 605.1h.01M395.8 387h.01M325 683.8h.01M461.1 239.2h.01M935.7 492.4h.01M288.1 363.9h.01M946.7 409.6h.01M342.8 331.8h.01M1023 381.2h.01M278.1 260.2h.01M1130.9 590.7h.01M822.4 242.5h.01M386.8 588.7h.01M825.3 210.5h.01M883.6 437.4h.01M423.1 435h.01M350.3 433h.01M942.5 594.2h.01M538.4 178.6h.01M346.4 624.4h.01M1215.3 473.1h.01M501.6 630h.01M932.6 465.6h.01M834.7 267.7h.01M986.8 545.7h.01M1030.4 353.9h.01M1013.2 703.9h.01M693.4 280.9h.01M1047.6 309.1h.01M1207.4 283.9h.01M506.1 185.7h.01M1233.2 612.1h.01M458.2 354.2h.01M271.3 417.8h.01M1095.2 394h.01M226 713.8h.01M303.2 572.9h.01M775 508.1h.01M1141.4 215h.01M663.2 309.3h.01M373.7 447.8h.01M851.1 337.1h.01M729.6 455.6h.01M1213.2 477.9h.01M1010.9 692.1h.01M1367.2 202.1h.01M640.4 674.5h.01M603.9 709.2h.01M1231.2 681.3h.01M141.8 440.7h.01M386.2 175.3h.01M1176.3 348.8h.01M664.4 294.3h.01M588.4 639.1h.01M653.7 642.9h.01M211.2 691.5h.01M1095 669.4h.01M1201.3 695.8h.01M633.3 559.9h.01M957.7 444.7h.01M179.3 714.2h.01M1119.6 416.3h.01M1126.9 191.1h.01M400.9 561.5h.01M309.9 599.5h.01M1069.8 439.4h.01M921.8 451.7h.01M139.9 684.3h.01M502.9 417.2h.01M1020.8 198.5h.01M254.7 738.5h.01M809.3 380.6h.01M1130.5 572.9h.01M69.5 565.1h.01M1394.2 370.3h.01M1244.6 277.5h.01M1041.1 328.9h.01M577.2 239.6h.01M775.6 518.7h.01M161 514.2h.01M688.1 592h.01M988.8 372.2h.01M447.7 467.4h.01M461.9 361.1h.01M779.2 366.5h.01M923.6 248.4h.01M743.9 478.1h.01M278.6 497.2h.01M386.7 578.4h.01M899.6 286.9h.01M531.7 467.4h.01M197.1 569.4h.01M487.7 501.8h.01M811.9 327.6h.01M879.3 183.5h.01M1210.4 530.2h.01M1035.2 561.5h.01M112.1 634h.01M970.8 264.8h.01M529.6 251.8h.01M296.8 392.2h.01M667.5 739.5h.01M718.8 704.4h.01M217.6 504.1h.01M472.8 244.9h.01M1122.1 418.4h.01M478.9 325.5h.01M1016.8 290.5h.01M415.8 311h.01M673.2 596.2h.01M492.2 246.2h.01M472.9 178.5h.01M552.8 416.9h.01M1158.3 265.3h.01M180.1 471.6h.01M765.6 526.3h.01M960.2 308.1h.01M1076.7 610.3h.01M242.2 493.2h.01M834.8 287.5h.01M265.7 442h.01M1039.6 495.5h.01M775.5 659.8h.01M188.6 398.3h.01M135.9 516.7h.01M150.4 413.7h.01M542.7 565.2h.01M1239.1 515.5h.01M832.7 410.8h.01M1359 357.6h.01M1284.2 440.7h.01M339.5 514h.01M971.1 681h.01M772.9 448.4h.01M922.4 530.8h.01M300.8 580h.01M733.7 527.6h.01M631.1 716.7h.01M464.3 198.3h.01M169.3 478.5h.01M1154.1 497.7h.01M345.6 216.8h.01M1210.4 351.1h.01M1042.7 381h.01M782.6 180.4h.01M196.5 526.6h.01M1129.9 276.1h.01M207.2 409.9h.01M1102.9 618.3h.01M809.8 472.8h.01M1050.5 538.5h.01M1208.9 213h.01M863 223.7h.01M447.2 590.9h.01M736 445.2h.01M577 756.6h.01M965.6 395.3h.01M172.3 466.3h.01M1011.4 522.5h.01M540.6 258.3h.01M917.6 639.1h.01M308.3 635.3h.01M656.2 326.6h.01M317.7 244.9h.01M760.8 296.2h.01M621.9 674.5h.01M472.6 694.8h.01M1045.5 747.2h.01M1392.2 385.6h.01M1263.3 194.1h.01M317.5 488.7h.01M1135.8 748.1h.01M941.5 695.6h.01M1255.8 242.1h.01M724.2 533.3h.01M613 482.1h.01M966 374.1h.01M529.3 315h.01M1354.1 220.6h.01M202.1 571.7h.01M1014.9 356.4h.01M542.3 472.8h.01M821.2 529.1h.01M797.1 388.9h.01M579.5 396.3h.01M165.5 436.2h.01M759.3 371.7h.01M887.2 641.5h.01M283.4 687.7h.01M353.3 407.2h.01M388 459.3h.01M1159.3 637.6h.01M1130.3 326h.01M993.7 514.3h.01M466.3 199.3h.01" stroke="var(--on)" stroke-width="9" stroke-linecap="round" opacity=".62"/><g data-pop style="--n:0"><circle cx="250" cy="560" r="150" fill="none" stroke="var(--on)" stroke-width="5"/><circle cx="250" cy="560" r="27" fill="var(--on)"/><text x="250" y="571" text-anchor="middle" font-size="31" fill="var(--ac)" class="n">1</text></g><g data-pop style="--n:1"><circle cx="470" cy="300" r="165" fill="none" stroke="var(--on)" stroke-width="5"/><circle cx="470" cy="300" r="27" fill="var(--on)"/><text x="470" y="311" text-anchor="middle" font-size="31" fill="var(--ac)" class="n">2</text></g><g data-pop style="--n:2"><circle cx="640" cy="610" r="170" fill="none" stroke="var(--on)" stroke-width="5"/><circle cx="640" cy="610" r="27" fill="var(--on)"/><text x="640" y="621" text-anchor="middle" font-size="31" fill="var(--ac)" class="n">3</text></g><g data-pop style="--n:3"><circle cx="860" cy="330" r="175" fill="none" stroke="var(--on)" stroke-width="5"/><circle cx="860" cy="330" r="27" fill="var(--on)"/><text x="860" y="341" text-anchor="middle" font-size="31" fill="var(--ac)" class="n">4</text></g><g data-pop style="--n:4"><circle cx="1060" cy="590" r="165" fill="none" stroke="var(--on)" stroke-width="5"/><circle cx="1060" cy="590" r="27" fill="var(--on)"/><text x="1060" y="601" text-anchor="middle" font-size="31" fill="var(--ac)" class="n">5</text></g><g data-pop style="--n:5"><circle cx="1250" cy="300" r="150" fill="none" stroke="var(--on)" stroke-width="5"/><circle cx="1250" cy="300" r="27" fill="var(--on)"/><text x="1250" y="311" text-anchor="middle" font-size="31" fill="var(--ac)" class="n">6</text></g></svg>
+  <h2 class="abs" style="left:56px;top:40px;font-size:80px" data-a>6か所に分かれて待つ</h2>
+  <p class="abs" style="right:56px;top:52px;font-size:22px;line-height:1.6;font-weight:700" data-a>小さな点は、受け持つ412台。<br>輪は、10分以内に着ける範囲。</p>
+</section>
+<section>
+  <div class="q" style="left:0;top:0;height:368px;background:var(--ac);color:var(--on)"><div class="n" data-a>−41<small>%</small></div><p data-a><b>止まっていた時間</b><br>1台あたり月37分から22分へ</p></div>
+  <div class="q" style="left:720px;top:0;height:368px"><div class="n" data-a>94<small>%</small></div><p data-a><b>一度の訪問で直った割合</b><br>よく切れる部品を待機所に置いた</p></div>
+  <div class="q" style="left:0;top:368px;height:362px;background:var(--pale)"><div class="n" data-a>17<small>件</small></div><p data-a><b>月あたりの苦情</b><br>3月は52件</p></div>
+  <div class="q" style="left:720px;top:368px;height:362px;background:var(--dk);color:var(--dkt)"><div class="n" data-a>98.6<small>%</small></div><p data-a><b>契約の継続率</b><br>9月に更新を迎えた146棟のうち144棟</p></div>
+  <h2 class="abs" style="left:56px;top:744px;font-size:36px;line-height:1.3" data-a>早く着くと、ほかの数字も動いた</h2>
+</section>
+<section style="background:var(--dk);color:var(--dkt)">
+  <div class="abs" style="left:-24px;top:190px;color:var(--dka);display:flex;align-items:flex-end;font-size:900px" data-fit="720" data-a><span class="n" style="line-height:.72">5</span></div>
+  <h2 class="abs" style="left:770px;top:60px;font-size:84px" data-a>下半期は<br>5分台へ</h2>
+  <ol class="abs" style="left:774px;top:322px;width:606px"><li data-a>待機所を6か所から9か所へ</li><li data-a>夜間の待機を2人から4人へ</li><li data-a>止まる前に知らせる装置を60台に</li></ol>
+  <button type="button" class="go abs" style="left:774px;top:612px" data-go="first" data-a>最初の数字へ</button>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
+    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

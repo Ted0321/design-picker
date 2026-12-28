@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>みちる｜散らばった会議を、ひとつの流れに。</title>
+<meta name="description" content="架空のサービス「みちる」の紹介ページ。動く3Dの背景つき（Raymarched Hero 日本語版）" />
+<!-- 原案: Raymarched Hero / OpenDesign (nexu-io, MIT). 日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え：?theme=a または ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Murecho:wght@400;500;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Murecho:wght@400;500;600;800&display=swap" rel="stylesheet" /></noscript>
+<style>
+  :root { color-scheme: dark; --bg: #060608; --ink: #f4f2ff; --lime: #63fe13; --soft: rgba(244,242,255,.8); --line: rgba(244,242,255,.2); }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font-family: 'Albert Sans', 'Murecho', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* ── 日本語の組版：文節で改行し、行末の1文字残りを避ける ── */
+  body { word-break: auto-phrase; line-break: strict; text-wrap: pretty; overflow-wrap: anywhere; }
+  .nb { display: inline-block; }          /* 途中で折らない語のまとまり */
+  .y  { margin-right: -.42em; }           /* 大きな見出しの読点・句点の後ろを詰める */
+
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* 3Dが使えない環境では、静止した光の球を出す */
+  .no-gl #gl { background: radial-gradient(circle at 46% 34%, #b9ff8f 0, var(--lime) 9%, #2f8f1c 24%, transparent 30%), radial-gradient(circle at 56% 62%, #8dff4a 0, #3fae1c 12%, #12331d 27%, transparent 31%), radial-gradient(circle at 50% 50%, #10203f, var(--bg) 65%); }
+
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 28px 6vw; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .brand { font-weight: 800; font-size: 22px; color: inherit; text-decoration: none; }
+  .badge { font: 600 13px/1 'Albert Sans', 'Murecho', sans-serif; letter-spacing: .06em; color: color-mix(in srgb, var(--ink) 85%, transparent); background: color-mix(in srgb, var(--bg) 35%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); padding: 12px 18px; border-radius: 999px; backdrop-filter: blur(6px); cursor: pointer; }
+  .badge:hover { border-color: var(--lime); }
+  :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+  main { position: relative; z-index: 2; }
+  section { min-height: 100vh; min-height: 100svh; padding: 6vw; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+  .kicker { font-size: clamp(14px, 1.2vw, 17px); letter-spacing: .1em; color: var(--lime); margin: 0 0 18px; font-weight: 600; }
+  h1, h2 { margin: 0; font-weight: 800; text-shadow: 0 2px 40px color-mix(in srgb, var(--bg) 55%, transparent); }
+  h1 { font-size: clamp(38px, 8vw, 128px); line-height: 1.14; letter-spacing: -.055em; }
+  h2 { font-size: clamp(33px, 5.6vw, 90px); line-height: 1.22; letter-spacing: -.05em; }
+  .sub { margin: 22px 0 0; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.8; max-width: 34em; color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 1px 16px color-mix(in srgb, var(--bg) 70%, transparent); }
+  .veil::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+  #hero.veil::before { background: linear-gradient(20deg, color-mix(in srgb, var(--bg) 62%, transparent), transparent 52%); }
+  .s-problem { justify-content: center; }
+  .s-problem.veil::before { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--bg) 35%, transparent) 52%, transparent 74%); }
+  .why { list-style: none; margin: 44px 0 0; padding: 0; width: min(100%, 640px); }
+  .why li { display: grid; grid-template-columns: 132px 1fr; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); font-size: clamp(16px, 1.4vw, 20px); font-weight: 500; }
+  .why li:last-child { border-bottom: 1px solid var(--line); }
+  .why b { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--lime); }
+
+  .s-result { justify-content: center; }
+  .s-result.veil::before { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 80%, transparent), color-mix(in srgb, var(--bg) 45%, transparent)); }
+  .result { display: grid; grid-template-columns: 1fr 1.08fr; gap: 5vw; align-items: end; }
+  .huge { font-size: clamp(130px, 25vw, 380px); line-height: .8; font-weight: 800; letter-spacing: -.075em; margin: 34px 0 0 -.04em; }
+  .huge small { font-size: .42em; letter-spacing: 0; color: var(--lime); margin-left: .08em; }
+  .chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .cap { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; color: var(--soft); margin: 14px 0 0; }
+
+  .s-steps { justify-content: space-between; padding-top: 118px; padding-bottom: 40px; }
+  .s-steps.veil::before { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 20%, transparent), transparent 30%, color-mix(in srgb, var(--bg) 75%, transparent) 78%); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; }
+  .steps li { border-top: 2px solid var(--lime); padding-top: 20px; }
+  .steps b { display: block; font-size: clamp(23px, 2.1vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.4; margin-bottom: 8px; }
+  .steps p { margin: 0; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+  .end { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 40px; font-size: 15px; line-height: 1.7; color: var(--soft); }
+  .cta { display: inline-block; background: var(--lime); color: var(--bg); font-weight: 800; font-size: 18px; line-height: 1; padding: 20px 30px; border-radius: 999px; text-decoration: none; }
+  .cta:hover { background: #a0ff70; }
+
+  @media (max-width: 760px) {
+    section { padding: 96px 24px 48px; }
+    .top { padding: 18px 24px; }
+    .badge { font-size: 12px; padding: 13px 15px; }
+    .result, .steps { grid-template-columns: 1fr; } .result { gap: 36px; } .steps { gap: 26px; }
+    .steps b { margin-bottom: 4px; }
+    .s-steps { min-height: 130svh; }
+    .why li { grid-template-columns: 104px 1fr; } .why b { font-size: 36px; } .chart text { font-size: 25px; }
+    .veil::before { background: color-mix(in srgb, var(--bg) 55%, transparent) !important; } .s-steps.veil::before { background: linear-gradient(180deg, transparent 20%, color-mix(in srgb, var(--bg) 78%, transparent) 50%) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* ══ 配色：既定「暗闇に蛍光の緑」。色を変えるときは、この変数だけを替える ══ */
+  :root { --soft:color-mix(in srgb, var(--ink) 80%, transparent); --line:color-mix(in srgb, var(--ink) 20%, transparent); --gl-low:.05 .12 .28; --gl-high:.39 .996 .075; --gl-rim:.35 .75 .55; --gl-bg:.02 .03 .06; --gl-glow:.05 .10 .22; --gl-amb:.18; }
+  /* 夕焼けの赤 */
+  :root[data-theme="a"] { --bg:#14070d; --ink:#fff1ea; --lime:#ff9263; --gl-low:.32 .03 .26; --gl-high:1 .36 .16; --gl-rim:1 .5 .7; --gl-bg:.055 .012 .035; --gl-glow:.26 .05 .15; --gl-amb:.2; }
+  /* 朝の空 */
+  :root[data-theme="b"] { color-scheme:light; --bg:#edf2fd; --ink:#101b44; --lime:#3a35e0; --gl-low:.50 .42 .95; --gl-high:.70 .86 1; --gl-rim:.35 .25 .5; --gl-bg:.80 .87 .98; --gl-glow:.18 .11 .02; --gl-amb:.62; }
+
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="brand" href="#hero">みちる</a><button class="badge" id="motion" type="button" aria-pressed="false">動きを止める</button></header>
+
+<main>
+  <!-- 表紙：球がゆっくり混ざり合う -->
+  <section id="hero" class="veil" data-scene="0 0 .62 .55 3.13">
+    <p class="kicker">会議メモから、次にやることへ</p>
+    <h1>散らばった会議を<span class="y">、</span><br>ひとつの流れに。</h1>
+    <p class="sub">「みちる」は、走り書きのメモから担当と期日を取り出す仕事の道具です。このページのサービスと数字は、すべて架空の例です。</p>
+  </section>
+
+  <!-- 1 課題：球が離れて散らばる -->
+  <section class="s-problem veil" data-scene=".42 0 1.25 .12 4.6">
+    <p class="kicker">いま起きていること</p>
+    <h2>決めたことの6割が<span class="y">、</span><br>期日に終わらない。</h2>
+    <ul class="why">
+      <li><b>38%</b><span>担当者の名前が、メモに残っていない</span></li>
+      <li><b>34%</b><span>「なるべく早く」で、期日が決まっていない</span></li>
+      <li><b>28%</b><span>書いたきり、誰もメモを開いていない</span></li>
+    </ul>
+    <p class="cap">終わらなかった件の理由。試用前の4週間、会議126件（架空の例）</p>
+  </section>
+
+  <!-- 2 数字とグラフ：球が集まりはじめる -->
+  <section class="s-result veil" data-scene=".47 .33 .5 .5 10.5">
+    <p class="kicker">3チーム、8週間の試用</p>
+    <h2>期日どおりが、ほぼ倍に。</h2>
+    <div class="result">
+      <div><div class="huge">78<small>%</small></div></div>
+      <div><svg class="chart" viewBox="0 0 620 350" role="img" aria-label="期日どおりに終わった割合。1週目41%から8週目78%へ">
+          <g stroke="color-mix(in srgb, var(--ink) 18%, transparent)"><path d="M20 300H600M20 200H600M20 100H600"/></g>
+          <polygon points="20,300 20,245 100,230 180,190 260,160 340,135 420,105 500,80 580,60 580,300" fill="url(#g)"/><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--lime)" stop-opacity=".38"/><stop offset="1" stop-color="var(--lime)" stop-opacity="0"/></linearGradient></defs>
+          <polyline points="20,245 100,230 180,190 260,160 340,135 420,105 500,80 580,60" fill="none" stroke="var(--lime)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="580" cy="60" r="10" fill="var(--bg)" stroke="var(--lime)" stroke-width="5"/>
+          <g fill="color-mix(in srgb, var(--ink) 85%, transparent)" font-size="17" font-weight="600"><text x="14" y="225">41%</text><text x="556" y="36">78%</text><text x="20" y="332">1週目</text><text x="600" y="332" text-anchor="end">8週目</text></g>
+        </svg>
+        <p class="cap">期日までに終わった「次にやること」の割合。<br>メモを整える時間は、1人あたり週5.2時間から1.6時間になった。</p></div>
+    </div>
+  </section>
+
+  <!-- 3 進め方：ひとつの球になる -->
+  <section class="s-steps veil" id="start" data-scene=".3 .16 .1 .6 4.3">
+    <div><p class="kicker">進め方</p>
+    <h2>貼る。決める。<br>続きから話す。</h2></div>
+    <div>
+      <ol class="steps">
+        <li><b>メモを貼る</b><p>走り書きのままで大丈夫。決まったこと、<span class="nb">やること、</span><span class="nb">まだのことに</span>分かれます。</p></li>
+        <li><b>担当と期日を埋める</b><p>空いているところに印がつきます。席を立つ前に、全員で3分だけ。</p></li>
+        <li><b>残りから始める</b><p>終わっていない件が、次の会議の先頭に並びます。同じ話は繰り返しません。</p></li>
+      </ol>
+      <div class="end"><span>1チーム、4週間から。サービスと数字は架空の例です。</span><a class="cta" href="#hero">はじめから見る</a></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById('gl'), btn = document.getElementById('motion');
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!gl) { document.documentElement.classList.add('no-gl'); btn.hidden = true; return; }
+
+  const vert = `#version 300 es
+  in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+
+  const frag = `#version 300 es
+  precision highp float;
+  out vec4 o;
+  uniform vec2 res;
+  uniform float t;
+  uniform vec2 off;      // 画面内での位置
+  uniform float spread;  // 球どうしの離れ具合（大きいほど散らばる）
+  uniform float blend;   // くっつきやすさ
+  uniform vec3 cLow, cHigh, cRim, cBg, cGlow; uniform float amb;  // 配色（CSSの --gl-* から渡す）
+  uniform float dist;    // カメラまでの距離
+
+  // Smooth minimum — blends two SDFs into a gooey union.
+  // smooth minimum, after Inigo Quilez (MIT): https://iquilezles.org/articles/smin/
+  float smin(float a, float b, float k){
+    float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0);
+    return mix(b, a, h) - k*h*(1.0-h);
+  }
+  // Scene: five orbiting blobs smoothly unioned into one surface.
+  float map(vec3 p){
+    float d = 10.0;
+    for(int i=0;i<5;i++){
+      float fi = float(i);
+      vec3 c = spread * vec3(sin(t*0.5 + fi*1.7), cos(t*0.42 + fi*2.3), sin(t*0.33 + fi*1.1));
+      d = smin(d, length(p - c) - 0.42, blend);
+    }
+    return d;
+  }
+  vec3 normal(vec3 p){
+    vec2 e = vec2(0.0015, 0.0);
+    return normalize(vec3(
+      map(p+e.xyy) - map(p-e.xyy),
+      map(p+e.yxy) - map(p-e.yxy),
+      map(p+e.yyx) - map(p-e.yyx)));
+  }
+  // Soft shadow via penumbra accumulation along the light ray.
+  // soft shadow, after Inigo Quilez (MIT): https://iquilezles.org/articles/rmshadows/
+  float softShadow(vec3 ro, vec3 rd){
+    float res = 1.0, tt = 0.05;
+    for(int i=0;i<24;i++){
+      float h = map(ro + rd*tt);
+      if(h < 0.001) return 0.0;
+      res = min(res, 10.0*h/tt);
+      tt += clamp(h, 0.02, 0.2);
+      if(tt > 5.0) break;
+    }
+    return clamp(res, 0.0, 1.0);
+  }
+
+  void main(){
+    vec2 uv = (gl_FragCoord.xy - 0.5*res) / res.y - off;
+    // Slow camera orbit around the blobs.
+    float a = t*0.18;
+    vec3 ro = dist * vec3(sin(a), 0.3, cos(a));
+    vec3 ta = vec3(0.0);
+    vec3 f = normalize(ta - ro), r = normalize(cross(vec3(0,1,0), f)), u = cross(f, r);
+    vec3 rd = normalize(uv.x*r + uv.y*u + 1.5*f);
+
+    float tt = 0.0; float hit = 0.0;
+    for(int i=0;i<90;i++){
+      vec3 pos = ro + rd*tt;
+      float d = map(pos);
+      if(d < 0.001){ hit = 1.0; break; }
+      tt += d;
+      if(tt > 14.0) break;
+    }
+
+    vec3 col = cBg;                    // background
+    col += cGlow * pow(clamp(1.0 - length(uv), 0.0, 1.0), 2.0);  // faint vignette glow
+    if(hit > 0.5){
+      vec3 pos = ro + rd*tt;
+      vec3 n = normal(pos);
+      vec3 lp = vec3(2.2, 3.0, 1.4);
+      vec3 ld = normalize(lp - pos);
+      float diff = clamp(dot(n, ld), 0.0, 1.0);
+      float sh = softShadow(pos + n*0.02, ld);
+      float fres = pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 3.0);
+      vec3 h = normalize(ld - rd);
+      float spec = pow(clamp(dot(n, h), 0.0, 1.0), 48.0);
+      vec3 base = mix(cLow, cHigh, 0.5 + 0.5*n.y);
+      vec3 lit = base * (amb + (1.08-amb)*diff*sh) + vec3(1.0)*spec*sh*0.9;
+      lit += cRim * fres * 0.8;         // rim light
+      col = lit;
+    }
+    col = pow(col, vec3(0.85));                           // gentle gamma
+    o = vec4(col, 1.0);
+  }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vert));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = {}; for (const n of ['res', 't', 'off', 'spread', 'blend', 'dist']) u[n] = gl.getUniformLocation(prog, n);
+  // 球と背景の色は、CSSの --gl-* を読んで渡す
+  const css = getComputedStyle(document.documentElement);
+  for (const [n, v] of [['cLow', 'low'], ['cHigh', 'high'], ['cRim', 'rim'], ['cBg', 'bg'], ['cGlow', 'glow']]) gl.uniform3fv(gl.getUniformLocation(prog, n), css.getPropertyValue('--gl-' + v).trim().split(/\s+/).map(Number));
+  gl.uniform1f(gl.getUniformLocation(prog, 'amb'), Number(css.getPropertyValue('--gl-amb')));
+
+  // 節ごとの場面（data-scene = 横位置 縦位置 散らばり くっつき 距離）を、スクロール位置でなめらかにつなぐ
+  const sections = [...document.querySelectorAll('[data-scene]')];
+  const scenes = sections.map(s => s.dataset.scene.split(' ').map(Number));
+  function sceneAt() {
+    const mid = scrollY + innerHeight / 2, c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+    if (mid <= c[0]) return scenes[0];
+    for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) {
+      let k = (mid - c[i]) / (c[i + 1] - c[i]); k = k * k * (3 - 2 * k);
+      return scenes[i].map((v, j) => v + (scenes[i + 1][j] - v) * k);
+    }
+    return scenes[scenes.length - 1];
+  }
+
+  function draw(time) {
+    // 1画素ごとの計算が重いため、解像度は1.5倍（スマホは1倍）までに抑える
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1 : 1.5);
+    const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+    if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    const [x, y, sp, bl, di] = sceneAt(), narrow = Math.min(1, w / h / 1.5);
+    gl.uniform2f(u.res, w, h); gl.uniform1f(u.t, time);
+    gl.uniform2f(u.off, x * narrow, narrow < 1 ? y + .1 : y); gl.uniform1f(u.spread, sp); gl.uniform1f(u.blend, bl);
+    gl.uniform1f(u.dist, narrow < 1 ? di * 1.45 : di);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  let time = 7.5, last = 0, running = false, raf = 0;
+  function tick(now) { time += Math.min(.1, (now - last) / 1000); last = now; draw(time); raf = requestAnimationFrame(tick); }
+  function play(on) {
+    running = on; cancelAnimationFrame(raf);
+    btn.textContent = on ? '動きを止める' : '動かす'; btn.setAttribute('aria-pressed', String(!on));
+    if (on) { last = performance.now(); raf = requestAnimationFrame(tick); } else { draw(time); }
+  }
+  btn.addEventListener('click', () => play(!running));
+  const still = () => { if (!running) requestAnimationFrame(() => draw(time)); };
+  addEventListener('scroll', still, { passive: true }); addEventListener('resize', still);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (running) play(true); });
+  calm.addEventListener('change', () => play(!calm.matches));
+  play(!calm.matches);
+})();
+</script>
+</body>
+</html>

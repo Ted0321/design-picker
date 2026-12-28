@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-16-ja",
+  "name": "計画の路線図",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "計画を、路線と乗換駅で見せる",
+  "use": "システムの移行、部署をまたぐ計画、年間の工程",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と4色",
+      "tone": "#fafbfb"
+    },
+    {
+      "id": "a",
+      "name": "深い水色",
+      "tone": "#0e5164"
+    },
+    {
+      "id": "b",
+      "name": "桃色の紙",
+      "tone": "#f5ccd0"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

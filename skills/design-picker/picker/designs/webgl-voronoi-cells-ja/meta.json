@@ -1,0 +1,40 @@
+{
+  "id": "webgl-voronoi-cells-ja",
+  "name": "色ガラス",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "ゆらめく色ガラスに、文字を留める",
+  "use": "工芸や美術の案内、記念の催し、店や工房の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "宝石の色と墨",
+      "tone": "#f8efd9"
+    },
+    {
+      "id": "a",
+      "name": "淡い乳白と紺",
+      "tone": "#2c306d"
+    },
+    {
+      "id": "b",
+      "name": "炎の色と黒",
+      "tone": "#2e0913"
+    }
+  ],
+  "source": {
+    "name": "Voronoi Cells",
+    "author": "OpenDesign",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-voronoi-cells",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  },
+  "parts": [
+    {
+      "name": "Inigo Quilez, technical articles",
+      "url": "https://iquilezles.org/articles/voronoilines/",
+      "license": "MIT",
+      "file": "LICENSE-inigo-quilez"
+    }
+  ]
+}

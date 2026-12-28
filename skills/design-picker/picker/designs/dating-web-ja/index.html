@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>みちる｜週のふり返り</title>
+<meta name="description" content="架空のサービス「みちる」の週のふり返り画面（Dating Web 日本語版）" />
+<!-- 原案: Dating Web / OpenDesign (nexu-io, MIT). 日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え：?theme=a または ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text&family=IBM+Plex+Mono:wght@400;500&family=Kaisei+Tokumin:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text&family=IBM+Plex+Mono:wght@400;500&family=Kaisei+Tokumin:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+    :root {
+      --paper: #f4ede0;
+      --panel: #f9f3e7;
+      --ink: #1f1c14;
+      --muted: #7a7264;
+      --rule: #d6cdb6;
+      --accent: #c14a2b;
+      --good: #406b3a;
+      --bad: #b6422f;
+      --serif-display: 'DM Serif Display', 'Kaisei Tokumin', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+      --serif-body: 'DM Serif Text', 'Kaisei Tokumin', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+      --mono: 'IBM Plex Mono', 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.55 var(--serif-body); }
+
+    .ticker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--ink);
+      font: 11px/1 var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .ticker .left { display: flex; align-items: center; gap: 18px; }
+    .ticker b { color: var(--ink); font-weight: 500; }
+
+    .layout { display: grid; grid-template-columns: 232px 1fr; min-height: calc(100vh - 44px); }
+    aside.rail {
+      border-right: 1px solid var(--ink);
+      padding: 22px 22px 22px 28px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    aside .brand { font: italic 800 30px/1 var(--serif-display); letter-spacing: -0.005em; }
+    aside .brand .dot { color: var(--accent); }
+    aside .user { display: flex; align-items: center; gap: 10px; }
+    aside .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 700 12px/1 var(--mono); letter-spacing: 0.06em; }
+    aside .user .meta { font: 13px/1.2 var(--mono); }
+    aside .user .meta b { display: block; color: var(--ink); font-weight: 500; }
+    aside .user .meta span { color: var(--muted); font-size: 11px; letter-spacing: 0.06em; }
+
+    aside h4 { font: 11px/1 var(--mono); color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 10px; }
+    aside ul { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 4px; }
+    aside li { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; border-radius: 4px; font: 15.5px/1.2 var(--serif-body); color: var(--ink); cursor: default; }
+    aside li.active { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); font-weight: 600; }
+    aside li.active::before { content: '●'; color: var(--accent); margin-right: 6px; font-size: 9px; }
+    aside li .badge { background: var(--accent); color: var(--paper); font: 10px/1 var(--mono); padding: 3px 6px; border-radius: 999px; letter-spacing: 0.06em; }
+    aside li .badge.gray { background: var(--ink); }
+
+    aside .status {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font: 11px/1.4 var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    aside .status .live::before { content: '●'; color: var(--good); margin-right: 6px; }
+
+    main { padding: 30px 36px 44px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: minmax(120px, auto);
+      gap: 22px 36px;
+      margin-bottom: 36px;
+    }
+    .stat { padding: 4px 0 14px; border-bottom: 1px solid var(--rule); }
+    .stat .label { font: 11px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 6px; }
+    .stat .value {
+      font: 800 56px/1.05 var(--serif-display);
+      letter-spacing: -0.01em;
+      font-feature-settings: 'tnum';
+      margin-bottom: 6px;
+    }
+    .stat .value.good { color: var(--good); }
+    .stat .value.bad { color: var(--bad); }
+    .stat .value em { font-style: italic; font-weight: 400; }
+    .stat .note { font: italic 13.5px/1.4 var(--serif-body); color: var(--muted); max-width: 32ch; }
+    .stat .arrow { font-style: normal; color: var(--good); font-size: 14px; }
+
+    .panel { padding: 18px 0 24px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+    .panel-head h3 { margin: 0; font: italic 24px/1 var(--serif-display); letter-spacing: -0.005em; }
+    .panel-head .meta { font: 11px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; max-width: 56ch; text-align: right; }
+    .panel svg { width: 100%; height: 220px; display: block; }
+    .panel .axis { display: flex; justify-content: space-between; font: 10px/1 var(--mono); color: var(--muted); letter-spacing: 0.1em; padding: 8px 4px 0; text-transform: uppercase; }
+
+    .lower-panel .lede { font: italic 15px/1.55 var(--serif-body); color: var(--muted); margin: 0; max-width: 70ch; }
+    .lower-panel .lede b { color: var(--ink); font-style: normal; font-weight: 600; }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.rail { border-right: none; border-bottom: 1px solid var(--ink); }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
+    }
+  
+  /* ── 日本語の組版：文節で改行し、行末の1文字残りを避ける ── */
+  body { word-break: auto-phrase; line-break: strict; text-wrap: pretty; overflow-wrap: anywhere; }
+  .nb { display: inline-block; }          /* 途中で折らない語のまとまり */
+  .y  { margin-right: -.42em; }           /* 大きな見出しの読点・句点の後ろを詰める */
+
+    /* ══ 日本語版の調整 ══ */
+    :root { --muted: #665f52; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .ticker { font-size: 13px; letter-spacing: .04em; padding: 0 28px; min-height: 48px; font-weight: 500; }
+    .week { display: flex; align-items: center; gap: 4px; } .week b { font-weight: 700; min-width: 13em; text-align: center; }
+    .week button { width: 40px; height: 44px; text-align: center; font-size: 17px; color: var(--ink); } .week button:hover { color: var(--accent); } .week button:disabled { opacity: .25; cursor: default; }
+    .layout { min-height: calc(100vh - 49px); }
+    aside .brand { font: 800 36px/1.1 var(--serif-display); letter-spacing: -.04em; }
+    aside .avatar { width: 38px; height: 38px; font: 800 17px/1 var(--serif-display); } aside .user .meta { font-size: 15px; line-height: 1.45; } aside .user .meta b { font-weight: 700; } aside .user .meta span { font-size: 12.5px; letter-spacing: 0; }
+    aside h4 { font-size: 13px; letter-spacing: .06em; font-weight: 500; margin-bottom: 8px; }
+    aside ul { gap: 2px; } aside li { padding: 0; }
+    aside li button { flex: 1; display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 0 9px; border-radius: 4px; font: 700 16.5px/1.2 var(--serif-body); }
+    aside li button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+    aside li.active { background: none; } aside li.active::before { content: none; } aside li.active button { background: color-mix(in srgb, var(--accent) 11%, transparent); color: var(--accent-deep); }
+    aside li .badge { font-size: 12px; padding: 4px 7px; letter-spacing: 0; } aside li .n { font: 13px/1 var(--mono); color: var(--muted); }
+    aside .status { font-size: 12.5px; line-height: 1.7; letter-spacing: 0; }
+    main { padding: 28px 36px 44px; }
+    .grid { gap: 20px 36px; margin-bottom: 32px; }
+    .stat { padding-bottom: 13px; }
+    .stat .label { font-size: 13.5px; letter-spacing: .03em; font-weight: 500; margin-bottom: 4px; }
+    .stat .value { font-size: 62px; line-height: 1.08; font-weight: 400; } .stat .value.good, .stat .value.bad { -webkit-text-stroke: .8px currentColor; } .stat .value small { font: 700 20px/1 'Kaisei Tokumin', serif; margin-left: 6px; letter-spacing: 0; -webkit-text-stroke: 0; }
+    .stat .note { font: 500 14.5px/1.65 var(--serif-body); max-width: none; margin: 0; } .stat .arrow { font-family: var(--mono); font-weight: 500; } .stat .arrow.dn { color: var(--bad); }
+    .panel-head h3 { font: 800 26px/1.3 var(--serif-display); letter-spacing: -.03em; } .panel-head .meta { font-size: 13px; letter-spacing: 0; line-height: 1.6; }
+    .bars { display: grid; grid-template-columns: repeat(40, 1fr); gap: 0; height: 220px; align-items: end; border-bottom: 1px solid var(--ink); position: relative; }
+    .bars button { height: 100%; display: flex; align-items: flex-end; justify-content: center; } .bars i { width: 62%; background: var(--ink); height: calc(var(--v) * 1%); transition: height .5s cubic-bezier(.2,.8,.2,1), background .2s; }
+    .bars button.now i { background: var(--accent); } .bars button:hover i, .bars button[aria-pressed="true"] i { background: var(--good); } .bars button:focus-visible { outline-offset: -1px; }
+    .panel .axis { font-size: 12.5px; letter-spacing: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); } .panel .axis button { min-height: 40px; text-align: center; } .panel .axis button:hover { color: var(--accent); } .panel .axis button[aria-current="true"] { color: var(--accent-deep); font-weight: 700; box-shadow: inset 0 3px var(--accent); }
+    .readout { font: 500 15.5px/1.6 var(--serif-body); margin: 6px 0 0; min-height: 1.6em; }
+    .lower-panel .lede { font: 500 17px/1.95 var(--serif-body); max-width: 46em; } .lower-panel .lede b { font-weight: 800; }
+    .view h2 { font: 800 40px/1.3 var(--serif-display); letter-spacing: -.04em; margin: 2px 0 6px; } .view > p { font: 500 16px/1.8 var(--serif-body); color: var(--muted); margin: 0 0 24px; }
+    .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); } .rows li { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: center; min-height: 66px; border-bottom: 1px solid var(--rule); font: 700 19px/1.5 var(--serif-body); } .rows span { font: 500 14px/1.5 var(--mono); color: var(--muted); } .rows .late { color: var(--bad); font-weight: 700; }
+    .act { font: 700 14px/1 var(--mono) !important; min-height: 44px; min-width: 104px; padding: 0 16px; border: 1px solid var(--ink); text-align: center; } .act:hover { background: var(--ink); color: var(--paper); }
+    .rows li.done { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .empty { font: 500 18px/1.8 var(--serif-body); padding: 26px 0; }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      aside.rail { padding: 20px 24px; } aside.rail nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; } aside .status { margin-top: 0; padding-top: 12px; }
+    }
+    @media (max-width: 700px) {
+      .ticker { padding: 4px 12px 4px 18px; } .ticker .left { display: none; } .ticker { justify-content: center; }
+      aside.rail { padding: 18px; gap: 14px; } .railtop { display: flex; justify-content: space-between; align-items: center; } aside.rail nav { display: flex; flex-wrap: wrap; gap: 6px; } aside.rail nav > div { display: contents; } aside.rail nav h4 { display: none; } aside.rail nav ul { display: contents; } aside li button { white-space: nowrap; min-height: 44px; gap: 8px; border: 1px solid var(--rule); padding: 0 13px; font-size: 15.5px; } aside .status { display: none; }
+      main { padding: 22px 18px 36px; } .grid { gap: 18px 20px; } .stat .value { font-size: 46px; } .stat .value small { font-size: 15px; margin-left: 3px; } .stat .note { font-size: 13.5px; } .stat .label { font-size: 13px; }
+      .panel-head { flex-direction: column; gap: 4px; } .panel-head .meta { text-align: left; } .bars { height: 170px; } .panel .axis { font-size: 11.5px; } .axis .d { display: none; }
+      .view h2 { font-size: 31px; } .rows li { grid-template-columns: 1fr auto; gap: 2px 14px; padding: 13px 0; font-size: 17px; } .rows li > :first-child { grid-column: 1 / -1; }
+    }
+    @media (min-width: 701px) { .railtop { display: contents; } }
+    @media (prefers-reduced-motion: reduce) { .bars i { transition: none; } }
+
+  /* ══ 配色：既定「新聞の生成り」。色を変えるときは、この変数だけを替える ══ */
+  :root { --accent-deep:#a93c20; }
+  /* 夜の書斎 */
+  :root[data-theme="a"] { color-scheme:dark; --paper:#18211e; --panel:#1f2a26; --ink:#f2e8d3; --muted:#aab0a0; --rule:#3a4841; --accent:#f2a544; --accent-deep:#f7b765; --good:#8fd3a0; --bad:#ff9a85; }
+  /* 青いインク */
+  :root[data-theme="b"] { --paper:#eef3f8; --panel:#f7fafd; --ink:#12275a; --muted:#53648c; --rule:#c3d0e2; --accent:#d12f6f; --accent-deep:#b01f59; --good:#0f7564; --bad:#c22a4e; }
+</style>
+</head>
+<body>
+  <div class="ticker">
+    <div class="left"><span>会議のあとを、週に一度だけふり返る</span><span style="opacity:.6">・</span><span>人名と数字は架空の例です</span></div>
+    <div class="week"><button type="button" id="prev" aria-label="前の週">←</button><b id="week" aria-live="polite"></b><button type="button" id="next" aria-label="次の週">→</button></div>
+  </div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="railtop"><div class="brand">みちる<span class="dot">。</span></div>
+      <div class="user"><div class="avatar" aria-hidden="true">佐</div><div class="meta"><b>佐伯 ゆい</b><span>新製品チーム・8人</span></div></div></div>
+      <nav aria-label="画面">
+        <div><h4>今日</h4><ul><li data-nav="todo"><button type="button">やること<span class="badge" id="n-todo"></span></button></li><li data-nav="check"><button type="button">確認待ち<span class="badge gray" id="n-check"></span></button></li></ul></div>
+        <div><h4>ふり返り</h4><ul><li data-nav="stats"><button type="button">週の数字</button></li><li data-nav="meet"><button type="button">会議ごと<span class="n">4</span></button></li></ul></div>
+        <div><h4>記録</h4><ul><li data-nav="done"><button type="button">終わった件<span class="n" id="n-done"></span></button></li></ul></div>
+      </nav>
+      <div class="status"><div class="live">最後のメモは11分前</div><div>架空のサービスの見本</div></div>
+    </aside>
+    <main>
+      <div id="v-stats">
+        <section class="grid" id="grid" aria-label="週の数字"></section>
+        <section class="panel">
+          <div class="panel-head"><h3>終わった件、8週間</h3><div class="meta">棒を押すとその日の件数、週を押すとその週の数字が出ます</div></div>
+          <div class="bars" id="bars"></div><div class="axis" id="axis"></div>
+          <p class="readout" id="read" aria-live="polite"></p>
+        </section>
+        <section class="panel lower-panel"><div class="panel-head"><h3>今週のひとこと</h3><div class="meta" id="trend"></div></div><p class="lede" id="lede"></p></section>
+      </div>
+      <div class="view" id="v-list" hidden></div>
+    </main>
+  </div>
+  <script>
+    const $ = (s) => document.querySelector(s), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    // ── 8週間ぶんの架空の数字（期日どおり = 終わった件 ÷（終わった件＋持ち越し＋期日を過ぎた件）） ──
+    const start = new Date(2026, 9, 5);
+    const W = { rate: [41, 44, 52, 58, 63, 69, 74, 78], meet: [31, 29, 28, 27, 27, 25, 24, 23], own: [28, 39, 51, 62, 70, 79, 86, 91], carry: [8, 7, 7, 8, 8, 8, 7, 6], late: [9, 7, 6, 6, 5, 5, 4, 4], hours: [5.2, 4.8, 4.1, 3.4, 2.9, 2.3, 1.9, 1.6], days: [6.4, 6.1, 5.2, 4.6, 4.1, 3.5, 3.0, 2.8], stuck: [7, 7, 6, 5, 4, 3, 2, 2] };
+    const days = [2,3,1,4,2, 2,3,1,3,2, 3,2,4,3,2, 3,5,4,3,4, 4,5,3,6,4, 5,6,4,8,6, 6,5,8,7,5, 7,6,9,8,6];
+    const notes = [
+      '決めたことの半分以上が、期日を過ぎた。<b>足りなかったのは、担当の名前</b>。38%の件に、誰がやるか書かれていなかった。',
+      '担当を書く習慣が、少しずつ。<b>期日のほうは、まだ「なるべく早く」が多い</b>。',
+      '期日どおりが初めて半分を超えた。<b>会議の最後の3分</b>を、担当と期日の確認にあてた週。',
+      '担当のない件が、4割を切った。<b>3回残った件はやめる</b>と決めて、議題も短くなった。',
+      '会議の数はほぼ同じ。それでも整理の時間は2.9時間に減った。<b>清書をやめた</b>から。',
+      '木曜に会議が集まり、金曜に期日が重なった。<b>来週は期日を水曜にも</b>散らしたい。',
+      '4件に3件が期日どおり。残りの多くは<b>社外の返事待ち</b>で、催促の担当が空いている。',
+      '会議を減らし、終わる件は増えた。効いたのは道具より<b>「その場で名前を書く」の一手間</b>。残る4件は、すべて返事待ち。'];
+    const defs = [
+      ['終わった件', (w) => sum(w), '件', '', 1, (d) => d > 0 ? '無理をした様子はない。' : '最初の週。ここから数える。'],
+      ['期日どおり', (w) => W.rate[w], '%', 'good', 1, () => '期日までに終わった割合。'],
+      ['開いた会議', (w) => W.meet[w], '回', '', -1, (d, w) => w > 5 ? '減らしても、困っていない。' : 'まだ、減らせそうに見える。'],
+      ['その場で担当が決まった', (w) => W.own[w], '%', 'good', 1, () => '席を立つ前に、名前が入った。'],
+      ['次の週に持ち越し', (w) => W.carry[w], '件', '', -1, () => '次の議題の先頭に並ぶ。'],
+      ['期日を過ぎた', (w) => W.late[w], '件', 'bad', -1, (d, w) => w > 6 ? 'どれも、返事を待っている。' : '多くは、担当の名前がない。'],
+      ['メモを整えた時間', (w) => W.hours[w].toFixed(1), '時間', '', -1, () => '1人あたり。清書はしない。'],
+      ['終わるまでの日数', (w) => W.days[w].toFixed(1), '日', '', -1, () => '決めてから、終わるまで。'],
+      ['3回残った件', (w) => W.stuck[w], '件', 'bad', -1, () => 'やめるかどうか、決めどき。']];
+    const sum = (w) => days.slice(w * 5, w * 5 + 5).reduce((a, b) => a + b);
+    const date = (w, d = 0) => { const x = new Date(start); x.setDate(x.getDate() + w * 7 + d); return x; }, md = (x) => `${x.getMonth() + 1}月${x.getDate()}日`;
+    let week = 7, picked = null;
+
+    function stats() {
+      $('#week').textContent = `${md(date(week))}の週（${week + 1}/8）`; $('#prev').disabled = week === 0; $('#next').disabled = week === 7;
+      const g = $('#grid'); g.textContent = '';
+      for (const [name, f, unit, tone, dir, note] of defs) {
+        const s = el('div', 'stat'), v = el('div', 'value ' + tone), n = el('p', 'note'), d = week ? +(f(week) - f(week - 1)).toFixed(1) : 0;
+        const num = tone ? document.createTextNode(f(week)) : el('em', '', f(week)); v.append(num, el('small', '', unit));
+        if (d) n.append(el('span', 'arrow' + (d * dir < 0 ? ' dn' : ''), d > 0 ? '↑' : '↓'), ` ${Math.abs(d)}${unit === '%' ? 'ポイント' : unit} ・ `);
+        n.append(note(d, week)); s.append(el('div', 'label', name), v, n); g.append(s);
+      }
+      document.querySelectorAll('#bars button').forEach((b, i) => { b.classList.toggle('now', Math.floor(i / 5) === week); b.setAttribute('aria-pressed', String(i === picked)); });
+      document.querySelectorAll('#axis button').forEach((b, i) => b.setAttribute('aria-current', String(i === week)));
+      $('#read').textContent = picked == null ? `この週に終わったのは${sum(week)}件。いちばん進んだのは${'月火水木金'[days.slice(week * 5, week * 5 + 5).indexOf(Math.max(...days.slice(week * 5, week * 5 + 5)))]}曜日。` : `${md(date(week, picked % 5))}（${'月火水木金'[picked % 5]}）は、${days[picked]}件が終わった。`;
+      $('#trend').textContent = `期日どおりは、41%から${W.rate[week]}%へ`; if (!week) $('#trend').textContent = '試用を始めた週'; $('#lede').innerHTML = notes[week];
+    }
+    days.forEach((v, i) => { const b = el('button'), k = el('i'); b.type = 'button'; k.style.setProperty('--v', v * 10.5); b.setAttribute('aria-label', `${md(date(Math.floor(i / 5), i % 5))}、${v}件`); b.title = `${v}件`; b.append(k); b.onclick = () => { picked = picked === i ? null : i; week = Math.floor(i / 5); stats(); }; $('#bars').append(b); });
+    for (let w = 0; w < 8; w++) { const b = el('button'), x = date(w); b.type = 'button'; b.append(`${x.getMonth() + 1}/${x.getDate()}`, el('span', 'd', 'の週')); b.onclick = () => go(w); $('#axis').append(b); }
+    const go = (w) => { week = Math.max(0, Math.min(7, w)); picked = null; if (view !== 'stats') show('stats'); else stats(); };
+    $('#prev').onclick = () => go(week - 1); $('#next').onclick = () => go(week + 1);
+
+    // ── 一覧の画面（終わらせる・確かめる が押せる） ──
+    const L = {
+      todo: [['予約ページの文面を直す', '新製品の定例', '今日'], ['見積もりの条件を小野寺さんに渡す', '仕入れの相談', '明日'], ['店頭パネルの色見本を選ぶ', '新製品の定例', '11月30日']],
+      check: [['「写真の差し替え」の担当', '候補は森田さん', '担当が空き'], ['「店舗への連絡」の期日', '候補は11月30日', '期日が空き']],
+      meet: [['新製品の定例', '毎週水曜・8人', '期日どおり 84%'], ['仕入れの相談', '隔週火曜・4人', '期日どおり 71%'], ['店舗との連絡会', '毎週木曜・6人', '期日どおり 66%'], ['広告の打ち合わせ', '毎週月曜・5人', '期日どおり 80%']],
+      done: [['発売日を12月3日に決める', '新製品の定例', '11月25日'], ['校正を印刷所に戻す', '広告の打ち合わせ', '11月24日'], ['予約の上限を店舗に聞く', '店舗との連絡会', '11月23日']] };
+    const T = { todo: ['やること', '期日の近い順です。終わったら「終わり」を押してください。', '終わり', 'ぜんぶ終わりました。今日はもう、会議のことを忘れて大丈夫です。'], check: ['確認待ち', 'みちるが見つけた空きです。合っていれば確定してください。', '確定する', '確認するものはありません。'], meet: ['会議ごと', '同じチームでも、会議によって進み方が違います。'], done: ['終わった件', '最近終わった順です。まちがえて終わりにした件は、戻せます。', '戻す', 'まだありません。'] };
+    let view = 'stats';
+    function badges() { for (const k of ['todo', 'check', 'done']) { $('#n-' + k).textContent = L[k].length; if (k !== 'done') $('#n-' + k).hidden = !L[k].length; } }
+    function show(v) {
+      view = v; document.querySelectorAll('[data-nav]').forEach((n) => { const on = n.dataset.nav === v; n.classList.toggle('active', on); on ? n.firstChild.setAttribute('aria-current', 'page') : n.firstChild.removeAttribute('aria-current'); });
+      $('#v-stats').hidden = v !== 'stats'; $('#v-list').hidden = v === 'stats'; badges(); if (v === 'stats') return stats();
+      const box = $('#v-list'), [h, p, act, none] = T[v]; box.textContent = ''; box.append(el('h2', '', h), el('p', '', p)); const ul = el('ul', 'rows'); box.append(ul);
+      if (!L[v].length) ul.replaceWith(el('p', 'empty', none));
+      L[v].forEach((r, i) => { const li = el('li'), a = act && el('button', 'act', act); li.append(el('div', '', r[0]), el('span', r[2] === '今日' ? 'late' : '', act ? `${r[1]}・${r[2]}` : r[1]), a || el('span', '', r[2]));
+        if (a) { a.type = 'button'; a.setAttribute('aria-label', `${r[0]}を${act}`); a.onclick = () => { L[v].splice(i, 1); if (v === 'todo') L.done.unshift([r[0], r[1], '今日']); if (v === 'done') L.todo.unshift(r); if (v === 'check') L.todo.push([r[0].match(/「(.+)」/)[1], r[1].replace('候補は', ''), '来週']); show(v); }; } ul.append(li); });
+    }
+    document.querySelectorAll('[data-nav] button').forEach((b) => b.onclick = () => show(b.parentElement.dataset.nav));
+    show('stats');
+  </script>
+</body>
+</html>

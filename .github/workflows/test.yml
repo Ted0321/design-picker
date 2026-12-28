@@ -1,0 +1,60 @@
+# 試験。公開前に手元で書いたもので、GitHub 上ではまだ一度も動かしていない。
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ブラウザの要らない試験。3つの OS と、対応するいちばん古い Node で
+  basic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [18, 22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node tests/repo.mjs
+      - run: node tests/server.mjs
+      - run: node tests/deal.mjs --count 4
+
+  # 選ぶ画面を Chrome で押す試験。GitHub の実行環境に入っている Chrome を使う
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tests/browser.mjs
+
+  # 全部の見本を開く試験。書体を取りに行くので、1つの OS だけで
+  designs:
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ['""', 'a', 'b', '"" 390']
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tests/designs.mjs ${{ matrix.args }}

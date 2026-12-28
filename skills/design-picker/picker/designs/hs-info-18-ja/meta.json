@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-18-ja",
+  "name": "朝ごはんの記録",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "縦の見出しと、器のグラフ",
+  "use": "店や宿の一年の記録、顧客への報告、社内報や会報",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと若草",
+      "tone": "#f0e8d1"
+    },
+    {
+      "id": "a",
+      "name": "墨と柑子色",
+      "tone": "#1f1b1c"
+    },
+    {
+      "id": "b",
+      "name": "水色と桃",
+      "tone": "#cfe3ea"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 info/18",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

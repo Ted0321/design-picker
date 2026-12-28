@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>八重蜂場｜巣箱のようす</title>
+<meta name="description" content="架空の養蜂場の巣箱を粒の動きで見る画面（日本語版）" />
+<!-- 原案: Worker Visualizer / OpenDesign. 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Monomaniac+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Monomaniac+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--bg:#0E2E28;--ink:#DDF56B;--tx:#E6F0D2;--sub:#A9C6A8;--p1:#DDF56B;--p2:#5FC98C;--p3:#FFFFFF;--ln:rgba(221,245,107,.4);--btn:#DDF56B;--onb:#0E2E28;--al:.85}
+[data-theme=a]{--bg:#F0A81C;--ink:#3A1905;--tx:#3A1905;--sub:#5C2F0B;--p1:#3A1905;--p2:#A9450C;--p3:#FFF3C9;--ln:rgba(58,25,5,.45);--btn:#3A1905;--onb:#FFD978;--al:.8}
+[data-theme=b]{--bg:#F3C6C0;--ink:#8C1230;--tx:#5A0F22;--sub:#7A2C3C;--p1:#8C1230;--p2:#E4572E;--p3:#2F3E8F;--ln:rgba(140,18,48,.4);--btn:#8C1230;--onb:#FFE9E2;--al:.75}
+html,body{margin:0;min-height:100%}body{font:500 16px/1.7 'Zen Kaku Gothic New','Yu Gothic UI','Hiragino Sans',sans-serif;color:var(--tx);background:var(--bg);word-break:auto-phrase}
+.m{font-family:'Monomaniac One','Zen Kaku Gothic New',sans-serif;font-weight:400}:focus-visible{outline:3px solid var(--p3);outline-offset:3px}
+main{position:relative;height:100vh;min-height:760px;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%}
+.hd{position:absolute;left:40px;right:40px;top:28px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.hd b{font-weight:700;font-size:27px;line-height:1.2;color:var(--ink)}.hd b small{display:block;font:500 14px/1.6 'Zen Kaku Gothic New',sans-serif;color:var(--sub)}
+.hv{position:absolute;left:40px;top:122px;display:grid;gap:3px}.hv button{display:grid;grid-template-columns:50px auto;gap:12px;align-items:center;border:0;background:none;text-align:left;color:var(--tx);padding:3px 0;min-height:60px;line-height:1.3}.hv svg{width:50px;height:56px}.hv path{fill:none;stroke:var(--ink);stroke-width:2.4}.hv text{font-size:24px;fill:var(--ink);text-anchor:middle}.hv [aria-pressed=true] path{fill:var(--btn)}.hv [aria-pressed=true] text{fill:var(--onb)}.hv span b{display:block;font-size:17px}.hv span small{font-size:14px;color:var(--sub)}
+h1{position:absolute;left:32px;bottom:18px;margin:0;color:var(--ink);font-size:clamp(150px,18.6vw,290px);line-height:.98;letter-spacing:-.055em;white-space:nowrap;pointer-events:none}
+.sd{position:absolute;right:40px;bottom:36px;width:318px}.sd p{margin:0 0 12px;font-weight:700;font-size:17px}.sd dl{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0 0 14px;border-block:2px solid var(--ln);padding:8px 0}.sd dt{font-size:14px;color:var(--sub)}.sd dd{margin:0;font-size:27px;line-height:1.15;color:var(--ink)}.sd dd small{font-size:15px}.b{border:0;background:var(--btn);color:var(--onb);min-height:52px;padding:0 24px;font-weight:700;font-size:17px;border-radius:99px}.b.g{background:var(--bg);color:var(--ink);border:2px solid var(--ink);min-height:44px;font-size:16px}.sd .b{width:100%}.b:disabled{background:none;color:var(--sub);border:2px dashed var(--ln)}
+@media (max-width:1000px){main{height:auto;min-height:0;padding:0 18px 24px}#cv{height:560px;bottom:auto}.hd{position:relative;inset:auto;padding-top:18px}.hv{position:relative;left:auto;top:auto;grid-template-columns:repeat(5,1fr);margin-top:16px}.hv button{display:block;text-align:center}.hv span b{display:none}.hv span small{display:block;font-size:14px;line-height:1.3}h1{position:relative;left:auto;bottom:auto;font-size:88px;margin-top:304px}.sd{position:relative;right:auto;bottom:auto;width:auto;margin-top:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main><canvas id="cv" aria-hidden="true"></canvas><header class="hd"><b class="m">八重蜂場<small>粒ひとつが、蜂およそ2ひき。架空の蜂場です</small></b><button class="b g" id="ps">とめる</button></header><nav class="hv" id="hv" aria-label="巣箱"></nav><h1 class="m" id="h1"></h1><section class="sd" id="sd" aria-live="polite"></section></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=[['おだやか','輪をえがいて、蜜を運んでいます。手を出さずに、見ているだけで大丈夫。','見てきた'],['すわかれ','巣分かれです。群れが2つに分かれはじめました。空の巣箱を、日の当たる側に置いてください。','空の巣箱を置いた'],['さむがり','まるく固まって、体を寄せあっています。北側にわらを巻くと、ほどけます。','わらを巻いた']];
+const H=[['杉の下',0,34.8,248,23.1],['井戸のわき',0,35.1,252,21.6],['石垣の上',1,36.2,310,26.4],['畑のはし',0,34.6,245,19.8],['北の小屋',2,31.4,180,17.2]].map(a=>({n:a[0],s:a[1],t:a[2],h:a[3],w:a[4],ok:0}));let sel=0,run=1;
+const N=12000,sim=()=>{const P=new Float32Array(N*2),V=new Float32Array(N*2);let st=0,seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const A=new Float32Array(N),B=new Float32Array(N),C=new Float32Array(N);for(let i=0;i<N;i++){A[i]=R()*6.2832;B[i]=(R()+R()+R())/1.5-1;C[i]=R();P[i*2]=(R()-.5)*2.6;P[i*2+1]=(R()-.5)*1.6}
+ const step=(t,n)=>{const s=n;for(let i=0;i<N;i++){const a=A[i],b=B[i],c=C[i];let x,y;if(s===0){const w=a+t*(.16+.1*c),k=Math.sin(w*3+t*.3)*.045+Math.sin(w*7-t*.5)*.022,r=.66+b*.2*(1+.35*Math.sin(w*2+t*.2))+k;x=Math.cos(w)*r*1.18;y=Math.sin(w)*r*.8+Math.sin(w+.6)*.06;if(c>.965){x*=1.22+b*.25;y*=1.22+b*.25}}else if(s===1){const z=c<.56?-1:1,w=a+t*(z<0?.3:-.42),r=Math.sqrt(Math.abs(b))*(z<0?.46:.36);x=z*.6+Math.cos(w)*r*1.05;y=(z<0?.1:-.2)+Math.sin(w)*r;if(i%9===0){const q=((c*31+t*.09)%1+1)%1;x=-.5+q*1.1+b*.03;y=.1-q*.3-Math.sin(q*3.14)*.24+b*.07}}else{const w=a+t*.05,r=Math.pow(c,.55)*.43*(1+Math.sin(t*.9)*.018);x=Math.cos(w)*r*1.12+b*.02;y=.2+Math.sin(w)*r*.86;if(i%13===0){const q=((c*17+t*.035)%1+1)%1;x=b*.75;y=-.72+q*1.3}}
+ const j=i*2;V[j]=(V[j]+(x-P[j])*.02)*.86;V[j+1]=(V[j+1]+(y-P[j+1])*.02)*.86;P[j]+=V[j];P[j+1]+=V[j+1]}return P};return step};
+const src=`const N=${N};const step=(${sim})();onmessage=e=>{const n=e.data.k||1;let p;for(let i=0;i<n;i++)p=step(e.data.t+i/60,e.data.s);const c=p.slice();postMessage(c,[c.buffer])}`;
+let W,local,last=new Float32Array(N*2),t=0,busy=0;const RM=matchMedia('(prefers-reduced-motion:reduce)');const cv=$('#cv'),g=cv.getContext('2d');let CW,CH,D,cl=[];
+function size(){D=Math.min(devicePixelRatio||1,2);CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*D;cv.height=CH*D;const s=getComputedStyle(document.documentElement);cl=['--p1','--p2','--p3'].map(v=>s.getPropertyValue(v).trim());cl.a=+s.getPropertyValue('--al');paint()}
+function paint(){const m=CW<=1000,cx=m?CW/2:CW*.555,cy=m?355:CH*.385,k=m?CW*.4:Math.min(CH*.43,CW*.3);g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,CW,CH);g.globalAlpha=cl.a;const z=m?1.3:2.3;for(let c=0;c<3;c++){g.fillStyle=cl[c];const a=c===0?0:c===1?.62:.95,b=c===0?.62:c===1?.95:1;for(let i=Math.floor(N*a);i<N*b;i++)g.fillRect(cx+last[i*2]*k,cy+last[i*2+1]*k,z+(i%5===0?1:0),z)}g.globalAlpha=1}
+const got=p=>{last=p;busy=0;paint()};
+const ask=k=>{const s=H[sel].s;if(W){busy=1;W.postMessage({t,s,k})}else{let p;for(let i=0;i<k;i++)p=local(t+i/60,s);got(p)}t+=k/60};
+try{W=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));W.onmessage=e=>got(e.data);W.onerror=e=>{e.preventDefault();W=null;local=sim();ask(200)}}catch(e){W=null;local=sim()}
+const loop=()=>{if(run&&!busy&&!RM.matches&&!document.hidden)ask(1);requestAnimationFrame(loop)};
+function draw(){const h=H[sel],s=S[h.s];$('#h1').textContent=s[0];$('#hv').innerHTML=H.map((x,i)=>`<button aria-pressed="${i===sel}" aria-label="${x.n} ${S[x.s][0]}${x.ok?' 済み':''}"><svg viewBox="0 0 50 56"><path d="M25 3l21 12v26L25 53 4 41V15z"/><text class="m" x="25" y="37">${i+1}</text></svg><span><b>${x.n}</b><small>${S[x.s][0]}${x.ok?'・済':''}</small></span></button>`).join('');$$('#hv button').forEach((b,i)=>b.onclick=()=>{sel=i;draw();still();$$('#hv button')[i].focus()});
+ $('#sd').innerHTML=`<p>${h.ok&&!h.s?'手当ては済みました。輪が、ゆっくりもどっていきます。':s[1]}</p><dl><div><dt>なかの温度</dt><dd class="m">${h.t}<small>度</small></dd></div><div><dt>羽の音</dt><dd class="m">${h.h}<small>Hz</small></dd></div><div><dt>重さ</dt><dd class="m">${h.w}<small>kg</small></dd></div></dl><button class="b" ${h.ok?'disabled':''}>${h.ok?'きょうは済み':s[2]}</button>`;$('#sd .b').onclick=()=>{h.ok=1;if(h.s){h.s=0;h.t=34.9;h.h=250}draw();still();$$('#hv button')[sel].focus()}}
+const still=()=>{if(!run||RM.matches)ask(240)};
+$('#ps').onclick=()=>{run=run?0:1;$('#ps').textContent=run?'とめる':'うごかす';0};addEventListener('resize',size);size();ask(260);draw();loop();
+</script>
+</body>
+
+</html>

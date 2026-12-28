@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-03-ja",
+  "name": "時間の波",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "波のふくらみに、用事をのせる",
+  "use": "電気や窯の使いどき、混む時間を避ける予約、人手の割り当て",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りに山吹の波",
+      "tone": "#f3e5c8"
+    },
+    {
+      "id": "a",
+      "name": "藍に橙の波",
+      "tone": "#1f2259"
+    },
+    {
+      "id": "b",
+      "name": "赤土に淡い黄の波",
+      "tone": "#ab4630"
+    }
+  ],
+  "source": {
+    "name": "Time Has Shape",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

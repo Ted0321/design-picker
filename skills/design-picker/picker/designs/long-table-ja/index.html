@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ながい食卓 No. 05｜ながい食卓（架空の例）</title>
+<!-- 原案: Long Table / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=RocknRoll+One&family=Kaisei+HarunoUmi:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=RocknRoll+One&family=Kaisei+HarunoUmi:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --paper:    #FAF1E2;   /* warm buttery cream paper */
+    --paper-d:  #F2E5CF;   /* slightly darker cream */
+    --paper-vd: #E8D7B6;   /* deeper cream for accents */
+    --ink:      #B53D2A;   /* warm rust / terracotta red — the only ink colour */
+    --ink-dp:   #8E2D1F;   /* deeper red for emphasis */
+    --rule:     #B53D2A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0a0a0a; }
+  body {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  /* Deck wrapper */
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .stage {
+    position: relative;
+    width: 1440px; height: 810px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  /* Subtle paper texture */
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    opacity: 0.10;
+    background-image: radial-gradient(circle at 1px 1px, rgba(181,61,42,0.5) 0.5px, transparent 1px);
+    background-size: 4px 4px;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none;
+    transition: opacity 280ms ease;
+    z-index: 2;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+
+  /* ─── TYPE SYSTEM ──────────────────────────────────────────── */
+  .disp {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .body-it {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .body-ro {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* Page-number marker — italic Fraunces */
+  .pagenum {
+    position: absolute;
+    right: 51.8px;
+    bottom: 40px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 14px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    z-index: 9;
+  }
+  .nav-hint {
+    position: fixed;
+    left: 51.8px;
+    bottom: 40px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 11.2px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    opacity: 0.45;
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  /* ─── REUSABLE: pill button (outlined rounded rectangle) ────── */
+  .pill {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    padding: 8.1px 28.8px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.8px;
+    color: var(--ink);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .pill-divider {
+    color: var(--ink);
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 20.2px;
+    line-height: 1;
+    align-self: center;
+    opacity: 0.7;
+  }
+
+  /* ─── REUSABLE: numbered edition badge (circle outline) ─────── */
+  .ed-badge {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 37.4px;
+    height: 37.4px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  /* ─── REUSABLE: outlined rectangle tag ──────────────────────── */
+  .rect-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 7.3px 20.2px;
+    border: 1.5px solid var(--ink);
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.8px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 1 — COVER (echo of supper-club poster, left text + right illustration)
+     ────────────────────────────────────────────────────────────── */
+  .s-cover { background: var(--paper); }
+
+  .s-cover .grid {
+    position: absolute;
+    inset: 60px 72px 110px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 57.6px;
+    z-index: 5;
+  }
+  .s-cover .left {
+    display: flex; flex-direction: column;
+    gap: 18px;
+  }
+  .s-cover .ed-row {
+    display: flex; align-items: center; gap: 17.3px;
+  }
+  .s-cover .ed-row .ed-label {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 23px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .s-cover .title {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 121.5px;
+    line-height: 0.92;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-cover .actions {
+    display: flex; gap: 11.5px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .s-cover .stats {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .s-cover .stats .num {
+    font-style: normal;
+    font-weight: 600;
+  }
+  .s-cover .left .bottom-block {
+    margin-top: auto;
+    display: flex; flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .s-cover .tagline {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 20.2px;
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 40ch;
+  }
+
+  /* Right side of cover — big italic edition numeral as a typographic anchor,
+     replacing the hand-drawn illustration. */
+  .s-cover .right {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-end;
+    color: var(--ink);
+    text-align: right;
+  }
+  .s-cover .big-edition {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    font-size: 307.8px;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .s-cover .big-edition-lab {
+    margin-top: 8.1px;
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15.8px;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+  }
+  .s-cover .big-edition-meta {
+    margin-top: 20px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 30ch;
+    text-align: right;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 2 — MANIFESTO / LETTER FROM THE TABLE
+     ────────────────────────────────────────────────────────────── */
+  .s-manifesto { background: var(--paper); }
+  .s-manifesto .frame {
+    position: absolute;
+    inset: 96px 115.2px 110px;
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: 72px;
+    align-items: center;
+    z-index: 5;
+  }
+  .s-manifesto .left .ed-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .s-manifesto .left .ed-row .ed-label {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 20.2px;
+    color: var(--ink);
+  }
+  .s-manifesto .left .h {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 105.3px;
+    line-height: 0.9;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-manifesto .right p {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 21.6px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 16px;
+  }
+  .s-manifesto .right p .empha {
+    font-style: normal;
+    font-weight: 600;
+  }
+  .s-manifesto .right .sig {
+    margin-top: 18px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    color: var(--ink);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .s-manifesto .right .sig .who-tag {
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 3 — INDEX OF EDITIONS
+     ────────────────────────────────────────────────────────────── */
+  .s-index { background: var(--paper); }
+  .s-index .frame {
+    position: absolute;
+    inset: 96px 72px 110px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 28px;
+    z-index: 5;
+  }
+  .s-index .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 14px;
+    gap: 30px;
+  }
+  .s-index .topbar .h {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 81px;
+    line-height: 0.9;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-index .topbar .lab-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .s-index .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 34.6px;
+    align-self: center;
+    align-items: start;
+  }
+  .s-index .card {
+    border: 1.5px solid var(--ink);
+    padding: 20px 25.9px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .s-index .card .card-top {
+    display: flex; align-items: center; gap: 14.4px;
+    border-bottom: 1px solid rgba(181, 61, 42, 0.32);
+    padding-bottom: 10px;
+  }
+  .s-index .card .card-top .num-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+  }
+  .s-index .card .card-top .city-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+    margin-left: auto;
+  }
+  .s-index .card .nm {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 34.6px;
+    line-height: 0.95;
+    color: var(--ink);
+    letter-spacing: -0.008em;
+  }
+  .s-index .card .desc {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink);
+    flex: 1;
+  }
+  .s-index .card .meta-row {
+    display: flex; align-items: center; gap: 14.4px;
+    margin-top: auto;
+    border-top: 1px dashed rgba(181, 61, 42, 0.32);
+    padding-top: 10px;
+  }
+  .s-index .card .meta-row .seats-tag,
+  .s-index .card .meta-row .date-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .s-index .card .meta-row .seats-tag { margin-right: auto; }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 4 — FEATURED EDITION
+     ────────────────────────────────────────────────────────────── */
+  .s-featured { background: var(--paper); }
+  .s-featured .frame {
+    /* Bottom inset enlarged so content can never run into the page-num /
+       nav-hint chrome at the bottom of the slide. */
+    position: absolute;
+    inset: 96px 100.8px 150px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 57.6px;
+    align-items: center;
+    z-index: 5;
+  }
+  .s-featured .left { display: flex; flex-direction: column; gap: 18px; }
+  .s-featured .left .ed-row {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .s-featured .left .ed-row .ed-label {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 18.7px;
+    color: var(--ink);
+  }
+  .s-featured .left .ttl {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 85px;
+    line-height: 0.9;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-featured .left .lede {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 44ch;
+  }
+  .s-featured .left .stats-line {
+    display: flex; gap: 28.8px; align-items: center;
+    flex-wrap: wrap;
+  }
+  /* Right side of featured edition — text info card replacing the illustration. */
+  .s-featured .right {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 43.2px 34.6px;
+    gap: 16.2px;
+  }
+  .s-featured .right .info-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28.8px;
+    align-items: baseline;
+    border-bottom: 1px dashed rgba(181, 61, 42, 0.32);
+    padding-bottom: 12px;
+  }
+  .s-featured .right .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .s-featured .right .info-row .k {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 14px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+  .s-featured .right .info-row .v {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 23px;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    text-align: right;
+  }
+  .s-featured .right .info-row .v.it {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 21.6px;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 5 — MENU / PROGRAMME
+     ────────────────────────────────────────────────────────────── */
+  .s-menu { background: var(--paper); }
+  .s-menu .frame {
+    /* Stack content from the top with natural spacing — no flex-stretch on
+       course rows, so the menu sits up against the title instead of the
+       rows being pushed apart by space-between distribution. */
+    position: absolute;
+    inset: 40px 172.8px 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 5;
+  }
+  .s-menu .top-row {
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8.1px;
+  }
+  .s-menu .top-row .kicker {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    color: var(--ink);
+  }
+  .s-menu .top-row .h {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 68px;
+    line-height: 0.92;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-menu .courses {
+    display: flex; flex-direction: column;
+    gap: 0;
+  }
+  .s-menu .course {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 20.2px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(181, 61, 42, 0.32);
+  }
+  .s-menu .course .num-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .s-menu .course .item {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .s-menu .course .item .nm {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 21.6px;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .s-menu .course .item .desc {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+  .s-menu .course .pair-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 14px;
+    color: var(--ink);
+    text-align: right;
+    white-space: nowrap;
+    opacity: 0.78;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 6 — QUOTE / TESTIMONIAL
+     ────────────────────────────────────────────────────────────── */
+  .s-quote { background: var(--paper); }
+  .s-quote .frame {
+    /* Single centred quote — no illustration. */
+    position: absolute;
+    inset: 96px 172.8px 150px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 5;
+  }
+  .s-quote .right {
+    display: flex; flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    width: 100%;
+  }
+  .s-quote .right .kicker {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    color: var(--ink);
+  }
+  .s-quote .right .qbody {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 59.9px;
+    line-height: 0.95;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-quote .right .qbody .it-emph {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: -0.005em;
+    line-height: 1;
+  }
+  .s-quote .right .who-row {
+    display: flex; flex-direction: column; gap: 4px;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 12px;
+    align-items: center;
+  }
+  .s-quote .right .who-row .who-tag {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15.1px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .s-quote .right .who-row .meta-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 14px;
+    color: var(--ink);
+    opacity: 0.78;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 7 — UPCOMING SCHEDULE
+     ────────────────────────────────────────────────────────────── */
+  .s-cal { background: var(--paper); }
+  .s-cal .frame {
+    position: absolute;
+    inset: 96px 100.8px 110px;
+    display: flex; flex-direction: column;
+    z-index: 5;
+  }
+  .s-cal .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    gap: 30px;
+  }
+  .s-cal .topbar .h {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 81px;
+    line-height: 0.9;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .s-cal .topbar .lab-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .s-cal .ledger {
+    flex: 1;
+    display: flex; flex-direction: column;
+  }
+  .s-cal .row {
+    display: grid;
+    grid-template-columns: 80px 130px 1.6fr 0.9fr auto;
+    gap: 20.2px;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(181, 61, 42, 0.30);
+    flex: 1 1 0;
+    min-height: 56.7px;
+  }
+  .s-cal .row.headrow {
+    flex: 0 0 auto;
+    min-height: 0;
+    border-bottom: 1.5px solid var(--ink);
+    padding: 6px 0;
+  }
+  .s-cal .row.headrow > div {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 13.2px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .s-cal .row .num-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+  }
+  .s-cal .row .city-tag {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 18.7px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .s-cal .row .theme {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .s-cal .row .date-tag {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 15.1px;
+    color: var(--ink);
+  }
+  .s-cal .row .seats-pill {
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 13.7px;
+    color: var(--ink);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .s-cal .row .seats-pill.sold-out {
+    background: var(--ink);
+    color: var(--paper);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SLIDE 8 — CLOSING / RSVP
+     ────────────────────────────────────────────────────────────── */
+  .s-closing { background: var(--paper); }
+  /* Frame ends well above the footer-line; footer-line ends well above the
+     page-num chrome. Three discrete bands, no overlap zones. */
+  .s-closing .frame {
+    position: absolute;
+    left: 100.8px;
+    right: 100.8px;
+    top: 96px;
+    bottom: 280px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    z-index: 5;
+  }
+  .s-closing .left { display: flex; flex-direction: column; gap: 20px; max-width: 60ch; }
+  .s-closing .left .ed-row {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .s-closing .left .ed-row .ed-label {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 18.7px;
+    color: var(--ink);
+  }
+  .s-closing .left .h {
+    font-family: 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 81px;
+    line-height: 0.92;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  /* No right-side illustration — closing is a single text band. */
+  .s-closing .left .desc-it {
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 17.3px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 42ch;
+  }
+  .s-closing .left .actions {
+    display: flex; gap: 17.3px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .s-closing .right {
+    display: grid; place-items: center;
+    color: var(--ink);
+  }
+  .s-closing .right svg { width: 100%; height: auto; max-height: 100%; }
+  .s-closing .footer-line {
+    /* Footer band sits above the page-num chrome; clear gap below. */
+    position: absolute;
+    left: 100.8px;
+    right: 100.8px;
+    bottom: 110px;
+    display: flex; gap: 57.6px;
+    z-index: 5;
+  }
+  .s-closing .footer-line .colf {
+    border-top: 1px solid var(--ink);
+    padding-top: 8.1px;
+    font-family: 'Fraunces','Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .s-closing .footer-line .colf .ftag {
+    font-style: normal;
+    font-weight: 600;
+    margin-bottom: 2px;
+    display: block;
+  }
+
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  .nb { white-space: nowrap; }
+  .y { letter-spacing: -.32em; margin-right: .1em; } /* 見出しの読点・句点の空きを詰める */
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ 日本語版の調整 ══ */
+  :root { --stage: var(--paper); --hair: color-mix(in srgb, var(--ink) 34%, transparent); }
+  :root[data-theme="a"] { --paper:#12302B; --paper-d:#183B35; --paper-vd:#214A42; --ink:#F5D79E; --ink-dp:#FFE7BD; --rule:#F5D79E; } /* 夏の夜の庭 */
+  :root[data-theme="b"] { --paper:#D9E8F1; --paper-d:#C9DCE8; --paper-vd:#B4CEDD; --ink:#123C8C; --ink-dp:#0C2A66; --rule:#123C8C; } /* 海辺の朝 */
+  .deck { color: var(--ink); font-family: 'Fraunces','Kaisei HarunoUmi',serif; }
+  .slide h1, .slide h2 { margin: 0; font-weight: 400 !important; font-feature-settings: "palt"; }
+  .slide .title, .slide .h { -webkit-text-stroke: 3px var(--ink); paint-order: stroke; }
+  .pagenum { font-size: 16px; right: 72px; bottom: 34px; letter-spacing: .1em; }
+  .ed-badge { padding: 0; } .pill, .rect-tag { font-weight: 500; }
+  .s-cover .grid { inset: 54px 72px 62px; } .s-cover .right { justify-content: flex-start; padding-top: 6px; } .s-cover .title { font-size: 172px; line-height: 1.06; letter-spacing: -.04em; -webkit-text-stroke-width: 5px; margin: 2px 0 4px -6px; }
+  .s-cover .left { gap: 20px; } .s-cover .stats { line-height: 1.7; font-size: 19px; } .s-cover .tagline { margin: 0; font-size: 21px; line-height: 1.65; font-weight: 500; white-space: nowrap; max-width: none; } .s-cover .bottom-block { margin-top: auto; gap: 14px; }
+  .s-cover .big-edition { font-size: 322px; line-height: .84; } .s-cover .big-edition-lab { letter-spacing: .08em; font-size: 19px; font-weight: 400; margin-top: 30px; } .s-cover .big-edition-meta { max-width: none; font-size: 17px; line-height: 1.75; margin-top: 14px; }
+  .s-manifesto .frame { grid-template-columns: .82fr 1fr; inset: 70px 104px 70px; } .s-manifesto .left .h { font-size: 128px; line-height: 1.14; letter-spacing: -.04em; -webkit-text-stroke-width: 4px; white-space: nowrap; } .s-manifesto .right p { font-size: 23px; line-height: 1.95; margin-bottom: 20px; } .s-manifesto .right p .empha { font-weight: 700; } .s-manifesto .right .sig { font-size: 17px; }
+  .s-num { padding: 78px 84px; } .s-num .topbar { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-bottom: 20px; }
+  .s-num .h { font: 400 62px/1.2 'Bricolage Grotesque','RocknRoll One',sans-serif; letter-spacing: -.04em; -webkit-text-stroke-width: 2px; } .s-num .lab-tag { font-size: 17px; }
+  .s-num .cols { display: grid; grid-template-columns: 430px 1fr; gap: 70px; margin-top: 46px; align-items: center; }
+  .s-num .n { font-size: 330px; line-height: .86; letter-spacing: -.05em; white-space: nowrap; margin-left: -12px; } .s-num .n small { font-size: .36em; letter-spacing: 0; } .s-num .big p { margin: 34px 0 0; font-size: 19px; line-height: 1.8; white-space: nowrap; }
+  .tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; } .tracks li { display: grid; grid-template-columns: 74px 1fr 62px 84px; gap: 16px; align-items: center; font-size: 19px; }
+  .tracks i { display: block; height: 50px; border: 1.5px solid var(--ink); border-radius: 99px; padding: 5px; } .tracks u { display: block; height: 100%; width: calc(var(--v) * 1%); border-radius: 99px; background: var(--hair); transform-origin: left; } .tracks .hi u { background: var(--ink); } .tracks b { font: 500 42px/1 'Fraunces',serif; } .tracks em { font-style: normal; text-align: right; font-size: 17px; }
+  .active .tracks u { animation: growX .8s cubic-bezier(.2,.8,.2,1) both; }
+  .s-menu .frame { inset: 50px 172px 60px; gap: 20px; } .s-menu .top-row .kicker { font-size: 20px; } .s-menu .top-row .h { font-size: 78px; line-height: 1.15; letter-spacing: -.04em; } .s-menu .course { padding: 15px 0; border-bottom-color: var(--hair); } .s-menu .course:first-child { border-top: 1.5px solid var(--ink); }
+  .s-menu .course .item .nm { font-size: 30px; font-weight: 400; line-height: 1.25; } .s-menu .course .item .desc { font-size: 18px; line-height: 1.6; max-width: none; } .s-menu .course .pair-tag { font-size: 19px; opacity: 1; } .s-menu .course .num-tag { font-size: 26px; }
+  .s-closing .frame { top: 66px; bottom: 210px; } .s-closing .left { max-width: none; gap: 26px; } .s-closing .left .h { font-size: 122px; line-height: 1.16; letter-spacing: -.045em; white-space: nowrap; -webkit-text-stroke-width: 4px; } .s-closing .left .desc-it { margin: 0; font-size: 21px; line-height: 1.8; max-width: 30em; } .s-closing .footer-line { bottom: 84px; } .s-closing .footer-line .colf { font-size: 18px; line-height: 1.7; } .s-closing .ftag { font-weight: 700 !important; }
+
+  /* 小さな明朝は細く見えるので、太さを上げて少し大きくする。22px以上は500、それより小さい字は700 */
+  .deck, .deck p { font-weight: 500; }
+  .deck :is(.ed-label, .pill, .rect-tag, .stats, .tagline, .big-edition-meta, .pagenum, .sig, .lab-tag, .kicker, .desc, .pair-tag, .colf, .desc-it), .s-num .big p, .tracks span, .tracks em { font-weight: 700; }
+  .ed-label { font-size: 22px; } .pill, .rect-tag { font-size: 18px; } .pagenum { font-size: 18px; }
+  .s-cover .stats { font-size: 21px; } .s-cover .tagline { font-size: 22px; } .s-cover .big-edition-meta { font-size: 19px; }
+  .s-manifesto .right p { font-size: 24px; line-height: 1.85; } .s-manifesto .right .sig { font-size: 19px; }
+  .s-num .lab-tag { font-size: 19px; } .s-num .big p { font-size: 20px; } .tracks li { font-size: 20px; } .tracks em { font-size: 19px; }
+  .s-menu .top-row .kicker { font-size: 22px; } .s-menu .course .item .desc { font-size: 20px; } .s-menu .course .pair-tag { font-size: 20px; } .s-menu .course .num-tag { font-weight: 700; }
+  .s-closing .left .desc-it { font-size: 22px; } .s-closing .footer-line .colf { font-size: 20px; }
+  .s-manifesto .right p { -webkit-text-stroke: .4px currentColor; }
+  .slide :is(.stats .num, .who-tag, .ftag) { font: 400 1em/1.6 'Bricolage Grotesque','RocknRoll One','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif !important; } /* 小見出しは題字の書体で、本文と見分ける */
+  .s-num .n small { margin-left: .1em; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：左に告知、右に巨大な号数 -->
+<section class="active slide s-cover">
+  <div class="grid">
+    <div class="left">
+      <div class="ed-row"><div class="ed-badge">5</div><div class="ed-label">十二月の回</div></div>
+      <h1 class="title">ながい<br>食卓</h1>
+      <div class="actions"><span class="pill">海辺の町で</span><span class="pill-divider">|</span><span class="pill">申し込み受付中</span></div>
+      <div class="stats"><span class="num">二十二席だけ。</span><br>夕飯というより、長い夜のほうです。</div>
+      <div class="bottom-block"><span class="rect-tag">ごはんではなく、一晩を</span><p class="tagline">知らない人どうしと、料理人がひとり。<br>月に二度、灯りを落として集まります。</p></div>
+    </div>
+    <div class="right"><div class="big-edition">No.<br>05</div><div class="big-edition-lab">十二月　海辺の町　第五回</div><div class="big-edition-meta">会場を貸してくださる方への、小さな案内<br>（架空の集まりの例）</div></div>
+  </div>
+  <div class="pagenum">一 / 五</div>
+</section>
+
+<!-- 2 課題：手紙 -->
+<section class="slide s-manifesto">
+  <div class="frame">
+    <div class="left"><div class="ed-row"><div class="ed-badge">・</div><div class="ed-label">食卓からの手紙</div></div><h2 class="h">ひとりの<br>夜が、<br>増えた。</h2></div>
+    <div class="right">
+      <p>この町の大人に聞くと、<span class="empha">夕飯をひとりで食べる日は、<span class="nb">週に四日</span></span>ありました。いやなわけではない。ただ、誘う相手も、理由もない。</p>
+      <p>そこで、借りた台所に<span class="empha">椅子を六脚</span>運びこみ、長い机をひとつ置きました。料理がきっかけになれば、知らない人とも座れると思ったのです。</p>
+      <p>足りないのは料理ではなく、席でした。だから、場所を貸してくださる方を探しています。</p>
+      <div class="sig"><div class="who-tag">ながい食卓 世話人一同</div><div>十月の聞き取り、百二十人より（架空の例）</div></div>
+    </div>
+  </div>
+  <div class="pagenum">二 / 五</div>
+</section>
+
+<!-- 3 数字とグラフ：輪郭線の棒 -->
+<section class="slide s-num">
+  <div class="topbar"><h2 class="h">「また来たい」が、増えている</h2><div class="lab-tag">第一回から第五回まで</div></div>
+  <div class="cols">
+    <div class="big"><div class="n">91<small>%</small></div><p>第五回の帰りぎわ、「また来たい」に<br>丸をつけた人の割合。二十二人中、二十人。</p></div>
+    <ol class="tracks">
+      <li style="--v:60"><span>第一回</span><i><u></u></i><b>60</b><em>十人</em></li>
+      <li style="--v:67"><span>第二回</span><i><u></u></i><b>67</b><em>十二人</em></li>
+      <li style="--v:75"><span>第三回</span><i><u></u></i><b>75</b><em>十六人</em></li>
+      <li style="--v:83"><span>第四回</span><i><u></u></i><b>83</b><em>十八人</em></li>
+      <li class="hi" style="--v:91"><span>第五回</span><i><u></u></i><b>91</b><em>二十二人</em></li>
+    </ol>
+  </div>
+  <div class="pagenum">三 / 五</div>
+</section>
+
+<!-- 4 進め方：献立の体裁で、一晩の流れ -->
+<section class="slide s-menu">
+  <div class="frame">
+    <div class="top-row"><div class="kicker">五つの、ゆっくりした皿</div><h2 class="h">一晩の、進み方</h2></div>
+    <div class="courses">
+      <div class="course"><div class="num-tag">一</div><div class="item"><div class="nm">灯りをつける</div><div class="desc">世話人が机と椅子を運びこむ。会場は、鍵を開けるだけ。</div></div><div class="pair-tag">午後四時</div></div>
+      <div class="course"><div class="num-tag">二</div><div class="item"><div class="nm">温かい汁を、ひと椀</div><div class="desc">名札はなし。となりの人の名前は、自分で聞く。</div></div><div class="pair-tag">午後六時</div></div>
+      <div class="course"><div class="num-tag">三</div><div class="item"><div class="nm">大皿を、まわす</div><div class="desc">取り分けは右どなりへ。ここで、だいたい話が始まる。</div></div><div class="pair-tag">午後七時</div></div>
+      <div class="course"><div class="num-tag">四</div><div class="item"><div class="nm">外を、ひとまわり</div><div class="desc">天気がよければ港まで歩く。雨なら、もう一杯。</div></div><div class="pair-tag">午後八時</div></div>
+      <div class="course"><div class="num-tag">五</div><div class="item"><div class="nm">片づけて、鍵を返す</div><div class="desc">洗いものまで世話人の仕事。朝には、元どおり。</div></div><div class="pair-tag">午後十時</div></div>
+    </div>
+  </div>
+  <div class="pagenum">四 / 五</div>
+</section>
+
+<!-- 5 締め -->
+<section class="slide s-closing">
+  <div class="frame"><div class="left"><div class="ed-row"><div class="ed-badge">・</div><div class="ed-label">いっしょに、机を出しませんか</div></div><h2 class="h">席を、空けて<br>お待ちします。</h2><p class="desc-it">まずは一度、食べに来てください。場所を貸すかどうかは、そのあとで決めてもらえれば十分です。</p><div class="actions"><span class="pill">次の回は一月十七日</span><span class="pill">見学の席、二つ</span></div></div></div>
+  <div class="footer-line"><div class="colf"><span class="ftag">お借りしたいもの</span>二十畳ほどの部屋と、流し台</div><div class="colf"><span class="ftag">お礼</span>会場代と、五皿ぶんの夕飯</div><div class="colf"><span class="ftag">おことわり</span>集まりも数字も、すべて架空の例です</div></div>
+  <div class="pagenum">五 / 五</div>
+</section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false">拡大</button></nav>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-pressed', on); if (!on) scr.scrollLeft = 0; }
+    function go(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; var bar = document.getElementById('progress'); if (bar) bar.style.width = ((cur + 1) / pages.length * 100) + '%';
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    addEventListener('resize', fit); fit(); go(0);
+  })();
+</script>
+</body>
+</html>

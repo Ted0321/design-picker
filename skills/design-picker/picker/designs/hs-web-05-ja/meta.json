@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-05-ja",
+  "name": "丸と四角の橋",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "幅で組み変わる、図形だけの絵",
+  "use": "点検や工事の会社、地域のサービス、子ども向けの案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "薄荷色と紺",
+      "tone": "#b4e2d7"
+    },
+    {
+      "id": "a",
+      "name": "朱色と紫",
+      "tone": "#f2673f"
+    },
+    {
+      "id": "b",
+      "name": "藍色と黄",
+      "tone": "#2c3381"
+    }
+  ],
+  "source": {
+    "name": "Pure CSS Art",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

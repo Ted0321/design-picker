@@ -1,0 +1,32 @@
+{
+  "id": "coral-ja",
+  "name": "コーラル",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "山なみと、縦長の太い字",
+  "use": "社内の提案、四半期の計画、目標の共有",
+  "themes": [
+    {
+      "id": "",
+      "name": "珊瑚",
+      "tone": "#f6f0e3"
+    },
+    {
+      "id": "a",
+      "name": "山吹と藍",
+      "tone": "#f6c92e"
+    },
+    {
+      "id": "b",
+      "name": "夜の稜線",
+      "tone": "#123938"
+    }
+  ],
+  "source": {
+    "name": "Coral",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/coral",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

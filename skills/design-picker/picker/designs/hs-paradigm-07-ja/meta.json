@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-07-ja",
+  "name": "かめの顔いろ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "絵や物が主役",
+  "catch": "びんの顔を見れば、世話がわかる",
+  "use": "発酵や植物の世話、設備の当番、子どもや家族で使う記録",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃色の棚",
+      "tone": "#fed3bb"
+    },
+    {
+      "id": "a",
+      "name": "夜の棚",
+      "tone": "#20386c"
+    },
+    {
+      "id": "b",
+      "name": "若葉の棚",
+      "tone": "#b4d57a"
+    }
+  ],
+  "source": {
+    "name": "Character Carries State",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

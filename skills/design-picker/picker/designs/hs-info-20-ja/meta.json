@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-20-ja",
+  "name": "雨つぶの棒",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "天井から下がる、12か月の棒",
+  "use": "年次報告、利用状況の報告、寄付や会費の使い道の説明",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と赤",
+      "tone": "#fdf5f5"
+    },
+    {
+      "id": "a",
+      "name": "紺と水色",
+      "tone": "#16274c"
+    },
+    {
+      "id": "b",
+      "name": "砂色と深緑",
+      "tone": "#dbd5b8"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 info/20",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

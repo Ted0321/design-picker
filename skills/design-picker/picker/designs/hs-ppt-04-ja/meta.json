@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-04-ja",
+  "name": "にじむ色の宣言",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "めくるたび、空の色が変わる",
+  "use": "事業方針、社内への宣言、新しい取り組みの発表",
+  "themes": [
+    {
+      "id": "",
+      "name": "夕焼けから夜明け",
+      "tone": "#c5192f"
+    },
+    {
+      "id": "a",
+      "name": "淡い朝の空",
+      "tone": "#fbced5"
+    },
+    {
+      "id": "b",
+      "name": "深緑と黄緑",
+      "tone": "#073729"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 ppt/04",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

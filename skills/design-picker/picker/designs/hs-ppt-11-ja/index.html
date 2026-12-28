@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朝の配送便の統合提案｜つばめ精機（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=BIZ+UDPMincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=BIZ+UDPMincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; } .deck table { border-collapse: collapse; } .deck th { text-align: left; font-weight: inherit; }
+  .active .gy { transform-box: fill-box; transform-origin: bottom; animation: growY .7s cubic-bezier(.2,.8,.2,1) both; } .active .gx { transform-box: fill-box; transform-origin: left; animation: growX .7s cubic-bezier(.2,.8,.2,1) both; }
+  .active .dr { stroke-dasharray: 1; animation: draw 1.1s cubic-bezier(.4,.1,.2,1) both; } @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  :root { --bg:#EFEAE3; --ink:#0C1C2B; --sub:#4A5560; --ac:#17794F; --card:#FFFFFF; --pn:#08202B; --pt:#F4F1EA; --pa:#63D6A4; --ln:#CFC8BD; --mu:#B7C0C2; --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#1B2F63; --ink:#F6EFDC; --sub:#CBD2E6; --ac:#F7BE4F; --card:#274080; --pn:#F6EFDC; --pt:#1B2F63; --pa:#C2451F; --ln:#4A62A4; --mu:#7F94CC; } /* 紺と生成り */
+  :root[data-theme="b"] { --bg:#E9A98F; --ink:#3C0F1C; --sub:#5F2A33; --ac:#8E1230; --card:#F8DCCB; --pn:#5B0F28; --pt:#FBE6D8; --pa:#FFC27A; --ln:#CF8670; --mu:#C98B7C; } /* 素焼きと葡萄 */
+  .deck section { background: var(--bg); color: var(--ink); font: 500 20px/1.7 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .t { font-family: 'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 700 !important; line-height: 1.32; letter-spacing: -.02em; } .n { font-family: Fraunces,'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 600; line-height: 1; letter-spacing: -.02em; } .n small { font: 700 .34em 'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif; letter-spacing: 0; margin-left: .12em; }
+  .g { color: var(--ac); } h2.t { position: absolute; left: 72px; top: 76px; font-size: 48px; } .kk { position: absolute; left: 72px; top: 38px; font-weight: 700; font-size: 18px; line-height: 1.4; color: var(--ac); } .ft { position: absolute; left: 72px; right: 72px; bottom: 30px; border-top: 1px solid var(--ln); padding-top: 10px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--sub); }
+  svg text { font: 700 19px 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--ink); } svg .nn { font: 600 34px Fraunces,'Hiragino Mincho ProN','Yu Mincho',serif; } svg .s { font-weight: 500; fill: var(--sub); font-size: 18px; } svg .w { fill: var(--pt); } svg .gt { fill: var(--ac); }
+  .f1 { fill: var(--ac); } .f2 { fill: var(--mu); } .f3 { fill: var(--pn); } .ax { stroke: var(--ln); stroke-width: 1.5; fill: none; } .ik { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+  .p1 .hc { left: 0; top: 0; width: 1000px; height: 150px; background: repeating-linear-gradient(118deg, var(--ln) 0 1.5px, transparent 1.5px 13px); -webkit-mask: linear-gradient(100deg, transparent 35%, #000); mask: linear-gradient(100deg, transparent 35%, #000); }
+  .p1 h1 { position: absolute; left: 72px; top: 196px; font-size: 82px; } .p1 .ld { left: 72px; top: 574px; width: 760px; font-size: 24px; line-height: 1.8; } .p1 .pn { right: 0; top: 0; width: 440px; height: 810px; background: var(--pn); color: var(--pt); padding: 56px 48px; } .p1 .pn div { border-top: 2px solid var(--pa); padding: 18px 0 0; height: 228px; } .p1 .pn .n { font-size: 118px; color: var(--pa); } .p1 .pn p { font-size: 20px; line-height: 1.6; margin-top: 12px; }
+  .nf .p1 .pn .n { font-size: 96px; } .p2 .nt { left: 1080px; top: 196px; width: 288px; } .p2 .nt p { border-top: 3px solid var(--ink); padding: 12px 0 22px; } .p2 .nt b { display: block; font: 700 25px/1.5 'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif; }
+  .p3 table { position: absolute; left: 72px; top: 178px; width: 1296px; font-size: 22px; } .p3 td, .p3 th { height: 76px; padding: 0 24px; border-bottom: 1px solid var(--ln); } .p3 thead th { height: 104px; font: 700 27px/1.35 'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif; border-bottom: 3px solid var(--ink); } .p3 th:first-child { width: 250px; } .p3 thead small { display: block; font: 500 18px 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; color: var(--sub); } .p3 td .n { font-size: 38px; } .p3 td .n small { font-size: 19px; } .p3 .rc { background: var(--pn); color: var(--pt); border-color: color-mix(in srgb, var(--pt) 25%, transparent); } .p3 .rc small { color: var(--pt); } .p3 .rc .n { color: var(--pa); } .p3 .bd { left: 640px; top: 146px; background: var(--ac); color: var(--bg); font-weight: 700; font-size: 18px; line-height: 32px; padding: 0 16px; } .p3 td svg { vertical-align: -5px; margin-right: 10px; } .hb { fill: none; stroke: currentColor; stroke-width: 2; } .hf { fill: currentColor; }
+  .p5 ol { position: absolute; left: 72px; top: 180px; width: 640px; } .p5 li { display: grid; grid-template-columns: 74px 1fr; border-top: 1px solid var(--ink); padding: 18px 0 0; height: 124px; } .p5 li .n { font-size: 58px; color: var(--ac); } .p5 li b { display: block; font: 700 28px/1.4 'BIZ UDPMincho','Hiragino Mincho ProN','Yu Mincho',serif; } .p5 .rk { left: 72px; top: 570px; width: 640px; background: var(--card); padding: 18px 26px; font-size: 19px; } .p5 .rk b { display: block; font-size: 20px; } .p5 .ch { left: 768px; top: 180px; width: 600px; height: 556px; background: var(--card); }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 結論 -->
+<section class="active p1"><div class="hc ab"></div><div class="kk">配送便の統合提案　つばめ精機 生産管理部</div>
+<h1 class="t" data-w="880">朝の配送を<br><span class="g">5便から3便</span>にまとめ、<br>部品待ちを4分の1減らす</h1>
+<p class="ld ab">工場に着く便の時刻が重なり、荷下ろしの列ができている。車の台数と運転手の数は変えずに、時刻と積み合わせだけを組み直す。</p>
+<div class="pn ab"><div><span class="n">−26<small>%</small></span><p>工場での部品待ち<br>1日 11.4時間 → 8.4時間</p></div><div><span class="n">5→3<small>便</small></span><p>朝6時から9時に着く便の数</p></div><div><span class="n" data-w="344">1,180<small>万円</small></span><p>1年の効果<br>残業と臨時便の減少ぶん</p></div></div>
+<div class="ft" style="right:510px"><span>2026年4〜9月の入出荷記録と試算（架空の例）</span><span>1</span></div></section>
+<!-- 2 内訳 -->
+<section class="p2"><div class="kk">いま起きていること</div><h2 class="t">部品待ちの約7割は、便の重なりと積み替えで生まれる</h2>
+<svg class="ab " style="left:96px;top:172px" width="970" height="570" viewBox="0 0 970 570" role="img" aria-label="1日11.4時間の部品待ちの内訳。便の重なり4.6、積み替え3.2、棚を探す1.9、書類の確認1.1、その他0.6時間"><path d="M20 520L960 520" class="ax"/><text x="8" y="526" class="s" text-anchor="end">0</text><path d="M20 412L960 412" class="ax"/><text x="8" y="418" class="s" text-anchor="end">3</text><path d="M20 304L960 304" class="ax"/><text x="8" y="310" class="s" text-anchor="end">6</text><path d="M20 196L960 196" class="ax"/><text x="8" y="202" class="s" text-anchor="end">9</text><path d="M20 88L960 88" class="ax"/><text x="8" y="94" class="s" text-anchor="end">12</text><rect x="30" y="354.4" width="118" height="165.6" class="f1 gy"/><text x="89" y="340.4" class="nn" text-anchor="middle">4.6</text><text x="89" y="554" text-anchor="middle">便の重なり</text><path d="M148 354.4L186 354.4" class="ik" style="stroke-width:1.5;stroke-dasharray:3 4"/><rect x="186" y="239.2" width="118" height="115.2" class="f1 gy"/><text x="245" y="225.2" class="nn" text-anchor="middle">3.2</text><text x="245" y="554" text-anchor="middle">積み替え</text><path d="M304 239.2L342 239.2" class="ik" style="stroke-width:1.5;stroke-dasharray:3 4"/><rect x="342" y="170.8" width="118" height="68.4" class="f2 gy"/><text x="401" y="156.8" class="nn" text-anchor="middle">1.9</text><text x="401" y="554" text-anchor="middle">棚を探す</text><path d="M460 170.8L498 170.8" class="ik" style="stroke-width:1.5;stroke-dasharray:3 4"/><rect x="498" y="131.2" width="118" height="39.6" class="f2 gy"/><text x="557" y="117.2" class="nn" text-anchor="middle">1.1</text><text x="557" y="554" text-anchor="middle">書類の確認</text><path d="M616 131.2L654 131.2" class="ik" style="stroke-width:1.5;stroke-dasharray:3 4"/><rect x="654" y="109.6" width="118" height="21.6" class="f2 gy"/><text x="713" y="95.6" class="nn" text-anchor="middle">0.6</text><text x="713" y="554" text-anchor="middle">その他</text><path d="M772 109.6L810 109.6" class="ik" style="stroke-width:1.5;stroke-dasharray:3 4"/><rect x="810" y="109.6" width="140" height="410.4" class="f3 gy"/><text x="880" y="95.6" class="nn" text-anchor="middle">11.4</text><text x="880" y="554" text-anchor="middle">1日の合計</text><path d="M30 177.2v-14H304v14" class="ik"/><text x="167" y="147.2" class="gt" text-anchor="middle" style="font-size:22px">重なりと積み替えで 7.8時間</text></svg>
+<div class="nt ab"><p><b>便の重なり</b>7時台に3便が続けて着く。荷下ろし口は2つしかない。</p><p><b>積み替え</b>工場ごとに荷が分かれておらず、着いてから仕分けている。</p><p><b>棚を探す</b>並べ替えで減らせるが、先に便を直すほうが効く。</p></div>
+<div class="ft"><span>単位は時間。3工場の合計、平日124日の平均（架空の例）</span><span>2</span></div></section>
+<!-- 3 案の比較 -->
+<section class="p3"><div class="kk">3つの案の比較</div><h2 class="t" style="font-size:46px;top:70px">3便への統合が、費用と効果のつり合いで最もよい</h2>
+<table><thead><tr><th></th><th scope="col">時刻だけずらす<small>5便のまま</small></th><th scope="col" class="rc">3便にまとめる<small>おすすめ</small></th><th scope="col">外の倉庫にまかせる<small>部品センターを閉じる</small></th></tr></thead><tbody><tr><th scope="row">部品待ち（1日）</th><td><span class="n">10.6<small>時間</small></span></td><td class=rc><span class="n">8.4<small>時間</small></span></td><td><span class="n">7.9<small>時間</small></span></td></tr><tr><th scope="row">はじめの費用</th><td><span class="n">40<small>万円</small></span></td><td class=rc><span class="n">320<small>万円</small></span></td><td><span class="n">2,400<small>万円</small></span></td></tr><tr><th scope="row">1年の効果</th><td><span class="n">310<small>万円</small></span></td><td class=rc><span class="n">1,180<small>万円</small></span></td><td><span class="n">1,350<small>万円</small></span></td></tr><tr><th scope="row">元が取れるまで</th><td><span class="n">2<small>か月</small></span></td><td class=rc><span class="n">4<small>か月</small></span></td><td><span class="n">22<small>か月</small></span></td></tr><tr><th scope="row">現場の負担</th><td><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle class="hb" r="11"/></svg>小さい</td><td class="rc"><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle class="hb" r="11"/><path class="hf" d="M0 -11A11 11 0 0 1 0 11Z"/></svg>棚の並べ替えあり</td><td><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle class="hb" r="11"/><circle class="hf" r="11"/></svg>在庫の移動あり</td></tr><tr><th scope="row">始められる時期</th><td>来週</td><td class="rc">4週間後</td><td>9か月後</td></tr></tbody></table>
+<div class="ft"><span>費用と効果は概算。元が取れるまでの月数は切り上げ（架空の例）</span><span>3</span></div></section>
+<!-- 4 進め方 -->
+<section class="p4"><div class="kk">進め方</div><h2 class="t">12週間で3工場に広げ、途中で2回、続けるかを判断する</h2>
+<svg class="ab " style="left:72px;top:176px" width="1316" height="540" viewBox="0 0 1316 540" role="img" aria-label="12週間の工程。設計1から3週、棚の並べ替え2から5週、第1工場で試行4から7週、残り2工場8から11週、報告11から12週。判断は4週目と8週目の初め"><text x="371" y="28" class="s" text-anchor="middle">1</text><path d="M330 44L330 470" class="ax"/><text x="453" y="28" class="s" text-anchor="middle">2</text><path d="M412 44L412 470" class="ax"/><text x="535" y="28" class="s" text-anchor="middle">3</text><path d="M494 44L494 470" class="ax"/><text x="617" y="28" class="s" text-anchor="middle">4</text><path d="M576 44L576 470" class="ax"/><text x="699" y="28" class="s" text-anchor="middle">5</text><path d="M658 44L658 470" class="ax"/><text x="781" y="28" class="s" text-anchor="middle">6</text><path d="M740 44L740 470" class="ax"/><text x="863" y="28" class="s" text-anchor="middle">7</text><path d="M822 44L822 470" class="ax"/><text x="945" y="28" class="s" text-anchor="middle">8</text><path d="M904 44L904 470" class="ax"/><text x="1027" y="28" class="s" text-anchor="middle">9</text><path d="M986 44L986 470" class="ax"/><text x="1109" y="28" class="s" text-anchor="middle">10</text><path d="M1068 44L1068 470" class="ax"/><text x="1191" y="28" class="s" text-anchor="middle">11</text><path d="M1150 44L1150 470" class="ax"/><text x="1273" y="28" class="s" text-anchor="middle">12</text><path d="M1232 44L1232 470" class="ax"/><text x="0" y="28" class="s">週</text><path d="M1314 44L1314 470" class="ax"/><path d="M0 44L1314 44" class="ik"/><text x="0" y="94" text-anchor="font-size:23px">時刻と積み荷の設計</text><text x="0" y="120" class="s">生産管理</text><rect x="335" y="70" width="236" height="46" class="f2 gx"/><text x="352" y="100">3週間</text><path d="M0 138L1314 138" class="ax"/><text x="0" y="176" text-anchor="font-size:23px">棚の並べ替え</text><text x="0" y="202" class="s">部品センター</text><rect x="417" y="152" width="318" height="46" class="f2 gx"/><text x="434" y="182">4週間</text><path d="M0 220L1314 220" class="ax"/><text x="0" y="258" text-anchor="font-size:23px">第1工場で試す</text><text x="0" y="284" class="s">第1工場</text><rect x="581" y="234" width="318" height="46" class="f1 gx"/><text x="598" y="264" style="fill:var(--bg)">4週間</text><path d="M0 302L1314 302" class="ax"/><text x="0" y="340" text-anchor="font-size:23px">残り2工場に広げる</text><text x="0" y="366" class="s">各工場</text><rect x="909" y="316" width="318" height="46" class="f3 gx"/><text x="926" y="346" class="w">4週間</text><path d="M0 384L1314 384" class="ax"/><text x="0" y="422" text-anchor="font-size:23px">効果の確認と報告</text><text x="0" y="448" class="s">生産管理</text><rect x="1155" y="398" width="154" height="46" class="f2 gx"/><text x="1172" y="428">2週間</text><path d="M0 466L1314 466" class="ax"/><path d="M576 44L576 496" style="stroke:var(--ac);stroke-width:3"/><path d="M576 484l16 16-16 16-16-16z" class="f1"/><text x="602" y="508" class="gt" style="font-size:22px">判断1</text><text x="664" y="508" class="s">設計どおり進めるか</text><path d="M904 44L904 496" style="stroke:var(--ac);stroke-width:3"/><path d="M904 484l16 16-16 16-16-16z" class="f1"/><text x="930" y="508" class="gt" style="font-size:22px">判断2</text><text x="992" y="508" class="s">全工場に広げるか</text></svg>
+<div class="ft"><span>棒の色が濃いところほど、工場の協力が必要（架空の例）</span><span>4</span></div></section>
+<!-- 5 決めてほしいこと -->
+<section class="p5"><div class="kk">本日のお願い</div><h2 class="t">今日決めていただきたいのは3つ</h2>
+<ol><li><span class="n">1</span><div><b>朝の便を3便にまとめる方針</b>工場長会議で時刻表の案を確認する</div></li><li><span class="n">2</span><div><b>はじめの費用 320万円</b>棚の移設 210万円、表示と端末 110万円</div></li><li><span class="n">3</span><div><b>第1工場での4週間の試行</b>責任者と、中止する条件をここで決める</div></li></ol>
+<div class="rk ab"><b>うまくいかなかったとき</b>待ち時間が1日12時間を3日続けて超えたら、翌日から元の5便に戻す。棚の並びは5便でも使える形にしておく。</div>
+<div class="ch ab"><svg class="ab " style="left:0;top:0" width="600" height="556" viewBox="0 0 600 556" role="img" aria-label="はじめの320万円の費用は4か月目に回収し、1年後の累計は860万円になる"><text x="36" y="46" text-anchor="font-size:21px">累計の効果（万円）</text><g transform="translate(0 30)"><path d="M80 438L560 438" class="ax"/><text x="70" y="444" class="s" text-anchor="end">-400</text><path d="M80 330L560 330" class="ax"/><text x="70" y="336" class="s" text-anchor="end">0</text><path d="M80 222L560 222" class="ax"/><text x="70" y="228" class="s" text-anchor="end">400</text><path d="M80 114L560 114" class="ax"/><text x="70" y="120" class="s" text-anchor="end">800</text><path d="M80 330L560 330" class="ik"/><path d="M80.0 416.4L120.0 389.9L160.0 363.3L200.0 336.8L210 330L80 330Z" class="f2" style="opacity:.5"/><path d="M210 330L560 98V330Z" class="f1" style="opacity:.22"/><path d="M80.0 416.4L120.0 389.9L160.0 363.3L200.0 336.8L240.0 310.2L280.0 283.7L320.0 257.2L360.0 230.6L400.0 204.1L440.0 177.5L480.0 151.0L520.0 124.4L560.0 97.9" class="dr" style="fill:none;stroke:var(--ac);stroke-width:6" pathLength="1"/><circle cx="210.4" cy="330" r="10" style="fill:var(--card);stroke:var(--ac);stroke-width:5"/><text x="228.4" y="364">4か月目に元が取れる</text><circle cx="560" cy="97.908" r="8" class="f1"/><text x="540" y="75.8" class="gt" text-anchor="end" style="font-size:24px">1年後 860万円</text><text x="80" y="470" class="s" text-anchor="middle">0か月</text><text x="240" y="470" class="s" text-anchor="middle">4か月</text><text x="400" y="470" class="s" text-anchor="middle">8か月</text><text x="560" y="470" class="s" text-anchor="middle">12か月</text></g></svg></div>
+<div class="ft"><span>毎月およそ98万円の効果として計算（架空の例）</span><span>5</span></div></section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

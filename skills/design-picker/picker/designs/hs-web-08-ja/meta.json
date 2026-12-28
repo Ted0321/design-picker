@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-08-ja",
+  "name": "音の波",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "音の波が、画面を横切って動く",
+  "use": "音声のサービス、設備の見張り、番組、録音の仕事",
+  "themes": [
+    {
+      "id": "",
+      "name": "紫と珊瑚色",
+      "tone": "#2b1158"
+    },
+    {
+      "id": "a",
+      "name": "黄と紺",
+      "tone": "#ffd23e"
+    },
+    {
+      "id": "b",
+      "name": "水色と藍",
+      "tone": "#a6dcf1"
+    }
+  ],
+  "source": {
+    "name": "Cinematic Sound Viz",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

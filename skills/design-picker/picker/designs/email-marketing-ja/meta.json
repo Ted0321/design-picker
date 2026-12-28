@@ -1,0 +1,33 @@
+{
+  "id": "email-marketing",
+  "name": "主役ひとつ",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "商品ひとつと、下いっぱいの字",
+  "use": "新商品の告知、1点ものの販売、季節の売り出し",
+  "themes": [
+    {
+      "id": "",
+      "name": "橙と青緑の長靴",
+      "tone": "#fa703c"
+    },
+    {
+      "id": "a",
+      "name": "青と黄の長靴",
+      "tone": "#4974b0"
+    },
+    {
+      "id": "b",
+      "name": "黄緑と赤の長靴",
+      "tone": "#8aaa3b"
+    }
+  ],
+  "source": {
+    "name": "Email Marketing",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/email-marketing",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

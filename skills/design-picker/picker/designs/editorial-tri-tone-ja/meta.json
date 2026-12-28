@@ -1,0 +1,32 @@
+{
+  "id": "editorial-tri-tone-ja",
+  "name": "トライトーン",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "三色だけで刷った、おしゃれな雑誌",
+  "use": "店やイベントの企画、文化や暮らしの紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃と芥子と葡萄",
+      "tone": "#f3b6c6"
+    },
+    {
+      "id": "a",
+      "name": "薄荷と柿と紺",
+      "tone": "#a9e2cf"
+    },
+    {
+      "id": "b",
+      "name": "藤と若葉と夜",
+      "tone": "#ccbbff"
+    }
+  ],
+  "source": {
+    "name": "Editorial Tri-Tone",
+    "author": "Zara Zhang（beautiful-html-templates）",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/editorial-tri-tone",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

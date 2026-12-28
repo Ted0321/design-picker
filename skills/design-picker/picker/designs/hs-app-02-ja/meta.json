@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-02-ja",
+  "name": "すりガラスの空",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "情景で引き込む",
+  "catch": "ガラスごしに見る、あすの空",
+  "use": "観光や体験の予約受付、天気しだいで変わる運行の画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "夕焼けのガラス",
+      "tone": "#d26f71"
+    },
+    {
+      "id": "a",
+      "name": "晴天のガラス",
+      "tone": "#4cafd7"
+    },
+    {
+      "id": "b",
+      "name": "星月夜のガラス",
+      "tone": "#2a3274"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 画面の見本 app/02",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

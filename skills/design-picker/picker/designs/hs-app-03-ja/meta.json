@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-03-ja",
+  "name": "立体のつまみ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "回して混ぜる、ぶあつい絵の具皿",
+  "use": "配合や調合、焙煎や染めの工程、量を決める注文の画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "橙と紫と黄緑の台",
+      "tone": "#fc792b"
+    },
+    {
+      "id": "a",
+      "name": "桃とたまごと薄荷の台",
+      "tone": "#fd9eb6"
+    },
+    {
+      "id": "b",
+      "name": "空と珊瑚と若葉の台",
+      "tone": "#7395fc"
+    }
+  ],
+  "source": {
+    "name": "Playful 3D",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "web-prototype-taste-editorial",
+  "name": "エディトリアル",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "静かな紙に、栞をひとすじ",
+  "use": "文章の道具、出版、相談業の紹介ページ",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と墨、赤い栞",
+      "tone": "#fafaf8"
+    },
+    {
+      "id": "a",
+      "name": "夜の書庫",
+      "tone": "#10231d"
+    },
+    {
+      "id": "b",
+      "name": "葡萄酒の紙",
+      "tone": "#f7e3db"
+    }
+  ],
+  "source": {
+    "name": "Web Prototype Taste Editorial",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/web-prototype-taste-editorial",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  },
+  "parts": [
+    {
+      "name": "taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "file": "LICENSE-taste-skill"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>月見坂天文台｜発信室の反響盤</title>
+<meta name="description" content="架空の天文台の発信ダッシュボード（ダークダッシュボード 日本語版）" />
+<!-- 原案: Social Media Dashboard / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+:root{
+  --surface:#121318;--deep:#0B0C11;--ink:#ECEAF1;--soft:#D0C6AB;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.24);
+  --glass:rgba(52,52,58,.22);--glass2:rgba(66,64,62,.38);--head:rgba(18,19,24,.78);
+  --title:#FFF6DF;--gold:#FFD700;--gold-rgb:255,215,0;--on-gold:#3A3000;--cyan:#BDF4FF;--cyan-rgb:0,227,253;--moon:#08090D;--land:rgba(208,198,171,.14);
+  --font:'Space Grotesk','M PLUS 2','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif
+}
+/* a 夜明け：うすい空色に朝日の朱 */
+[data-theme=a]{--surface:#DCE7F4;--deep:#F7FAFE;--ink:#152445;--soft:#4A5B7E;--line:rgba(21,36,69,.14);--line2:rgba(21,36,69,.3);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.92);--head:rgba(220,231,244,.82);--title:#122042;--gold:#CB3A10;--gold-rgb:232,72,28;--on-gold:#FFFFFF;--cyan:#1557B8;--cyan-rgb:255,170,90;--moon:#DCE7F4;--land:rgba(21,36,69,.09)}
+/* b 極光：濃い紫に桃と若緑 */
+[data-theme=b]{--surface:#170B33;--deep:#0E0622;--ink:#F3EAFF;--soft:#C4B1E6;--line:rgba(216,180,255,.17);--line2:rgba(216,180,255,.34);
+  --glass:rgba(110,66,180,.2);--glass2:rgba(130,70,190,.36);--head:rgba(23,11,51,.8);--title:#FFE9F5;--gold:#FF6FB5;--gold-rgb:255,95,170;--on-gold:#3B0322;--cyan:#86F7CB;--cyan-rgb:90,247,190;--moon:#10062A;--land:rgba(216,180,255,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);color:var(--ink);line-height:1.7;overflow-x:hidden;min-height:100vh;font-size:15px;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(ellipse 60% 620px at 74% 0,rgba(var(--gold-rgb),.13),transparent 70%),radial-gradient(ellipse at 100% 100%,rgba(var(--cyan-rgb),.08),transparent 50%),var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+p,h1,h2,h3{text-wrap:pretty;word-break:auto-phrase}
+.w{padding-left:64px;padding-right:64px}
+header{position:sticky;top:0;z-index:100;background:var(--head);backdrop-filter:blur(28px) saturate(170%);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.l,.rr{display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;white-space:nowrap}
+.logo svg{filter:drop-shadow(0 0 7px rgba(var(--gold-rgb),.6))}.logo small{font-weight:400;font-size:12.5px;color:var(--soft)}
+.pills{display:flex;gap:8px}
+.pill{font-size:14px;font-weight:500;padding:5px 18px;min-height:38px;border-radius:99px;background:none;color:var(--soft);border:1px solid var(--line2);transition:.3s}
+.pill[aria-pressed=true]{background:var(--glass2);color:var(--title);border-color:var(--gold);box-shadow:0 0 26px rgba(var(--gold-rgb),.36)}
+.times button{font-size:14px;font-weight:500;padding:8px 12px;min-height:40px;background:none;color:var(--soft);border:0;border-bottom:2px solid transparent}
+.times button[aria-pressed=true]{color:var(--title);border-color:var(--gold)}
+.me{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35;white-space:nowrap}.me small{display:block;font-size:12px;color:var(--soft)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--deep);border:1px solid var(--gold);color:var(--title);flex:none}
+
+.hero{position:relative;padding-top:36px;padding-bottom:32px;border-bottom:1px solid var(--line);overflow:hidden;display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.eclipse{position:absolute;right:178px;top:-186px;width:430px;height:430px;pointer-events:none}
+.eclipse::before{content:'';position:absolute;inset:-90px;border-radius:50%;background:radial-gradient(circle,rgba(var(--gold-rgb),.62) 34%,rgba(var(--gold-rgb),.17) 45%,transparent 68%);animation:breath 6s ease-in-out infinite alternate}
+.eclipse::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--moon);box-shadow:0 0 0 2px rgba(var(--gold-rgb),.85),0 0 34px 4px rgba(var(--gold-rgb),.7),inset 0 -20px 60px rgba(var(--gold-rgb),.07)}
+[data-theme=a] .eclipse::after{background:radial-gradient(circle at 50% 70%,#FFD9A6,#F47A3C 62%,#E8481C)}
+@keyframes breath{from{opacity:.72;transform:scale(.98)}to{opacity:1;transform:scale(1.035)}}
+.hero>div:not(.eclipse){position:relative}
+.hero h1{font-weight:600;font-size:clamp(32px,3.35vw,54px);line-height:1.36;letter-spacing:-.045em;color:var(--title);text-shadow:0 0 36px rgba(var(--gold-rgb),.3)}
+.hero p{font-size:15px;color:var(--soft);margin-top:8px}
+.acts{display:flex;gap:12px;padding-top:6px}
+.btn{font-size:14.5px;font-weight:600;padding:0 22px;height:48px;border-radius:8px;border:1px solid transparent;white-space:nowrap;transition:.3s}
+.b1{background:var(--gold);color:var(--on-gold);box-shadow:0 0 30px rgba(var(--gold-rgb),.42)}.b1:hover{box-shadow:0 0 46px rgba(var(--gold-rgb),.7);transform:translateY(-1px)}
+.b2{background:var(--head);color:var(--cyan);border-color:var(--cyan)}.b2:hover{background:var(--glass2)}
+
+.ask{padding-top:18px;padding-bottom:18px;background:var(--glass);border-bottom:1px solid var(--line)}
+.ask form{display:flex;gap:10px}.ask input{flex:1;min-width:0;font-size:16px;padding:12px 18px;background:var(--deep);border:1px solid var(--line2);border-radius:8px}
+.ask input::placeholder{color:var(--soft);opacity:.85}
+.tips{display:flex;gap:8px;align-items:center}.tips button{border:1px solid var(--line2);background:none;border-radius:99px;font-size:13px;padding:6px 14px;min-height:38px;color:var(--soft);white-space:nowrap}.tips button:hover{color:var(--ink);border-color:var(--gold)}
+.ans{padding-top:12px;font-size:15px}.ans:empty{display:none}.ans b{color:var(--title)}
+
+.con{max-width:1440px;margin:0 auto;padding-top:24px;padding-bottom:40px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:24px;position:relative;overflow:hidden;min-width:0}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.card h2{font-size:17px;font-weight:600;line-height:1.5;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2 small{font-weight:400;font-size:13px;color:var(--soft)}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.plat{display:flex;align-items:center;gap:16px;text-align:left;border-radius:12px;padding:15px 22px;background:var(--glass);border:1px solid var(--line);transition:.35s}
+.plat:hover{background:var(--glass2)}.plat[aria-pressed=true]{background:var(--glass2);border-color:var(--gold);box-shadow:0 0 40px rgba(var(--gold-rgb),.26)}
+.plat svg{flex:none;color:var(--gold)}.plat b{display:block;font-size:17px;font-weight:600;line-height:1.4}.plat span span{font-size:13.5px;color:var(--soft)}
+.plat em{margin-left:auto;font-style:normal;font-size:13.5px;color:var(--cyan)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi{padding:18px 22px}.kpi .k{font-size:14px;color:var(--soft)}
+.kpi .v{font-size:42px;font-weight:700;letter-spacing:-.035em;line-height:1.2;margin:2px 0 4px;font-variant-numeric:tabular-nums}.kpi .v small{font-size:18px;font-weight:600;margin-left:3px;letter-spacing:0}
+.kpi .d{font-size:14px;color:var(--cyan);font-weight:600}.kpi .d small{font-weight:400;font-size:13px;color:var(--soft);margin-left:8px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.chart{position:relative;margin-top:12px}.chart svg{width:100%;height:384px;display:block;overflow:visible}
+.chart text{font-size:12px;fill:var(--soft);font-family:var(--font)}.chart .an{fill:var(--title);font-weight:600;font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.tip{position:absolute;pointer-events:none;background:var(--deep);border:1px solid var(--gold);border-radius:8px;padding:6px 12px;font-size:13px;line-height:1.5;transform:translate(-50%,-118%);white-space:nowrap;opacity:0;transition:opacity .15s}.tip b{font-size:16px;display:block}
+.map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:12px 0 14px}
+.map i{aspect-ratio:1;border-radius:3px;background:var(--land);display:block;position:relative;transition:.2s}
+.map i:hover{outline:2px solid var(--cyan);outline-offset:1px}
+.reg{list-style:none;font-size:14px}.reg li{display:grid;grid-template-columns:4.2em 1fr 3em;gap:10px;align-items:center;padding:3px 0}.reg i{height:5px;border-radius:9px;background:var(--gold);display:block}.reg b{text-align:right;font-weight:600}
+.where{font-size:13.5px;color:var(--soft);min-height:24px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--on-gold);background:var(--gold);padding:2px 13px;border-radius:99px;box-shadow:0 0 22px rgba(var(--gold-rgb),.35);margin-bottom:12px}
+.pm{display:flex;gap:11px;align-items:center;font-size:14px;line-height:1.4;font-weight:600}.pm small{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+.pb{font-size:15px;line-height:1.75;margin:10px 0 12px}
+.media{height:206px;border-radius:8px;border:1px solid rgba(var(--gold-rgb),.35);background:#08080C;overflow:hidden;position:relative}
+.media svg{position:absolute;inset:0;width:100%;height:100%}.media span{position:absolute;left:12px;bottom:8px;font-size:12.5px;color:#FFF3CF}
+.eng{display:flex;gap:16px;font-size:13.5px;color:var(--soft);margin-top:12px}.eng b{color:var(--ink);font-weight:600}
+.low{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card h2{margin-bottom:4px}.row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}.row:last-child{border:0}
+.row .n{flex:1;min-width:0}.row .c{font-size:13.5px;color:var(--soft);width:5.4em;text-align:right}.row svg{width:86px;height:26px;flex:none}
+.cm{padding:14px 0;border-bottom:1px solid var(--line)}.cm:last-child{border:0;padding-bottom:0}.cm .pm{justify-content:flex-start}.cm .av{width:30px;height:30px;border-color:var(--line2);font-size:13px}
+.cm p{font-size:14.5px;margin:7px 0 8px}.cm button{border:1px solid var(--line2);background:none;border-radius:99px;padding:4px 14px;min-height:34px;font-size:13px;margin-left:auto}.cm button[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:26px;font-size:13px;color:var(--soft)}
+dialog{margin:auto;border:1px solid var(--gold);background:var(--surface);color:var(--ink);border-radius:16px;padding:30px 32px;width:min(560px,calc(100vw - 32px));box-shadow:0 0 90px rgba(var(--gold-rgb),.26)}dialog::backdrop{background:rgba(5,5,12,.62);backdrop-filter:blur(8px)}
+dialog h2{font-size:23px;font-weight:600;color:var(--title);margin-bottom:14px}dialog textarea,dialog select{width:100%;background:var(--deep);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font-size:16px;line-height:1.7}dialog textarea{height:132px;resize:vertical}
+dialog label{display:block;font-size:14px;color:var(--soft);margin-bottom:14px}.dl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media (max-width:1180px){.w{padding-left:28px;padding-right:28px}.grid{grid-template-columns:1fr 1fr}.grid>:first-child{grid-column:1/-1}.me,.tips{display:none}.eclipse{right:120px}}
+@media (max-width:760px){.w{padding-left:16px;padding-right:16px}header{flex-wrap:wrap;gap:8px}.l{width:100%;justify-content:space-between}.logo small{display:none}.rr{width:100%}.times{display:flex;width:100%}.times button{flex:1;padding:8px 0}.pill{padding:5px 14px}
+ .hero{display:block;padding-top:130px;padding-bottom:22px}.eclipse{width:230px;height:230px;right:calc(50% - 115px);top:-128px}.eclipse::before{inset:-52px}.hero h1{font-size:7.7vw}.acts{margin-top:14px}.acts .btn{flex:1;padding:0 8px}
+ .plats{gap:10px}.plat{padding:12px;gap:10px;flex-wrap:wrap}.plat em{display:none}.plat svg{width:26px}.plat b{font-size:15px}.plat span span{font-size:12.5px}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi .v{font-size:31px}.kpi .d small{display:block;margin:0}
+ .grid,.low{grid-template-columns:1fr}.card{padding:18px}.chart svg{height:250px}.row svg{width:64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><div class="l">
+  <span class="logo"><svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="var(--gold)"/><circle cx="19" cy="14.5" r="11.5" fill="var(--moon)"/></svg><span>月見坂天文台 <small>発信室</small></span></span>
+  <div class="pills" role="group" aria-label="発信先"><button class="pill" data-p="s">ひとこと</button><button class="pill" data-p="v">動画</button></div></div>
+  <div class="rr"><div class="times" role="group" aria-label="期間"><button data-r="7">7日</button><button data-r="30">30日</button><button data-r="90">90日</button></div>
+  <div class="me"><span class="av">星</span><span>星野 ちひろ<small>広報・夜の当番</small></span></div></div></header>
+<section class="hero w"><div class="eclipse" aria-hidden="true"></div><div><h1 id="h1"></h1><p id="meta"></p></div><div class="acts"><button class="btn b2" id="csv">数字を書き出す</button><button class="btn b1" id="new">投稿を書く →</button></div></section>
+<section class="ask w"><form id="ask"><input id="q" aria-label="投稿にたずねる" placeholder="投稿にたずねる　例：月食、金曜" /><div class="tips"><button type="button">いちばん広がった</button><button type="button">質問が多い</button><button type="button">金曜の投稿</button></div></form><p class="ans" id="ans" role="status"></p></section>
+<main class="con w">
+ <div class="plats"><button class="plat" data-p="s"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6h24v16H15l-7 6v-6H4z"/><path d="M10 12h12M10 16h7"/></svg><span><b>ひとこと</b><span>短い文と写真の発信</span></span><em>今週 <i id="cntS" style="font-style:normal">9</i>本</em></button><button class="plat" data-p="v"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M13 11.5v9l7.5-4.5z" fill="currentColor"/></svg><span><b>動画</b><span>観測のようすと解説</span></span><em>今週 2本</em></button></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <section class="card"><h2><span id="ct"></span><small id="cs"></small></h2><div class="chart" id="chart"><svg id="svg"></svg><div class="tip" id="tip"></div></div></section>
+  <section class="card"><h2>見ている人の場所</h2><div class="map" id="map" role="img" aria-label="都道府県ごとの割合。長野、東京、愛知の順に多い"></div><p class="where" id="where">四角に重ねると、都道府県の割合が出ます</p><ul class="reg" id="reg"></ul></section>
+  <section class="card"><span class="tag" id="pt"></span><div class="pm"><span class="av">月</span><span>月見坂天文台<small id="pw"></small></span></div><p class="pb" id="pb"></p><div class="media"><svg viewBox="0 0 320 158" preserveAspectRatio="xMidYMid slice" id="media"></svg><span id="mc"></span></div><div class="eng" id="eng"></div></section>
+ </div>
+ <div class="low"><section class="card"><h2>いま話されている言葉 <small id="ts"></small></h2><div id="trend"></div></section><section class="card"><h2>届いた声 <small id="left"></small></h2><div id="cms"></div></section></div>
+</main>
+<footer class="w">月見坂天文台は架空の施設です。人名、投稿、数字もすべて見本です。</footer>
+<dialog id="dlg" aria-labelledby="dh"><form id="post"><h2 id="dh">投稿を書く</h2><label>本文<textarea id="tx" maxlength="140" required placeholder="今夜の空のことを、ひとつだけ。"></textarea></label><div class="dl"><span id="len" style="font-size:14px;color:var(--soft)">あと140字</span><span style="display:flex;gap:10px"><button type="button" class="btn b2" id="cl">やめる</button><button class="btn b1">見本に加える</button></span></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const moon=n=>`<rect width="320" height="158" fill="#08080C"/>${Array.from({length:46},(_,i)=>`<circle cx="${(i*83)%320}" cy="${(i*47+i*i)%158}" r="${i%7==0?1.3:.6}" fill="#fff" opacity="${.3+i%5*.12}"/>`).join('')}${n?Array.from({length:7},(_,i)=>{const x=40+i*40,k=[0,.35,.7,1,.7,.35,0][i],d=i<3?-1:1;return `<g transform="translate(${x} ${96-Math.sin(i/6*Math.PI)*42})"><clipPath id="m${i}"><circle r="15"/></clipPath><circle r="15" fill="${i==3?'#B4482A':'#F5E7BD'}"/>${i==3?'':`<circle clip-path="url(#m${i})" cx="${d*(30-k*26)}" r="15.5" fill="#3A1A14" opacity=".92"/>`}</g>`}).join(''):`<g fill="none" stroke="#FFD98A" stroke-width=".9" opacity=".8">${Array.from({length:15},(_,i)=>`<ellipse cx="160" cy="70" rx="${12+i*13}" ry="${12+i*13}" stroke-dasharray="${30+i*7} ${18+i*3}" transform="rotate(${i*29} 160 70)"/>`).join('')}</g><path d="M0 158V128l60-16 40 10 34-24h52l26 22 60-8 48 18v28z" fill="#020204"/><path d="M134 98a26 26 0 0152 0z" fill="#17141A" stroke="#FFD98A" stroke-width="1"/><path d="M157 72l8 0v20h-8z" fill="#FFD98A"/>`}`;
+const D={s:{unit:'本',big:9,h:n=>`今週のひとこと、${n}本。<br>金曜の月食が、いちばん遠くまで。`,meta:'反応した人の割合は先週より0.6ポイント上がりました。月食の実況は38,000人に届いています。',ct:'見守る人の増え方',end:14287,rise:[319,1180,2960],an:[[.42,'観望会の告知'],[.83,'月食の実況']],
+ k:{7:[['見守る人',14287,'人','+2.3%','先週 13,968人'],['反応した割合',4.8,'%','+0.4','先週 4.4%'],['いいね',1842,'','+18%','先週より280多い'],['転送',487,'','+22%','先週より88多い']],30:[['見守る人',14287,'人','+9.0%','先月 13,107人'],['反応した割合',4.5,'%','+0.3','先月 4.2%'],['いいね',7206,'','+14%','先月より885多い'],['転送',1734,'','+11%','先月より172多い']],90:[['見守る人',14287,'人','+26%','3か月前 11,327人'],['反応した割合',4.1,'%','+0.7','3か月前 3.4%'],['いいね',19840,'','+31%','前の90日より4,695多い'],['転送',4962,'','+27%','前の90日より1,055多い']]},
+ tag:'押された割合 5.8%',w:'金曜 21:42',b:'いま、いちばん深いところです。赤い月は、地球の夕焼けぜんぶが映った色。あと12分で光が戻ります。',m:1,mc:'月食の7枚　20:33〜23:51',e:[['いいね',312],['転送',148],['返事',42]],
+ t:[['皆既月食','412件',[3,4,6,5,9,16,20]],['赤い月','268件',[2,3,3,5,8,14,17]],['望遠鏡のえらび方','142件',[8,7,9,9,11,10,13]],['ふたご座流星群','98件',[2,3,5,6,8,9,12]],['子どもと星空','87件',[7,8,7,9,8,10,9]]],
+ p:[['金曜','いま、いちばん深いところです。',148,42],['木曜','明日の月食、始まりは20時33分です。',96,18],['水曜','双眼鏡でも、クレーターは見えます。',44,31],['日曜','観望会の写真を並べました。',52,9]]},
+v:{unit:'本',big:2,h:()=>'今週の動画、2本。<br>「星の回り方」が、最後まで見られた。',meta:'最後まで見た人は61%。平均より14ポイント高く、返事の半分は小学生の保護者からでした。',ct:'登録した人の増え方',end:6204,rise:[208,742,1986],an:[[.3,'子ども向けの回'],[.78,'星の回り方']],
+ k:{7:[['登録した人',6204,'人','+3.5%','先週 5,996人'],['最後まで見た割合',61,'%','+14','ふだんは47%'],['見られた時間',1286,'時間','+38%','先週より354時間長い'],['返事',93,'','+29%','先週より21多い']],30:[['登録した人',6204,'人','+14%','先月 5,462人'],['最後まで見た割合',52,'%','+5','先月 47%'],['見られた時間',4310,'時間','+19%','先月より688時間長い'],['返事',288,'','+12%','先月より31多い']],90:[['登録した人',6204,'人','+47%','3か月前 4,218人'],['最後まで見た割合',49,'%','+8','3か月前 41%'],['見られた時間',11920,'時間','+55%','前の90日より4,230時間長い'],['返事',742,'','+40%','前の90日より212多い']]},
+ tag:'最後まで見た 61%',w:'土曜 18:00',b:'シャッターを4時間あけておくと、星は円をかく。真ん中で動かない1つが、北極星です。',m:0,mc:'星の回り方　8分12秒',e:[['高評価',842],['転送',217],['返事',64]],
+ t:[['北極星の見つけ方','184件',[4,5,6,8,9,12,15]],['星の写真','156件',[6,6,8,9,9,12,13]],['冬の大三角','121件',[2,4,5,7,9,11,13]],['ドームの中','74件',[3,3,5,4,6,7,9]],['夜の音','58件',[2,3,3,4,6,6,8]]],
+ p:[['土曜','星の回り方',217,64],['火曜','ドームが開く音だけの3分',58,29]]}};
+const C=[['藤','藤代 まお','2日前','娘と毛布にくるまって見ました。「地球の夕焼け」の一言で、急に近くなりました。'],['井','井手 こうじ','3日前','次の観望会は車いすでも屋上に上がれますか。'],['三','三好 りく','5日前','学校の双眼鏡でも見えたよ。先生が連絡帳に書いてくれた。']];const done=new Set([0]);
+let p='s',r='7';
+const fmt=(n)=>Number.isInteger(n)?n.toLocaleString():n.toFixed(1);
+function series(){const n=+r===7?8:+r===30?31:46,d=D[p],rise=d.rise[['7','30','90'].indexOf(r)];return Array.from({length:n},(_,i)=>{const t=i/(n-1),bump=1/(1+Math.exp(-(t-d.an[1][0]+.06)*18));return Math.round(d.end-rise*(1-(t*.5+bump*.5+Math.sin(i*1.7)*.012*(1-t))))})}
+let S=[];
+function chart(){S=series();S[S.length-1]=D[p].end;const e=$('#svg'),W=e.clientWidth,H=e.clientHeight,l=52,b=30,t=34,lo=Math.min(...S),hi=Math.max(...S),st=[50,100,200,250,500,1000].find(s=>(hi-lo)/s<=5)||1000,a=Math.floor(lo/st)*st,z=Math.ceil(hi/st)*st,X=i=>l+i/(S.length-1)*(W-l-14),Y=v=>H-b-(v-a)/(z-a)*(H-b-t);
+ let g='';for(let v=a;v<=z;v+=st)g+=`<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-9}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString()}</text>`;
+ const day=i=>{const d=new Date(2026,11,20-Math.round((1-i/(S.length-1))*+r));return `${d.getMonth()+1}/${d.getDate()}`};const step=Math.ceil(S.length/(W<420?4:7));for(let i=S.length-1;i>=0;i-=step)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i==S.length-1?'end':'middle'}">${day(i)}</text>`;
+ const pts=S.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+ g+=`<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="rgb(var(--gold-rgb))" stop-opacity=".34"/><stop offset="1" stop-color="rgb(var(--gold-rgb))" stop-opacity="0"/></linearGradient></defs><polygon points="${l},${H-b} ${pts} ${X(S.length-1)},${H-b}" fill="url(#g)"/><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 7px rgba(var(--gold-rgb),.55))"/>`;
+ D[p].an.forEach(([q,s],k)=>{const i=Math.round(q*(S.length-1));g+=`<circle cx="${X(i)}" cy="${Y(S[i])}" r="6.5" fill="var(--gold)" stroke="var(--surface)" stroke-width="3"/><text class="an" x="${X(i)-(k?14:0)}" y="${Y(S[i])-15}" text-anchor="${k?'end':'middle'}">${s}</text>`});
+ g+='<g id="hv" opacity="0"><line stroke="var(--cyan)" stroke-dasharray="3 4"/><circle r="5" fill="var(--cyan)"/></g>';e.innerHTML=g;
+ $('#chart').onpointermove=ev=>{const x=ev.clientX-e.getBoundingClientRect().left,i=Math.max(0,Math.min(S.length-1,Math.round((x-l)/(W-l-14)*(S.length-1)))),h=$('#hv');h.setAttribute('opacity',1);const L=h.children[0];L.setAttribute('x1',X(i));L.setAttribute('x2',X(i));L.setAttribute('y1',t);L.setAttribute('y2',H-b);h.children[1].setAttribute('cx',X(i));h.children[1].setAttribute('cy',Y(S[i]));const T=$('#tip');T.style.cssText=`opacity:1;left:${Math.max(60,Math.min(W-60,X(i)))}px;top:${Math.max(62,Y(S[i]))}px`;T.innerHTML=`${day(i)}<b>${S[i].toLocaleString()}人</b>`};
+ $('#chart').onpointerleave=()=>{$('#hv').setAttribute('opacity',0);$('#tip').style.opacity=0}}
+const M='北海道13,0,4 青森12,2,1 秋田11,3,1 岩手12,3,1 山形11,4,1 宮城12,4,2 石川8,5,2 富山9,5,2 新潟10,5,3 福島11,5,2 島根3,6,1 鳥取4,6,1 兵庫5,6,3 京都6,6,3 福井7,6,1 岐阜8,6,3 長野9,6,15 群馬10,6,3 栃木11,6,2 茨城12,6,2 山口3,7,1 広島4,7,2 岡山5,7,2 大阪6,7,4 滋賀7,7,1 愛知8,7,7 山梨9,7,4 埼玉10,7,5 東京11,7,11 千葉12,7,4 和歌山6,8,1 奈良7,8,1 三重8,8,1 静岡9,8,4 神奈川11,8,6 長崎0,8,1 佐賀1,8,1 福岡2,8,3 大分3,8,1 熊本2,9,1 宮崎3,9,1 愛媛5,9,1 香川6,9,1 鹿児島2,10,1 高知5,10,1 徳島6,10,1 沖縄0,11,1'.split(' ').map(s=>s.match(/^(\D+)(\d+),(\d+),(\d+)$/).slice(1));
+$('#map').innerHTML=M.map(([n,c,w,v])=>`<i data-n="${n}" data-v="${v}" style="grid-area:${+w+1}/${+c+1};background:${v<2?'var(--land)':`rgba(var(--gold-rgb),${Math.min(1,.14+v*.075)})`};${v>9?'box-shadow:0 0 14px rgba(var(--gold-rgb),.6)':''}"></i>`).join('');
+$('#map').onpointerover=e=>{if(e.target.dataset.n)$('#where').textContent=`${e.target.dataset.n}　${e.target.dataset.v==1?'1%以下':e.target.dataset.v+'%'}`};
+$('#reg').innerHTML=[['甲信',19],['関東',33],['東海',15],['そのほか',33]].map(x=>`<li>${x[0]}<i style="width:${x[1]*2.4}%"></i><b>${x[1]}%</b></li>`).join('');
+const spark=a=>`<svg viewBox="0 0 86 26" aria-hidden="true"><polyline fill="none" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round" points="${a.map((v,i)=>`${2+i*13.6},${24-v*1.1}`).join(' ')}"/><circle cx="83.6" cy="${24-a[6]*1.1}" r="2.4" fill="var(--gold)"/></svg>`;
+function voice(){$('#left').textContent=`返事待ち ${C.length-done.size}件`;$('#cms').innerHTML=C.map((c,i)=>`<div class="cm"><div class="pm"><span class="av">${c[0]}</span><span>${c[1]}<small>${c[2]}</small></span><button aria-pressed="${done.has(i)}">${done.has(i)?'✓ 返事ずみ':'返事ずみにする'}</button></div><p>${c[3]}</p></div>`).join('');$$('#cms button').forEach((b,i)=>b.onclick=()=>{done.has(i)?done.delete(i):done.add(i);voice();$$('#cms button')[i].focus()})}
+function draw(){const d=D[p];$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));$$('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+ $('#h1').innerHTML=d.h(d.big);$('#meta').textContent=d.meta;$('#ct').textContent=d.ct;$('#cs').textContent=`12月20日までの${r}日間`;
+ $('#kpis').innerHTML=d.k[r].map(k=>`<div class="card kpi"><div class="k">${k[0]}</div><div class="v">${fmt(k[1])}<small>${k[2]}</small></div><div class="d">↗ ${k[3]}<small>${k[4]}</small></div></div>`).join('');
+ $('#pt').textContent=d.tag;$('#pw').textContent=d.w;$('#pb').textContent=d.b;$('#media').innerHTML=moon(d.m);$('#mc').textContent=d.mc;$('#eng').innerHTML=d.e.map(e=>`<span>${e[0]} <b>${e[1]}</b></span>`).join('');$('#ts').textContent='この1週間';$('#trend').innerHTML=d.t.map(t=>`<div class="row"><span class="n">${t[0]}</span>${spark(t[2])}<span class="c">${t[1]}</span></div>`).join('');$('#cntS').textContent=D.s.big;chart()}
+$$('[data-p]').forEach(b=>b.onclick=()=>{p=b.dataset.p;$('#ans').textContent='';draw()});$$('[data-r]').forEach(b=>b.onclick=()=>{r=b.dataset.r;draw()});
+function ask(q){q=q.trim();if(!q)return $('#ans').textContent='';const P=D[p].p;let h;if(/広|転送/.test(q))h=[...P].sort((a,b)=>b[2]-a[2]).slice(0,1);else if(/質問|返事/.test(q))h=[...P].sort((a,b)=>b[3]-a[3]).slice(0,2);else{const key=q.replace(/の投稿|曜日?|について/g,'');h=P.filter(x=>x.join().includes(key))}
+ const a=$('#ans');a.innerHTML='';if(!h.length){a.textContent=`「${q}」に当てはまる投稿は、今週はありません。曜日や題材の言葉で試してください。`;return}h.forEach((x,i)=>{const s=document.createElement('span');const b=document.createElement('b');b.textContent=`「${x[1]}」`;s.append(b,`${x[0]}・転送${x[2]}・返事${x[3]}${i<h.length-1?'　／　':''}`);a.append(s)})}
+$('#ask').onsubmit=e=>{e.preventDefault();ask($('#q').value)};$$('.tips button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;ask(b.textContent)});
+$('#csv').onclick=()=>{const t='\ufeff項目,値,変化\n'+D[p].k[r].map(k=>`${k[0]},${k[1]}${k[2]},${k[3]}`).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='反響.csv';a.click();$('#csv').textContent='書き出しました';setTimeout(()=>$('#csv').textContent='数字を書き出す',1800)};
+$('#new').onclick=()=>$('#dlg').showModal();$('#cl').onclick=()=>$('#dlg').close();$('#tx').oninput=e=>$('#len').textContent=`あと${140-e.target.value.length}字`;
+$('#post').onsubmit=e=>{e.preventDefault();D.s.p.unshift(['今日',$('#tx').value,0,0]);D.s.big++;$('#tx').value='';$('#dlg').close();p='s';draw();ask('今日')};
+voice();draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(chart,120)});
+</script>
+</body></html>

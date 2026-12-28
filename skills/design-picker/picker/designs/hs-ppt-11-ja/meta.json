@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-11-ja",
+  "name": "言い切り提案",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "結論は見出し、根拠は右の濃い面",
+  "use": "業務改善の提案、投資の相談、役員への説明",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと緑",
+      "tone": "#efeae4"
+    },
+    {
+      "id": "a",
+      "name": "紺と琥珀",
+      "tone": "#1c2f63"
+    },
+    {
+      "id": "b",
+      "name": "素焼きと葡萄",
+      "tone": "#e8a88e"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

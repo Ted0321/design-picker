@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-19-ja",
+  "name": "つめこみ報告",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "1枚で読み切る、図表の多い報告",
+  "use": "市場調査の報告、競合の比較、配って読んでもらう資料",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と青",
+      "tone": "#fafbfd"
+    },
+    {
+      "id": "a",
+      "name": "墨と若草",
+      "tone": "#25292d"
+    },
+    {
+      "id": "b",
+      "name": "藤と濃紫",
+      "tone": "#d7c6e6"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

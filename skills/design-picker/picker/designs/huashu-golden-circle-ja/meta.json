@@ -1,0 +1,33 @@
+{
+  "id": "huashu-golden-circle-ja",
+  "name": "同心円",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "輪の真ん中から、なぜを問う",
+  "use": "理念や方針の説明、事業の提案、学校や教室の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "山吹と朱",
+      "tone": "#f7a51d"
+    },
+    {
+      "id": "a",
+      "name": "深緑と黄",
+      "tone": "#92d3b2"
+    },
+    {
+      "id": "b",
+      "name": "桃と赤紫",
+      "tone": "#f3b7d0"
+    }
+  ],
+  "source": {
+    "name": "Golden Circle",
+    "author": "花叔 (alchaincyf)",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

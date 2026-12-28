@@ -1,0 +1,34 @@
+{
+  "id": "fs-notebook-tabs-ja",
+  "name": "見出し手帳",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "色の見出しでめくる、試作の手帳",
+  "use": "レシピや試作の記録、研究ノート、読書メモのアプリ",
+  "themes": [
+    {
+      "id": "",
+      "name": "芥子の机",
+      "tone": "#fbf5e7"
+    },
+    {
+      "id": "a",
+      "name": "藍の机",
+      "tone": "#cddaf0"
+    },
+    {
+      "id": "b",
+      "name": "牡丹の机",
+      "tone": "#f6d6d1"
+    }
+  ],
+  "source": {
+    "name": "Notebook Tabs",
+    "author": "Zara Zhang（zarazhangrui）",
+    "url": "https://github.com/zarazhangrui/frontend-slides",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "capsule-ja",
+  "name": "カプセル",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "丸い粒が浮かぶ、やさしい新商品",
+  "use": "暮らしの商品、美容や健康、新しい店の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りとお菓子色",
+      "tone": "#eff0eb"
+    },
+    {
+      "id": "a",
+      "name": "夜の湯",
+      "tone": "#273348"
+    },
+    {
+      "id": "b",
+      "name": "柚子",
+      "tone": "#f1d95c"
+    }
+  ],
+  "source": {
+    "name": "Capsule",
+    "author": "Zara Zhang（beautiful-html-templates）",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/capsule",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

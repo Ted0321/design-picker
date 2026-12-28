@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みちる｜会議メモが、動きだす。</title>
+<meta name="description" content="架空のサービス「みちる」の紹介資料（ベントー 日本語版）">
+<!-- 原案: huashu-bento-insight（alchaincyf / huashu-design, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700;800;900&family=Geist+Mono:wght@600;700;800&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700;800;900&family=Geist+Mono:wght@600;700;800&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 元のデザインのCSS（画面単位を固定の紙面 1920×1080 の px に直したもの） ══ */
+
+/* ============================================================
+   Bento Insight Grid
+   Light-grey & cream canvas,
+   unequal-height rounded bento cards, one insight per card,
+   giant display headlines with hard weight contrast,
+   Geist Mono tabular KPI numerals, inline-SVG sparklines.
+   Spec source: huashu-design references/design-styles.md
+   "Bento modular grid / Bento Grid" (neutral school · 95% fidelity)
+   ============================================================ */
+:root {
+  --bg:        #F5F5F7;  /* master page background (light grey)       */
+  --cream:     #FBFAF7;  /* warm cream alternate page background      */
+  --card:      #FFFFFF;  /* default card surface                      */
+  --card-dark: #1D1D1F;  /* hero inverse card                         */
+  --tint-blue: #EAF2FE;  /* tinted card — brand                       */
+  --tint-green:#EAF8F0;  /* tinted card — positive                    */
+  --tint-warm: #FDF3E7;  /* tinted card — highlight                   */
+  --ink:       #1D1D1F;  /* primary text                              */
+  --ink-soft:  #424245;  /* body copy                                 */
+  --muted:     #6E6E73;  /* secondary labels                          */
+  --faint:     #AEAEB2;  /* tertiary captions                         */
+  --dark-ink:  #F5F5F7;  /* text on dark card                         */
+  --dark-mut:  #98989D;  /* secondary text on dark card               */
+  --hairline:  #E8E8ED;  /* 1px card border                           */
+  --brand:     #0071E3;  /* brand blue — primary accent               */
+  --green:     #1FA958;  /* positive delta accent                     */
+  --orange:    #F08A24;  /* highlight / warning accent                */
+  --shadow:    0 2px 6px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.05);
+  --r-lg:      32px;     /* large card radius                         */
+  --r-md:      24px;     /* default card radius                       */
+  --r-sm:      14px;     /* chip radius                               */
+  --sans: 'Inter', 'Geist', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --display: 'Geist', 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --mono: 'Geist Mono', 'SF Mono', ui-monospace, 'Menlo', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #ECECEF; overflow: hidden; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* ---- fixed 1920×1080 stage, scaled to viewport ---- */
+#stage {
+  position: fixed; top: 50%; left: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center center;
+  background: var(--bg);
+  border-radius: 0;
+  overflow: hidden;
+}
+.slide {
+  position: absolute; inset: 0;
+  display: none;
+  padding: 84px 110px 76px;
+  background: var(--bg);
+}
+.slide.active { display: flex; flex-direction: column; }
+.slide.cream { background: var(--cream); }
+/* ---- shared typography ---- */
+.kicker {
+  font-family: var(--mono);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--brand);
+}
+.page-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 30px;
+}
+.page-head .right {
+  font-family: var(--mono); font-size: 14px;
+  letter-spacing: 2px; color: var(--muted);
+}
+.title {
+  font-family: var(--display);
+  font-size: 62px; font-weight: 800; letter-spacing: -2px;
+  line-height: 1.08; margin-top: 14px;
+}
+.title .thin { font-weight: 400; color: var(--muted); }
+.subtitle {
+  font-size: 19px; color: var(--muted); font-weight: 400;
+  margin-top: 14px; line-height: 1.6;
+}
+/* ---- card primitives ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+  padding: 36px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.card.dark { background: var(--card-dark); border-color: #2C2C2E; color: var(--dark-ink); }
+.card.tb { background: var(--tint-blue); border-color: #DCE9FB; }
+.card.tg { background: var(--tint-green); border-color: #D9EFE2; }
+.card.tw { background: var(--tint-warm); border-color: #F4E6D2; }
+.card.lg { border-radius: var(--r-lg); }
+.card-label {
+  font-size: 14px; font-weight: 600; color: var(--muted);
+  letter-spacing: .3px;
+}
+.card.dark .card-label { color: var(--dark-mut); }
+.kpi {
+  font-family: var(--mono); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px; line-height: 1;
+  margin-top: auto;
+}
+.kpi .unit { font-size: .42em; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+.card.dark .kpi .unit { color: var(--dark-mut); }
+.delta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 15px; font-weight: 600;
+  letter-spacing: 0;
+  border-radius: 100px; padding: 5px 13px;
+  width: fit-content;
+}
+.delta.up   { color: var(--green);  background: var(--tint-green); }
+.delta.down { color: var(--orange); background: var(--tint-warm); }
+.card.dark .delta.up { background: rgba(48,209,88,.16); color: #4CD377; }
+/* on tinted cards the matching tint pill would melt into the surface:
+   lift it onto the white card token so the delta stays legible */
+.card.tg .delta.up   { background: var(--card); }
+.card.tw .delta.down { background: var(--card); }
+.spark { display: block; width: 100%; }
+.icon {
+  width: 52px; height: 52px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  flex: none;
+}
+.icon.b { background: var(--tint-blue); color: var(--brand); }
+.icon.g { background: var(--tint-green); color: var(--green); }
+.icon.w { background: var(--tint-warm); color: var(--orange); }
+.icon svg { width: 26px; height: 26px; }
+/* ============ 01 cover ============ */
+.cover { justify-content: space-between; }
+.cover .brand-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cover .logo {
+  font-family: var(--display); font-size: 23px; font-weight: 800; letter-spacing: -.5px;
+  display: flex; align-items: center; gap: 12px;
+}
+.cover .logo .dot {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: var(--brand); flex: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.cover .logo .dot svg { width: 16px; height: 16px; color: #fff; }
+.cover .display {
+  font-family: var(--display);
+  font-size: 138px; font-weight: 900; letter-spacing: -6px;
+  line-height: 1.04;
+}
+.cover .display .lite { font-weight: 300; color: var(--muted); letter-spacing: -4px; }
+.cover .cover-sub {
+  font-size: 22px; color: var(--muted); margin-top: 30px; line-height: 1.6;
+  font-weight: 400;
+}
+.cover .cover-sub b { color: var(--ink); font-weight: 700; }
+.cover-bento {
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 20px;
+}
+.cover-bento .card { padding: 26px 30px; min-height: 148px; }
+.cover-bento .kpi { font-size: 44px; margin-top: 14px; }
+/* ============ 02 agenda ============ */
+.agenda-grid {
+  flex: 1; display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px; margin-top: 8px;
+}
+.agenda-grid .card { padding: 40px 36px; }
+.agenda-grid .num {
+  font-family: var(--mono); font-size: 78px; font-weight: 700;
+  letter-spacing: -3px; color: var(--hairline);
+}
+.agenda-grid .card:nth-child(1) .num { color: var(--brand); }
+.agenda-grid h3 {
+  font-size: 27px; font-weight: 800; letter-spacing: -.5px; margin-top: auto;
+}
+.agenda-grid p { font-size: 15.5px; color: var(--muted); line-height: 1.65; margin-top: 12px; }
+/* ============ 03 quarter bento ============ */
+.bento {
+  flex: 1; display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 1.18fr 1fr;
+  gap: 22px;
+}
+.bento .a { grid-column: span 2; grid-row: span 2; }   /* dark hero, tall   */
+.bento .b { grid-column: span 2; }
+.bento .c { grid-column: span 2; }
+.bento .d { grid-column: span 2; }
+.bento .e { grid-column: span 1; }
+.bento .f { grid-column: span 1; }
+.bento .kpi-xl { font-size: 96px; letter-spacing: -4px; }
+.bento .kpi-lg { font-size: 64px; }
+.bento .kpi-md { font-size: 52px; }
+.bento .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.bento .foot { font-size: 14px; color: var(--muted); margin-top: 14px; }
+.card.dark .foot { color: var(--dark-mut); }
+/* ============ 04 one-insight ============ */
+.insight { align-items: center; justify-content: center; text-align: center; }
+.insight .kicker { margin-bottom: 26px; }
+.insight .giant {
+  font-family: var(--mono); font-weight: 800;
+  font-size: 360px; letter-spacing: -18px; line-height: .95;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.insight .giant .pct { font-size: .38em; font-weight: 700; color: var(--brand); letter-spacing: -4px; }
+.insight .giant-label {
+  font-family: var(--display);
+  font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-top: 18px;
+}
+.insight .giant-note { font-size: 19px; color: var(--muted); margin-top: 16px; max-width: 880px; line-height: 1.7; }
+.insight .chip-row { display: flex; gap: 16px; margin-top: 44px; }
+.insight .chip {
+  background: var(--card); border: 1px solid var(--hairline);
+  border-radius: 100px; box-shadow: var(--shadow);
+  padding: 13px 26px; font-size: 15.5px; color: var(--muted);
+}
+.insight .chip b { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+/* ============ 05 growth chart ============ */
+.chart-grid {
+  flex: 1; display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 22px;
+}
+.chart-grid .main { grid-row: span 2; padding: 40px 44px; }
+.bars {
+  flex: 1; display: flex; align-items: flex-end; gap: 44px;
+  padding-top: 36px;
+}
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; height: 100%; justify-content: flex-end; }
+.bar-col .val { font-family: var(--mono); font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-col .bar {
+  width: 100%; border-radius: 16px 16px 8px 8px;
+  background: #E4E4E9;
+}
+.bar-col.hot .bar { background: var(--brand); }
+.bar-col.hot .val { color: var(--brand); }
+.bar-col .q { font-family: var(--mono); font-size: 14px; color: var(--muted); letter-spacing: 1px; }
+.chart-grid .side .kpi { font-size: 56px; }
+/* ============ 06 product bento ============ */
+.product-grid {
+  flex: 1; display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1.12fr 1fr;
+  gap: 22px;
+}
+.product-grid .wide { grid-column: span 2; }
+.product-grid h3 { font-size: 25px; font-weight: 800; letter-spacing: -.4px; }
+.product-grid p { font-size: 15.5px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+.product-grid .meta {
+  margin-top: auto; padding-top: 20px;
+  font-family: var(--mono); font-size: 14px; color: var(--muted);
+  display: flex; justify-content: space-between;
+}
+.product-grid .meta b { color: var(--green); font-weight: 600; }
+/* ============ 07 quote ============ */
+.quote-grid {
+  flex: 1; display: grid;
+  grid-template-columns: 2fr 1fr; gap: 22px;
+}
+.quote-card { padding: 64px 72px; justify-content: center; }
+.quote-mark { color: var(--brand); margin-bottom: 30px; }
+.quote-mark svg { width: 56px; height: 42px; }
+.quote-text {
+  font-family: var(--display);
+  font-size: 44px; font-weight: 700; letter-spacing: -1px; line-height: 1.42;
+}
+.quote-text em { font-style: normal; color: var(--brand); }
+.quote-attr { margin-top: 40px; display: flex; align-items: center; gap: 18px; }
+.quote-attr .avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--tint-blue); color: var(--brand);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-weight: 800; font-size: 21px;
+  flex: none;
+}
+.quote-attr .who b { display: block; font-size: 18px; font-weight: 700; }
+.quote-attr .who span { font-size: 14.5px; color: var(--muted); }
+.quote-side { display: grid; grid-template-rows: 1fr 1fr; gap: 22px; }
+.quote-side .kpi { font-size: 58px; }
+/* ============ 08 efficiency 2×2 ============ */
+.eff-grid {
+  flex: 1; display: grid;
+  grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  gap: 22px;
+}
+.eff-grid .card { padding: 38px 42px; }
+.eff-grid .kpi { font-size: 84px; letter-spacing: -3px; }
+.eff-grid .row { display: flex; justify-content: space-between; align-items: flex-start; }
+/* ============ 09 roadmap ============ */
+.road-grid {
+  flex: 1; display: grid;
+  grid-template-columns: repeat(3, 1fr); gap: 22px;
+}
+.road-grid .card { padding: 42px 40px; }
+.road-grid .q-tag {
+  font-family: var(--mono); font-size: 14px; font-weight: 600;
+  letter-spacing: 2px; color: var(--brand); margin-bottom: 22px;
+}
+.road-grid h3 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; }
+.road-grid ul { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 16px; }
+.road-grid li {
+  font-size: 16px; color: var(--ink-soft); line-height: 1.6;
+  padding-left: 26px; position: relative;
+}
+.road-grid li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--brand);
+}
+.road-grid .card:nth-child(2) li::before { background: var(--green); }
+.road-grid .card:nth-child(3) li::before { background: var(--orange); }
+.road-grid .target {
+  margin-top: auto; padding-top: 26px; border-top: 1px solid var(--hairline);
+  font-size: 14.5px; color: var(--muted);
+}
+.road-grid .target b { font-family: var(--mono); color: var(--ink); font-size: 17px; }
+/* ============ 10 closing ============ */
+.closing { justify-content: space-between; }
+.closing .display {
+  font-family: var(--display);
+  font-size: 168px; font-weight: 900; letter-spacing: -8px; line-height: 1;
+}
+.closing .display .blue { color: var(--brand); }
+.closing .sum-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.closing .sum-row .card { padding: 28px 32px; flex-direction: row; align-items: center; gap: 18px; }
+.closing .sum-row .kpi { font-size: 40px; margin: 0; }
+.closing .sum-row .card-label { font-size: 14.5px; }
+.closing .foot-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 14px; color: var(--muted); letter-spacing: 1px;
+}
+/* ---- entrance motion (transform/opacity only, ease-out stagger) ---- */
+@keyframes slide-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide.active > * {
+  animation: slide-rise .55s cubic-bezier(.16, 1, .3, 1) backwards;
+}
+.slide.active > *:nth-child(2) { animation-delay: .07s; }
+.slide.active > *:nth-child(3) { animation-delay: .14s; }
+.slide.active > *:nth-child(4) { animation-delay: .21s; }
+.slide.active > *:nth-child(5) { animation-delay: .28s; }
+/* ---- runtime chrome ---- */
+#counter {
+  position: fixed; right: 28px; bottom: 22px; z-index: 50;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 2px;
+  color: var(--muted);
+  background: rgba(255,255,255,.85);
+  border: 1px solid var(--hairline);
+  border-radius: 100px; padding: 8px 18px;
+  backdrop-filter: blur(8px);
+}
+#counter b { color: var(--brand); font-weight: 600; }
+#keyhint {
+  position: fixed; left: 28px; bottom: 22px; z-index: 50;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+</style>
+<style>
+/* ══ 共通の土台（紙面の拡大縮小・ページ送り） ══ */
+:root{--W:1920px;--H:1080px}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+
+/* ══ 日本語版の調整 ══ */
+:root{--jp:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;--sans:"Geist",var(--jp);--display:"Geist",var(--jp);--mono:"Geist Mono",var(--jp);--bar:#E4E4E9;--on-brand:#fff;--dark-line:#2C2C2E;--spark:#4C9FFF;--room:#F5F5F7;--pager:var(--ink);--tb-line:#DCE9FB;--tg-line:#D9EFE2;--tw-line:#F4E6D2;--green-t:#157a40;--orange-t:#a85508;--dk-green:#4CD377}
+#view{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.slide{padding:70px 100px 84px}
+.kicker,.page-head .right{font-family:var(--sans);font-size:21px;font-weight:700;letter-spacing:.05em}.page-head .right{color:var(--muted);font-weight:500}
+.title{font-size:72px;font-weight:700;letter-spacing:-.035em;line-height:1.25;margin-top:8px}.page-head{margin-bottom:28px}
+.card{padding:34px 38px}.card.dark{border-color:var(--dark-line)}.card.tb{border-color:var(--tb-line)}.card.tg{border-color:var(--tg-line)}.card.tw{border-color:var(--tw-line)}
+.card-label{font-size:23px;letter-spacing:0;line-height:1.45;font-weight:500}
+.kpi{font-family:"Geist",var(--jp);font-weight:800;letter-spacing:-.05em}.kpi .unit{font-weight:700;margin-left:6px}
+.delta{font-family:var(--sans);font-size:20px;font-weight:700;padding:8px 18px;white-space:nowrap}
+.delta.up{color:var(--green-t)}.delta.down{color:var(--orange-t)}.card.dark .delta.up{color:var(--dk-green)}
+.foot,.bento .foot{font-size:21px;line-height:1.6;color:var(--muted);margin-top:16px}
+.cover .logo{font-size:34px;letter-spacing:0;font-weight:700}.cover .logo .dot{width:44px;height:44px;border-radius:13px}.cover .logo .dot svg{width:26px;height:26px;color:var(--on-brand)}
+.cover .display{font-size:196px;font-weight:700;letter-spacing:-.06em;line-height:1.14;margin-left:-8px}.cover .display .lite{font-weight:400;letter-spacing:-.06em}
+.cover .cover-sub{font-size:28px;margin-top:22px}
+.cover-bento .card{padding:26px 32px;min-height:176px}.cover-bento .kpi{font-size:68px;margin-top:auto}
+.bento{grid-template-rows:1.1fr 1fr}.bento .kpi-xl{font-size:228px;letter-spacing:-.06em}.bento .kpi-lg{font-size:108px}.bento .kpi-md{font-size:92px}
+.bento .d{grid-column:span 2}.bento .e{grid-column:span 2}
+.bars{gap:26px}.bar-col{gap:12px}.bar-col .bar{background:var(--bar)}.bar-col .val{font-family:"Geist",var(--jp);font-size:32px;font-weight:700}.bar-col .q{font-family:var(--sans);font-size:20px;letter-spacing:0}.bar-col.hot .val{font-size:74px;line-height:1;letter-spacing:-.05em;font-weight:800}
+.chart-grid .main{padding:36px 42px}.chart-grid .side .kpi{font-size:112px}
+.road-grid .card{padding:44px 42px}.road-grid .q-tag{font-family:var(--sans);font-size:21px;letter-spacing:.02em;margin-bottom:16px}.road-grid h3{font-size:50px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+.road-grid ul{margin-top:26px;gap:18px}.road-grid li{font-size:26px;line-height:1.65;padding-left:30px}.road-grid li::before{top:17px;width:10px;height:10px}
+.road-grid .target{font-size:23px;padding-top:24px}.road-grid .target b{font-family:"Geist",var(--jp);font-size:84px;letter-spacing:-.04em;margin-right:8px}
+.shot{margin-top:28px;border-radius:18px;padding:30px 30px;font-size:26px;line-height:2.15;font-weight:500;background:var(--bg);color:var(--ink-soft)}
+.shot p{margin:0;display:flex;justify-content:space-between;gap:14px}.shot mark{background:none;color:inherit;border-bottom:4px solid var(--orange)}.shot b{color:var(--brand)}
+.closing .display{font-size:196px;font-weight:700;letter-spacing:-.06em;line-height:1.14;margin:0 0 0 -8px}.closing .subtitle{font-size:28px}
+.closing .sum-row .card{padding:26px 34px;gap:24px}.closing .sum-row .kpi{font-size:72px;white-space:nowrap}.closing .sum-row .card-label{font-size:22px}
+.closing .foot-row{font-family:var(--sans);font-size:20px;letter-spacing:0}
+.navs{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;color:var(--muted);font:600 19px/1 var(--sans)}
+#view .navs button{width:52px;height:48px;border:0;background:none;color:inherit;font-size:22px;border-radius:24px}#view .navs button:hover{background:var(--card);color:var(--brand)}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#0C0E12;--cream:#0C0E12;--card:#191C23;--card-dark:#C8F560;--tint-blue:#1D2A4A;--tint-green:#15352B;--tint-warm:#3A2A18;--ink:#F3F5F7;--ink-soft:#D3D8E0;--muted:#A2AAB8;--faint:#6d7584;--dark-ink:#12160A;--dark-mut:#3f4c18;--hairline:#2A2F3A;--brand:#C8F560;--green:#5BE0A0;--orange:#FFAE57;--shadow:none;--bar:#343B49;--on-brand:#12160A;--dark-line:#C8F560;--spark:#12160A;--room:#0C0E12;--tb-line:#2a3b66;--tg-line:#1f4b3d;--tw-line:#523c23;--green-t:#7df0b8;--orange-t:#FFC27F;--dk-green:#12160A}
+:root[data-theme=a] .card.dark .delta.up{background:rgba(18,22,10,.12)}:root[data-theme=a] .shot{background:#0C0E12}
+:root[data-theme=b]{--bg:#F8E3D6;--cream:#FBEDE3;--card:#FFF9F4;--card-dark:#5A1733;--tint-blue:#FFC9B5;--tint-green:#DDE3B4;--tint-warm:#FFDC8F;--ink:#4A1229;--ink-soft:#5f2c40;--muted:#825063;--faint:#b98;--dark-ink:#FFEDE0;--dark-mut:#eab9ae;--hairline:#F0D3C3;--brand:#D6401F;--green:#6F7B1E;--orange:#D6401F;--shadow:0 2px 6px rgba(90,23,51,.05),0 12px 32px rgba(90,23,51,.08);--bar:#EFC9B8;--dark-line:#5A1733;--spark:#FF9C7A;--room:#FBEDE3;--tb-line:#f7b9a1;--tg-line:#cdd59a;--tw-line:#f5cb70;--green-t:#525c10;--orange-t:#7d3f00;--dk-green:#FFD98A}
+:root[data-theme=b] .card.dark .delta.up{background:rgba(255,217,138,.16)}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1920" data-h="1080">
+<div id="deck" class="">
+<!-- 1 表紙 -->
+<section class="slide cream cover">
+  <div class="brand-row"><div class="logo"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>みちる</div><div class="kicker">サービス紹介　2026年冬</div></div>
+  <div><h1 class="display">会議メモが<span class="lite">、</span><br><span class="lite">ひとりでに</span>片づく。</h1><div class="cover-sub">走り書きを貼るだけで、<b>やること・担当・期日</b>の3つに分かれます。</div></div>
+  <div class="cover-bento">
+    <div class="card dark"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="card-label">期日どおりに終わる割合</span><span class="delta up">8週間で</span></div><div class="kpi">78<span class="unit">%</span></div></div>
+    <div class="card"><span class="card-label">メモを貼る時間</span><div class="kpi">1<span class="unit">分</span></div></div>
+    <div class="card"><span class="card-label">最初の準備</span><div class="kpi">30<span class="unit">分</span></div></div>
+    <div class="card tb"><span class="card-label">試したチーム</span><div class="kpi">3<span class="unit">つ・24人</span></div></div>
+  </div>
+</section>
+<!-- 2 課題 -->
+<section class="slide">
+  <div class="page-head"><div><div class="kicker">いま起きていること</div><h2 class="title">決めたのに、<span class="thin">終わらない。</span></h2></div><div class="right">試用前の4週間・会議126件</div></div>
+  <div class="bento">
+    <div class="card lg dark a"><div class="row"><span class="card-label">期日までに終わらなかった割合</span></div><div class="kpi kpi-xl">59<span class="unit">%</span></div>
+      <svg class="spark" viewBox="0 0 280 72" preserveAspectRatio="none" aria-hidden="true" style="margin-top:28px;height:96px"><path d="M0,30 L93,26 L186,22 L280,12 L280,72 L0,72 Z" fill="var(--spark)" opacity=".16"/><path d="M0,30 L93,26 L186,22 L280,12" fill="none" stroke="var(--spark)" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+      <div class="foot">4週間で、少しずつ増えていた</div></div>
+    <div class="card b"><span class="card-label">担当者の名前がない</span><div class="kpi kpi-lg">38<span class="unit">%</span></div></div>
+    <div class="card c"><span class="card-label">期日が「なるべく早く」</span><div class="kpi kpi-lg">34<span class="unit">%</span></div></div>
+    <div class="card tb d"><span class="card-label">書いたきり、誰も開いていない</span><div class="kpi kpi-lg">28<span class="unit">%</span></div></div>
+    <div class="card tw e"><span class="card-label">メモの清書に使う時間<br>（1人あたり、週）</span><div class="kpi kpi-lg">5.2<span class="unit">時間</span></div></div>
+  </div>
+</section>
+<!-- 3 数字とグラフ -->
+<section class="slide">
+  <div class="page-head"><div><div class="kicker">8週間の試用結果</div><h2 class="title">期日どおりが、<span class="thin">ほぼ倍に。</span></h2></div><div class="right">2026年10月5日から11月27日</div></div>
+  <div class="chart-grid">
+    <div class="card lg main"><div style="display:flex;justify-content:space-between;align-items:center"><span class="card-label">期日までに終わった「やること」の割合（%）</span><span class="delta up">＋37ポイント</span></div>
+      <div class="bars">
+        <div class="bar-col"><span class="val">41</span><div class="bar" data-y style="height:41%"></div><span class="q">1週目</span></div>
+        <div class="bar-col"><span class="val">44</span><div class="bar" data-y style="--n:1;height:44%"></div><span class="q">2週目</span></div>
+        <div class="bar-col"><span class="val">52</span><div class="bar" data-y style="--n:2;height:52%"></div><span class="q">3週目</span></div>
+        <div class="bar-col"><span class="val">58</span><div class="bar" data-y style="--n:3;height:58%"></div><span class="q">4週目</span></div>
+        <div class="bar-col"><span class="val">63</span><div class="bar" data-y style="--n:4;height:63%"></div><span class="q">5週目</span></div>
+        <div class="bar-col"><span class="val">69</span><div class="bar" data-y style="--n:5;height:69%"></div><span class="q">6週目</span></div>
+        <div class="bar-col"><span class="val">74</span><div class="bar" data-y style="--n:6;height:74%"></div><span class="q">7週目</span></div>
+        <div class="bar-col hot"><span class="val">78</span><div class="bar" data-y style="--n:7;height:78%"></div><span class="q">8週目</span></div>
+      </div></div>
+    <div class="card tg side"><div style="display:flex;justify-content:space-between;align-items:center"><span class="card-label">その場で担当が決まった</span><span class="delta up">28%から</span></div><div class="kpi">91<span class="unit">%</span></div></div>
+    <div class="card tw side"><div style="display:flex;justify-content:space-between;align-items:center"><span class="card-label">清書に使う時間（週）</span><span class="delta down">5.2時間から</span></div><div class="kpi">1.6<span class="unit">時間</span></div></div>
+  </div>
+</section>
+<!-- 4 進め方 -->
+<section class="slide">
+  <div class="page-head"><div><div class="kicker">使い方</div><h2 class="title">貼る、埋める、<span class="thin">つづきから。</span></h2></div><div class="right">会議1回につき4分</div></div>
+  <div class="road-grid">
+    <div class="card lg"><div class="q-tag">会議が終わったら</div><h3>メモを貼る</h3><div class="shot"><p>看板の色みもう一回見る</p><p>見積もり 2社 早めに</p><p>大きさは前と同じでOK</p></div><ul><li>走り書きや写真のままでよい</li></ul><div class="target"><b>1分</b>書いた人</div></div>
+    <div class="card lg"><div class="q-tag">席を立つ前に</div><h3>空きを埋める</h3><div class="shot"><p>色見本を取り寄せる<b>小野寺</b></p><p>見積もりを頼む<mark>担当は？</mark></p><p>大きさは前回と同じ<b>決定</b></p></div><ul><li>足りない担当と期日に印がつく</li></ul><div class="target"><b>3分</b>全員で</div></div>
+    <div class="card lg tb"><div class="q-tag">次の会議の前日</div><h3>つづきから始める</h3><div class="shot"><p>終わった<b>9件</b></p><p>残っている<b>2件</b></p><p>次の議題<b>2件を先頭に</b></p></div><ul><li>残りが、次の議題に自動で載る</li></ul><div class="target"><b>0分</b>みちるにおまかせ</div></div>
+  </div>
+</section>
+<!-- 5 締め -->
+<section class="slide cream closing">
+  <div class="kicker">次の一歩</div>
+  <div><h2 class="display">次の会議を、<br><span class="blue">1枚目</span>に。</h2><div class="subtitle" style="margin-top:22px">いちばん宿題の多い会議のメモを、1枚だけ貼ってみてください。</div></div>
+  <div><div class="sum-row">
+      <div class="card"><div class="kpi">4<span class="unit">週間</span></div><span class="card-label">無料で試せる期間</span></div>
+      <div class="card"><div class="kpi">1<span class="unit">チーム</span></div><span class="card-label">はじめる単位</span></div>
+      <div class="card"><div class="kpi">0<span class="unit">円</span></div><span class="card-label">途中でやめる費用</span></div>
+    </div><div class="foot-row" style="margin-top:26px"><span>みちる サービス紹介</span><span>サービス、人名、数字、料金はすべて架空の例です</span></div></div>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count="pad">01 / 05</span><button type="button" data-go="1" aria-label="次のページ">→</button></div>
+</div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

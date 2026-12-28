@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-17-ja",
+  "name": "線一本の報告",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "なにも起きない年を、余白で語る",
+  "use": "安全報告、理念や方針の説明、少ない言葉で伝えたい報告",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と墨と赤",
+      "tone": "#f6f5f0"
+    },
+    {
+      "id": "a",
+      "name": "夜と琥珀",
+      "tone": "#12171d"
+    },
+    {
+      "id": "b",
+      "name": "青磁と赤",
+      "tone": "#adc4bc"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 info/17",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

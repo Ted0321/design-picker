@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-13-ja",
+  "name": "夜のガラス箱",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "明かりの上に並ぶ、ガラスの箱",
+  "use": "法人向けのサービス紹介、予約や問い合わせの仕組み",
+  "themes": [
+    {
+      "id": "",
+      "name": "ランプの茶色",
+      "tone": "#522719"
+    },
+    {
+      "id": "a",
+      "name": "夜の海の青",
+      "tone": "#0d2855"
+    },
+    {
+      "id": "b",
+      "name": "藤色の朝",
+      "tone": "#cfbbec"
+    }
+  ],
+  "source": {
+    "name": "Glassmorphism Bento",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

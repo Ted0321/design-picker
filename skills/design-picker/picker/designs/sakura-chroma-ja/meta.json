@@ -1,0 +1,32 @@
+{
+  "id": "sakura-chroma",
+  "name": "サクラクローム",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "昔のカセットのような六色",
+  "use": "催し、社内の取り組み、親しみを持ってほしい商品",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りに六色",
+      "tone": "#f1e5cb"
+    },
+    {
+      "id": "a",
+      "name": "夜の遊園地",
+      "tone": "#1f1945"
+    },
+    {
+      "id": "b",
+      "name": "海辺のソーダ",
+      "tone": "#e6f4f4"
+    }
+  ],
+  "source": {
+    "name": "Sakura Chroma",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

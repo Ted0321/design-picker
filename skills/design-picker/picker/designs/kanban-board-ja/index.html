@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>湯けむり音楽祭｜準備の板</title>
+<meta name="description" content="架空の音楽祭の準備ボード（カンバン 日本語版）" />
+<!-- 原案: Kanban Board / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+:root{--bg:#F4F3FA;--paper:#FFFFFF;--ink:#1A1D29;--muted:#5A6075;--line:#E2E3EE;--line2:#C4C8D8;--accent:#5B3DF0;--on:#FFFFFF;--soft:#ECE8FF;
+ --t1:#5B3DF0;--b1:#E4DEFF;--t2:#0F7272;--b2:#CFF0EC;--t3:#B0265A;--b3:#FFDCE7;--t4:#86590B;--b4:#FCEBC4;--t5:#4F566B;--b5:#E6E9F1;--done:#2C8A4F;
+ --p1:#D6336C;--p2:#12807F;--p3:#956208;--p4:#247A45;--shadow:0 1px 2px rgba(26,29,41,.05);--lift:0 14px 30px rgba(60,40,160,.18);
+ --font:'Inter','BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif}
+/* a 舞台裏の夜：濃い紺紫に電球の橙 */
+[data-theme=a]{--bg:#14102A;--paper:#211A40;--ink:#F6EFE2;--muted:#B5A9CF;--line:#372E5E;--line2:#5A4D8C;--accent:#FFB13D;--on:#2A1700;--soft:#3D2F3E;
+ --t1:#FFD08A;--b1:#51391F;--t2:#8FEBDD;--b2:#174A50;--t3:#FFB0C7;--b3:#5C2140;--t4:#F5EC93;--b4:#4A4720;--t5:#CFC8E6;--b5:#3A3260;--done:#7DE0A0;--shadow:none;--lift:0 14px 34px rgba(0,0,0,.5)}
+/* b 茶屋の縁側：抹茶と小豆 */
+[data-theme=b]{--bg:#DDE2BE;--paper:#FBFAE9;--ink:#2C2A1B;--muted:#626243;--line:#D3D6AE;--line2:#A6AB7B;--accent:#7A2136;--on:#FFF4E8;--soft:#F3DDD3;
+ --t1:#7A2136;--b1:#F0CFC8;--t2:#2D5A2C;--b2:#CFE0AE;--t3:#A03A12;--b3:#FAD3B4;--t4:#6F5208;--b4:#F4E19C;--t5:#54543C;--b5:#E3E3C8;--done:#3E7A34;--lift:0 14px 28px rgba(80,80,30,.26)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:1fr 292px;min-height:100vh}
+main{padding:20px 22px 32px;min-width:0}
+aside{padding:22px 24px;border-left:1px solid var(--line);background:var(--paper)}
+.top{display:flex;align-items:center;gap:14px;padding-bottom:16px}
+h1{margin:0;font-size:23px;line-height:1.3;font-weight:700;letter-spacing:-.02em;white-space:nowrap}h1 small{font-weight:400;font-size:14px;color:var(--muted);letter-spacing:0;margin-left:10px}
+.day{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap}.day i{width:7px;height:7px;background:currentColor;border-radius:50%}
+.sp{flex:1}.search{padding:9px 13px;border:1px solid var(--line2);border-radius:9px;font-size:14px;width:190px;background:var(--paper);min-height:42px}.search::placeholder{color:var(--muted)}
+.pri{background:var(--accent);color:var(--on);border:0;border-radius:9px;padding:9px 18px;font-weight:700;min-height:42px;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.bar>span{font-size:13px;color:var(--muted)}.mem{display:flex;margin-right:14px}
+.av{width:34px;height:34px;border-radius:50%;border:2px solid var(--paper);font-size:14px;font-weight:700;color:#fff;display:inline-grid;place-items:center;padding:0;flex:none;line-height:1}
+.mem .av{margin-left:-6px;transition:.15s}.mem .av:first-child{margin-left:0}.mem .av:hover{transform:translateY(-2px)}.mem .av[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;z-index:1}
+.mem.any .av[aria-pressed=false]{opacity:.35}
+.chip{padding:6px 14px;min-height:36px;border-radius:99px;border:1px solid var(--line2);background:none;font-size:13px;color:var(--muted)}.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sort{border:1px solid var(--line2);border-radius:9px;background:var(--paper);padding:6px 10px;font-size:13px;min-height:36px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.col{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:460px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:.15s}
+.col.over{border-color:var(--accent);background:color-mix(in srgb,var(--soft) 60%,var(--paper))}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 9px;border-bottom:1px dashed var(--line2)}
+.ch b{font-size:15px;display:flex;align-items:center;gap:9px}.ch i{width:9px;height:9px;border-radius:50%}.ch span{font-size:13px;color:var(--muted);font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:11px;overflow:hidden;cursor:grab;text-align:left;padding:0;width:100%;display:block;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative}
+.card:hover{border-color:var(--accent);box-shadow:var(--lift);transform:translateY(-2px)}.card.drag{opacity:.35}
+.card .tag{display:flex;justify-content:space-between;align-items:center;padding:4px 13px;font-size:12.5px;font-weight:700;line-height:1.6}
+.card .tag span{font-weight:600}
+.card .in{padding:9px 13px 11px;display:block}.card .t{display:block;font-size:14.5px;font-weight:700;line-height:1.55;letter-spacing:-.01em;word-break:auto-phrase;text-wrap:pretty}
+.pg{display:block;height:5px;background:var(--b5);border-radius:9px;overflow:hidden;margin:9px 0 2px}.pg i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.mt{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;color:var(--muted)}.mt .av{width:26px;height:26px;font-size:12.5px;border:0}.mt .due{margin-left:auto}.mt .late{color:var(--t3);font-weight:700}
+.pt{letter-spacing:1px;color:var(--accent);font-size:10.5px}
+.stop{border-color:var(--t3)}.stop .in::after{content:'返事待ちで止まっています';display:block;margin-top:9px;padding-top:7px;border-top:1px dashed var(--t3);font-size:12.5px;color:var(--t3);font-weight:700}
+.col[data-c="3"] .t{color:var(--muted);font-weight:400}.col[data-c="3"] .tag{filter:saturate(.7)}
+.add{padding:11px;border:1px dashed var(--line2);background:none;border-radius:10px;color:var(--muted);font-size:13.5px;min-height:44px}.add:hover{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+.none{color:var(--muted);font-size:13px;text-align:center;padding:26px 0}
+aside section+section{margin-top:28px}aside h2{font-size:14px;margin:0 0 10px;font-weight:700}
+.big{font-size:54px;font-weight:700;letter-spacing:-.05em;line-height:1}.big small{font-size:15px;letter-spacing:0;color:var(--muted);font-weight:400;margin-left:6px}
+.pulse{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:14px 0 8px}.pulse i{height:22px;border-radius:3px;background:var(--b5);transition:.3s}.pulse i.on{background:var(--accent)}.pulse i.mid{background:var(--accent);opacity:.32}
+.note{font-size:13px;color:var(--muted);margin:0}
+.who{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}.who .av{width:30px;height:30px;border:0;font-size:13px}.who b{font-weight:600}.who i{display:block;height:4px;border-radius:9px;background:var(--b5);margin-top:3px}.who i u{display:block;height:100%;border-radius:9px}
+.block{padding:15px 16px;border-radius:12px;background:var(--b3);color:var(--ink);font-size:13.5px}.block b{color:var(--t3);display:block;font-size:15px;margin-bottom:4px}.block button{margin-top:11px;border:1px solid var(--t3);background:none;color:var(--t3);border-radius:8px;padding:7px 14px;font-weight:700;min-height:38px;width:100%}
+.block p{margin:0;word-break:auto-phrase}
+.fic{font-size:12.5px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);padding:0;width:min(500px,calc(100vw - 32px));box-shadow:0 40px 100px rgba(10,5,40,.4);overflow:hidden}dialog::backdrop{background:rgba(15,10,40,.45);backdrop-filter:blur(4px)}
+dialog .hd{padding:9px 26px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between}dialog form{padding:20px 26px 26px}
+dialog label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}dialog input[type=text],dialog select{display:block;width:100%;border:1px solid var(--line2);background:var(--bg);border-radius:9px;padding:10px 12px;font-size:16px;color:var(--ink);margin-top:5px;min-height:46px}
+dialog input[type=range]{display:block;width:100%;accent-color:var(--accent);min-height:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fo{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}.sec{border:1px solid var(--line2);background:none;border-radius:9px;padding:9px 18px;min-height:42px}
+@media (max-width:1180px){.app{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}aside section+section{margin:0}.fic{grid-column:1/-1;margin:0}}
+@media (max-width:900px){.bar{flex-wrap:wrap}.board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scroll-padding:16px}.col{flex:0 0 82%;scroll-snap-align:start;max-width:320px}main{padding:16px}.top{flex-wrap:wrap}h1 small{display:block;margin:0}.sp{display:none}.search{flex:1;width:auto}.sort,.bar>span{display:none}.bar{gap:7px;padding:10px 12px}.chip{padding:6px 11px}.mem{margin-right:40px}aside{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app"><main>
+ <div class="top"><h1>湯けむり音楽祭<small>準備の板</small></h1><span class="day"><i></i>本番まで12日</span><span class="sp"></span><input class="search" id="q" type="search" aria-label="札をさがす" placeholder="札をさがす" /><button class="pri" data-new="0">＋ 札をつくる</button></div>
+ <div class="bar"><span>担当</span><div class="mem" id="mem"></div><span>種類</span><div id="kinds" style="display:flex;gap:6px;flex-wrap:wrap"></div><span class="sp"></span><select class="sort" id="sort" aria-label="並べ方"><option value="0">並び：置いた順</option><option value="1">並び：期日が近い順</option><option value="2">並び：手間が大きい順</option></select></div>
+ <div class="board" id="board"></div>
+</main>
+<aside><section><h2>進みぐあい</h2><div class="big" id="pct"></div><div class="pulse" id="pulse"></div><p class="note" id="pn"></p></section><section><h2>終わらせた手間</h2><div id="who"></div></section><section><h2>止まっている札</h2><div class="block" id="block"></div></section><p class="fic">音楽祭、人名、予定はすべて架空の例です。札は押すと開きます。パソコンでは、つかんで動かせます。</p></aside></div>
+<dialog id="dlg" aria-label="札の中身"><div class="hd" id="hd"></div><form id="f"><label>すること<input type="text" id="ft" required maxlength="40" /></label><div class="two"><label>置き場所<select id="fc"></select></label><label>担当<select id="fw"></select></label></div><div class="two"><label>種類<select id="fk"></select></label><label>期日<select id="fd"></select></label></div><label>手間 <b id="po"></b><input type="range" id="fp" min="1" max="5" /></label><div class="fo"><button type="button" class="sec" id="cl">とじる</button><button class="pri">この内容にする</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const W=[['真','真鍋 りお','--p1'],['貝','貝塚 じん','--p2'],['五','五十嵐 なお','--p3'],['堂','堂本 けい','--p4']],K=['出演','会場','困りごと','下調べ','事務'],C=[['これから','var(--line2)'],['進行中','var(--accent)'],['確認中','var(--t4)'],['終わり','var(--done)']];
+// [列, 種類, すること, 担当, 手間, 期日, 進み, 止まり]
+let D=[[0,0,'朝の部、足湯ステージの曲順を決める',3,3,24],[0,1,'露天風呂わきの足もとの灯りを増やす',0,2,26],[0,3,'去年の来場者5人に、帰り道の話を聞く',2,5,27],[0,4,'宿の部屋割りを新しい表に写す',1,3,28],[1,0,'民謡クラブと合同の1曲を仕上げる',3,5,22,70],[1,1,'湯気で楽器がぬれない屋根を張る',2,3,23,45],[1,2,'送迎バスが坂の下で曲がれない',1,2,21,80],[1,1,'道案内の看板、文と絵を決める',0,3,23,30,1],[2,0,'出演者13組の到着時刻を書き出す',2,2,21],[2,1,'受付の場所を、足湯の横へ移す',0,3,22],[2,2,'売店の列が脱衣所の前をふさぐ',1,1,22],[3,4,'火を使う屋台の届け出',3,5,18],[3,4,'音響機材の保険を更新する',1,1,17],[3,3,'夜9時の音の大きさを測る',2,3,16],[3,1,'手ぬぐいの色見本をそろえる',0,2,15]].map((a,i)=>({id:241-i*3,c:a[0],k:a[1],t:a[2],w:a[3],p:a[4],d:a[5],g:a[6],s:a[7]}));
+let kind=-1,ppl=new Set,q='',srt=0,cur=null,dragId=null;
+$('#fc').innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]}`).join('');$('#fw').innerHTML=W.map((c,i)=>`<option value="${i}">${c[1]}`).join('');$('#fk').innerHTML=K.map((c,i)=>`<option value="${i}">${c}`).join('');$('#fd').innerHTML=Array.from({length:16},(_,i)=>`<option value="${15+i}">12月${15+i}日`).join('');
+const av=(w,x='')=>`<span class="av" style="background:var(${W[w][2]})" ${x}>${W[w][0]}</span>`,esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+function bar(){$('#mem').className='mem'+(ppl.size?' any':'');$('#mem').innerHTML=W.map((w,i)=>`<button class="av" style="background:var(${w[2]})" aria-pressed="${ppl.has(i)}" aria-label="${w[1]}の札だけ見る" title="${w[1]}">${w[0]}</button>`).join('');$$('#mem button').forEach((b,i)=>b.onclick=()=>{ppl.has(i)?ppl.delete(i):ppl.add(i);bar();draw();$$('#mem button')[i].focus()});
+ $('#kinds').innerHTML=['すべて',...K].map((k,i)=>`<button class="chip" aria-pressed="${kind===i-1}">${k}</button>`).join('');$$('#kinds button').forEach((b,i)=>b.onclick=()=>{kind=i-1;bar();draw();$$('#kinds button')[i].focus()})}
+function draw(){const ok=x=>(kind<0||x.k===kind)&&(!ppl.size||ppl.has(x.w))&&(!q||(x.t+W[x.w][1]).includes(q));
+ $('#board').innerHTML=C.map((c,i)=>{let L=D.filter(x=>x.c===i&&ok(x));if(srt)L=[...L].sort((a,b)=>srt==1?a.d-b.d:b.p-a.p);return `<section class="col" data-c="${i}" aria-label="${c[0]}"><div class="ch"><b><i style="background:${c[1]}"></i>${c[0]}</b><span>${L.length}</span></div>${L.map(x=>`<button class="card${x.s&&x.c<3?' stop':''}" draggable="true" data-id="${x.id}"><span class="tag" style="background:var(--b${x.k+1});color:var(--t${x.k+1})">${K[x.k]}<span>湯-${x.id}</span></span><span class="in"><span class="t">${esc(x.t)}</span>${i==1?`<span class="pg"><i style="width:${x.g||10}%"></i></span>`:''}<span class="mt">${av(x.w)}<span class="pt" aria-label="手間${x.p}">${'●'.repeat(x.p)}</span><span class="due${i<3&&x.d<=21?' late':''}">${i==3?'12/'+x.d+' 済':'12/'+x.d+(x.d<=21?' 今日':'')}</span></span></span></button>`).join('')||'<p class="none">当てはまる札はありません</p>'}${i==0?'<button class="add" data-new="0">＋ 札をつくる</button>':''}</section>`}).join('');
+ $$('.card').forEach(b=>{b.onclick=()=>edit(+b.dataset.id);b.ondragstart=e=>{dragId=+b.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId);setTimeout(()=>b.classList.add('drag'))};b.ondragend=()=>{dragId=null;draw()}});
+ $$('.col').forEach(c=>{c.ondragover=e=>{if(dragId!=null){e.preventDefault();c.classList.add('over')}};c.ondragleave=e=>{if(!c.contains(e.relatedTarget))c.classList.remove('over')};c.ondrop=e=>{e.preventDefault();const y=[...c.querySelectorAll('.card')].find(k=>{const r=k.getBoundingClientRect();return e.clientY<r.top+r.height/2});move(dragId,+c.dataset.c,y?+y.dataset.id:null)}});
+ $$('[data-new]').forEach(b=>b.onclick=()=>edit(null));side()}
+function move(id,c,before){const i=D.findIndex(x=>x.id===id);if(i<0||before===id)return draw();const [x]=D.splice(i,1);x.c=c;const j=before==null?-1:D.findIndex(y=>y.id===before);j<0?D.push(x):D.splice(j,0,x);draw()}
+function side(){const s=f=>D.filter(f).reduce((a,x)=>a+x.p,0),all=s(x=>1),dn=s(x=>x.c==3),md=s(x=>x.c==2||x.c==1);$('#pct').innerHTML=`${Math.round(dn/all*100)}%<small>${all}のうち${dn}</small>`;$('#pulse').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<dn/all*20-.5?'on':i<(dn+md)/all*20-.5?'mid':''}"></i>`).join('');$('#pn').textContent=`手をつけている分が${md}、これからが${all-dn-md}。`;
+ $('#who').innerHTML=W.map((w,i)=>[i,s(x=>x.w==i&&x.c==3),s(x=>x.w==i)]).sort((a,b)=>b[1]-a[1]).map(([i,a,b])=>`<div class="who">${av(i)}<span>${W[i][1]}<i><u style="width:${b?a/b*100:0}%;background:var(${W[i][2]})"></u></i></span><b>${a}／${b}</b></div>`).join('');
+ const b=D.find(x=>x.s&&x.c<3);$('#block').innerHTML=b?`<b>1枚が返事待ちです</b><p>「${esc(b.t)}」は、温泉組合からの文の確認を待っています。きのう一度連絡しました。</p><button>返事が来たことにする</button>`:'<b>いまはありません</b><p>止まっていた札は動きだしました。</p>';const bt=$('#block button');if(bt)bt.onclick=()=>{b.s=0;b.c=2;draw()}}
+function edit(id){cur=D.find(x=>x.id===id)||null;const x=cur||{c:0,k:0,t:'',w:0,p:2,d:28};$('#hd').innerHTML=cur?`<span>${K[x.k]}</span><span>湯-${x.id}</span>`:'<span>新しい札</span>';$('#hd').style.cssText=`background:var(--b${x.k+1});color:var(--t${x.k+1})`;for(const[a,b]of[['ft','t'],['fc','c'],['fw','w'],['fk','k'],['fd','d'],['fp','p']])$('#'+a).value=x[b];$('#po').textContent=x.p;$('#dlg').showModal()}
+$('#fp').oninput=e=>$('#po').textContent=e.target.value;$('#cl').onclick=()=>$('#dlg').close();
+$('#f').onsubmit=e=>{e.preventDefault();const v={t:$('#ft').value,c:+$('#fc').value,w:+$('#fw').value,k:+$('#fk').value,d:+$('#fd').value,p:+$('#fp').value};cur?Object.assign(cur,v):D.push({id:Math.max(...D.map(x=>x.id))+3,...v});$('#dlg').close();draw()};
+$('#q').oninput=e=>{q=e.target.value.trim();draw()};$('#sort').onchange=e=>{srt=+e.target.value;draw()};bar();draw();
+</script>
+</body></html>

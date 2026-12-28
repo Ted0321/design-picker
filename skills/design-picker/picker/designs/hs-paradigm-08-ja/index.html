@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>夕日丘の窓口｜番号よびだし</title>
+<meta name="description" content="架空の町役場の番号よびだし画面（日本語版）" />
+<!-- 原案: Access Shapes The Form / huashu-design (花叔). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@700&display=swap" rel="stylesheet" /></noscript>
+<style>
+*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--bg:#FFD400;--ink:#14120A;--in:#FFD400;--b2:#fff}
+[data-theme=a]{--bg:#0B34B8;--ink:#fff;--in:#0B2C96;--b2:#FFE34D}
+[data-theme=b]{--bg:#FFB9A6;--ink:#4A0820;--in:#FFD9CC;--b2:#fff}
+html,body{margin:0;min-height:100%}body{font:700 26px/1.45 'BIZ UDGothic','BIZ UDPGothic','Yu Gothic UI','Hiragino Sans',sans-serif;color:var(--ink);background:var(--bg);word-break:auto-phrase}:focus-visible{outline:7px solid var(--b2);outline-offset:-12px}
+main{height:100vh;min-height:780px;display:grid;grid-template-columns:minmax(0,1fr) 35%;grid-template-rows:minmax(0,1fr) 150px}
+.now{padding:26px 44px 0;min-width:0;display:flex;flex-direction:column}.now p{margin:0;display:flex;align-items:center;gap:18px;font-size:34px}.now p small{font-size:20px;margin-left:auto}.nb{flex:1;min-height:0;position:relative;overflow:hidden}.nb span{position:absolute;left:-.035em;top:50%;transform:translateY(-50%);line-height:1;letter-spacing:-.045em;white-space:nowrap}h1{margin:0 0 20px;font-size:clamp(54px,5.900vw,88px);line-height:1.1;letter-spacing:-.03em}
+.nx{background:var(--ink);color:var(--in);padding:26px 34px;grid-row:1/3;grid-column:2;display:flex;flex-direction:column;min-height:0}[data-theme=a] .nx{background:#fff}.nx h2{margin:0 0 6px;font-size:30px}.nx ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}.nx li{flex:1;display:grid;grid-template-columns:78px 1fr auto;gap:20px;align-items:center;border-top:5px solid currentColor;font-size:clamp(60px,6.200vw,92px);line-height:1;letter-spacing:-.04em;min-height:92px;max-height:170px}.nx li small{font-size:27px;letter-spacing:0;text-align:right;line-height:1.3}.nx svg,.now svg{width:78px;height:78px;display:block}.now svg{width:62px;height:62px}.nx button{border:6px solid currentColor;background:none;color:inherit;min-height:88px;font-size:30px;margin-top:14px;line-height:1.25}
+.ac{grid-column:1;display:grid;grid-template-columns:1.7fr 1fr 1fr}.ac button{border:0;border-top:8px solid var(--ink);border-right:8px solid var(--ink);background:none;color:var(--ink);font-size:30px;line-height:1.25;padding:0 14px}.ac button:first-child{background:var(--ink);color:var(--in);font-size:42px}[data-theme=a] .ac button:first-child{background:var(--b2);color:#0A2472;border-color:#fff}.ac button:last-child{border-right:0}button:active{opacity:.75}
+@media (max-width:1050px){main{display:flex;flex-direction:column;height:auto;min-height:0}.ac{order:1}.nx{order:2}.now{padding:18px 18px 0}.now p{font-size:26px;flex-wrap:wrap}.now p small{width:100%;margin:0;order:-1}.now svg{width:46px;height:46px}.nb{height:225px;flex:none}h1{font-size:49px;margin-bottom:18px}.ac{grid-template-columns:1fr 1fr}.ac button{min-height:104px;font-size:27px}.ac button:first-child{grid-column:1/-1;font-size:36px;border-right:0}.nx{padding:22px 18px 26px}.nx li{grid-template-columns:52px 1fr auto;gap:12px;font-size:62px;min-height:98px}.nx li small{font-size:24px}.nx svg{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main><section class="now"><p><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="5" y="5" width="70" height="70" fill="currentColor"/></svg><span id="st"></span><small>夕日丘町役場（架空の町の例）</small></p><div class="nb" id="nb"><span id="no"></span></div><h1 id="h1" aria-live="assertive"></h1></section>
+<aside class="nx"><h2 id="wt"></h2><ol id="ls"></ol><button id="tk">番号札を出す</button></aside><div class="ac"><button id="go"></button><button id="ag">もう一度<br>声でよぶ</button><button id="ab">いなかった</button></div></main>
+<script>
+const $=s=>document.querySelector(s);let cur=214,win=3,last=219,again=0,Q=[215,216,217,218,219],msg='';
+const K=['住民票','引っこし','保険','税金','子育て'],kd=n=>K[n%5],SH=['<circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="13"/>','<path d="M40 11L72 68H8z" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/>'];
+function fit(){const b=$('#nb'),n=$('#no');n.style.fontSize='100px';const w=n.getBoundingClientRect().width||1;n.style.fontSize=Math.floor(Math.min((b.clientWidth-6)/w*100,b.clientHeight*1.22))+'px'}
+function draw(){$('#no').textContent=cur||'おわり';$('#st').textContent=cur?again?`${again+1}回めのよびだし`:'いまの番号':'おつかれさまでした';$('#h1').textContent=cur?`${win}番の窓口へどうぞ`:'待つ人はいません';$('#wt').textContent=Q.length?`あと${Q.length}人　約${Q.length*4}分`:'待つ人はいません';$('#ls').innerHTML=Q.slice(0,5).map((n,i)=>`<li><svg viewBox="0 0 80 80" aria-hidden="true">${SH[i?1:0]}</svg><span>${n}</span><small>${i?'まだ':'つぎ'}<br>${kd(n)}</small></li>`).join('');$('#go').textContent=Q.length?`${Q[0]}番をよぶ`:'受付をしめる';$('#go').disabled=!Q.length&&!cur;$('#ag').disabled=$('#ab').disabled=!cur;$('#tk').innerHTML=msg||'番号札を出す';fit()}
+function say(){if(!('speechSynthesis' in window)||!cur)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${cur}番のかた、${win}番の窓口へどうぞ`);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}
+$('#go').onclick=()=>{cur=Q.shift()||0;win=win%4+1;again=0;msg='';draw();say()};$('#ag').onclick=()=>{again++;draw();say()};$('#ab').onclick=()=>{const p=cur;cur=Q.shift()||0;Q.splice(2,0,p);if(!cur)cur=Q.shift();again=0;msg=`${p}番はあとでよびます`;draw()};$('#tk').onclick=()=>{Q.push(++last);msg=`${last}番を出しました`;draw()};addEventListener('resize',fit);document.fonts.addEventListener('loadingdone',fit);draw();
+</script>
+</body>
+
+</html>

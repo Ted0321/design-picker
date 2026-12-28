@@ -1,0 +1,33 @@
+{
+  "id": "huashu-bento-insight-ja",
+  "name": "ベントー",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "数字が片づく、新製品発表の箱庭",
+  "use": "新製品の発表、月次の報告、成果の一覧",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と青",
+      "tone": "#faf9f6"
+    },
+    {
+      "id": "a",
+      "name": "夜の発表会",
+      "tone": "#0d0e12"
+    },
+    {
+      "id": "b",
+      "name": "果実の皿",
+      "tone": "#fbeee5"
+    }
+  ],
+  "source": {
+    "name": "Bento Insight",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

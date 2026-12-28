@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>朝のまとめ｜島の診療所</title>
+<meta name="description" content="架空の島の診療所の一日を朝に見る画面（日本語版）" />
+<!-- 原案: Orbit General / OpenDesign. 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=New+Tegomin&family=Cormorant:wght@400;500;600&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=New+Tegomin&family=Cormorant:wght@400;500;600&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--s1:#F7C08F;--s2:#F2A97A;--s3:#E88E6B;--sea:#C9603F;--sea2:#D9754F;--land:#5A2A2A;--ink:#3F1C1E;--sub:#6A3328;--pa:#FFF1DC;--pi:#3F1C1E;--ps:#7A4636;--sun:#FFF3C9;--glow:rgba(255,243,201,.55);--ln:rgba(63,28,30,.55);--ac:#B23A22}
+[data-theme=a]{--s1:#B4D3DA;--s2:#A2C7D3;--s3:#97B7CE;--sea:#3F7F92;--sea2:#5B98A8;--land:#1E4550;--ink:#12353F;--sub:#29525D;--pa:#F1F6EE;--pi:#12353F;--ps:#44656C;--sun:#FFFDF0;--glow:rgba(255,255,240,.65);--ln:rgba(18,53,63,.5);--ac:#9C4A12}
+[data-theme=b]{--s1:#3A2F70;--s2:#2C2456;--s3:#40255E;--sea:#17123A;--sea2:#251C52;--land:#0C0924;--ink:#FFE9D6;--sub:#D9C2DB;--pa:#4B3C84;--pi:#FFF0E2;--ps:#DCCBEA;--sun:#FFB879;--glow:rgba(255,150,100,.4);--ln:rgba(255,233,214,.5);--ac:#FFC48A}
+html,body{margin:0;min-height:100%}body{font:500 16px/1.65 'Zen Old Mincho','Yu Mincho','Hiragino Mincho ProN',serif;color:var(--ink);background:var(--s2);word-break:auto-phrase}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}h1,h2{font-family:'New Tegomin','Zen Old Mincho',serif;font-weight:400;margin:0}.n{font-family:'Cormorant','Zen Old Mincho',serif;font-weight:500}
+.sky{position:relative;height:570px;overflow:hidden;background:linear-gradient(var(--sk,var(--s2)),var(--sk2,var(--s1)));transition:background .4s}#sv{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1{position:absolute;left:54px;top:66px;font-size:clamp(70px,7.7vw,114px);line-height:1.14;letter-spacing:-.04em;z-index:2}.dt{position:absolute;left:60px;top:32px;margin:0;z-index:2;font-size:17px}
+.arc{fill:none;stroke:var(--ln);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round}.arc2{fill:none;stroke:var(--ink);stroke-width:2.6}.ev{cursor:pointer;outline:0}.ev circle{fill:var(--s2);stroke:var(--ink);stroke-width:2}.ev.p circle{fill:var(--ink)}.ev text{fill:var(--ink);font:700 18px 'Zen Old Mincho',serif}.ev .t{font:600 25px 'Cormorant',serif;font-feature-settings:'lnum'}.ev:hover text,.ev:focus-visible text{fill:var(--ac)}.ev.nx text{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.big{font:500 158px/1 'Cormorant',serif;fill:var(--ink);text-anchor:middle;letter-spacing:-.04em;font-feature-settings:'lnum'}.nw{font:400 27px 'New Tegomin',serif;fill:var(--ink);text-anchor:middle}#sun{cursor:grab;touch-action:none}
+.rg{position:absolute;right:46px;bottom:16px;z-index:3;display:flex;gap:12px;align-items:center;color:var(--pi);background:var(--pa);border-radius:99px;padding:4px 20px}[type=range]{accent-color:var(--ac);width:240px;height:36px}
+.gr{background:var(--pa);color:var(--pi);display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0 46px;padding:24px 56px 24px;min-height:calc(100vh - 570px)}h2{font-size:29px;line-height:1.3;margin-bottom:6px}h2 small{font:500 15px 'Zen Old Mincho',serif;color:var(--ps);margin-left:10px}
+.ck{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid color-mix(in srgb,var(--pi) 28%,transparent);background:none;text-align:left;min-height:46px;padding:4px 0;font-weight:700;font-size:17px}.ck span:last-child{font-size:15px;font-weight:500;color:var(--ps)}.ck svg{width:27px;height:27px;fill:none;stroke:var(--pi);stroke-width:1.8;overflow:visible}.ck .f{fill:var(--ac);stroke:none;transform:scale(0);transform-origin:14px 14px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.ck[aria-pressed=true] .f{transform:none}.ck[aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ps)}
+.lt p{margin:0;border-top:1px solid color-mix(in srgb,var(--pi) 28%,transparent);padding:7px 0 8px}.lt b{display:block;padding-right:80px}.lt p{position:relative}.lt button{border:0;background:none;color:var(--ac);font-weight:700;padding:9px 0;position:absolute;right:0;top:0;text-decoration:underline;text-underline-offset:4px}.se{margin:0}.se b{font-size:19px}.ft{margin:8px 0 0;font-size:14px;color:var(--ps)}
+@media (max-width:900px){.sky{height:660px}h1{left:20px;top:46px;font-size:66px}.dt{left:22px;top:18px;font-size:15px}.gr{grid-template-columns:1fr;gap:26px;padding:26px 20px 34px}.rg{left:20px;right:20px;justify-content:center}[type=range]{flex:1;width:0}#sv{top:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main><section class="sky"><p class="dt">12月28日　月曜日　南の風、弱く</p><h1 id="h1"></h1><svg id="sv" role="group" aria-label="きょうの予定"></svg><label class="rg"><span>時刻</span><input type="range" id="r" min="360" max="1110" step="5" aria-label="時刻"></label></section>
+<section class="gr"><div><h2>出るまえに、3つ<small id="lf"></small></h2><div id="ck"></div></div><div class="lt"><h2>夜のあいだの便り</h2><div id="lt"></div></div><div><h2>海と、荷物</h2><p class="se"><b>船は、時刻どおり。</b><br>波は50センチ。帰りの便も出ます。薬の箱が4つ、ガーゼが2つ。冷やす箱は、いちばん先に受け取ってください。</p><p class="ft">架空の島と診療所の例です</p></div></section></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EV=[[440,'薬の船が着く'],[510,'外来をひらく'],[660,'岬の家へ往診'],[810,'中学校で注射'],[945,'本土の先生と相談'],[1055,'夕方の船']];
+const CK=[['冷蔵の箱を受け取る','7時20分、桟橋'],['岬の家に、出る時刻を電話','8時まで'],['注射の本数をかぞえる','23人ぶん']],LT=[['本土の病院','検査の結果が届きました。3人とも心配なし。','読んだ'],['岬の家','犬が庭にいます。門は右から開けてください。','わかった']];
+let now=400,ok=[1,0,0],rd=[0,0],sm;const f=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim(),hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mx=(a,b,k)=>`rgb(${hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*k))})`;
+function geo(){sm=innerWidth<=900;const W=sm?innerWidth:1440,H=sm?660:570;return sm?{W,H,cx:W/2,cy:540,rx:W/2-34,ry:320}:{W,H,cx:950,cy:512,rx:428,ry:440}}
+const pt=(g,t)=>{const a=Math.PI*(1-(t-360)/750);return[g.cx+Math.cos(a)*g.rx,g.cy-Math.sin(a)*g.ry]};
+function sky(){const g=geo(),{W,H}=g,s=pt(g,now),k=(now-360)/750,n=EV.findIndex(e=>e[0]>now),cur=EV.filter(e=>e[0]<=now).pop();
+ $('#sv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#sv').setAttribute('preserveAspectRatio',sm?'xMidYMax meet':'xMidYMax slice');
+ const seg=[];for(let t=360;t<=now;t+=5)seg.push(pt(g,t).map(v=>v.toFixed(1)).join(' '));const hy=g.cy,u=sm?.62:1;
+ $('#sv').innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="var(--sun)" stop-opacity=".85"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient><clipPath id="up"><path d="M0-50H${W}V${hy}H0z"/></clipPath></defs>
+ <path class="arc" d="M${g.cx-g.rx} ${hy}A${g.rx} ${g.ry} 0 0 1 ${g.cx+g.rx} ${hy}"/><path class="arc2" d="M${seg.join('L')}"/>
+ <g clip-path="url(#up)"><circle cx="${s[0]}" cy="${s[1]}" r="${150*u}" fill="url(#gl)"/></g>
+ <path d="M-400 ${hy}H${W+400}V${H+10}H-400z" fill="var(--sea)"/>${Array.from({length:9},(_,i)=>`<path d="M${s[0]-(70-i*5)*u-(i%2)*14} ${hy+7+i*6}h${(140-i*10)*u}" stroke="var(--sun)" stroke-width="2.6" opacity="${.8-i*.07}" stroke-linecap="round"/>`).join('')}${[[80,20],[330,34],[560,16],[1240,26],[1060,44],[210,48]].map(p=>`<path d="M${p[0]} ${hy+p[1]}h64" stroke="var(--sea2)" stroke-width="3" stroke-linecap="round"/>`).join('')}
+ <g transform="translate(${sm?-20:0} ${hy}) scale(${sm?.42:1})"><path d="M-60 4C-10-20 20-86 86-104c50-14 78 26 116 40 36 14 60 2 92 26 26 20 60 28 100 42z" fill="var(--land)"/><path d="M196-66v-34l27-20 27 20v40zM250-88h42v36h-42z" fill="var(--sun)"/><path d="M190-98l33-25 33 25M246-90h52" stroke="var(--land)" stroke-width="5" fill="none"/><path d="M219-96h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="var(--ac)"/><path d="M262-80h8v10h-8zM276-80h8v10h-8z" fill="var(--land)"/><path d="M112-100c-6-20-22-30-36-28 8 2 16 8 18 14-12-8-26-4-32 6 12-4 24-4 32 0-10 0-20 8-20 18 10-10 24-14 38-10z" fill="var(--land)"/><path d="M394 2v10M414 2v10M434 2v10M380 1h70" stroke="var(--land)" stroke-width="5"/></g>
+ <g transform="translate(${sm?W*.62:560+k*0} ${hy+12}) scale(${sm?.6:1})"><path d="M-46 0h92l-14 20h-62zM-20-20h34v20h-34zM2-36h8v16H2z" fill="var(--pa)" stroke="var(--land)" stroke-width="2.500"/><path d="M-13-13h7v7h-7zM0-13h7v7H0z" fill="var(--land)"/></g>
+ ${EV.map((e,i)=>{const p=pt(g,e[0]),m=i<3,cn=!sm&&(i==2||i==3);const dx=cn?(m?34:-34):m?54:-54,an=cn?'middle':m?'start':'end';return `<g class="ev${e[0]<=now?' p':''}${i===n?' nx':''}" data-i="${i}" tabindex="0" role="button" aria-label="${f(e[0])} ${e[1]}${e[0]<=now?' すぎました':i===n?' つぎの予定':''}"><circle cx="${p[0]}" cy="${p[1]}" r="${sm?6:8}"/><rect x="${m?p[0]-14:p[0]-190}" y="${p[1]-22}" width="${sm?28:204}" height="48" fill="transparent"/>${sm?'':`<text class="t" x="${p[0]+dx}" y="${p[1]+(cn?70:4)}" text-anchor="${an}">${f(e[0])}</text><text x="${p[0]+dx}" y="${p[1]+(cn?94:28)}" text-anchor="${an}">${e[1]}</text>`}</g>`}).join('')}
+ <text class="big" x="${g.cx}" y="${sm?430:hy-112}" ${sm?'style="font-size:104px"':''}>${f(now)}</text><text class="nw" x="${g.cx}" y="${sm?468:hy-66}" ${sm?'style="font-size:21px"':''}>${n<0?'きょうは、おしまい。':`つぎは${f(EV[n][0])}、${EV[n][1]}`}</text>
+ <g id="sun"><circle cx="${s[0]}" cy="${s[1]}" r="${44*u}" fill="var(--sun)"/><circle cx="${s[0]}" cy="${s[1]}" r="${44*u}" fill="none" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:3},(_,i)=>`<path d="M${s[0]-20*u+i*2} ${s[1]+(8+i*9)*u}q${(20-i*3)*u} ${-8*u} ${(40-i*7)*u} 0" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".5"/>`).join('')}</g>`;
+ const bg=$('.big'),bw=bg.getComputedTextLength(),bm=sm?210:290;if(bw>bm)bg.style.fontSize=Math.floor((sm?104:158)*bm/bw)+'px';
+ const a=css('--s1'),b=css('--s2'),c=css('--s3');$('.sky').style.setProperty('--sk',k<.5?mx(b,a,k*2):mx(a,c,k*2-1));$('.sky').style.setProperty('--sk2',k<.5?mx(a,a,0):mx(a,b,k*2-1));
+ const h=now<630?['おはよう、','渚さん。']:now<1000?['こんにちは、','渚さん。']:['おつかれさま、','渚さん。'];$('#h1').innerHTML=h.join('<br>');$('#h1').style.fontSize=h[0].length>5&&!sm?(h[0].length>6?'68px':'80px'):'';$('#r').value=now;$('#r').setAttribute('aria-valuetext',f(now));
+ $$('.ev').forEach(e=>{const go=()=>{now=EV[e.dataset.i][0];sky();$$('.ev')[e.dataset.i].focus({preventScroll:true})};e.onclick=go;e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();go()}}});
+ $('#sun').onpointerdown=e=>{e.preventDefault();const bx=$('#sv').getBoundingClientRect(),sc=sm?1:Math.max(bx.width/W,bx.height/H),ox=bx.left+(bx.width-W*sc)/2,oy=bx.bottom-H*sc;const mv=q=>{const x=(q.clientX-ox)/sc-g.cx,y=hy-(q.clientY-oy)/sc,an=Math.atan2(Math.max(y,0)/g.ry,x/g.rx);now=Math.min(1110,Math.max(360,Math.round((360+750*(1-an/Math.PI))/5)*5));sky()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)}}
+function low(){const l=ok.filter(x=>!x).length;$('#lf').textContent=l?`あと${l}つ`:'ぜんぶ済み。いってらっしゃい。';$('#ck').innerHTML=CK.map((c,i)=>`<button class="ck" aria-pressed="${!!ok[i]}"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8"/><circle class="f" cx="14" cy="14" r="8"/><path d="M14 0v3M14 25v3M0 14h3M25 14h3M4 4l2 2M22 22l2 2M24 4l-2 2M4 24l2-2"/></svg><b>${c[0]}</b><span>${c[1]}</span></button>`).join('');$$('.ck').forEach((b,i)=>b.onclick=()=>{ok[i]=ok[i]?0:1;const e=$$('.ck')[i];low();$$('.ck')[i].focus()});
+ $('#lt').innerHTML=LT.map((m,i)=>`<p><b>${m[0]}</b>${rd[i]?'返事をしました。':m[1]}<button aria-label="${m[0]}の便り ${rd[i]?'もどす':m[2]}">${rd[i]?'もどす':m[2]}</button></p>`).join('');$$('#lt button').forEach((b,i)=>b.onclick=()=>{rd[i]=rd[i]?0:1;low();$$('#lt button')[i].focus()})}
+$('#r').oninput=e=>{now=+e.target.value;sky()};addEventListener('resize',sky);document.fonts.addEventListener('loadingdone',sky);sky();low();
+</script>
+</body>
+
+</html>

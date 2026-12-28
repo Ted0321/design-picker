@@ -1,0 +1,33 @@
+{
+  "id": "trading-analysis-dashboard-template",
+  "name": "配送モニター",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "異常の1つだけが赤く光る",
+  "use": "設備、配送、障害の監視画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "濃紺の計器",
+      "tone": "#0f1c32"
+    },
+    {
+      "id": "a",
+      "name": "霜の朝",
+      "tone": "#eef6f7"
+    },
+    {
+      "id": "b",
+      "name": "琥珀の計器盤",
+      "tone": "#1b1207"
+    }
+  ],
+  "source": {
+    "name": "Trading Analysis Dashboard Template",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/trading-analysis-dashboard-template",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

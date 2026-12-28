@@ -1,0 +1,32 @@
+{
+  "id": "mat-ja",
+  "name": "クラフト",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "木と紙の、手ざわりのある温かさ",
+  "use": "工房や店の紹介、空間やものづくりの提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "苔と橙",
+      "tone": "#272f26"
+    },
+    {
+      "id": "a",
+      "name": "藍染",
+      "tone": "#17254b"
+    },
+    {
+      "id": "b",
+      "name": "生成りと弁柄",
+      "tone": "#eddfc5"
+    }
+  ],
+  "source": {
+    "name": "Mat",
+    "author": "Zara Zhang（beautiful-html-templates）",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/mat",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

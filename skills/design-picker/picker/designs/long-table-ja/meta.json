@@ -1,0 +1,32 @@
+{
+  "id": "long-table-ja",
+  "name": "ロングテーブル",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "朱色一色の、夜の招待状",
+  "use": "食や地域の催し、協力のお願い、小さな店の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "朱と生成り",
+      "tone": "#faf1e2"
+    },
+    {
+      "id": "a",
+      "name": "夏の夜の庭",
+      "tone": "#12302b"
+    },
+    {
+      "id": "b",
+      "name": "海辺の朝",
+      "tone": "#dae8f1"
+    }
+  ],
+  "source": {
+    "name": "Long Table",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/long-table",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

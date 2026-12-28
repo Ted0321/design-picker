@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-08-ja",
+  "name": "大きな番号",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "文字と余白",
+  "catch": "遠くからでも読める、窓口の番号",
+  "use": "役所や病院の窓口、店の受け渡し、会場の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "黄色と黒の窓口",
+      "tone": "#fed301"
+    },
+    {
+      "id": "a",
+      "name": "青と白の窓口",
+      "tone": "#0b34b8"
+    },
+    {
+      "id": "b",
+      "name": "桃色と臙脂の窓口",
+      "tone": "#ffb9a7"
+    }
+  ],
+  "source": {
+    "name": "Access Shapes The Form",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

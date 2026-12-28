@@ -1,0 +1,32 @@
+{
+  "id": "biennale-yellow",
+  "name": "ビエンナーレ",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "にじむ光の、静かな美術展",
+  "use": "催しの案内、年次の報告、考え方を伝える資料",
+  "themes": [
+    {
+      "id": "",
+      "name": "羊皮紙に太陽の黄",
+      "tone": "#e9e5d7"
+    },
+    {
+      "id": "a",
+      "name": "夕焼けの紺",
+      "tone": "#161a3a"
+    },
+    {
+      "id": "b",
+      "name": "桜と深緑",
+      "tone": "#f4ced3"
+    }
+  ],
+  "source": {
+    "name": "Biennale Yellow",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

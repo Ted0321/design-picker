@@ -1,0 +1,34 @@
+{
+  "id": "hps-true-blueprint-ja",
+  "name": "青焼き図面",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "線だけで描く、水の通り道",
+  "use": "設備の点検、工場や建物の管理、仕組みの見取り図",
+  "themes": [
+    {
+      "id": "",
+      "name": "海の青写真",
+      "tone": "#134e91"
+    },
+    {
+      "id": "a",
+      "name": "若葉の写し",
+      "tone": "#c7dbb6"
+    },
+    {
+      "id": "b",
+      "name": "錆色の写し",
+      "tone": "#8c3924"
+    }
+  ],
+  "source": {
+    "name": "True Blueprint",
+    "author": "lewis（lewislulu）",
+    "url": "https://github.com/lewislulu/html-ppt-skill",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

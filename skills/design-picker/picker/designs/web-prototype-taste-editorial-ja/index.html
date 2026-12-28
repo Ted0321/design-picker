@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>しおり｜手順書を書くための静かな机</title>
+<meta name="description" content="架空の道具「しおり」の紹介ページ（エディトリアル 日本語版）" />
+<!-- 原案: Web Prototype Taste Editorial / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<style>
+:root{
+  --canvas:#FBFBFA;--surface:#FFFFFF;--ink:#1A1A19;--muted:#6E6D69;--quiet:#8E8C86;--hairline:#E6E5E2;--btn:#1A1A19;--on-btn:#FBFBFA;--nav:rgba(251,251,250,.8);
+  --red-bg:#FDEBEC;--red-fg:#9F2F2D;--blue-bg:#E1F3FE;--blue-fg:#1F6C9F;--green-bg:#EDF3EC;--green-fg:#346538;--yellow-bg:#FBF3DB;--yellow-fg:#8A5C00;
+  --display:'Instrument Serif','Hina Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:'Inter Tight','Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1)
+}
+/* a 夜の書庫：深い緑に生成りの字 */
+[data-theme=a]{--canvas:#10241D;--surface:#162D25;--ink:#F3EBD8;--muted:#AFC0B0;--quiet:#8FA695;--hairline:#2C473C;--btn:#E9C98A;--on-btn:#10241D;--nav:rgba(16,36,29,.82);
+  --red-bg:#4A2A26;--red-fg:#F5B7A8;--blue-bg:#1F4250;--blue-fg:#A9DCEB;--green-bg:#27503C;--green-fg:#B5E3BE;--yellow-bg:#4B3F1D;--yellow-fg:#F0D48D}
+/* b 葡萄酒の紙：薄紅の地に濃い赤紫 */
+[data-theme=b]{--canvas:#F7E3DC;--surface:#FCF0EA;--ink:#541227;--muted:#86495A;--quiet:#985F6C;--hairline:#E8C4BB;--btn:#8E1B3A;--on-btn:#FFF1EA;--nav:rgba(247,227,220,.84);
+  --red-bg:#F6C9C4;--red-fg:#8E1B2E;--blue-bg:#DDDCEF;--blue-fg:#43407F;--green-bg:#DFE3C8;--green-fg:#4B5720;--yellow-bg:#F8DDA9;--yellow-fg:#7A4500}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html,body{margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+p,h3,h4,li{text-wrap:pretty;word-break:auto-phrase}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue-fg);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1184px;margin:0 auto;padding:0 32px}
+.nav{position:sticky;top:16px;z-index:50;margin:16px auto 0;display:flex;align-items:center;justify-content:space-between;max-width:920px;width:calc(100% - 32px);padding:8px 10px 8px 22px;background:var(--nav);backdrop-filter:saturate(140%) blur(16px);border:1px solid var(--hairline);border-radius:999px}
+.brand{font-family:var(--display);font-size:25px;line-height:1;color:inherit;text-decoration:none}
+.brand small{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:10px}
+.nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 0}
+.nav ul a:hover{color:var(--muted)}
+.btn{font-weight:500;font-size:15px;line-height:1.2;padding:14px 24px;min-height:46px;border-radius:8px;border:1px solid var(--hairline);background:transparent;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.btn-ghost:hover{border-color:var(--ink)}
+.nav .btn{border-radius:999px;font-size:13.5px;padding:10px 18px;min-height:40px}
+.btn-link{background:none;border:0;padding:13px 4px;font-weight:500;font-size:15px}.btn-link::after{content:' →';color:var(--muted)}
+
+.hero{padding:74px 32px 76px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);padding:4px 14px;border:1px solid var(--hairline);border-radius:999px;background:var(--surface)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green-fg)}
+.hero h1{font-family:var(--display);font-size:clamp(42px,7.1vw,104px);line-height:1.2;letter-spacing:-.045em;margin:20px 0 0 -.03em;font-weight:400}
+.m{display:none}.hero h1 em{font-style:normal;color:var(--quiet)}
+.lede{font-size:17.5px;color:var(--muted);max-width:33em;margin:24px 0 32px;line-height:1.95}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+kbd{font:500 12.5px/1 var(--sans);padding:6px 9px;border:1px solid var(--hairline);border-bottom-width:2px;border-radius:5px;background:var(--surface);color:var(--muted)}
+.ribbon{position:absolute;right:30px;top:-90px;width:58px;height:430px;background:var(--red-fg);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 26px),0 100%);transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate;z-index:-1}
+[data-theme=a] .ribbon{background:#E9C98A}
+.ribbon span{position:absolute;left:0;right:0;bottom:62px;writing-mode:vertical-rl;margin:auto;font-family:var(--display);font-size:21px;letter-spacing:.24em;color:var(--canvas);line-height:58px}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+
+.sec{padding-top:84px;padding-bottom:84px}
+.sec::before{content:'';display:block;height:1px;background:var(--hairline);margin-bottom:84px;margin-top:-84px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;border:1px solid var(--hairline);background:var(--hairline)}
+.cell{background:var(--surface);padding:30px 32px;position:relative}
+.c-hero{grid-column:span 4;grid-row:span 2;padding:36px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:36px}
+.c-tall{grid-column:span 2;grid-row:span 2}.c-small{grid-column:span 2}.c-wide{grid-column:span 2}
+.cell h3{font-family:var(--display);font-size:32px;font-weight:400;letter-spacing:-.035em;margin:14px 0 10px;line-height:1.4}
+.cell h4{font-family:var(--display);font-size:23px;font-weight:400;margin:14px 0 8px;letter-spacing:-.03em;line-height:1.45}
+.cell p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.85}
+.chip{display:inline-block;font-size:12.5px;font-weight:500;line-height:1;padding:6px 11px;border-radius:999px}
+.g{background:var(--green-bg);color:var(--green-fg)}.bl{background:var(--blue-bg);color:var(--blue-fg)}.r{background:var(--red-bg);color:var(--red-fg)}.y{background:var(--yellow-bg);color:var(--yellow-fg)}
+.doc{border-left:1px solid var(--hairline);margin:-36px -40px -36px 0;padding:32px 34px;background:var(--canvas)}
+.doc .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.switch{display:inline-flex;align-items:center;gap:9px;border:0;background:none;font-size:13px;padding:8px 0;min-height:40px}
+.switch i{width:34px;height:20px;border-radius:99px;background:var(--hairline);position:relative;transition:.2s;border:1px solid var(--quiet)}
+.switch i::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:.2s}
+.switch[aria-pressed=true] i{background:var(--green-bg)}.switch[aria-pressed=true] i::after{transform:translateX(14px);background:var(--green-fg)}
+.para{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 0 9px 16px;border-left:2px solid transparent;transition:opacity .4s}
+.para b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.5}
+.para span{font-size:13.5px;color:var(--muted);line-height:1.75;display:block;word-break:auto-phrase}
+.para.on{border-left-color:var(--red-fg)}
+.doc.focus .para:not(.on){opacity:.22}
+.keys{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px dashed var(--hairline);font-size:13.5px;color:var(--muted)}
+.keys li{display:flex;justify-content:space-between;padding:5px 0;align-items:center}
+.talk{margin-top:22px;border-top:1px solid var(--hairline)}
+.talk q{display:block;quotes:none;background:var(--yellow-bg);color:var(--yellow-fg);font-size:14px;padding:4px 10px;margin:16px 0 14px}
+.talk div{font-size:14px;line-height:1.7;padding:9px 0;border-top:1px solid var(--hairline)}
+.talk b{font-weight:700;margin-right:8px}
+.talk .btn{margin-top:14px;width:100%}
+.talk.done q{background:var(--green-bg);color:var(--green-fg)}
+
+.columns{display:grid;grid-template-columns:1.06fr .94fr;gap:64px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(33px,3.9vw,56px);line-height:1.35;letter-spacing:-.045em;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hairline)}
+.pair>div{padding:22px 0 24px;border-bottom:1px solid var(--hairline)}
+.pair>div:nth-child(even){border-left:1px solid var(--hairline);padding-left:26px}.pair>div:nth-child(odd){padding-right:26px}
+.pair small{font-size:13px;color:var(--muted)}.pair p{margin:4px 0 0;font-size:15.5px;line-height:1.8}
+.strike{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+
+.p-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:36px}
+.seg{display:inline-flex;border:1px solid var(--hairline);border-radius:999px;padding:4px;background:var(--surface);flex:none}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 18px;font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--hairline)}
+.tier{padding:32px 30px;display:flex;flex-direction:column;position:relative}
+.tier+.tier{border-left:1px solid var(--hairline)}
+.tier h3{font-family:var(--display);font-size:28px;font-weight:400;margin:0;line-height:1.4}
+.tier .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.price{font-family:var(--display);font-size:56px;letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.price small{font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--muted);margin-left:6px}
+.tier ul{list-style:none;padding:0;margin:0 0 26px;font-size:14.5px}.tier li{padding:9px 0;border-top:1px solid var(--hairline)}
+.tier .btn{width:100%;margin-top:auto}
+.tier.hi{background:var(--surface)}.tier.hi .chip{position:absolute;right:22px;top:32px}
+footer{border-top:1px solid var(--hairline);padding:30px 0;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:inherit;margin-left:18px;text-underline-offset:4px}
+dialog{border:1px solid var(--hairline);background:var(--surface);color:var(--ink);border-radius:14px;padding:38px 40px;width:min(480px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,0,0,.22)}
+dialog::backdrop{background:color-mix(in srgb,var(--canvas) 70%,transparent);backdrop-filter:blur(8px)}
+dialog h3{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.4;letter-spacing:-.03em;margin:0 0 8px}
+dialog p{margin:0 0 20px;font-size:14.5px;color:var(--muted)}
+dialog label{display:block;font-size:14px;margin-bottom:18px}
+dialog input,dialog select{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--canvas);border:1px solid var(--quiet);border-radius:8px;padding:11px 13px;margin-top:6px;min-height:48px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.is-in{opacity:1;transform:none}
+@media (max-width:1000px){.c-hero,.c-tall,.c-small,.c-wide{grid-column:1/-1;grid-row:auto}.columns{grid-template-columns:1fr;gap:36px}}
+@media (max-width:760px){
+ .wrap{padding-left:20px;padding-right:20px}.nav ul{display:none}.nav{padding-left:18px}
+ .hero{padding-top:52px;padding-bottom:56px}.m{display:inline}.hero h1{font-size:11.5vw;line-height:1.24}.lede{font-size:16px}.ribbon{right:26px;width:30px;height:168px;top:-80px}.ribbon span{display:none}kbd.top{display:none}
+ .sec{padding-top:60px;padding-bottom:60px}.sec::before{margin-top:-60px;margin-bottom:60px}
+ .c-hero{grid-template-columns:1fr;padding:28px 24px}.doc{margin:0 -24px -28px;border-left:0;border-top:1px solid var(--hairline);padding:22px 24px}.cell{padding:28px 24px}.cell h3{font-size:28px}
+ h2{font-size:8.4vw}.p-head{display:block}.seg{margin-top:20px}.tiers{grid-template-columns:1fr}.tier+.tier{border-left:0;border-top:1px solid var(--hairline)}
+ .pair>div:nth-child(even){padding-left:16px}.pair>div:nth-child(odd){padding-right:16px}.pair p{font-size:14.5px}
+ footer a{margin:0 18px 0 0}dialog{padding:28px 24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.ribbon{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#">しおり<small>架空の道具の例</small></a>
+  <ul><li><a href="#bento">できること</a></li><li><a href="#contrast">やらないこと</a></li><li><a href="#pricing">料金</a></li></ul>
+  <button class="btn btn-primary" data-open>机を借りる</button>
+</header>
+<main>
+<section class="wrap hero reveal is-in">
+  <div class="ribbon" aria-hidden="true"><span>つづきはここから</span></div>
+  <span class="eyebrow"><i></i>手順書を書く人のための道具</span>
+  <h1><em>誰も開かない</em><br class="m">手順書を、<br>読まれる一冊に。</h1>
+  <p class="lede">「しおり」は、仕事のやり方を書き残すための静かな机です。見出しを立て、下書きし、読んでもらい、配る。飾りつけに時間を使わず、次の人に伝わる文だけを残します。</p>
+  <div class="actions"><button class="btn btn-primary" data-open>14日間、使ってみる</button><button class="btn-link" id="toDemo">集中モードをためす</button><kbd class="top">F</kbd></div>
+</section>
+
+<section class="wrap sec reveal" id="bento">
+  <div class="bento">
+    <div class="cell c-hero">
+      <div><span class="chip g">書く</span><h3>いま書いている<br>ひとかたまりだけ。</h3>
+        <p>見出しを選んで集中モードにすると、ほかの段落が薄くなります。となりの手順書で試せます。</p>
+        <ul class="keys"><li>集中モード<kbd>F</kbd></li><li>次の見出しへ<kbd>↓</kbd></li><li>前の見出しへ<kbd>↑</kbd></li></ul></div>
+      <div class="doc focus" id="doc"><div class="top"><span>開店前の手順　第7版</span><button class="switch" id="focus" aria-pressed="true"><i></i>集中</button></div><div id="paras"></div></div>
+    </div>
+    <div class="cell c-tall"><span class="chip bl">読んでもらう</span><h4>指摘は、その行のそばに。</h4><p>別の場所で話が進まないので、2週間後でも「何の話だっけ」になりません。</p>
+      <div class="talk" id="talk"><q>看板を出し、明かりをつける。</q><div><b>野口</b>どちらが先ですか。暗い朝は看板でつまずきます。</div><div id="reply"><b>早瀬</b>明かりを先に直します。</div><button class="btn btn-ghost" id="solve">解決にする</button></div></div>
+    <div class="cell c-small"><span class="chip y">さかのぼる</span><h4>どの版にも戻れる。</h4><p>保存のたびに1つの版として残ります。2つを並べて、変わった行だけを見られます。</p></div>
+    <div class="cell c-small"><span class="chip r">持ち出す</span><h4>ふつうの文書で出せる。</h4><p>書いた形のまま書き出します。使うのをやめても、手順書は手元に残ります。</p></div>
+    <div class="cell c-wide"><span class="chip g">配る</span><h4>読んだ人が、わかる。</h4><p>誰が、どの版まで読んだか。新しい版を出した日に、読んでいない人だけへ知らせます。</p></div>
+  </div>
+</section>
+
+<section class="wrap sec reveal" id="contrast"><div class="columns">
+  <h2>何でも置ける棚には、<br>なりません。</h2>
+  <div class="pair">
+    <div><small>やらない</small><p class="strike">見出しから、きれいな紹介ページを自動でつくる。</p></div><div><small>やる</small><p>書いた順番のまま、書いた文を配る。</p></div>
+    <div><small>やらない</small><p class="strike">絵文字や囲み枠をすすめる。</p></div><div><small>やる</small><p>行の長さと文字の大きさを整えて、あとは引っこむ。</p></div>
+    <div><small>やらない</small><p class="strike">毎朝、使い方のコツを送る。</p></div><div><small>やる</small><p>読んでいない人がいるときだけ、1通送る。</p></div>
+  </div></div>
+</section>
+
+<section class="wrap sec reveal" id="pricing">
+  <div class="p-head"><h2>書く人の数だけ。<br>読む人は、いつも無料。</h2><div class="seg" role="group" aria-label="支払い方"><button aria-pressed="true" data-y="0">月ごと</button><button aria-pressed="false" data-y="1">1年分（2か月おトク）</button></div></div>
+  <div class="tiers">
+    <div class="tier"><h3>ひとり</h3><p class="sub">自分の仕事を書き残す人に。</p><div class="price"><span data-m="900">900</span><small>円／月</small></div><ul><li>手順書は何冊でも</li><li>すべての版を保存</li><li>書き出しと読みこみ</li></ul><button class="btn btn-ghost" data-open="ひとり">ひとりで始める</button></div>
+    <div class="tier hi"><span class="chip g">よく選ばれる</span><h3>ひと部屋</h3><p class="sub">12人までの部署や店に。</p><div class="price"><span data-m="2200">2,200</span><small>円／書く人1人・月</small></div><ul><li>「ひとり」のすべて</li><li>行ごとの指摘と承認</li><li>誰がどの版まで読んだか</li><li>変わった行の見くらべ</li></ul><button class="btn btn-primary" data-open="ひと部屋">部屋を借りる</button></div>
+    <div class="tier"><h3>一棟</h3><p class="sub">拠点がいくつもある会社に。</p><div class="price">ご相談</div><ul><li>社内の名簿とつなぐ</li><li>自社の設備に置く</li><li>書き方の手ほどき 全3回</li></ul><button class="btn btn-ghost" data-open="一棟">話を聞く</button></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>しおり　道具、人名、料金はすべて架空の例です</span><span><a href="#bento">できること</a><a href="#contrast">やらないこと</a><a href="#pricing">料金</a></span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><form method="dialog" id="form"><h3 id="dt">机をひとつ、用意します</h3><p id="dp">見本の画面です。入力した内容は送信されません。</p><label>最初に書く手順書の名前<input id="docname" placeholder="例：開店前の手順" required /></label><label>使い方<select id="plan"><option>ひとり</option><option selected>ひと部屋</option><option>一棟</option></select></label><div class="actions"><button class="btn btn-primary" id="ok">用意する</button><button class="btn-link" type="button" id="close">やめる</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.06});$$('.reveal').forEach(e=>io.observe(e));
+const P=[['鍵を開ける','裏口から入り、警報を止める。30秒以内に。'],['明かりをつける','入口、売り場、奥の順。暗い朝は足もとから。'],['看板を出す','風が強い日は中に置く。迷ったら出さない。'],['釣り銭を数える','2人で数え、紙に書く。合わなければ開けない。']];let cur=1;
+function draw(){$('#paras').innerHTML=P.map((p,i)=>`<button class="para${i===cur?' on':''}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');$$('.para').forEach((b,i)=>b.onclick=()=>{cur=i;draw();$$('.para')[i].focus({preventScroll:true})})}draw();
+const foc=()=>{const o=$('#doc').classList.toggle('focus');$('#focus').setAttribute('aria-pressed',o)};$('#focus').onclick=foc;
+$('#toDemo').onclick=()=>$('#bento').scrollIntoView();
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('#dlg').open||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='f'){$('#bento').scrollIntoView();foc()}if(e.target.closest?.('#doc')&&/Arrow(Up|Down)/.test(e.key)){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:3))%4;draw();$$('.para')[cur].focus({preventScroll:true})}});
+$('#solve').onclick=e=>{const d=$('#talk').classList.toggle('done');e.target.textContent=d?'解決ずみ（もう一度ひらく）':'解決にする';$('#talk q').textContent=d?'明かりをつけてから、看板を出す。':'看板を出し、明かりをつける。'};
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-m]').forEach(s=>s.textContent=Math.round(s.dataset.m*(+b.dataset.y?10/12:1)).toLocaleString())});
+$$('[data-open]').forEach(b=>b.onclick=()=>{if(b.dataset.open)$('#plan').value=b.dataset.open;$('#dt').textContent='机をひとつ、用意します';$('#dp').textContent='見本の画面です。入力した内容は送信されません。';$('#ok').hidden=false;$('#dlg').showModal()});
+$('#close').onclick=()=>$('#dlg').close();$('#form').onsubmit=e=>{e.preventDefault();$('#dt').textContent=`「${$('#docname').value}」を開きました`;$('#dp').textContent=`使い方は「${$('#plan').value}」。見本なので、ここで終わりです。`;$('#ok').hidden=true};
+</script>
+</body></html>

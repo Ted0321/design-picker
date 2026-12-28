@@ -1,0 +1,33 @@
+{
+  "id": "hps-memphis-pop-ja",
+  "name": "メンフィス",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "一文字ずつ跳ねる、図形のお祭り",
+  "use": "催しの企画、新商品の紹介、若い人向けの募集",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと原色",
+      "tone": "#fef1de"
+    },
+    {
+      "id": "a",
+      "name": "青緑と珊瑚",
+      "tone": "#13b5a6"
+    },
+    {
+      "id": "b",
+      "name": "夜の紫と蛍光",
+      "tone": "#3b1d8e"
+    }
+  ],
+  "source": {
+    "name": "Memphis Pop",
+    "author": "lewislulu",
+    "url": "https://github.com/lewislulu/html-ppt-skill",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

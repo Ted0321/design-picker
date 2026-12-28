@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ひなた村の電気｜あまる時間</title>
+<meta name="description" content="架空の村の電気の使いどきを決める画面（日本語版）" />
+<!-- 原案: Time Has Shape / huashu-design (花叔). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sawarabi+Mincho&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sawarabi+Mincho&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet" /></noscript>
+<style>
+*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--bg:#F3E6C8;--ink:#143F38;--sub:#4B665C;--sun:#FFC21C;--low:#D9CDA9;--l2:#C7BA92;--j0:#C63B1C;--j1:#1E6F9E;--j2:#8A3B6B;--j3:#22685A;--jt:#fff;--bt:#143F38;--bb:#FFF7E2}
+[data-theme=a]{--bg:#1E2259;--ink:#F6EEDC;--sub:#C2C4E6;--sun:#FF9A5B;--low:#2D3377;--l2:#434A97;--j0:#F9E07F;--j1:#9BE5E0;--j2:#F6B3D3;--j3:#C9D0FF;--jt:#1E2259;--bt:#F6EEDC;--bb:#1E2259}
+[data-theme=b]{--bg:#AB4530;--ink:#FFF3E2;--sub:#FFE4D3;--sun:#FFDD8C;--low:#8A3221;--l2:#8E3422;--j0:#5B1B2E;--j1:#0F4C5C;--j2:#7A2E12;--j3:#3D3A7A;--jt:#fff;--bt:#FFF3E2;--bb:#6E2012}
+html,body{margin:0;min-height:100%}body{font:400 17px/1.7 'Fraunces','Sawarabi Mincho','Yu Mincho','Hiragino Mincho ProN',serif;color:var(--ink);background:var(--bg);word-break:auto-phrase}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{height:100vh;min-height:780px;position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) 164px}
+h1{position:absolute;left:52px;top:30px;margin:0;font-weight:400;font-size:clamp(48px,4.900vw,72px);line-height:1.24;letter-spacing:-.04em;z-index:2;pointer-events:none}h1 small{display:block;font-size:17px;letter-spacing:0;margin-bottom:4px}
+.co{position:absolute;right:52px;top:34px;text-align:right;z-index:2}.co b{font-weight:400;font-size:62px;line-height:1.1;display:block;letter-spacing:-.04em}.co button{border:0;border-radius:99px;background:var(--bt);color:var(--bb);min-height:48px;padding:0 24px;margin-top:10px}
+.wv{position:relative;min-height:0;overflow:hidden}.wv svg{position:absolute;inset:0;width:100%;height:100%;display:block}.wv text{font-family:'Fraunces','Sawarabi Mincho','Yu Mincho',serif;fill:var(--ink)}.jb{cursor:grab;touch-action:none;outline:0}.jb text{fill:var(--jt)}.jb .fo{opacity:0}.jb:focus-visible .fo{opacity:1}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);padding:0 40px 18px;gap:6px}.wk button{border:0;background:none;color:inherit;border-radius:22px;padding:8px 10px;text-align:left;line-height:1.35}.wk button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}.wk svg{display:block;width:100%;height:68px}.wk span{display:flex;justify-content:space-between}
+@media (max-width:1050px){main{display:block;height:auto;min-height:0;overflow:visible}h1{position:static;font-size:42px;padding:22px 20px 0}.co{position:static;text-align:left;padding:14px 20px 0}.co b{font-size:46px}.wv{height:440px;overflow-x:auto}.wv svg{width:960px;position:static;height:425px}.wk{grid-template-columns:1fr 1fr;padding:10px 14px 24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main><h1 id="h1"></h1><div class="co"><span>きょう買う電気</span><b id="co" aria-live="polite"></b><span id="cs"></span><br><button id="au">あまる時間に寄せる</button></div><div class="wv" id="wv"><svg id="sv" role="group" aria-label="電気の波"></svg></div><nav class="wk" id="wk" aria-label="日をえらぶ"></nav></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DY=[['きょう','晴れ',13.4,2.9,1.5],['火','くもり',13,2.1,.86],['水','雨',12.6,2,.42],['木','晴れ',13.2,3,1.42],['金','風の日',9.5,3.6,1.12],['土','晴れ',13.6,2.7,1.6],['日','くもり',14.6,2.2,1]],T0=5,T1=23,NOW=9+1/6;
+const J=[['洗濯',1.5,18,4],['湯わかし',2.5,19,6],['パン窯',3,6.5,9],['車の充電',4,11.5,8]].map(a=>({n:a[0],d:a[1],r:a[3]})),PL=DY.map(()=>[18,19.5,6.5,12]);let day=0;
+const F=(d,t)=>{const a=DY[d];return a[4]*Math.exp(-Math.pow((t-a[2])/a[3],2))-.5-.16*Math.exp(-Math.pow((t-19.5)/1.6,2))+.05*Math.sin(t*1.7+d)-(d===4?.02:0)};
+const hm=t=>{const m=Math.round(t*60);return`${m/60|0}:${String(m%60).padStart(2,'0')}`},dur=t=>{const m=Math.round(t*60);return(m>=60?`${m/60|0}時間`:'')+(m%60?`${m%60}分`:'')};
+const span=d=>{let a=0,b=0;for(let t=T0;t<T1;t+=1/12){if(F(d,t)>0){a=a||t;b=t}}return[a,b]};
+const buy=i=>{const j=J[i],s=PL[day][i];let c=0;for(let t=s;t<s+j.d-.01;t+=.25)if(F(day,t+.125)<=0)c++;return c*j.r};
+let W,H,Z,X,Y;function geo(){const m=innerWidth<=1050;W=m?960:$('#wv').clientWidth;H=m?425:$('#wv').clientHeight;Z=m?270:H*.72;const A=m?165:H*.28;X=t=>(t-T0)/(T1-T0)*W;Y=t=>Z-F(day,t)*A}
+const pth=(a,b,o)=>{let s='';for(let t=a;t<b+.001;t+=.1)s+=(s?'L':'M')+X(Math.min(t,b)).toFixed(1)+' '+(Y(Math.min(t,b))+o).toFixed(1);return s};
+function lanes(){const o=[],P=PL[day];[0,1,2,3].sort((a,b)=>P[a]-P[b]).forEach(i=>{let k=0;while(o.some(q=>q.k===k&&P[i]<P[q.i]+J[q.i].d+.1&&P[q.i]<P[i]+J[i].d+.1))k++;o.push({i,k})});return o}
+function wave(){geo();const line=pth(T0,T1,0),L=lanes(),pp=span(day);$('#sv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#sv').innerHTML=`<defs><clipPath id="up"><rect width="${W}" height="${Z}"/></clipPath><clipPath id="dn"><rect y="${Z}" width="${W}" height="${H}"/></clipPath></defs><path clip-path="url(#dn)" d="M0 ${Z}L${line.slice(1)}L${W} ${Z}V${H}H0z" fill="var(--low)"/><path clip-path="url(#up)" d="${line}L${W} ${H}H0z" fill="var(--sun)"/><path d="M0 ${Z}H${W}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/><path d="${line}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>${[6,9,12,15,18,21].map(t=>`<text x="${X(t)}" y="${H-14}" text-anchor="middle" font-size="18">${t}時</text><path d="M${X(t)} ${H-44}v10" stroke="var(--ink)" stroke-width="2"/>`).join('')}${day===0?`<path d="M${X(NOW)} ${Y(NOW)-14}V${Y(NOW)-62}" stroke="var(--ink)" stroke-width="2.500"/><circle cx="${X(NOW)}" cy="${Y(NOW)}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><text x="${X(NOW)-9}" y="${Y(NOW)-68}" text-anchor="end" font-size="18">いま${hm(NOW)}</text>`:''}${pp[0]?`<text x="${X((pp[0]+pp[1])/2)}" y="${Y(DY[day][2])-18}" text-anchor="middle" font-size="19">${hm(pp[0])}から${hm(pp[1])}まであまる</text>`:''}${L.map(({i,k})=>{const j=J[i],s=PL[day][i],o=(F(day,s+j.d/2)>0?1:-1)*(31+k*41),p=pth(s+.14,s+j.d-.14,o),c=s+j.d/2;const sl=Math.atan2(Y(c+.3)-Y(c-.3),X(c+.3)-X(c-.3))*180/Math.PI;return`<g class="jb" data-j="${i}" role="slider" tabindex="0" aria-label="${j.n}" aria-valuemin="${T0}" aria-valuemax="${T1-j.d}" aria-valuenow="${s}" aria-valuetext="${hm(s)}から${dur(j.d)}、買う電気${buy(i)}円"><path class="fo" d="${p}" fill="none" stroke="var(--ink)" stroke-width="44" stroke-linecap="round"/><path d="${p}" fill="none" stroke="var(--j${i})" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/><text x="${X(c)}" y="${Y(c)+o+6}" text-anchor="middle" font-size="17" transform="rotate(${sl} ${X(c)} ${Y(c)+o})">${j.n}</text></g>`}).join('')}`;
+ $$('.jb').forEach(e=>{const i=+e.dataset.j;e.onkeydown=k=>{const d={ArrowRight:.25,ArrowUp:.25,ArrowLeft:-.25,ArrowDown:-.25,PageUp:1,PageDown:-1}[k.key];if(d){k.preventDefault();mv(i,PL[day][i]+d,1)}};e.onpointerdown=ev=>{ev.preventDefault();e.focus({preventScroll:true});const x=ev.clientX,s=PL[day][i],sc=$('#sv').getBoundingClientRect().width/W;const m=v=>mv(i,s+(v.clientX-x)/sc/W*(T1-T0),1),u=()=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u)};addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)}})}
+function mv(i,t,f){PL[day][i]=Math.max(T0,Math.min(T1-J[i].d,Math.round(t*4)/4));wave();text();if(f)$(`.jb[data-j="${i}"]`).focus({preventScroll:true})}
+function text(){const c=[0,1,2,3].reduce((a,i)=>a+buy(i),0),p=span(day),q=day?DY[day][0]+'曜は':'';$('#h1').innerHTML=`<small>ひなた村の電気（架空の村の例）</small>${p[0]?day?`${q}${Math.floor(p[0])}時${Math.round(p[0]%1*60)?Math.round(p[0]%1*60)+'分':''}から`:`あと${dur(p[0]-NOW)}で`:q}<br>${p[0]?'電気があまります':'電気があまりません'}`;$('#co').textContent=`${c}円`;$('.co span').textContent=day?`${DY[day][0]}曜に買う電気`:'きょう買う電気';const n=[0,1,2,3].filter(i=>buy(i)).length;$('#cs').textContent=n?`${n}つがあまる時間の外です`:'村の電気だけで足ります'}
+function week(){$('#wk').innerHTML=DY.map((a,d)=>{let s='';for(let t=T0;t<=T1;t+=.3)s+=(s?'L':'M')+((t-T0)/(T1-T0)*170).toFixed(1)+' '+(46-F(d,t)*36).toFixed(1);return`<button aria-pressed="${d===day}"><span><span>${a[0]}</span><span>${a[1]}</span></span><svg viewBox="0 0 170 74" preserveAspectRatio="none" aria-hidden="true"><clipPath id="c${d}"><rect width="170" height="46"/></clipPath><path clip-path="url(#c${d})" d="${s}V74H0z" fill="var(--sun)"/><path d="M0 46H170" stroke="var(--ink)" stroke-dasharray="1 5"/><path d="${s}" fill="none" stroke="var(--ink)" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg></button>`}).join('');$$('#wk button').forEach((b,i)=>b.onclick=()=>{day=i;all();$$('#wk button')[i].focus()})}
+const all=()=>{wave();text();week()};$('#au').onclick=()=>{J.map((j,i)=>i).forEach(i=>{let b=1e9,bt=0;for(let t=T0;t<=T1-J[i].d;t+=.25){PL[day][i]=t;const v=buy(i)*100+Math.abs(t+J[i].d/2-DY[day][2]);if(v<b){b=v;bt=t}}PL[day][i]=bt});wave();text()};
+addEventListener('resize',wave);all();if(innerWidth<=1050)$('#wv').scrollLeft=130;
+</script>
+</body>
+
+</html>

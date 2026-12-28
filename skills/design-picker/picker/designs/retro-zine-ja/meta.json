@@ -1,0 +1,32 @@
+{
+  "id": "retro-zine-ja",
+  "name": "路地裏",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "立体の題字と、網点の絵",
+  "use": "小さな冊子、町歩きの記録、活動の報告",
+  "themes": [
+    {
+      "id": "",
+      "name": "わら半紙と緑",
+      "tone": "#ccba96"
+    },
+    {
+      "id": "a",
+      "name": "桃色わら半紙",
+      "tone": "#efa3ad"
+    },
+    {
+      "id": "b",
+      "name": "夜道",
+      "tone": "#22304f"
+    }
+  ],
+  "source": {
+    "name": "Retro Zine",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/retro-zine",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

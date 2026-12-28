@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よりみち｜まもなく、出発。</title>
+<meta name="description" content="架空の散歩の地図「よりみち」の事前登録ページ（Waitlist Page 日本語版）">
+<!-- 原案: Waitlist Page / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>/* ?theme=a / ?theme=b で配色を替える */
+const T = new URLSearchParams(location.search).get('theme'); if (T === 'a' || T === 'b') document.documentElement.dataset.theme = T;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root { --bg: #FDE8DF; --fg: #1A1410; --floor: #E8835A; --logo: #E8522A; --stripe: #F5A623; --btn: #1A1410; --btn-label: #FDE8DF; --field: #FFF6F1; --field-line: #8a6a5a; --stroke: rgba(0,0,0,.13); --coil: rgba(0,0,0,.2); --route: #FFF3DC; --route-edge: #1A1410; --ticker-bg: #191512; --ticker-fg: #fff; --on-floor: #1A1410;
+    --body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif; --display: 'Mochiy Pop One', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', sans-serif; }
+  /* a：晴れた日（空色と群青、レモン） */
+  [data-theme=a] { --bg: #D9F0F7; --fg: #0B1F4B; --floor: #2F6BE0; --logo: #0B3FB3; --stripe: #FFE14A; --btn: #0B1F4B; --btn-label: #fff; --field: #F4FCFF; --field-line: #4b6b98; --stroke: rgba(255,255,255,.26); --coil: rgba(11,31,75,.26); --route: #FFE14A; --route-edge: #0B1F4B; --ticker-bg: #0B1F4B; --on-floor: #fff; }
+  /* b：夜の遊園地（濃い紫と蛍光の桃色、若草） */
+  [data-theme=b] { --bg: #23143F; --fg: #FFF1D6; --floor: #F2629F; --logo: #E43C82; --stripe: #B9F04A; --btn: #B9F04A; --btn-label: #23143F; --field: #33205A; --field-line: #a48fd0; --stroke: rgba(35,20,63,.24); --coil: rgba(255,241,214,.34); --route: #FFF1D6; --route-edge: #23143F; --ticker-bg: #B9F04A; --ticker-fg: #23143F; --on-floor: #23143F; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--body); font-weight: 500; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow-x: hidden; word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+  button, input { font: inherit; color: inherit; } button { cursor: pointer; border: 0; background: none; }
+  :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+  .logo { position: absolute; top: 20px; left: 24px; display: flex; align-items: center; gap: 12px; z-index: 10; color: inherit; text-decoration: none; }
+  .logo svg { width: 48px; height: 48px; display: block; } .logo b { font-family: var(--display); font-weight: 400; font-size: 20px; }
+  .fiction { position: absolute; right: 24px; top: 32px; font-size: 13px; font-weight: 700; z-index: 10; }
+
+  .upper { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(52px, 7.4vh, 90px) 24px 8px; position: relative; z-index: 2; }
+  .headline { font-family: var(--display); font-weight: 400; font-size: clamp(42px, min(6.9vw, 12.4vh), 116px); letter-spacing: -.05em; line-height: 1.16; margin-bottom: 14px; }
+  .nb { display: inline-block; } #thanks { outline: none; }
+  .headline .y { margin-right: -.4em; }
+  .subtext { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.7; font-weight: 700; margin-bottom: 18px; }
+  .form-row { display: flex; gap: 8px; width: 100%; max-width: 660px; }
+  .form-row label { flex: 1; min-width: 0; } .form-row label:first-child { flex: .62; }
+  .form-row input { width: 100%; padding: 14px 16px; font-size: 16px; font-weight: 700; background: var(--field); border: 2px solid var(--field-line); border-radius: 6px; }
+  .form-row input::placeholder { color: var(--fg); opacity: .72; font-weight: 500; }
+  .form-row button { flex-shrink: 0; padding: 14px 24px; font-size: 16px; font-weight: 900; color: var(--btn-label); background: var(--btn); border-radius: 4px; transition: transform .1s; }
+  .form-row button:hover { transform: translateY(-2px); } .form-row button:active { transform: scale(.98); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .msg { min-height: 26px; margin-top: 10px; font-size: 14px; font-weight: 700; line-height: 1.6; }
+  .done { display: none; } .is-done .form-row { display: none; } .is-done .done { display: flex; align-items: center; gap: 22px; height: 56px; }
+  .done p { font-size: 17px; font-weight: 700; line-height: 1.7; text-align: left; } .done .no { font-family: var(--display); font-size: 40px; line-height: 1; background: var(--btn); color: var(--btn-label); padding: 13px 18px; border-radius: 6px; } .done button { font-size: 14px; font-weight: 700; text-decoration: underline; padding: 12px 4px; }
+
+  /* 半円の柵、帯、奥へ続く地面 */
+  .deco { flex: 1; position: relative; min-height: 276px; display: flex; flex-direction: column; }
+  .coil { display: block; width: 100%; height: 44px; flex-shrink: 0; } .stripe { height: 14px; background: var(--stripe); flex-shrink: 0; }
+  .floor { flex: 1; position: relative; background: var(--floor); overflow: hidden; color: var(--on-floor); }
+  .floor > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .route { fill: none; stroke: var(--route); stroke-linecap: round; stroke-linejoin: round; } .route.edge { stroke: var(--route-edge); }
+  .route.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s cubic-bezier(.5,0,.2,1) forwards; } @keyframes draw { to { stroke-dashoffset: 0; } }
+  .pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; animation: drop .5s cubic-bezier(.3,1.5,.5,1) both; animation-delay: var(--d, .5s); }
+  .pin span { background: var(--route); color: var(--route-edge); border: 2px solid var(--route-edge); border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 900; white-space: nowrap; line-height: 1.4; }
+  [data-theme=b] .pin span { color: #23143F; }
+  .pin::after { content: ''; width: 2px; height: var(--h, 18px); background: var(--route-edge); }
+  .pin.me span { background: var(--stripe); font-family: var(--display); font-weight: 400; font-size: 17px; padding: 8px 18px; }
+  @keyframes drop { from { opacity: 0; translate: 0 -40px; } }
+  .moods { position: absolute; left: 24px; bottom: 20px; z-index: 3; display: grid; gap: 8px; justify-items: start; } .moods p { font-size: 14px; font-weight: 900; }
+  .moods button { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--route-edge); background: transparent; font-weight: 900; font-size: 15px; } .moods button[aria-pressed=true] { background: var(--route-edge); color: var(--route); }
+  [data-theme=a] .moods button { border-color: #fff; } [data-theme=a] .moods button[aria-pressed=true] { background: #fff; color: #0B1F4B; }
+  .story { position: absolute; right: 24px; bottom: 22px; z-index: 3; width: 17.5em; font-size: 15px; font-weight: 700; line-height: 1.75; text-align: left; } .story b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.4; margin-bottom: 4px; }
+
+  .ticker { overflow: hidden; background: var(--ticker-bg); color: var(--ticker-fg); padding: 11px 0; flex-shrink: 0; }
+  .track { display: flex; width: max-content; animation: tick 40s linear infinite; } .track span { font-size: 13px; font-weight: 900; letter-spacing: .12em; white-space: nowrap; padding-right: 26px; } .track i { font-style: normal; color: var(--stripe); margin-left: 26px; } [data-theme=b] .track i { color: #E43C82; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  @media (max-width: 700px) {
+    .logo { left: 16px; top: 16px; } .logo svg { width: 40px; height: 40px; } .fiction { right: 16px; top: 27px; font-size: 12px; }
+    .upper { padding: 88px 16px 18px; } .headline { font-size: 14vw; } .form-row { flex-direction: column; } .form-row label, .form-row label:first-child { flex: none; }
+    .deco { min-height: 560px; } .moods { left: 16px; right: 16px; bottom: 16px; } .moods div { display: flex; flex-wrap: wrap; gap: 6px; } .moods button { padding: 8px 13px; font-size: 14px; } .story { left: 16px; right: 16px; width: auto; bottom: 108px; }
+    .floor > svg { height: 62%; } .done p { font-size: 15px; } .is-done .done { gap: 12px; height: auto; margin-bottom: 8px; }
+  }
+  @media (min-width: 701px) { .moods div { display: grid; gap: 7px; justify-items: start; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .route.draw { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<a class="logo" href="#top" aria-label="よりみち">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="var(--logo)"/><path d="M26 76C52 76 28 50 50 50S48 24 74 24" fill="none" stroke="var(--route)" stroke-width="11" stroke-linecap="round"/><circle cx="74" cy="24" r="9" fill="var(--stripe)"/></svg><b>よりみち</b></a>
+<span class="fiction">架空のサービスの例です</span>
+
+<section class="upper" id="top">
+  <h1 class="headline">まもなく<span class="y">、</span><br><span class="nb">より道</span><span class="nb">はじまる。</span></h1>
+  <p class="subtext">近道ではなく、途中が楽しくなる道を教える散歩の地図。<br>春の公開を、いちばんにお知らせします。</p>
+  <form class="form-row" id="form" novalidate>
+    <label><span class="sr">お名前</span><input name="name" placeholder="お名前" autocomplete="nickname" required maxlength="10"></label>
+    <label><span class="sr">メールアドレス</span><input type="email" name="email" placeholder="メールアドレス" autocomplete="email" required></label>
+    <button type="submit">知らせてもらう</button>
+  </form>
+  <div class="done"><span class="no">313</span><p id="thanks" tabindex="-1"></p><button type="button" id="undo">取り消す</button></div>
+  <p class="msg" id="msg" role="status">いま、312人が待っています。見本なので、入力した内容は送信されません。</p>
+</section>
+
+<div class="deco">
+  <svg class="coil" aria-hidden="true"><defs><pattern id="arc" width="85" height="44" patternUnits="userSpaceOnUse"><path d="M2 44A40.5 41 0 0 1 83 44" fill="none" stroke="var(--coil)" stroke-width="1.8"/></pattern></defs><rect width="100%" height="44" fill="url(#arc)"/></svg>
+  <div class="stripe"></div>
+  <div class="floor" id="floor">
+    <svg viewBox="0 0 1280 400" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="var(--stroke)" stroke-width="1.5" fill="none" id="grid"></g>
+      <path class="route edge" id="r1" pathLength="1" vector-effect="non-scaling-stroke" stroke-width="20"/><path class="route" id="r2" pathLength="1" vector-effect="non-scaling-stroke" stroke-width="13"/>
+    </svg>
+    <div id="pins" aria-hidden="true"></div>
+    <div class="moods"><p id="mood-label">今日の気分は？</p><div role="group" aria-labelledby="mood-label">
+      <button type="button" data-m="quiet" aria-pressed="true">静かに歩く</button><button type="button" data-m="view" aria-pressed="false">眺めに会う</button><button type="button" data-m="sweet" aria-pressed="false">甘いもの</button></div></div>
+    <p class="story" id="story" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  // 奥の一点へ集まる線と、手前ほど広い横線
+  let g = ''; for (let x = -1280; x <= 2560; x += 160) g += `<path vector-effect="non-scaling-stroke" d="M640 0L${x} 400"/>`; for (const y of [22, 56, 104, 170, 262]) g += `<path vector-effect="non-scaling-stroke" d="M0 ${y}H1280"/>`; $('#grid').innerHTML = g;
+  $('#track').innerHTML = ('まもなく出発|散歩の地図 よりみち|急がない人のために|春に公開'.split('|').map(t => `<span>${t}<i>✳</i></span>`).join('')).repeat(6);
+
+  // 気分ごとの道順と、道ばたの目印
+  const R = {
+    quiet: { d: 'M640 400C640 330 420 330 420 262S760 220 760 170S560 130 560 100S668 78 668 56S634 34 640 0', t: '川ぞいの細い道', p: '12分の近道を、31分に。車の通らない道だけを選びました。', pins: [['柳のかげ', 32.8, 65], ['古い橋', 59.4, 42], ['ベンチふたつ', 43.7, 24]] },
+    view: { d: 'M640 400C640 350 850 340 850 262S500 230 500 170S750 136 750 104S600 80 612 56S648 34 640 0', t: '坂の上まで', p: '12分の近道を、44分に。のぼりは多めです。夕方がおすすめ。', pins: [['階段87段', 66.4, 65], ['給水塔', 39, 42], ['海が見える', 58.6, 26]] },
+    sweet: { d: 'M640 400C640 360 460 345 460 290S800 262 800 200S520 170 520 120S690 100 690 60S640 34 640 0', t: 'あんこと焼き菓子', p: '12分の近道を、52分に。売り切れの早い順に回ります。', pins: [['どら焼き', 36, 72], ['焼きたて15時', 62.5, 50], ['氷 みぞれ', 40.6, 30]] } };
+  let mood = 'quiet', me = '';
+  function draw() {
+    const r = R[mood]; for (const id of ['#r1', '#r2']) { const p = $(id); p.classList.remove('draw'); p.setAttribute('d', r.d); p.getBoundingClientRect(); p.classList.add('draw'); }
+    const k = matchMedia('(max-width:700px)').matches ? .62 : 1, box = $('#pins'); box.textContent = '';
+    r.pins.concat(me ? [[me + 'さん', 50, matchMedia('(max-width:700px)').matches ? 100 : 94]] : []).forEach(([t, x, y], i) => { const e = document.createElement('div'), s = document.createElement('span'); s.textContent = t; e.append(s); e.className = 'pin' + (i === 3 ? ' me' : ''); e.style.cssText = `left:${x}%;top:${y * k}%;--d:${i === 3 ? .2 : .35 + i * .15}s`; box.append(e); });
+    $('#story').replaceChildren(Object.assign(document.createElement('b'), { textContent: r.t }), r.p);
+    document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mood));
+  }
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mood = b.dataset.m; draw(); });
+  const f = $('#form'), msg = $('#msg'), first = msg.textContent, up = $('.upper');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); const n = f.elements.name, m = f.elements.email;
+    if (!n.value.trim()) { msg.textContent = 'お名前を入れてください。呼び名でかまいません。'; n.focus(); return; }
+    if (!m.value.trim() || !m.checkValidity()) { msg.textContent = 'メールアドレスの形を確かめてください。例：haru@example.com'; m.focus(); return; }
+    me = n.value.trim(); up.classList.add('is-done'); $('#thanks').innerHTML = '番目です。<br>地図の入口に、旗を立てました。'; msg.textContent = '見本の画面です。実際には登録も送信もしていません。'; draw(); $('#thanks').focus({ preventScroll: true });
+  });
+  $('#undo').onclick = () => { me = ''; up.classList.remove('is-done'); msg.textContent = first; draw(); f.elements.name.focus(); };
+  draw();
+})();
+</script>
+</body>
+</html>

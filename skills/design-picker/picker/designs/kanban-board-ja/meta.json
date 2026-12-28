@@ -1,0 +1,33 @@
+{
+  "id": "kanban-board",
+  "name": "カンバン",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "色の帯で読める、仕事の札",
+  "use": "催しや制作の進み具合をそろえる板",
+  "themes": [
+    {
+      "id": "",
+      "name": "薄紫の板",
+      "tone": "#f8f7fa"
+    },
+    {
+      "id": "a",
+      "name": "舞台裏の夜",
+      "tone": "#221b41"
+    },
+    {
+      "id": "b",
+      "name": "茶屋の縁側",
+      "tone": "#f9f8e6"
+    }
+  ],
+  "source": {
+    "name": "Kanban Board",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/kanban-board",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

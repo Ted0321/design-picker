@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>野帳 04｜読める道具の季刊誌</title>
+<meta name="description" content="架空の季刊誌「野帳」第4号の案内ページ（ブルータリスト 日本語版）" />
+<!-- 原案: Web Prototype Taste Brutalist / OpenDesign (nexu-io). 日本語版の変更点は SOURCE.md -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" /></noscript>
+<style>
+:root{
+  --paper:#F4F4F0; --paper-2:#EAE8E3; --ink:#060606; --ink-soft:#33332F; --hazard:#D90F0F; --on-hazard:#fff; --stripe:rgba(230,25,25,.07);
+  --display:'Archivo Black','Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;
+  --sans:'Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;
+  --mono:'JetBrains Mono','Noto Sans JP','Hiragino Sans','Yu Gothic UI',monospace;
+}
+/* a 青図：濃い青の紙に白い線、黄の合図 */
+[data-theme=a]{--paper:#1230C4;--paper-2:#0D26A3;--ink:#F3F1E4;--ink-soft:#D5DBFA;--hazard:#FFE03A;--on-hazard:#0B1E86;--stripe:rgba(255,224,58,.09)}
+/* b 催し物の色紙：桃色の紙に深い緑 */
+[data-theme=b]{--paper:#FFB3C7;--paper-2:#FFA0B9;--ink:#06392B;--ink-soft:#14493A;--hazard:#9E0C37;--on-hazard:#FFE3EA;--stripe:rgba(6,57,43,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum","palt" 0}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hazard);outline-offset:2px}
+.red{color:var(--hazard)}
+p,h2,h3{text-wrap:pretty;word-break:auto-phrase}
+.mono{font-family:var(--mono)}
+
+.strip{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:7px 22px;display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr auto;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.strip>div{display:flex;gap:10px;white-space:nowrap}
+.strip b{font-weight:700}.strip span{color:var(--ink-soft)}.strip .red{color:var(--hazard)}
+
+.nav{padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:4px solid var(--ink)}
+.brand{font-family:var(--display);font-weight:900;font-size:25px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.brand sup{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;vertical-align:top;margin-left:6px;color:var(--hazard)}
+.nav ul{list-style:none;display:flex;gap:10px;margin:0;padding:0}
+.nav ul a{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--ink)}
+.nav ul a:hover{background:var(--ink);color:var(--paper)}
+.nav .meta{font-family:var(--mono);font-size:12px;letter-spacing:.08em;white-space:nowrap}
+
+.hero{display:grid;grid-template-columns:1.4fr 1fr;border-bottom:1px solid var(--ink)}
+.hero .num{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:clamp(220px,40.5vw,680px);line-height:.78;letter-spacing:-.075em;padding:34px 0 0 14px;position:relative;overflow:hidden;min-height:618px;user-select:none}
+.hero .num sup{position:absolute;right:22px;top:20px;font:900 26px/1.15 var(--sans);letter-spacing:.02em;color:var(--on-hazard);background:var(--hazard);width:94px;height:94px;border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-9deg)}
+.hero .num sup small{display:block;font:700 12px/1.3 var(--sans)}
+.hero .ruler{position:absolute;left:0;right:0;bottom:0;height:34px;border-top:1px solid var(--ink);background:var(--paper)}
+.hero .ruler svg{display:block;width:100%;height:100%}
+.meta-col{border-left:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:16px}
+.meta-col h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,6.3vw,108px);line-height:1.08;letter-spacing:-.055em;margin:0;white-space:nowrap}
+.meta-col p{font-size:14.5px;line-height:1.85;margin:0;max-width:34em;}
+.frame{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em}
+.frame::before{content:'[ ';color:var(--hazard)}.frame::after{content:' ]';color:var(--hazard)}
+.meta-row{display:grid;grid-template-columns:5em 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6}
+.meta-row b{color:var(--hazard);font-weight:500}
+.buy{margin-top:auto;display:flex;align-items:stretch;border:2px solid var(--ink)}
+.buy button{border:0;background:transparent;font-family:var(--display);font-weight:900;font-size:17px;padding:12px 18px;min-height:48px}
+.buy .go{flex:1;background:var(--ink);color:var(--paper);text-align:left;display:flex;justify-content:space-between;align-items:center}
+.buy .go:hover{background:var(--hazard);color:var(--on-hazard)}
+
+.abstract{padding:64px 22px;display:grid;grid-template-columns:7em 1fr 19em;gap:32px;border-bottom:1px solid var(--ink)}
+.abstract .label{font-family:var(--mono);font-size:13px;color:var(--hazard);padding-top:8px}
+.abstract .body{font-size:23px;line-height:1.85;font-weight:500;max-width:32em;margin:0}
+.abstract .drop{font-family:var(--display);font-weight:900;font-size:92px;line-height:1;float:left;margin:2px 14px 0 -4px}
+.credits{font-family:var(--mono);font-size:13px;line-height:1.95;border-top:1px solid var(--ink);padding-top:8px}
+.credits b{color:var(--hazard);font-weight:500;display:block}
+.credits div+div{border-top:1px solid var(--ink);margin-top:10px;padding-top:8px}
+
+.manifest{padding:64px 22px;border-bottom:4px solid var(--ink)}
+.manifest>h2{font-family:var(--display);font-weight:900;font-size:clamp(46px,8.6vw,142px);line-height:1.06;letter-spacing:-.06em;margin:0 0 40px -.04em}
+.thesis{border-top:1px solid var(--ink)}
+.thesis:last-child{border-bottom:1px solid var(--ink)}
+.thesis button{width:100%;border:0;background:transparent;text-align:left;display:grid;grid-template-columns:7em 1fr 8em 2em;gap:32px;padding:20px 0;align-items:center}
+.thesis button:hover{background:var(--ink);color:var(--paper);padding-left:14px;padding-right:14px}
+.thesis .n{font-family:var(--display);font-size:48px;line-height:1;letter-spacing:-.04em}
+.thesis .n small{font-family:var(--mono);font-size:12px;letter-spacing:.04em;vertical-align:top;margin-left:4px}
+.thesis h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.5vw,36px);line-height:1.3;letter-spacing:-.035em;margin:0}
+.thesis .tag{font-family:var(--mono);font-size:13px;color:var(--hazard);text-align:right}
+.thesis button:hover .tag{color:inherit}
+.thesis .pm{font-family:var(--mono);font-size:24px;text-align:right}
+.thesis .more{display:none;padding:0 0 28px calc(7em + 32px)}
+.thesis.open .more{display:block}
+.thesis .more p{margin:0;max-width:40em;font-size:16px;color:var(--ink-soft)}
+
+.index-head{padding:26px 22px 20px;display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+.index-head h2,.specimen-head h2{font-family:var(--display);font-weight:900;font-size:clamp(30px,3.4vw,50px);letter-spacing:-.045em;line-height:1.1;margin:0}
+.filters{display:flex;gap:0;border:1px solid var(--ink)}
+.filters button{border:0;border-right:1px solid var(--ink);background:transparent;font-family:var(--mono);font-size:13px;padding:9px 16px;min-height:42px}
+.filters button:last-child{border-right:0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-weight:500;font-size:12.5px;text-align:left;padding:10px 14px}
+td{padding:12px 14px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);line-height:1.5}
+td:last-child{border-right:0}
+td:first-child,td:nth-child(5),td:nth-child(6){font-family:var(--mono)}
+td:nth-child(2){font-weight:700;font-size:16px}
+th:nth-child(n+5),td:nth-child(n+5){text-align:right}
+tbody tr:hover{background:var(--ink);color:var(--paper)}tbody tr:hover .red{color:inherit}
+
+.specimen{border-bottom:4px solid var(--ink);padding:64px 22px}
+.specimen-head{display:flex;justify-content:space-between;align-items:end;gap:22px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.specimen-head label{font-family:var(--mono);font-size:13px;display:flex;align-items:center;gap:12px}
+.specimen-head input{background:transparent;border:1px solid var(--ink);border-radius:0;padding:9px 12px;width:15em;font-size:16px}
+.spec-row{display:grid;grid-template-columns:7em 1fr 9em;align-items:center;gap:22px;padding:14px 0;border-bottom:1px solid var(--ink)}
+.spec-row .label{font-family:var(--mono);font-size:13px;color:var(--hazard)}
+.glyph{font-family:var(--display);font-weight:900;letter-spacing:-.05em;line-height:1.18;white-space:nowrap;overflow:hidden;min-width:0}
+.s1{font-size:clamp(28px,4.4vw,66px)}.s2{font-size:clamp(44px,8.8vw,134px)}.s3{font-size:clamp(80px,16vw,240px);line-height:1.05}
+.spec-row .stats{font-family:var(--mono);font-size:12px;text-align:right;line-height:1.7}
+
+.alert{border-bottom:1px solid var(--ink);padding:36px 22px;display:grid;grid-template-columns:15em 1fr 21em;gap:32px;align-items:start;background:repeating-linear-gradient(135deg,transparent 0 14px,var(--stripe) 14px 28px)}
+.alert h2{font-family:var(--display);font-weight:900;font-size:36px;letter-spacing:-.04em;line-height:1.2;color:var(--hazard);border:3px solid var(--hazard);padding:14px 16px;margin:0}
+.alert .body p{margin:0 0 10px;font-size:16px;max-width:36em}
+.alert strong{background:var(--ink);color:var(--paper);padding:1px 6px;font-weight:700}
+.slip{border:2px solid var(--ink);background:var(--paper)}
+.slip .r{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:8px 14px;font-family:var(--mono);font-size:14px}
+.slip .step{display:flex;align-items:center}
+.slip .step button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;font-size:20px;line-height:1}
+.slip .step button:hover{background:var(--ink);color:var(--paper)}
+.slip output{min-width:3em;text-align:center;font-family:var(--display);font-size:22px}
+.slip .sum{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:-.03em}
+.slip .send{width:100%;border:0;background:var(--hazard);color:var(--on-hazard);font-family:var(--display);font-weight:900;font-size:19px;padding:14px;min-height:54px}
+.slip .send:hover{background:var(--ink);color:var(--paper)}
+.slip .msg{padding:10px 14px;font-size:13px;line-height:1.6;margin:0;min-height:42px}
+
+.colophon{padding:36px 22px 44px;display:grid;grid-template-columns:1fr 1fr;gap:32px;font-family:var(--mono);font-size:13px}
+.colophon dl{display:grid;grid-template-columns:6em 1fr;gap:4px 16px;margin:0}
+.colophon dt{color:var(--hazard)}.colophon dd{margin:0}
+.colophon .credit{font-family:var(--display);font-weight:900;font-size:clamp(48px,7vw,108px);letter-spacing:-.05em;line-height:1;text-align:right}
+.colophon small{display:block;font:400 13px/1.7 var(--sans);letter-spacing:0;margin-top:14px;color:var(--ink-soft)}
+
+@media (max-width:1080px){.nav .meta{display:none}.alert{grid-template-columns:1fr 1fr}.alert .body{grid-column:1/-1;grid-row:2}}
+@media (max-width:880px){
+  .strip{grid-template-columns:auto auto;gap:4px 16px;justify-content:space-between;padding:7px 16px}.strip>div:nth-child(3),.strip>div:nth-child(4),.strip>div:nth-child(2){display:none}
+  .nav{padding:12px 16px;flex-wrap:wrap;gap:12px}.nav nav{width:100%}.nav ul{gap:0;border:1px solid var(--ink)}.nav ul li{flex:1}.nav ul a{border:0;border-right:1px solid var(--ink);padding:11px 0;text-align:center;font-size:12.5px;letter-spacing:0}.nav ul li:last-child a{border-right:0}
+  .hero{grid-template-columns:1fr}.hero .num{font-size:75vw;min-height:0;padding:22px 0 52px 6px}.hero .num sup{right:14px;top:14px;transform:rotate(-9deg) scale(.78);transform-origin:top right}
+  .meta-col{border-left:0;border-top:1px solid var(--ink);padding:20px 16px}.meta-col h1{font-size:15vw}
+  .abstract{grid-template-columns:1fr;gap:16px;padding:40px 16px}.abstract .body{font-size:18px}.abstract .drop{font-size:70px}
+  .manifest{padding:44px 16px}.manifest>h2{font-size:14vw;margin-bottom:26px}.thesis button{grid-template-columns:52px 1fr 20px;gap:12px}.thesis .n{font-size:32px}.thesis .n small,.thesis .tag{display:none}.thesis h3{font-size:20px}.thesis .more{padding-left:64px}.thesis .more p{font-size:15px}
+  .index-head{padding:22px 16px}.filters{width:100%}.filters button{flex:1;padding:9px 4px}
+  th,td{padding:12px 10px}th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5){display:none}td:nth-child(2){font-size:15px}
+  .specimen{padding:44px 16px}.specimen-head{display:block}.specimen-head label{margin-top:16px;flex-direction:column;align-items:stretch;gap:4px}.specimen-head input{width:100%}.spec-row{grid-template-columns:1fr}.spec-row .stats{display:none}.s1{font-size:6vw}.s2{font-size:12.6vw}
+  .alert{grid-template-columns:1fr;padding:28px 16px}.alert .body{grid-row:auto}
+  .colophon{grid-template-columns:1fr;padding:28px 16px}.colophon .credit{text-align:left;font-size:19vw}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">
+  <div><b>巻号</b><span>04／季刊・冬</span></div>
+  <div><b>発行</b><span>2026年12月14日</span></div>
+  <div><b>判型</b><span>B5変型・96頁</span></div>
+  <div><b>値段</b><span>1,800円</span></div>
+  <div><b>状態</b><span class="red">● 刷りあがり</span></div>
+</div>
+<header class="nav">
+  <a class="brand" href="#top">野帳／04<sup>架空の雑誌です</sup></a>
+  <nav aria-label="ページ内"><ul>
+    <li><a href="#abstract">はじめに</a></li><li><a href="#manifest">六か条</a></li><li><a href="#index">目次</a></li><li><a href="#specimen">見本組</a></li>
+  </ul></nav>
+  <span class="meta">整理番号 <span class="red">04／0731</span></span>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="num" aria-label="第4号">04<sup><span>増頁<small>96頁</small></span></sup>
+    <div class="ruler" aria-hidden="true"><svg id="ruler"></svg></div>
+  </div>
+  <div class="meta-col">
+    <span class="frame">特集　読める道具</span>
+    <h1>測ってから、<br>書け<span class="red">。</span></h1>
+    <p>「野帳」は、現場で字を書く人のための季刊誌です。橋の点検員、測量士、養蜂家。急いで書いて、あとで必ず読み返す人たちの手帳を、96頁ぶん借りてきました。</p>
+    <div>
+      <div class="meta-row"><b>編集</b><span>桐谷 すみ</span></div>
+      <div class="meta-row"><b>印刷</b><span>浜通り活版所</span></div>
+      <div class="meta-row"><b>本文紙</b><span>書籍用紙 72.5kg・淡クリーム</span></div>
+      <div class="meta-row"><b>綴じ</b><span>糸かがり・背は開いたまま</span></div>
+      <div class="meta-row"><b>部数</b><span>2,400部・通し番号入り</span></div>
+    </div>
+    <div class="buy"><button class="go" id="jump">この号を注文する <span>1,800円 ↓</span></button></div>
+  </div>
+</section>
+
+<section class="abstract" id="abstract">
+  <div class="label">[ はじめに ]<br>///</div>
+  <p class="body"><span class="drop">字</span>は、急いでいる人が書き、困っている人が読む。橋の下で書かれた「3番、うく」の4文字を、半年後に別の誰かが読んで足場を組む。きれいな字である必要はない。ただ、半年もつ字でなければならない。この号では、そういう字のための道具と、書き方を集めた。</p>
+  <div class="credits">
+    <div><b>書いた人</b>桐谷 すみ（編集）<br>日向 修平（橋の点検）<br>奥寺 まき（測量）<br>瀬尾 直（養蜂）<br>三枝 りつ（書体）</div>
+    <div><b>棚の分類</b>道具・筆記・印刷・現場</div>
+  </div>
+</section>
+
+<section class="manifest" id="manifest">
+  <h2>読み返す人の、<br><span class="red">六か条。</span></h2>
+  <div id="theses"></div>
+</section>
+
+<section id="index">
+  <div class="index-head">
+    <h2>第4号の目次 <span class="red">///</span></h2>
+    <div class="filters" role="group" aria-label="種類でしぼる" id="filters"></div>
+  </div>
+  <table><thead><tr><th>番</th><th>題</th><th>書いた人</th><th>種類</th><th>頁</th><th>読む時間</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<section class="specimen" id="specimen">
+  <div class="specimen-head"><h2>見本組 ///</h2><label for="spec">字を入れかえる<input id="spec" maxlength="9" value="橋の下で書く。" /></label></div>
+  <div class="spec-row"><span class="label">66</span><div class="glyph s1">静かな頁は、よく通る声で話す。</div><div class="stats">字送り −0.05<br>行送り 1.18</div></div>
+  <div class="spec-row"><span class="label">134</span><div class="glyph s2" id="specOut">橋の下で書く。</div><div class="stats">字送り −0.05<br>行送り 1.18</div></div>
+  <div class="spec-row"><span class="label">240</span><div class="glyph s3">野帳<span class="red">04</span></div><div class="stats">字送り −0.05<br>行送り 1.05</div></div>
+</section>
+
+<section class="alert" id="order">
+  <h2>第4号<br>受付中</h2>
+  <div class="body">
+    <p>発送は<strong>12月14日</strong>から、通し番号の若い順に出します。1冊<strong>1,800円</strong>、送料はかかりません。3冊からは1冊につき200円引きます。</p>
+    <p>注文した方には、折りたたむと名刺の大きさになる「現場用・字の見本帖」を1枚はさみます。</p>
+  </div>
+  <form class="slip" id="slip">
+    <div class="r"><span>冊数</span><span class="step"><button type="button" data-d="-1" aria-label="1冊へらす">−</button><output id="qty">1</output><button type="button" data-d="1" aria-label="1冊ふやす">＋</button></span></div>
+    <div class="r"><span>合計</span><span class="sum" id="sum">1,800円</span></div>
+    <button class="send">注文票をつくる</button>
+    <p class="msg" id="msg" role="status">見本のため、どこにも送られません。</p>
+  </form>
+</section>
+</main>
+<footer class="colophon">
+  <dl><dt>書体</dt><dd>Archivo Black／Noto Sans JP／JetBrains Mono</dd><dt>印刷</dt><dd>浜通り活版所</dd><dt>綴じ</dt><dd>糸かがり・開き背・96頁</dd><dt>部数</dt><dd>2,400部（通し番号）＋校正刷り14部</dd></dl>
+  <div class="credit">野帳04<small>雑誌、人名、印刷所、値段はすべて架空の例です</small></div>
+</footer>
+<script>
+const $=s=>document.querySelector(s);
+const T=[["頁は舞台ではない。机だ。","読む人は、そこに座る。幕はいらない。余白と、信じられる行の長さと、9文字より長い段落を渡してもらえる敬意がいる。","組み方"],
+["空きは無駄ではない。目の給料だ。","1枚に詰めこむと、読む人は何度も行き来して払うことになる。本のように空ければ、時間で払ってもらえる。ほしいのはそちらだ。","余白"],
+["字がいちばん強くないなら、頁が負けている。","写真も色も線も、字の答えとして置く。昼の日なたで、手のひらの幅で読めないなら、ほかの工夫は全部あとまわしでいい。","順番"],
+["升目は衣装ではない。約束だ。","守るか、いちばん大きな1行で一度だけ破るか。なんとなくずらすと、読む人は骨組みを信じなくなる。","骨組み"],
+["動きは引用だ。合いの手ではない。","動くなら、本文が呼んだときだけ。全部の語に下線を引けば、どこも読まれない。","動き"],
+["許された飾りは、押せるものだけ。","重さをつける。手をのばしたくなる形にする。残りの頁は、そっとしておく。","部品"]];
+$('#theses').innerHTML=T.map((t,i)=>`<div class="thesis${i==0?' open':''}"><button aria-expanded="${i==0}"><span class="n">0${i+1}<small>/06</small></span><h3>${t[0]}</h3><span class="tag">→ ${t[2]}</span><span class="pm" aria-hidden="true">${i==0?'−':'＋'}</span></button><div class="more"><p>${t[1]}</p></div></div>`).join('');
+document.querySelectorAll('.thesis button').forEach(b=>b.onclick=()=>{const o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('.pm').textContent=o?'−':'＋'});
+const R=[["冷たい金属で組む","三枝 りつ","書体","8–14","12分"],["定規を捨てた一年","桐谷 すみ","道具","15–23","18分"],["活版所の朝の音","三枝 りつ","書体","24–31","14分"],["雨の日に書ける紙、8種","奥寺 まき","道具","32–40","22分"],["巣箱の記録は手紙に似る","瀬尾 直","現場","41–47","11分"],["「うく」とは何か　橋の略語集","日向 修平","現場","48–56","19分"],["ひと息で読める行の長さ","三枝 りつ","書体","57–60","7分"],["半年後の自分は他人である","日向 修平","現場","61–68","15分"]];
+const K=['すべて','書体','道具','現場'];let k=K[0];
+function rows(){$('#filters').innerHTML=K.map(x=>`<button aria-pressed="${x===k}">${x} ${x===K[0]?R.length:R.filter(r=>r[2]===x).length}</button>`).join('');
+ $('#filters').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{k=K[i];rows();$('#filters').children[i].focus()});
+ $('#rows').innerHTML=R.map((r,i)=>[i,r]).filter(([,r])=>k===K[0]||r[2]===k).map(([i,r])=>`<tr><td>0${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2]==='書体'?'red':''}">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}rows();
+$('#spec').oninput=e=>$('#specOut').textContent=e.target.value||'　';
+let q=1;const price=()=>q*(q>=3?1600:1800);
+function slip(){$('#qty').textContent=q;$('#sum').textContent=price().toLocaleString()+'円';$('#msg').textContent=q>=3?`まとめ買いで${(q*200).toLocaleString()}円引いています。`:'見本のため、どこにも送られません。'}
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{q=Math.min(20,Math.max(1,q+ +b.dataset.d));slip()});
+$('#slip').onsubmit=e=>{e.preventDefault();$('#msg').textContent=`${q}冊・${price().toLocaleString()}円の注文票ができました（見本なので送信はしません）。`};
+$('#jump').onclick=()=>$('#order').scrollIntoView();
+let s='';for(let i=0;i<140;i++)s+=`<path d="M${i*10+14.5} 0V${i%10==0?18:i%5==0?12:7}" stroke="currentColor"/>`+(i%10==0?`<text x="${i*10+19}" y="26" font-size="11" fill="currentColor" font-family="JetBrains Mono,monospace">${i/10}</text>`:'');$('#ruler').innerHTML=s;
+</script>
+</body></html>

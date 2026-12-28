@@ -1,0 +1,32 @@
+{
+  "id": "html-ppt-zhangzara-soft-editorial-ja",
+  "name": "花のアーチ",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "やわらかな紙に、花がならぶ",
+  "use": "暮らしの商品、花や食の店、季節の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと春の色",
+      "tone": "#f2edda"
+    },
+    {
+      "id": "a",
+      "name": "深緑の庭",
+      "tone": "#17382f"
+    },
+    {
+      "id": "b",
+      "name": "空色の朝",
+      "tone": "#a9c8e5"
+    }
+  ],
+  "source": {
+    "name": "Soft Editorial",
+    "author": "OpenDesign（原型は Zara Zhang）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/html-ppt-zhangzara-soft-editorial",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

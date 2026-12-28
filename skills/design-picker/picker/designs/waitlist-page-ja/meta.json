@@ -1,0 +1,33 @@
+{
+  "id": "waitlist-page",
+  "name": "事前登録",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "まがり道が、はじまる",
+  "use": "公開前の告知、先行登録の受け付け",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃と橙の夕方",
+      "tone": "#fbe8df"
+    },
+    {
+      "id": "a",
+      "name": "晴れた日",
+      "tone": "#d8eff5"
+    },
+    {
+      "id": "b",
+      "name": "夜の遊園地",
+      "tone": "#23143f"
+    }
+  ],
+  "source": {
+    "name": "Waitlist Page",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/waitlist-page",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

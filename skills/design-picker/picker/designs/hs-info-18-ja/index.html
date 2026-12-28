@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朝ごはん 9,842食｜帳場の一年</title>
+<meta name="description" content="架空の旅館「みずき館」の一年の記録（横倒しの数字 日本語版）">
+<!-- 原案: huashu-design の見本 info/18（花叔 alchaincyf, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Serif+JP:wght@500;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Serif+JP:wght@500;900&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+@font-face{font-family:"NumFB";src:local("Bodoni MT Black"),local("Didot Bold"),local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");ascent-override:105.8%;descent-override:29.1%;line-gap-override:0%}
+:root{--bg:#f1e8d2;--ink:#221d14;--sub:#5a5140;--blk:#7a8420;--on:#fbf4e0;--hot:#d8401c;--pl:#fffaf0;--pe:#dccfb0;--rice:#fffdf6;--room:#f1e8d2;--pager:#221d14}
+#view{background:var(--bg);color:var(--ink);font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}
+h1,h2,h3,b{font-weight:900}.num{font-family:"Abril Fatface","NumFB","Noto Serif JP",serif;font-weight:400;letter-spacing:-.01em}
+.v{writing-mode:vertical-rl;white-space:nowrap}.art{position:absolute;inset:0;width:1440px;height:810px}
+p{font-size:23px;line-height:1.8}h2{font-size:70px;line-height:1.36;letter-spacing:-.02em}
+.block{position:absolute;top:0;bottom:0;background:var(--blk);color:var(--on);overflow:hidden}
+.roll{position:absolute;transform-origin:0 0;transform:rotate(-90deg);white-space:nowrap;line-height:1}
+.cols{position:absolute;left:700px;top:56px;width:684px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.cols h3{border-top:4px solid var(--ink);padding-top:10px;font-size:28px;line-height:1.4;margin-bottom:10px}.cols p{font-size:25px;line-height:1.84}.cols p+p,.cols p+h3{margin-top:22px}.cols .num{font-size:60px;color:var(--hot);line-height:.8;padding-right:.08em}
+.say{position:absolute;top:70px;height:640px;border-right:4px solid var(--ink);padding:0 22px 0 0}.say b{display:block;font-size:62px;line-height:1.5;letter-spacing:.02em}.say p{font-size:25px;line-height:1.75;margin-right:16px;color:var(--sub)}
+@keyframes pop{from{opacity:0}}.active [data-pop]{animation:pop .6s both;animation-delay:calc(var(--n,1)*.07s + .1s)}
+.navs{font-weight:900;background:var(--bg);color:var(--ink);padding:5px;right:48px;bottom:18px}
+#view .go{border:0;background:var(--hot);color:var(--on);font-size:27px;font-weight:900;padding:20px 36px}
+.pl{border-top:4px solid var(--ink);padding:9px 0;display:flex;gap:26px;align-items:center}.pl .num{font-size:104px;line-height:1;color:var(--hot);min-width:200px}.pl b{font-size:32px;line-height:1.4;display:block}.pl p{font-size:22px;line-height:1.6}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#1f1a1c;--ink:#f7ecd6;--sub:#cbbca5;--blk:#e9a13b;--on:#1f1a1c;--hot:#ffb648;--pl:#f7ecd6;--pe:#cdbb99;--room:#1f1a1c;--pager:#f7ecd6}
+:root[data-theme=a] .hotblk{color:#1f1a1c}
+:root[data-theme=b]{--bg:#cfe3ea;--ink:#16273d;--sub:#3c5470;--blk:#e4678a;--on:#fff;--hot:#b31b4d;--pl:#fff;--pe:#b5cfd9;--room:#cfe3ea;--pager:#16273d}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section>
+  <div class="block" style="left:0;width:400px"><div class="roll num" style="left:20px;top:812px;font-size:372px;letter-spacing:-.02em" data-fit="806">9,842</div></div>
+  <h1 class="abs v" style="left:434px;top:50px;font-size:84px;line-height:1.3;letter-spacing:.02em" data-fith="700" data-a>朝ごはん<br>九千八百四十二食</h1>
+  <div class="cols"><div data-a><h3>帳場</h3><p>みずき館が一年に出した朝ごはんは <span class="num">9,842</span>食。泊まった人の <span class="num">94</span>% が<br>席についた。</p><p>一日にすると 27食。広間の椅子はちょうど 27脚ある。</p></div><div data-a><h3>台所</h3><p>炊いた米は <span class="num">1,180</span>キロ。釜には毎朝 <span class="num">5:10</span> に火が入る。</p><p>残さず食べた膳は <span class="num">8,105</span>。<br>鮭の皮は、残す<br>人もいる。</p></div><div data-a><h3>玄関</h3><p>帰りぎわに届いた感想は <span class="num">312</span>通。半分は味噌汁の話だった。</p><h3>来年</h3><p>卵の焼きかたを <span class="num">3</span>つから選べるようにする。</p></div></div>
+  <p class="abs" style="left:700px;top:744px;font-size:19px;line-height:1.5;color:var(--sub)">みずき館 帳場だより 2026<br>宿も数字も架空の例です</p>
+</section>
+<section>
+  <svg class="art" viewBox="0 0 1440 810" role="img" aria-label="おかわりの数。卵焼き3120、ごはん2640、味噌汁1980、焼き鮭1210、漬物640"><g data-pop><circle cx="231.8051589322303" cy="430" r="169.8051589322303" fill="var(--pl)"/><circle cx="231.8051589322303" cy="430" r="129" fill="none" stroke="var(--pe)" stroke-width="3"/><g transform="translate(231.8051589322303 430) scale(1.6980515893223032)"><g transform="translate(-30 -22) rotate(-8)"><rect x="-26" y="-19" width="52" height="38" rx="9" fill="#ffc62e"/><path d="M-14 0a14 9 0 0 1 28 0a9 6 0 0 1-18 0" fill="none" stroke="#e88f12" stroke-width="4"/></g><g transform="translate(28 -24) rotate(6)"><rect x="-26" y="-19" width="52" height="38" rx="9" fill="#ffc62e"/><path d="M-14 0a14 9 0 0 1 28 0a9 6 0 0 1-18 0" fill="none" stroke="#e88f12" stroke-width="4"/></g><g transform="translate(0 24) rotate(-3)"><rect x="-26" y="-19" width="52" height="38" rx="9" fill="#ffc62e"/><path d="M-14 0a14 9 0 0 1 28 0a9 6 0 0 1-18 0" fill="none" stroke="#e88f12" stroke-width="4"/></g></g></g><text x="232" y="670" text-anchor="middle" class="num" font-size="84" fill="var(--hot)">3,120</text><text x="232" y="712" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">卵焼き</text><g data-pop><circle cx="569.8083460210286" cy="430" r="156.19802815656797" fill="var(--pl)"/><circle cx="569.8083460210286" cy="430" r="119" fill="none" stroke="var(--pe)" stroke-width="3"/><g transform="translate(569.8083460210286 430) scale(1.5619802815656798)"><circle r="58" fill="#b5432c"/><circle r="50" fill="#fffdf6"/><path d="M-30-8q10-14 22-6M6-22q14-6 22 6M-20 20q14 8 26-2M14 16q12 4 18-8" fill="none" stroke="#d9d2bf" stroke-width="4" stroke-linecap="round"/></g></g><text x="570" y="670" text-anchor="middle" class="num" font-size="80" fill="var(--hot)">2,640</text><text x="570" y="712" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">ごはん</text><g data-pop><circle cx="873.2778345822215" cy="430" r="135.2714604046249" fill="var(--pl)"/><circle cx="873.2778345822215" cy="430" r="103" fill="none" stroke="var(--pe)" stroke-width="3"/><g transform="translate(873.2778345822215 430) scale(1.352714604046249)"><circle r="60" fill="#3a1d14"/><circle r="51" fill="#c98a3f"/><rect x="-30" y="-24" width="26" height="24" fill="#fff6e0"/><rect x="8" y="2" width="26" height="24" fill="#fff6e0"/><path d="M6-30a10 10 0 1 0 .1 0M-22 18a9 9 0 1 0 .1 0" fill="none" stroke="#5a8f2f" stroke-width="7"/></g></g><text x="873" y="670" text-anchor="middle" class="num" font-size="73" fill="var(--hot)">1,980</text><text x="873" y="712" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">味噌汁</text><g data-pop><circle cx="1126.295859942877" cy="430" r="105.74656495603061" fill="var(--pl)"/><circle cx="1126.295859942877" cy="430" r="80" fill="none" stroke="var(--pe)" stroke-width="3"/><g transform="translate(1126.295859942877 430) scale(1.057465649560306)"><path d="M-56 14Q-40-34 20-32Q56-30 58-6Q30 30-20 30Q-50 32-56 14z" fill="#ff8a5c"/><path d="M-56 14Q-50 32-20 30Q30 30 58-6L60 4Q34 42-20 40Q-52 40-56 14z" fill="#5b6470"/><path d="M-30-14l16 34M-6-24l18 44M20-28l14 34" stroke="#ffd0b5" stroke-width="5" stroke-linecap="round"/></g></g><text x="1126" y="670" text-anchor="middle" class="num" font-size="64" fill="var(--hot)">1,210</text><text x="1126" y="712" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">焼き鮭</text><g data-pop><circle cx="1320.9490175942028" cy="430" r="76.90659269529499" fill="var(--pl)"/><circle cx="1320.9490175942028" cy="430" r="58" fill="none" stroke="var(--pe)" stroke-width="3"/><g transform="translate(1320.9490175942028 430) scale(0.7690659269529498)"><path transform="translate(-20 -8) rotate(-20)" d="M-26 0a26 26 0 0 1 52 0z" fill="#f2d024" stroke="#c9a400" stroke-width="4"/><path transform="translate(20 2) rotate(24)" d="M-26 0a26 26 0 0 1 52 0z" fill="#f2d024" stroke="#c9a400" stroke-width="4"/><path transform="translate(-6 34) rotate(4)" d="M-26 0a26 26 0 0 1 52 0z" fill="#f2d024" stroke="#c9a400" stroke-width="4"/></g></g><text x="1321" y="670" text-anchor="middle" class="num" font-size="55" fill="var(--hot)">640</text><text x="1321" y="712" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">漬物</text></svg>
+  <h2 class="abs" style="left:60px;top:44px" data-a>おかわりは卵焼きがいちばん</h2>
+  <p class="abs" style="left:64px;top:150px" data-a>一年に出たおかわりの数。皿の広さを、数に合わせて描いた。</p>
+</section>
+<section>
+  <div class="block" style="left:0;width:330px"><h2 class="abs v" style="left:66px;top:56px;font-size:80px;line-height:1.3" data-fith="690" data-a>七時四十五分に<br>いちばん集まる</h2></div>
+  <svg class="art" viewBox="0 0 1440 810" role="img" aria-label="席につく時刻ごとの人数。7時45分が5人でいちばん多い"><g data-pop style="--n:0" transform="translate(440 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="440" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">6:30</text><g data-pop style="--n:1" transform="translate(528 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="528" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">6:45</text><g data-pop style="--n:2" transform="translate(616 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:3" transform="translate(616 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="616" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">7:00</text><g data-pop style="--n:3" transform="translate(704 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:4" transform="translate(704 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:5" transform="translate(704 466)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="704" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">7:15</text><g data-pop style="--n:4" transform="translate(792 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:5" transform="translate(792 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:6" transform="translate(792 466)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:7" transform="translate(792 374)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="792" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">7:30</text><g data-pop style="--n:5" transform="translate(880 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--hot)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:6" transform="translate(880 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--hot)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:7" transform="translate(880 466)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--hot)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:8" transform="translate(880 374)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--hot)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:9" transform="translate(880 282)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--hot)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="880" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--hot)">7:45</text><g data-pop style="--n:6" transform="translate(968 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:7" transform="translate(968 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:8" transform="translate(968 466)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:9" transform="translate(968 374)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="968" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">8:00</text><g data-pop style="--n:7" transform="translate(1056 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:8" transform="translate(1056 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:9" transform="translate(1056 466)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="1056" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">8:15</text><g data-pop style="--n:8" transform="translate(1144 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><g data-pop style="--n:9" transform="translate(1144 558)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="1144" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">8:30</text><g data-pop style="--n:9" transform="translate(1232 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="1232" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">8:45</text><g data-pop style="--n:10" transform="translate(1320 650)"><path d="M-38-30h76q0 48-26 56h-24q-26-8-26-56z" fill="var(--blk)"/><path d="M-36-32q36-40 72 0z" fill="var(--rice)"/></g><text x="1320" y="716" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">9:00</text><path d="M392 680H1370" stroke="var(--ink)" stroke-width="4"/></svg>
+  <p class="abs" style="left:392px;top:58px" data-a>ふつうの日の27人が、<br>席についた時刻。<br>茶碗ひとつが1人。</p>
+  <p class="abs" style="left:1090px;top:58px" data-a>7時に来た人には、<br>窓側の席をすすめる。<br>混む前に山が見える。</p>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:58px;font-size:64px" data-a>312通の<br>感想から</h2>
+  <p class="abs" style="left:64px;top:262px;width:250px" data-a>帳場の箱に入っていた紙を、仲居が読んで選んだ。</p>
+  <svg class="abs" style="left:52px;top:474px;width:290px;height:220px" viewBox="-66 -50 134 100" aria-hidden="true"><path d="M-56 14Q-40-34 20-32Q56-30 58-6Q30 30-20 30Q-50 32-56 14z" fill="#ff8a5c"/><path d="M-56 14Q-50 32-20 30Q30 30 58-6L60 4Q34 42-20 40Q-52 40-56 14z" fill="#5b6470"/><path d="M-30-14l16 34M-6-24l18 44M20-28l14 34" stroke="#ffd0b5" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="say v" style="left:1068px" data-a><b>味噌汁のために<br>早起きしました</b><p>三月　ひとり旅の人<br>赤だしの日は火曜と金曜です</p></div>
+  <div class="say v" style="left:712px" data-a><b>鮭の皮は<br>残していいですか</b><p>六月　ご夫婦<br>残してください。猫が待っています</p></div>
+  <div class="say v" style="left:356px" data-a><b>おひつを空にして<br>すみません</b><p>十月　高校の合宿<br>おかわりは四回、炊き足しました</p></div>
+</section>
+<section>
+  <div class="block" style="right:0;width:420px;bottom:86px"><div class="roll num" style="left:30px;top:716px;font-size:352px;letter-spacing:-.02em" data-fit="708">2027</div></div>
+  <h2 class="abs" style="left:60px;top:32px;font-size:78px" data-a>来年の朝も<br>五時十分から</h2>
+  <div class="abs" style="left:64px;top:262px;width:830px"><div class="pl" data-a><span class="num">3</span><div><b>卵の焼きかたを選べる</b><p>だし、甘め、半熟の目玉焼き</p></div></div><div class="pl" data-a><span class="num">6</span><div><b>窓側の席を足す</b><p>広間は33席になる</p></div></div><div class="pl" style="border-bottom:4px solid" data-a><span class="num">0</span><div><b>値上げはしない</b><p>朝ごはんは今年と同じ1,200円</p></div></div></div>
+  <button type="button" class="go abs" style="left:64px;top:704px" data-go="first" data-a>はじめの頁へ</button>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
+    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

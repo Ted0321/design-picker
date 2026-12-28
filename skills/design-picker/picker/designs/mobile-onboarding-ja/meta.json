@@ -1,0 +1,33 @@
+{
+  "id": "mobile-onboarding-ja",
+  "name": "はじめの案内",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "茶畑が、3つの画面をつらぬく",
+  "use": "アプリの最初の案内、新しい習慣のアプリ、お茶や食の会員アプリ",
+  "themes": [
+    {
+      "id": "",
+      "name": "抹茶の畑",
+      "tone": "#526e2e"
+    },
+    {
+      "id": "a",
+      "name": "夕焼けの畑",
+      "tone": "#d8573b"
+    },
+    {
+      "id": "b",
+      "name": "藍色の夜の畑",
+      "tone": "#1b2d4f"
+    }
+  ],
+  "source": {
+    "name": "Mobile Onboarding",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/mobile-onboarding",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

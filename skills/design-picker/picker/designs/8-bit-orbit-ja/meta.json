@@ -1,0 +1,32 @@
+{
+  "id": "8-bit-orbit-ja",
+  "name": "ドットゲーム",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "町ごと遊ぶ、ドット絵の冒険",
+  "use": "地域の催し、子どもや家族向けの企画、社内の遊び企画",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜空と桃色",
+      "tone": "#0c1131"
+    },
+    {
+      "id": "a",
+      "name": "携帯ゲームの緑",
+      "tone": "#c8d46b"
+    },
+    {
+      "id": "b",
+      "name": "夕焼けの町",
+      "tone": "#fe6a3c"
+    }
+  ],
+  "source": {
+    "name": "8-Bit Orbit",
+    "author": "Zara Zhang（beautiful-html-templates）",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/8-bit-orbit",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

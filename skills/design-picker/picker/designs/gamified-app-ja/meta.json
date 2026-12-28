@@ -1,0 +1,33 @@
+{
+  "id": "gamified-app",
+  "name": "ゲーム風モバイル",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "日課が冒険になる三つの画面",
+  "use": "習慣、学び、健康のアプリの提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の焚き火",
+      "tone": "#120f0d"
+    },
+    {
+      "id": "a",
+      "name": "晴れの草原",
+      "tone": "#f9f9ef"
+    },
+    {
+      "id": "b",
+      "name": "夜の遊技場",
+      "tone": "#140a31"
+    }
+  ],
+  "source": {
+    "name": "Gamified App",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/gamified-app",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

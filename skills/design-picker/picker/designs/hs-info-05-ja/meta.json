@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-05-ja",
+  "name": "絵記号の統計",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "人の形を並べて、数を見せる",
+  "use": "安全や健康の報告、現場への掲示、年ごとの比較",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと赤",
+      "tone": "#f0e9d7"
+    },
+    {
+      "id": "a",
+      "name": "れんが",
+      "tone": "#c3432d"
+    },
+    {
+      "id": "b",
+      "name": "青ねず",
+      "tone": "#afc0c7"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

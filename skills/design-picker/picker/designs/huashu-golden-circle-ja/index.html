@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わっか学校｜なぜ、直すのか。</title>
+<meta name="description" content="架空の自転車修理の学校「わっか学校」の計画書（同心円 日本語版）">
+<!-- 原案: huashu-golden-circle（花叔 alchaincyf / huashu-design, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tsukimi+Rounded:wght@700&family=Outfit:wght@600;800&family=M+PLUS+2:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Tsukimi+Rounded:wght@700&family=Outfit:wght@600;800&family=M+PLUS+2:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+
+/* ══ このデザインの見た目 ══ */
+:root{--bg:#f7a51c;--bg2:#fff6e3;--ink:#1d1710;--on2:#1d1710;--sub:#5a4a35;--r1:#ffcf6e;--r2:#fff0cd;--r3:#e8590c;--rt:#fff6e3;--acc:#d94a05;--dk:#1d1710;--ondk:#fff0cd;--room:#f7a51c;--pager:#1d1710;--mute:#eedcb8;--mid:#f7a51c}
+#view{background:var(--bg2);color:var(--on2);font-family:"M PLUS 2","Hiragino Sans","Yu Gothic UI",sans-serif;font-weight:500}
+h1,h2,h3,.t{font-family:"Tsukimi Rounded","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;font-weight:700}
+.n{font-family:"Outfit","Tsukimi Rounded",sans-serif;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.art{position:absolute;inset:0;width:1440px;height:810px}
+h2{font-size:76px;line-height:1.35;letter-spacing:-.04em}p{font-size:24px;line-height:1.8}
+.s{font-size:20px;font-weight:700;color:var(--sub)}
+@keyframes roll{to{transform:rotate(360deg)}}.roll{transform-box:view-box;animation:roll 60s linear infinite}
+@keyframes zoom{from{transform:scale(0)}}.active .z{animation:zoom 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n)*.12s)}
+@keyframes draw{from{stroke-dashoffset:1}}.active .ln{stroke-dasharray:1;animation:draw 1.4s ease-out both;animation-delay:calc(var(--n)*.15s)}
+#view .navs button{border-radius:50%}.navs{font-weight:700;background:var(--bg2);color:var(--on2);border-radius:99px;padding:5px;right:34px;bottom:21px}
+#view .go{font:700 28px/1 "Tsukimi Rounded",sans-serif;border:0;border-radius:99px;background:var(--r3);color:var(--rt);padding:24px 42px}
+.navs{background:var(--dk);color:var(--ondk);padding:6px;right:34px;bottom:20px;border-radius:99px}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--bg:#0f5c55;--bg2:#d9efe2;--ink:#eaf7e6;--on2:#0b3b38;--sub:#245a53;--r1:#2f8f7f;--r2:#8fd3b4;--r3:#ffd84d;--rt:#0b3b38;--acc:#0f766b;--dk:#0b3b38;--ondk:#eaf7e6;--room:#0f5c55;--pager:#eaf7e6;--mute:#b3dac6;--mid:#2f8f7f}
+:root[data-theme=b]{--bg:#f4b9d0;--bg2:#fff;--ink:#3a1030;--on2:#3a1030;--sub:#6e3b61;--r1:#e985ae;--r2:#ffe3ec;--r3:#8d1f5f;--rt:#ffe3ec;--acc:#b8246f;--dk:#5a123f;--ondk:#ffe3ec;--room:#f4b9d0;--pager:#3a1030;--mute:#f6dbe6;--mid:#e985ae}
+:root[data-theme=b] .bk{--bg2:#fdeef4}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section style="background:var(--bg);color:var(--ink)">
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true">
+    <g class="z" style="--n:0;transform-origin:960px 470px"><circle cx="960" cy="470" r="640" fill="var(--r1)"/></g><g class="z" style="--n:1;transform-origin:960px 470px"><circle cx="960" cy="470" r="446" fill="var(--r2)"/></g>
+    <g class="roll" style="transform-origin:960px 470px"><path d="M1131 393.6L1406 470M1115.2 574.9L1399.2 547.4M1146.8 456.7L1379.1 622.5M1069.9 621.7L1346.2 693M1140.1 521.4L1301.7 756.7M1011.4 650.1L1246.7 811.7M1111.7 579.9L1183 856.2M946.7 656.8L1112.5 889.1M1064.9 625.2L1037.4 909.2M883.6 641L960 916M1005.5 651.7L882.6 909.2M829.7 604.6L807.5 889.1M940.6 656.3L737 856.2M791.5 551.9L673.3 811.7M878.1 638.5L618.3 756.7M773.7 489.4L573.8 693M825.4 600.3L540.9 622.5M778.3 424.5L520.8 547.4M789 546.4L514 470M804.8 365.1L520.8 392.5M773.2 483.3L540.9 317.5M850.1 318.3L573.8 247M779.9 418.6L618.3 183.3M908.6 289.9L673.3 128.3M808.3 360.1L737 83.8M973.3 283.2L807.5 50.9M855.1 314.8L882.6 30.8M1036.4 299L960 24M914.5 288.3L1037.5 30.8M1090.3 335.4L1112.5 50.9M979.4 283.7L1183 83.8M1128.5 388.1L1246.7 128.3M1041.9 301.5L1301.7 183.3M1146.3 450.6L1346.3 247M1094.6 339.7L1379.1 317.5M1141.7 515.5L1399.2 392.6" stroke="var(--r3)" stroke-width="3" fill="none"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(0 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(8.2 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(16.4 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(24.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(32.7 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(40.9 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(49.1 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(57.3 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(65.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(73.6 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(81.8 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(90 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(98.2 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(106.4 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(114.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(122.7 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(130.9 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(139.1 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(147.3 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(155.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(163.6 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(171.8 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(180 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(188.2 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(196.4 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(204.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(212.7 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(220.9 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(229.1 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(237.3 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(245.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(253.6 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(261.8 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(270 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(278.2 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(286.4 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(294.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(302.7 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(310.9 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(319.1 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(327.3 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(335.5 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(343.6 960 470)"/><rect x="951" y="8" width="18" height="18" rx="5" fill="var(--r3)" transform="rotate(351.8 960 470)"/></g><circle cx="960" cy="470" r="446" fill="none" stroke="var(--r3)" stroke-width="12"/>
+    <g class="z" style="--n:2;transform-origin:960px 470px"><circle cx="960" cy="470" r="252" fill="var(--r3)"/></g>
+    <defs><path id="o1" d="M960-60A530 530 0 0 1 1490 470"/><path id="o2" d="M430 470A530 530 0 0 1 960-60"/></defs></svg>
+  <h1 class="abs" style="left:708px;top:366px;width:504px;text-align:center;font-size:148px;line-height:1;letter-spacing:-.06em;color:var(--rt)" data-a style="--n:4">なぜ、</h1>
+  <p class="t abs" style="left:708px;top:534px;width:504px;text-align:center;font-size:62px;line-height:1.2;color:var(--rt)" data-a>直すのか。</p>
+  <p class="t abs" style="left:64px;top:52px;font-size:54px;line-height:1.35" data-a>わっか学校</p>
+  <p class="abs" style="left:68px;top:140px;font-weight:700;line-height:1.7" data-a>自転車を直せる人を、<br>町に増やす計画。</p>
+  <p class="abs" style="left:68px;bottom:40px;font-size:20px;font-weight:700">2027年度 計画書</p>
+</section>
+<section>
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><g class="z" style="--n:0;transform-origin:330px 405px"><circle cx="330" cy="405" r="470" fill="var(--r3)"/></g><g class="roll" style="transform-origin:330px 405px" opacity=".32"><path d="M372.9 385.8L800 405M368.4 432.2L791 496.7M377 403.7L764.2 584.9M355 444.8L720.8 666.1M373.9 421.8L662.3 737.3M337.9 451.3L591.1 795.8M364.1 437.3L509.9 839.2M319.6 450.8L421.7 866M349.2 447.9L330 875M302.8 443.4L238.3 866M331.3 452L150.1 839.2M290.2 430L68.9 795.8M313.2 448.9L-2.3 737.3M283.7 412.9L-60.8 666.1M297.7 439.1L-104.2 584.9M284.2 394.6L-131 496.7M287.1 424.2L-140 405M291.6 377.8L-131 313.3M283 406.3L-104.2 225.1M305 365.2L-60.8 143.9M286.1 388.2L-2.3 72.7M322.1 358.7L68.9 14.2M295.9 372.7L150.1 -29.2M340.4 359.2L238.3 -56M310.8 362.1L330 -65M357.2 366.6L421.7 -56M328.7 358L509.9 -29.2M369.8 380L591.1 14.2M346.8 361.1L662.3 72.7M376.3 397.1L720.8 143.9M362.3 370.9L764.2 225.1M375.8 415.4L791 313.3" stroke="var(--rt)" stroke-width="2.5" fill="none"/></g></svg>
+  <p class="t abs" style="left:64px;top:60px;font-size:40px;color:var(--rt)" data-a>なぜ</p>
+  <div class="n abs" style="left:56px;top:246px;font-size:340px;color:var(--rt)" data-a>62<small style="font-size:.4em">%</small></div>
+  <p class="abs" style="left:72px;top:574px;color:var(--rt);font-weight:700" data-a>捨てられた自転車のうち、<br>部品ひとつで直ったもの</p>
+  <h2 class="abs" style="left:868px;top:112px;font-size:80px" data-a>壊れたのは、<br>直せる人の<br>数だった。</h2>
+  <p class="abs" style="left:872px;top:470px" data-a>町の修理店は、20年で31軒から<br>9軒に減りました。待つより捨てる<br>ほうが早い。それが理由の1位です。</p>
+  <p class="s abs" style="left:872px;top:634px">市内の回収所で800台を調べた、架空の数字です。</p>
+</section>
+<section class="bk">
+  <h2 class="abs" style="left:72px;top:54px" data-a>一周するたび、<br>町が軽くなる。</h2>
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><circle cx="1010" cy="405" r="326" fill="none" stroke="var(--mute)" stroke-width="66"/><path d="M1010 79A326 326 0 1 1 758.8 197.2" fill="none" stroke="var(--r3)" stroke-width="66" class="ln" pathLength="1" style="--n:0"/><circle cx="1010" cy="405" r="240" fill="none" stroke="var(--mute)" stroke-width="66"/><path d="M1010 165A240 240 0 1 1 777.5 464.7" fill="none" stroke="var(--mid)" stroke-width="66" class="ln" pathLength="1" style="--n:1"/><circle cx="1010" cy="405" r="154" fill="none" stroke="var(--mute)" stroke-width="66"/><path d="M1010 251A154 154 0 0 1 1029.3 557.8" fill="none" stroke="var(--dk)" stroke-width="66" class="ln" pathLength="1" style="--n:2"/>
+    <circle cx="1010" cy="405" r="92" fill="var(--dk)"/></svg>
+  <div class="n abs" style="left:910px;top:362px;width:200px;text-align:center;color:var(--ondk);font-size:60px;letter-spacing:-.03em">1年目</div>
+<div class="abs" style="left:76px;top:318px;display:flex;align-items:center;gap:22px" data-a><i style="width:34px;height:34px;border-radius:50%;background:var(--r3);flex:none"></i><div class="n" style="font-size:98px;width:190px">86<small style="font-size:.5em">%</small></div><p style="font-weight:700;line-height:1.55">卒業生が、自分で<br>パンクを直せる</p></div><div class="abs" style="left:76px;top:454px;display:flex;align-items:center;gap:22px" data-a><i style="width:34px;height:34px;border-radius:50%;background:var(--mid);flex:none"></i><div class="n" style="font-size:98px;width:190px">71<small style="font-size:.5em">%</small></div><p style="font-weight:700;line-height:1.55">直した自転車が、<br>いまも走っている</p></div><div class="abs" style="left:76px;top:590px;display:flex;align-items:center;gap:22px" data-a><i style="width:34px;height:34px;border-radius:50%;background:var(--dk);flex:none"></i><div class="n" style="font-size:98px;width:190px">48<small style="font-size:.5em">%</small></div><p style="font-weight:700;line-height:1.55">卒業生が、だれかの<br>一台も直した</p></div>
+  <p class="s abs" style="left:76px;bottom:32px">1期生から4期生、計112人。架空の数字です。</p>
+</section>
+<section>
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><path d="M0 560h1440" stroke="var(--on2)" stroke-width="8"/>
+<g class="z" style="--n:0;transform-origin:150px 482px"><circle cx="150" cy="482" r="78" fill="var(--r2)"/><path d="M160 477.5L228 482M157.8 489.6L223.3 508.7M160.5 485L209.8 532.1M151.1 492.9L189 549.6M156.1 491L163.5 558.8M143.9 491L136.5 558.8M148.9 492.9L111 549.5M139.5 485L90.2 532.1M142.2 489.6L76.7 508.7M140 477.5L72 482M139.1 482.8L76.7 455.3M145.2 472.2L90.2 431.9M141.2 475.6L111 414.4M152.7 471.4L136.5 405.2M147.3 471.4L163.5 405.2M158.8 475.6L189 414.5M154.8 472.2L209.8 431.9M160.9 482.8L223.3 455.3" stroke="var(--on2)" stroke-width="2" fill="none"/><circle cx="150" cy="482" r="78" fill="none" stroke="var(--on2)" stroke-width="10"/><circle cx="150" cy="482" r="23" fill="var(--r3)"/></g><g class="z" style="--n:1;transform-origin:440px 452px"><circle cx="440" cy="452" r="108" fill="var(--r1)"/><path d="M453.8 445.8L548 452M451.5 461.8L543.6 482.4M454.9 454.3L530.9 510.4M444.4 466.5L510.7 533.6M451.3 462L484.9 550.2M435.9 466.5L455.4 558.9M444.1 466.5L424.6 558.9M428.7 462L395.1 550.2M435.6 466.5L369.3 533.6M425.1 454.3L349.1 510.4M428.5 461.8L336.4 482.4M426.2 445.8L332 452M425 454L336.4 421.6M431.7 439.3L349.1 393.6M426.3 445.6L369.3 370.4M439.9 436.9L395.1 353.8M431.9 439.2L424.6 345.1M448.1 439.2L455.4 345.1M440.1 436.9L484.9 353.8M453.7 445.6L510.7 370.4M448.3 439.3L530.9 393.6M455 454L543.6 421.6" stroke="var(--on2)" stroke-width="2" fill="none"/><circle cx="440" cy="452" r="108" fill="none" stroke="var(--on2)" stroke-width="10"/><circle cx="440" cy="452" r="32" fill="var(--r3)"/></g><g class="z" style="--n:2;transform-origin:782px 418px"><circle cx="782" cy="418" r="142" fill="var(--bg)"/><path d="M800.2 409.9L924 418M797.7 430.2L919.9 452M801.8 419.3L907.7 484M790.2 436.1L888.3 512.2M799 428.3L862.7 534.9M780.9 437.8L832.4 550.8M792.2 435L799.1 559M771.8 435L764.9 559M783.1 437.8L731.6 550.8M765 428.3L701.3 534.9M773.8 436.1L675.7 512.2M762.2 419.3L656.3 484M766.3 430.2L644.1 452M763.8 409.9L640 418M762.4 421.5L644.1 384M769.7 402.4L656.3 352M763 412L675.7 323.8M778.4 398.5L701.3 301.1M768 403.9L731.6 285.2M787.9 399L764.9 277M776.1 399L799.1 277M796 403.9L832.4 285.2M785.6 398.5L862.7 301.1M801 412L888.3 323.8M794.3 402.4L907.7 352M801.6 421.5L919.9 384" stroke="var(--on2)" stroke-width="2" fill="none"/><circle cx="782" cy="418" r="142" fill="none" stroke="var(--on2)" stroke-width="10"/><circle cx="782" cy="418" r="43" fill="var(--r3)"/></g><g class="z" style="--n:3;transform-origin:1184px 370px"><circle cx="1184" cy="370" r="190" fill="var(--r3)"/><path d="M1208.3 359.2L1374 370M1205.5 385.7L1369.8 409.5M1210.6 370L1357.6 447.3M1197.3 393.1L1337.7 481.7M1208.3 380.8L1311.1 511.2M1186.8 396.5L1279 534.5M1201.8 389.7L1242.7 550.7M1175.8 395.3L1203.9 559M1192.2 395.3L1164.1 559M1166.2 389.7L1125.3 550.7M1181.2 396.5L1089 534.5M1159.7 380.8L1056.9 511.2M1170.7 393.1L1030.3 481.7M1157.4 370L1010.4 447.3M1162.5 385.7L998.2 409.5M1159.7 359.2L994 370M1158 375.6L998.2 330.5M1166.2 350.2L1010.4 292.7M1158 364.5L1030.3 258.3M1175.8 344.7L1056.9 228.8M1162.5 354.4L1089 205.5M1186.8 343.5L1125.3 189.3M1170.7 347L1164.1 181M1197.3 347L1203.9 181M1181.2 343.5L1242.7 189.3M1205.5 354.4L1279 205.5M1192.2 344.7L1311.1 228.8M1210 364.5L1337.7 258.3M1201.8 350.2L1357.6 292.7M1210 375.6L1369.8 330.5" stroke="var(--on2)" stroke-width="2" fill="none"/><circle cx="1184" cy="370" r="190" fill="none" stroke="var(--on2)" stroke-width="10"/><circle cx="1184" cy="370" r="57" fill="var(--rt)"/></g></svg>
+  <h2 class="abs" style="left:72px;top:54px" data-a>12週で、輪が大きくなる。</h2>
+<div class="abs" style="left:72px;top:586px;width:250px" data-a><p class="s">1週目</p><h3 style="font-size:38px;line-height:1.4">ばらす</h3><p style="font-size:21px;line-height:1.65">1台を、ねじ1本まで<br>分けてならべる。</p></div><div class="abs" style="left:352px;top:586px;width:280px" data-a><p class="s">2〜5週目</p><h3 style="font-size:38px;line-height:1.4">なおす</h3><p style="font-size:21px;line-height:1.65">パンク、ブレーキ、<br>変速。1つずつ合格へ。</p></div><div class="abs" style="left:662px;top:586px;width:300px" data-a><p class="s">6〜9週目</p><h3 style="font-size:38px;line-height:1.4">まかされる</h3><p style="font-size:21px;line-height:1.65">町の人の自転車を<br>受付から仕上げまで。</p></div><div class="abs" style="left:1010px;top:586px;width:250px" data-a><p class="s">10〜12週目</p><h3 style="font-size:38px;line-height:1.4">つたえる</h3><p style="font-size:21px;line-height:1.65">つぎの期の先生役を<br>3回つとめる。</p></div>
+</section>
+<section style="background:var(--dk);color:var(--ondk)">
+  <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><g class="roll" style="transform-origin:1176px 405px"><path d="M1304.7 347.5L1646 405M1294.2 481.9L1640.2 478.5M1316.2 390.1L1623 550.2M1264.6 514.7L1594.8 618.4M1314 434.2L1556.2 681.3M1226.4 536.7L1508.3 737.3M1298.2 475.4L1452.3 785.2M1183.2 545.8L1389.4 823.8M1270.5 509.7L1321.2 852M1139.4 541.2L1249.5 869.2M1233.5 533.7L1176 875M1099.1 523.2L1102.5 869.2M1190.9 545.2L1030.8 852M1066.3 493.6L962.6 823.8M1146.8 543L899.7 785.2M1044.3 455.4L843.7 737.3M1105.6 527.2L795.8 681.3M1035.2 412.2L757.2 618.4M1071.3 499.5L729 550.2M1039.8 368.4L711.8 478.5M1047.3 462.5L706 405M1057.8 328.1L711.8 331.5M1035.8 419.9L729 259.8M1087.4 295.3L757.2 191.6M1038 375.8L795.8 128.7M1125.6 273.3L843.7 72.7M1053.8 334.6L899.7 24.8M1168.8 264.2L962.6 -13.8M1081.5 300.3L1030.8 -42M1212.6 268.8L1102.5 -59.2M1118.5 276.3L1176 -65M1252.9 286.8L1249.5 -59.2M1161.1 264.8L1321.2 -42M1285.7 316.4L1389.4 -13.8M1205.2 267L1452.3 24.8M1307.7 354.6L1508.3 72.7M1246.4 282.8L1556.2 128.7M1316.8 397.8L1594.8 191.6M1280.7 310.5L1623 259.8M1312.2 441.6L1640.2 331.5" stroke="var(--r1)" stroke-width="2.5" fill="none"/></g><circle cx="1176" cy="405" r="470" fill="none" stroke="var(--r3)" stroke-width="22"/><circle cx="1176" cy="405" r="300" fill="none" stroke="var(--r1)" stroke-width="14"/><circle cx="1176" cy="405" r="142" fill="var(--r3)"/></svg>
+  <p class="t abs" style="left:1034px;top:368px;width:284px;text-align:center;font-size:44px;color:var(--rt)">一台目</p>
+  <h2 class="abs" style="left:72px;top:118px;font-size:124px;line-height:1.28;text-shadow:0 0 24px var(--dk),0 0 24px var(--dk)" data-a>直せる町は、<br>長く走る。</h2>
+  <p class="abs" style="left:78px;top:474px;font-size:26px" data-a>第5期は4月10日から。<br>定員は28人、道具はすべて貸します。</p>
+  <button type="button" class="go abs" style="left:76px;top:600px" data-go="first" data-a>もう一周する</button>
+  <p class="abs" style="left:78px;bottom:28px;font-size:20px">「わっか学校」は架空の例です。</p>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "creative-mode-ja",
+  "name": "クリエイティブ",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "色つきの箱と、大きなスイッチ",
+  "use": "新しい道具の紹介、勉強会、企画の持ちこみ",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと4色",
+      "tone": "#efe9d9"
+    },
+    {
+      "id": "a",
+      "name": "港の旗",
+      "tone": "#e9f1f4"
+    },
+    {
+      "id": "b",
+      "name": "深夜ラジオ",
+      "tone": "#1a1430"
+    }
+  ],
+  "source": {
+    "name": "Creative Mode",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/creative-mode",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

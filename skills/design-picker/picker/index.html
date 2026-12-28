@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デザインを選ぶ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --wall: #e9e9e6; --ink: #1b1b1a; --sub: #5d5d59; --line: #c9c9c4; --paper: #f7f7f5; --edge: rgba(27,27,26,.14);
+    --side: clamp(20px, 3.4vw, 52px); --gap: clamp(16px, 1.7vw, 26px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--wall); }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink);
+    font: 400 16px/1.7 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif; word-break: auto-phrase; line-break: strict; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  img { display: block; width: 100%; height: auto; }
+  [hidden] { display: none !important; }
+  :focus { outline: none; }
+  h1:focus-visible { outline: none !important; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+  /* 上の帯：戻るボタンと、選んだものの足あと */
+  .bar { display: flex; align-items: center; gap: 6px 18px; min-height: 60px; padding: 8px var(--side); }
+  .back { flex: none; min-height: 44px; padding: 0 16px 0 12px; margin-left: -12px; font-weight: 500; font-size: 15px; border-radius: 6px; }
+  .back:hover { background: rgba(27,27,26,.07); }
+  .trail { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; font-size: 14px; color: var(--sub); }
+  .trail li + li::before { content: '／'; margin: 0 3px; color: #a3a39d; }
+  .trail button { min-height: 32px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; }
+  .trail button:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+  main { flex: 1; display: flex; flex-direction: column; padding: 0 var(--side) 36px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 20px; }
+  h1 { margin: 0; font-weight: 700; font-size: clamp(25px, 2.35vw, 34px); line-height: 1.4; letter-spacing: -.01em; }
+  .step > i { flex: .28; } .step:has(.hue)::after { content: ''; flex: .72; }
+  .step { animation: in .32s cubic-bezier(.2,.7,.2,1) backwards; flex: 1; display: flex; flex-direction: column; }
+  .step:has(.hand) { animation-name: fade; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } } @keyframes fade { from { opacity: 0; } }
+
+  .text { min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .text:hover { text-decoration-thickness: 2px; }
+  .solid { min-height: 52px; padding: 0 26px; background: var(--ink); color: #fff; font-weight: 700; border-radius: 6px; text-align: center; }
+  .solid:hover { background: #3a3a37; }
+  .plain { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 1px solid #8d8d87; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
+  .plain:hover { border-color: var(--ink); background: rgba(27,27,26,.05); }
+
+  /* 1 何を作る */
+  .kinds { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); min-height: 380px; }
+  .kind.pick { display: flex; flex-direction: column; min-width: 0; }
+  .wall { display: block; flex: 1; position: relative; overflow: hidden; min-height: 180px; background: #d8d8d4; border-radius: 4px; }
+  .wall div { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .wall img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; min-height: 0; }
+  .wall .one { grid-template-columns: 1fr; }
+  .kind:hover .wall { box-shadow: 0 0 0 4px var(--wall), 0 0 0 7px var(--ink); } .kind:hover .wall div { transform: scale(1.018); }
+  .kind small { margin-left: 14px; font-size: 15px; font-weight: 500; color: var(--sub); }
+  .kind strong { display: block; padding: 16px 0 2px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.35; }
+
+  /* 2 見本を並べる。6枚が画面の高さに収まる幅を、行数と列数から出す */
+  .grid { list-style: none; margin: 0 auto; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: 14px var(--gap);
+    max-width: max(calc(var(--c) * 335px), calc(((100vh - 206px) / var(--r) - 74px) * 1.7778 * var(--c))); }
+  .card { position: relative; min-width: 0; }
+  .shot { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #d8d8d4; border-radius: 3px; box-shadow: 0 0 0 1px var(--edge); transition: box-shadow .18s; }
+  .pick { display: block; width: 100%; }
+  .pick:hover .shot, .pick:focus-visible .shot { box-shadow: 0 0 0 4px var(--wall), 0 0 0 7px var(--ink); }
+  .card .pick:focus-visible { outline: none; }
+  .cap { display: block; padding: 10px 178px 0 0; min-height: 60px; }
+  .cap b { display: block; font-size: 17px; line-height: 1.4; }
+  .cap span { display: block; font-size: 14px; line-height: 1.5; color: var(--sub); }
+  .sides { position: absolute; right: 0; bottom: 6px; display: flex; gap: 8px; }
+  .sides button { min-height: 44px; padding: 0 10px; font-size: 13px; font-weight: 500; border: 1px solid #a9a9a3; border-radius: 6px; }
+  .sides button:hover { border-color: var(--ink); background: rgba(27,27,26,.05); }
+  .same .cap { padding-right: 60px; }
+  .head.hand { align-items: center; margin-bottom: 4px; }
+  .tools { display: flex; gap: 10px; } .tools .solid, .tools .plain { min-height: 48px; }
+  kbd { display: inline-block; margin-left: 10px; padding: 0 7px; border: 1px solid currentColor; border-radius: 4px; font: 500 12px/18px inherit; font-family: inherit; opacity: .6; }
+  .moods { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 40px; margin-bottom: 10px; font-size: 14px; color: var(--sub); }
+  .moods button { min-height: 40px; white-space: nowrap; text-underline-offset: 7px; } .moods button:hover { color: var(--ink); text-decoration: underline; }
+  .moods [aria-pressed=true] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+  .lap { margin-left: auto; color: var(--ink); font-weight: 500; }
+  /* 配り直し：右上のボタンのあたりから、1枚ずつ滑ってくる */
+  .deal .card { animation: deal .4s cubic-bezier(.2,.8,.25,1) backwards; animation-delay: calc(var(--i) * 40ms); }
+  @keyframes deal { from { opacity: 0; transform: translate(calc(60px + (var(--c) - 1 - var(--x)) * 70%), -90px) rotate(9deg) scale(.86); } }
+
+  /* 3 色 */
+  .hue { display: grid; grid-template-columns: minmax(0, calc((100vh - 200px) * 1.7778)) 290px; gap: clamp(22px, 2.6vw, 40px); align-items: start; }
+  .hue .live { max-width: none; background: #d8d8d4 50% 50% / contain no-repeat; }
+  .hue .live iframe { opacity: 0; visibility: hidden; } .hue .live iframe.ready { opacity: 1; } .hue .live iframe.now { visibility: visible; }
+  .hues { display: grid; gap: 12px; }
+  .hues .pick { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 1.45; } .hues .shot { flex: none; width: 146px; } .hues [aria-pressed=true] { font-weight: 700; }
+  .hues [aria-pressed=true] .shot { box-shadow: 0 0 0 3px var(--wall), 0 0 0 6px var(--ink); }
+  .note { margin: 10px 0 0; font-size: 14px; color: var(--sub); }
+
+  /* 4 結果 */
+  .result { margin-block: auto; translate: 0 -2vh; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 3vw, 46px); align-items: start; }
+  .live { position: relative; width: 100%; max-width: calc((100vh - 130px) * 1.7778); aspect-ratio: 16 / 9; overflow: hidden; background: #d8d8d4; border-radius: 3px; box-shadow: 0 0 0 1px var(--edge); }
+  .live iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; border: 0; transform-origin: 0 0; transform: scale(var(--s, .5)); }
+  .side-col h1 { font-size: clamp(26px, 2.2vw, 32px); }
+  .side-col > p { margin: 2px 0 0; color: var(--sub); }
+  .acts { display: grid; gap: 10px; margin: 24px 0 0; }
+  .acts .solid { min-height: 60px; font-size: 18px; }
+  .copied { min-height: 26px; font-size: 14px; color: var(--sub); }
+  details { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
+  summary { cursor: pointer; font-size: 15px; font-weight: 500; min-height: 44px; display: flex; align-items: center; gap: 8px; } summary::before { content: '＋'; } details[open] summary::before { content: '−'; }
+  textarea { width: 100%; height: 300px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: inherit; font: inherit; font-size: 14px; line-height: 1.75; word-break: normal; overflow-wrap: anywhere; }
+  .credit { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: var(--sub); } .credit a { color: inherit; text-underline-offset: 3px; }
+
+  /* 拡大 */
+  dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #20201f; color: #f3f3f0; }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog :focus-visible { outline-color: #fff; }
+  .vbar { flex: none; display: flex; align-items: center; gap: 10px 20px; flex-wrap: wrap; padding: 10px var(--side); }
+  .vbar b { font-size: 18px; margin-right: auto; }
+  .tabs { display: flex; border: 1px solid #6c6c68; border-radius: 6px; overflow: hidden; }
+  .tabs button { min-height: 44px; padding: 0 18px; font-size: 15px; font-weight: 500; } .tabs button:focus-visible { outline-offset: -4px; }
+  .tabs [aria-pressed=true] { background: #f3f3f0; color: #1b1b1a; } .tabs [aria-pressed=true]:focus-visible { outline-color: #1b1b1a; }
+  .vbar .solid { min-height: 46px; background: #f3f3f0; color: #1b1b1a; } .vbar .solid:hover { background: #fff; }
+  .vbar .x { min-height: 46px; padding: 0 8px; font-size: 15px; font-weight: 500; }
+  .stage { flex: 1; min-height: 0; position: relative; }
+  .scroll { position: absolute; inset: 0; overflow: auto; padding: 6px var(--side) 40px; } .scroll img { max-width: 1160px; margin: 0 auto; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+
+  .none { margin: auto; text-align: center; color: var(--sub); }
+  .quit { margin-left: auto; white-space: nowrap; color: var(--sub); }
+  .for { margin-left: auto; min-width: 0; font-size: 14px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .for:not([hidden]) + .quit { margin-left: 0; }
+  .end { margin: auto; width: min(560px, 100%); text-align: center; } .end h1 { font-size: clamp(28px, 3vw, 40px); } .end p { margin: 8px 0 0; font-size: 17px; } .end .shot { margin-bottom: 28px; }
+
+  @media (max-width: 1000px) { .hue { grid-template-columns: 1fr; } .hues { grid-template-columns: repeat(3, 1fr); } .hues .pick { display: block; } .hues .shot { width: 100%; margin-bottom: 8px; } .result { grid-template-columns: 1fr; } .live { max-width: none; } }
+  @media (max-width: 700px) {
+    body { font-size: 15px; }
+    .bar { min-height: 52px; gap: 0 10px; padding-block: 4px; } .trail { font-size: 13px; }
+    main { padding-bottom: 28px; }
+    .head { margin-bottom: 14px; }
+    .kinds { grid-template-columns: 1fr; min-height: 0; } .kind strong { padding: 10px 0 4px; } .wall { min-height: 150px; }
+    .grid { grid-template-columns: 1fr; max-width: none; gap: 18px; }
+    .step:has(.hand) { padding-bottom: 76px; } .head.hand { margin-bottom: 0; } kbd { display: none; }
+    .tools { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px var(--side) max(12px, env(safe-area-inset-bottom)); background: var(--wall); border-top: 1px solid var(--line); }
+    .moods { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--side) * -1) 8px; padding: 0 var(--side); scrollbar-width: none; min-height: 44px; } .moods button { min-height: 44px; flex: none; }
+    .moods:has(.lap) { margin-top: 24px; } .lap { position: absolute; align-self: flex-start; margin: -24px 0 0; }
+    .bar:has(.for:not([hidden])) { flex-wrap: wrap; } .bar:has(.for:not([hidden])) .trail { flex: 1; min-width: 0; } .for { order: 3; width: 100%; margin: 0; } .for:not([hidden]) + .quit { margin-left: auto; }
+    @keyframes deal { from { opacity: 0; transform: translateY(70px) rotate(4deg) scale(.94); } }
+    .hue { gap: 16px; } .hue .live { aspect-ratio: 4 / 5; } .hue .live iframe { width: 390px; height: 487.5px; } .hue .acts { margin-top: 16px; } .hues { gap: 12px; } .hues .pick { font-size: 13px; }
+    .hue-tabs { grid-column: 1 / -1; } .hue-tabs ~ .solid { grid-column: 1 / -1; }
+    .result { margin-block: 0; translate: none; } .step > i, .step::after { display: none; }
+    .trail li:nth-last-child(n+3) { display: none; } .trail li:nth-last-child(2)::before { content: none; }
+    .vbar { display: grid; grid-template-columns: 1fr auto; padding: 6px 16px 10px; gap: 4px 10px; } .vbar .x { order: 1; text-align: right; } .tabs { order: 2; } .tabs button { flex: 1; padding: 0 4px; text-align: center; } .vbar .solid { order: 3; padding: 0 18px; }
+    .scroll { padding: 4px 0 30px; }
+    .acts { margin-top: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .step, .deal .card { animation: none; } .wall div, .shot { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><button class="back" id="back" type="button">← 戻る</button><ol class="trail" id="trail"></ol><span class="for" id="for" hidden></span><button class="text quit" id="quit" type="button" hidden>選ぶのをやめる</button></header>
+<main id="main"></main>
+
+<dialog id="view" aria-labelledby="v-name">
+  <div class="vbar">
+    <b id="v-name"></b>
+    <div class="tabs" id="v-tabs"></div>
+    <button class="solid" type="button" id="v-pick">これにする</button>
+    <button class="x" type="button" id="v-close">閉じる</button>
+  </div>
+  <div class="stage" id="v-stage"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="deal.js"></script>
+<script>
+(() => {
+  // 絞り込みに出す雰囲気の順。ここにない雰囲気が増えたら、後ろに足される
+  const ORDER = ['図とデータで語る', '文字で押す', '雑誌のように読ませる', 'モダンなグリッド', '静かで上質', 'ポップで楽しい', '3D・動くグラフィック', 'Webサイト', 'アプリ・管理画面'];
+  const KINDS = { html: '資料・HTML', ui: 'Web UI' };
+  const ALL = window.DESIGNS || [], main = document.getElementById('main'), $ = (s, e = document) => e.querySelector(s);
+  const rank = t => { const i = ORDER.indexOf(t); return i < 0 ? 99 : i; };
+  const src = (d, f) => 'designs/' + encodeURIComponent(d.folder) + '/' + f;
+  const live = (d, t) => src(d, 'index.html') + (t ? '?theme=' + encodeURIComponent(t) : '');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tastesOf = k => [...new Set(ALL.filter(d => d.kind === k).map(d => d.taste))].sort((a, b) => rank(a) - rank(b));
+  const pool = (k, f) => ALL.filter(d => d.kind === k && (!f || d.taste === f));
+
+  // AIのスキル（scripts/pick.mjs）から開いたときだけ PICK がある。そのときは、選んだものを直接AIに送る
+  const PICK = !!window.PICK && location.protocol === 'http:', JOB = PICK && window.PICK.for || ''; let ended = false;
+
+  // 見本を引く係（deal.js）。前に出したものは、このブラウザの中にだけ記録する。
+  // スキルから開いたときは番地が毎回変わってブラウザの記録が続かないので、スキルに預ける（届かなくても選ぶのは止めない）
+  let box = null; try { box = localStorage; } catch {}
+  if (PICK) { let was = window.PICK.seen || null; box = { getItem: () => was, setItem: (_, now) => { fetch('seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ was, now }), keepalive: true }).catch(() => {}); was = now; } }; }
+  const D = dealer(ALL, box);
+  let walls = null;                       // 最初の画面の見本。開いている間は同じ並び
+  const newWalls = () => { walls = {}; for (const k in KINDS) walls[k] = D.wall(k, 6); };
+
+  // いまの画面の内容は、並んでいる見本も含めて # に持つ。だから戻っても、読み直しても、同じ並びになる
+  //   k 種類 / s 並んでいる見本（id:配色,…） / f 絞り込み / n=1 先頭の1枚に近いもの / r=1 ひと回りした
+  //   d 選んだデザイン / c 並んでいたときの配色 / t 決めた配色 / o=1 おまかせ
+  let S = {}, hue = '', hueOf = '';
+  function read() {
+    const q = new URLSearchParams(location.hash.slice(1)), k = q.get('k'), s = {}; if (!KINDS[k] || !pool(k).length) return s;
+    s.k = k; const f = q.get('f'); if (f && pool(k, f).length) s.f = f;
+    const card = x => { const i = x.lastIndexOf(':'), d = pool(k).find(d => d.id === x.slice(0, i)), t = x.slice(i + 1); return d && d.themes.some(y => y.id === t) ? { d, t } : null; };
+    // 前の版の番地や、なくなったデザインが混ざった番地でも、いまある分だけを並べる。1枚以下しか残らなければ配り直す
+    const cs = (q.get('s') || '').split(',').map(card).filter((c, i, a) => c && (!s.f || c.d.taste === s.f) && a.findIndex(x => x && x.d === c.d) === i).slice(0, 6); if (cs.length > 1 || cs.length === pool(k, s.f).length) s.s = cs;
+    if (q.get('n') && !s.f && s.s && cs.every(c => c.d.taste === cs[0].d.taste)) s.n = 1; if (q.get('r')) s.r = 1;
+    const d = pool(k).find(x => x.id === q.get('d')), has = t => t !== null && d.themes.some(x => x.id === t);
+    if (d) { s.d = d; s.c = has(q.get('c')) ? q.get('c') : d.themes[0].id; if (has(q.get('t'))) s.t = q.get('t'); if (q.get('o')) s.o = 1; }
+    return s;
+  }
+  function write(s) {
+    const q = new URLSearchParams(); if (s.k) q.set('k', s.k); if (s.f) q.set('f', s.f); if (s.n) q.set('n', 1); if (s.r) q.set('r', 1);
+    if (s.s) q.set('s', s.s.map(c => c.d.id + ':' + c.t).join()); if (s.d) { q.set('d', s.d.id); q.set('c', s.c); } if (s.t !== undefined) q.set('t', s.t); if (s.o) q.set('o', 1);
+    return '#' + q;
+  }
+  const at = s => s.t !== undefined ? 4 : s.d ? 3 : s.k ? 2 : 1;
+  const deep = () => (history.state && history.state.deep) || 0;
+  function go(s, how) { history.replaceState({ ...history.state, y: scrollY }, ''); history.pushState({ deep: deep() + 1, hand: at(S) === 2 }, '', write(s)); S = s; render(how); }
+  const hand = (k = S.k, o = {}) => { const r = D.deal(k, o); return { k, f: o.near ? undefined : o.taste, n: o.near ? 1 : undefined, r: r.wrap ? 1 : undefined, s: r.cards }; };
+  const table = () => ({ k: S.k, f: S.f, n: S.n, r: S.r, s: S.s });
+  const lucky = () => { const c = D.one(S.k); return { ...table(), d: c.d, c: c.t, t: c.t, o: 1 }; };
+  const again = () => S.n ? hand(S.k, { near: S.s[0] }) : hand(S.k, { taste: S.f });
+
+  const cols = n => n <= 1 ? 1 : n === 2 || n === 4 ? 2 : 3;
+  const thumb = c => src(c.d, c.d.themes.find(t => t.id === c.t).thumb);
+  const pic = (d, f) => `<span class="shot"><img src="${src(d, f)}" alt="" width="1200" height="675"></span>`;
+
+  const VIEW = {
+    1: () => {
+      if (!walls) newWalls();
+      return `<div class="head"><h1 tabindex="-1">何を作りますか？</h1></div><div class="kinds">${Object.keys(KINDS).filter(k => walls[k].length).map(k => { const w = walls[k], n = w.length >= 6 ? 6 : w.length >= 4 ? 4 : w.length;
+        return `<button type="button" class="kind pick" data-go="k" data-v="${k}"><span class="wall"><div class="${n < 3 ? 'one' : ''}">${w.slice(0, n).map(c => `<img src="${thumb(c)}" alt="">`).join('')}</div></span><strong>${KINDS[k]}<small>${pool(k).length}種類</small></strong></button>`; }).join('')}</div>`;
+    },
+    2: () => {
+      const cs = S.s, c = cols(cs.length), same = S.n || S.f, all = S.n ? pool(S.k, cs[0].d.taste) : pool(S.k, S.f), ts = tastesOf(S.k);
+      const more = all.length <= 6 ? '配色を替えて並べる' : `ほかの${S.n ? 5 : 6}枚を見る`;
+      return `<div class="head hand"><h1 tabindex="-1">${S.n ? `「${esc(cs[0].d.name)}」に近いもの` : 'どれが好きですか？'}</h1>
+          <div class="tools"><button type="button" class="solid" data-go="deal">${more}<kbd>R</kbd></button><button type="button" class="plain" data-go="luck">おまかせ<kbd>O</kbd></button></div></div>
+        <div class="moods" role="group" aria-label="雰囲気で絞る">${ts.length > 1 ? ['', ...ts].map(t => `<button type="button" data-go="mood" data-v="${esc(t)}" aria-pressed="${!S.n && (S.f || '') === t}">${esc(t || 'すべて')}</button>`).join('') : ''}${S.r ? `<span class="lap" role="status">${all.length - (S.n ? 1 : 0)}種類をひと回りしました。混ぜ直して続けます</span>` : ''}</div>
+        <ul class="grid${same ? ' same' : ''}" style="--c:${c};--r:${Math.ceil(cs.length / c)}">${cs.map((x, i) => `<li class="card" style="--i:${i};--x:${i % c}"><button type="button" class="pick" data-go="d" data-v="${i}">${pic(x.d, x.d.themes.find(t => t.id === x.t).thumb)}<span class="cap"><b>${esc(x.d.name)}</b><span>${esc(x.d.themes.find(t => t.id === x.t).name)}</span></span></button><div class="sides">${same ? '' : `<button type="button" data-go="near" data-v="${i}" aria-label="${esc(x.d.name)}に近いものを見る">これに近いもの</button>`}<button type="button" data-go="zoom" data-v="${i}" aria-label="${esc(x.d.name)}を拡大">拡大</button></div></li>`).join('')}</ul>`;
+    },
+    3: () => `<div class="head"><h1 tabindex="-1">どの色にしますか？</h1></div><i></i>
+        <div class="hue"><div><div class="live" id="hue"></div><p class="note">${S.d.kind === 'ui' ? '見本を動かすと、ほかの部分の色も見られます' : '見本のページを送ると、中身の色も見られます'}</p></div>
+          <div><div class="hues" role="group" aria-label="色">${S.d.themes.map(t => `<button type="button" class="pick" data-go="hue" data-v="${esc(t.id)}">${pic(S.d, t.thumb)}<span>${esc(t.name)}</span></button>`).join('')}</div>
+          <div class="acts"><button type="button" class="solid" data-go="t">この色にする</button><button type="button" class="plain" data-go="full">全画面で見る</button></div></div></div>`,
+    4: () => { const d = S.d, t = d.themes.find(x => x.id === S.t), s = d.source;
+      return `<div class="result"><div class="live"><iframe src="${live(d, S.t)}" title="${esc(d.name)}の実物"></iframe></div>
+        <div class="side-col"><h1 tabindex="-1">${esc(d.name)}</h1><p>${esc(t.name)}</p>
+          <div class="acts"><button type="button" class="solid" data-go="copy">これで作る</button><div class="copied" role="status" id="copied">${PICK ? '選んだものをAIに送ります' : '作るための文をコピーします'}</div>
+          <a class="plain" href="${live(d, S.t)}" target="_blank" rel="noopener">実物を開く</a>${S.o ? '<button type="button" class="plain" data-go="luck">おまかせで引き直す<kbd>O</kbd></button>' : ''}<button type="button" class="plain" data-go="again">もう一度選ぶ</button></div>
+          <details><summary>コピーする文を見る</summary><textarea id="text" readonly aria-label="コピーする文">${esc(prompt(d, t))}</textarea></details>
+          <p class="credit">原案 ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || d.name)}</a>` : esc(s.name)}<br>${esc(s.author)}<br>${esc(s.license)}</p></div></div>`; },
+  };
+
+  // 「これで作る」ための文
+  function prompt(d, t) {
+    let root = window.DESIGN_ROOT || '';
+    if (location.protocol === 'file:') root = decodeURIComponent(location.pathname).replace(/^\/(?=[A-Za-z]:)/, '').replace(/\/[^/]*$/, '');
+    const s = d.source, ui = d.kind === 'ui';
+    return `下の「作りたいもの」を、このHTMLデザインを土台にして作ってください。
+
+デザイン：${d.name}（原案 ${s.name}）
+フォルダ：${root}/designs/${d.folder}/
+配色：${t.name}${t.id ? `（index.html?theme=${t.id} で見える色）` : '（index.html をそのまま開いた色）'}
+
+作り方
+1. 最初に、フォルダの DESIGN.md を読む。
+2. フォルダを丸ごと新しい場所へ複製し、複製した index.html を書き換える。元のフォルダは変えない。
+3. 元のデザインを崩さない。構図、文字の大きさの差、余白、書体、動きはそのまま使い、文章・数字・図を私の題材に差し替える。${ui ? '使わない部品は消し、押せるものは必ず動くようにする。' : '枚数を変えるときは、元にある構図を複製して使う。'}
+4. 絵、写真、図が題材に合うかを1つずつ見る。合わないものは、同じ画風と構図のまま、題材に合うものに描き替える。作れないときは、差し替えが必要な場所と、そこに入れるとよい絵の内容を、最後に一覧で私に知らせる。
+5. 文字数や項目の数が見本と違うときは、見出しを意味の切れ目で改行し直し、枠の数や幅を合わせる。見出しと本文の大きさの差は保ち、文字を小さくして押し込まない。
+6. ${t.id ? `上の配色が、?theme を付けずに開いたときにも出るようにする（<html> に data-theme="${t.id}" を付けるなど）。` : '配色は元のまま使う。'}
+7. 見本の文章、架空の名前と数字を残さない。わからない数字は作らず、私に確認する。
+8. SOURCE.md と、LICENSE で始まるファイルを全部、複製先にも残し、作者（${s.author}）と許諾（${s.license}）の表記を消さない。見本用の thumb と pages の画像、meta.json は複製先から消す。
+9. パソコンとスマホの幅で開き、文字のはみ出し、重なり、不自然な改行がないか画像で見て直す。
+
+作りたいもの：
+`;
+  }
+
+  function trail() {
+    const a = []; if (S.k) a.push([KINDS[S.k], () => ({})]); if (S.d) a.push([S.d.name, table]); if (S.t !== undefined) a.push([S.d.themes.find(x => x.id === S.t).name, () => ({ ...table(), d: S.d, c: S.t })]);
+    const ol = $('#trail'); ol.innerHTML = a.map(([n], i) => `<li><button type="button" data-i="${i}" title="ここから選び直す">${esc(n)}</button></li>`).join('');
+    ol.onclick = e => { const b = e.target.closest('button'); if (b) go(a[b.dataset.i][1]()); };
+    $('#back').textContent = at(S) === 2 && deep() && history.state.hand ? '← 前の並び' : '← 戻る';
+    $('#back').style.visibility = a.length ? '' : 'hidden'; $('.bar').style.visibility = a.length || PICK ? '' : 'hidden';
+  }
+  // how: 'deal' なら配る動き。focus は、描き直したあとに置く場所
+  function render(how, focus = 'h1') {
+    if (ended) return;
+    if ($('#view').open) $('#view').close();
+    if (S.k && !S.s) { S = { ...S, ...hand(S.k, { taste: S.f }) }; history.replaceState(history.state, '', write(S)); how = 'deal'; }
+    trail();
+    if (!ALL.length) { main.innerHTML = '<p class="none">まだデザインがありません。<br>tools/build.mjs を実行してください。</p>'; return; }
+    main.innerHTML = `<div class="step${how === 'deal' ? ' deal' : ''}">${VIEW[at(S)]()}</div>`;
+    if ($('#hue')) { const key = S.d.id + ':' + S.c; if (hueOf !== key) { hueOf = key; hue = S.c; } tint(hue); }
+    const box = $('.live'); if (box) { const fit = () => { const f = $('iframe', box); if (f) box.style.setProperty('--s', box.clientWidth / f.offsetWidth); }; new ResizeObserver(fit).observe(box); fit(); }
+    scrollTo(0, 0); const to = focus && $(focus); if (to) to.focus({ preventScroll: true });
+  }
+
+  // 色の見本。一度開いた色は残し、切り替えてもページの位置が戻らないようにする
+  function tint(t) {
+    hue = t; const box = $('#hue'), th = S.d.themes.find(x => x.id === t); let f = [...box.children].find(x => x.dataset.t === t);
+    box.style.backgroundImage = `url("${src(S.d, th.thumb)}")`;
+    if (!f) { f = document.createElement('iframe'); f.dataset.t = t; f.title = `${S.d.name}（${th.name}）の実物`; const ready = () => f.classList.add('ready'); f.onload = ready; setTimeout(ready, 2500); f.src = live(S.d, t); box.append(f); }
+    [...box.children].forEach(x => x.classList.toggle('now', x === f));
+    main.querySelectorAll('.hues .pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === t));
+  }
+
+  async function copy() {
+    const t = $('#text').value, out = $('#copied'); let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch {
+      const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); try { ok = document.execCommand('copy'); } catch {} x.remove(); }
+    if (ok) out.textContent = 'コピーしました。ClaudeやCodexに貼り、最後に作りたいものを書いてください'; else { $('details').open = true; $('#text').focus(); $('#text').select(); out.textContent = 'コピーできませんでした。下の文を選んでコピーしてください'; }
+  }
+
+  // 選択をAIに送る。届かなければ、コピーして貼る方法に切り替える
+  const post = body => fetch('pick', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.ok);
+  async function send() {
+    const b = $('[data-go=copy]'); if (b.disabled) return; b.disabled = true; let ok = false; try { ok = await post({ id: S.d.id, theme: S.t }); } catch {}
+    if (ok) return end('選びました', BACK, true);
+    b.disabled = false; await copy(); $('#copied').textContent = 'AIに届きませんでした。かわりに、' + $('#copied').textContent;
+  }
+  function end(title, text, shot) {
+    if (ended) return; ended = true; if (wire) wire.close(); if (view.open) view.close(); $('.bar').style.visibility = 'hidden';
+    main.innerHTML = `<div class="step"><div class="end">${shot ? pic(S.d, S.d.themes.find(t => t.id === S.t).thumb) : ''}<h1 tabindex="-1">${title}</h1><p>${text}</p></div></div>`; $('h1').focus({ preventScroll: true }); document.title = JOB ? JOB + '｜' + title : title;
+  }
+  // 同時に2つ以上開いていても取り違えないように、どの作業のための画面かを出す
+  const BACK = JOB ? `「${esc(JOB)}」<br>AIの画面に戻ってください` : 'AIの画面に戻ってください';
+  if (JOB) { $('#for').hidden = false; $('#for').textContent = $('#for').title = JOB; document.title = JOB + '｜' + document.title; }
+  let wire = null; // 画面が開いているかを知らせる線。閉じると切れる
+  if (PICK) {
+    $('#quit').hidden = false; $('#quit').onclick = async () => { try { await post({ cancel: true }); } catch {} end('選ぶのをやめました', BACK); };
+    wire = new EventSource('events'); wire.addEventListener('timeout', () => end('時間が過ぎました', 'AIの画面に戻り、もう一度開くように伝えてください')); wire.addEventListener('cancelled', () => end('選ぶのをやめました', BACK));
+  }
+
+  // 拡大。並んでいたときの配色のまま開く
+  const view = $('#view'), stage = $('#v-stage'); let zoomed = null, tinting = false;
+  function tab(n) {
+    $('#v-tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === n));
+    if (tinting) { tint(n); zoomed.t = n; }
+    stage.innerHTML = tinting || n === 'live' ? `<iframe src="${live(zoomed.d, zoomed.t)}" title="${esc(zoomed.d.name)}の実物"></iframe>` : `<div class="scroll" tabindex="0"><img src="${src(zoomed.d, zoomed.d.pages ? 'pages.webp' : 'thumb.webp')}" alt="${esc(zoomed.d.name)}の中身の一覧"></div>`;
+  }
+  function zoom(c, colour = false) {
+    zoomed = { ...c }; tinting = colour; $('#v-name').textContent = c.d.name; $('#v-pick').textContent = colour ? 'この色にする' : 'これにする';
+    $('#v-tabs').className = 'tabs' + (colour ? ' hue-tabs' : '');
+    $('#v-tabs').innerHTML = (colour ? c.d.themes.map(t => [t.id, t.name]) : [['live', '動く実物'], ['pages', c.t ? '中身の一覧（元の色）' : '中身の一覧']]).map(([i, n]) => `<button type="button" data-tab="${esc(i)}">${esc(n)}</button>`).join('');
+    tab(colour ? hue : 'live'); view.showModal(); $('#v-tabs [aria-pressed=true]').focus();
+  }
+  $('#v-tabs').onclick = e => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); };
+  $('#v-close').onclick = () => view.close(); view.addEventListener('close', () => { stage.innerHTML = ''; });
+  $('#v-pick').onclick = () => { const { d, t } = zoomed; view.close(); go(tinting ? { ...S, t: hue } : { ...table(), d, c: t }); };
+
+  // 戻るボタンは、ブラウザの戻ると同じ。見本の中のリンクで履歴が増えていたら、この画面が替わるまで戻る
+  function back() {
+    if (!deep()) { if (S.k) go(at(S) === 4 && !S.o ? { ...table(), d: S.d, c: S.c } : S.d ? table() : {}); return; }
+    const was = deep(); let n = 0; (function step() { if (deep() !== was || n++ > 8) return; history.back(); setTimeout(step, 180); })();
+  }
+  $('#back').onclick = back;
+  const DO = {
+    k: v => go(hand(v), 'deal'),
+    deal: () => { go(again(), 'deal'); $('[data-go=deal]').focus({ preventScroll: true }); },
+    mood: v => { go(hand(S.k, { taste: v || undefined }), 'deal'); $('.moods [aria-pressed=true]').focus({ preventScroll: true }); },
+    near: v => go(hand(S.k, { near: S.s[v] }), 'deal'),
+    luck: () => { const o = S.o; go(lucky()); if (o) $('[data-go=luck]').focus({ preventScroll: true }); },
+    d: v => go({ ...table(), d: S.s[v].d, c: S.s[v].t }),
+    zoom: v => zoom(S.s[v]),
+    hue: v => tint(v), full: () => zoom({ d: S.d, t: hue }, true),
+    t: () => go({ ...S, t: hue }),
+    copy: () => PICK ? send() : copy(), again: () => { newWalls(); go({}); },
+  };
+  main.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) DO[b.dataset.go](b.dataset.v); });
+
+  // 矢印で見本を移る、数字で選ぶ、Rで引き直す、Oでおまかせ、Escで戻る
+  addEventListener('keydown', e => {
+    if (ended || view.open || e.ctrlKey || e.metaKey || e.altKey || /^(TEXTAREA|SUMMARY|A)$/.test(e.target.tagName) && e.key !== 'Escape') return;
+    if (e.key === 'Escape') { e.preventDefault(); back(); return; }
+    const key = { r: 'deal', o: 'luck' }[e.key.toLowerCase()], b = key && $(`[data-go=${key}]`, main); if (b && !e.repeat) { b.click(); return; }
+    const ps = [...main.querySelectorAll('.pick')]; if (!ps.length) return;
+    if (/^[1-9]$/.test(e.key) && ps[e.key - 1]) { ps[e.key - 1].click(); return; }
+    const g = $('.grid', main) || $('.hues', main) || $('.kinds', main), c = getComputedStyle(g).gridTemplateColumns.split(' ').length, step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: c, ArrowUp: -c }[e.key]; if (!step) return;
+    e.preventDefault(); const li = document.activeElement.closest('.card'), cur = ps.indexOf(li ? $('.pick', li) : document.activeElement), n = cur < 0 ? 0 : cur + step; if (ps[n]) { ps[n].focus(); ps[n].scrollIntoView({ block: 'nearest' }); if (g.matches('.hues')) ps[n].click(); }
+  });
+  addEventListener('popstate', () => { S = read(); render(); scrollTo(0, (history.state && history.state.y) || 0); });
+  if (history.scrollRestoration) history.scrollRestoration = 'manual';
+  S = read(); render('', null);
+})();
+</script>
+</body>
+</html>

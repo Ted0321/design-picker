@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-07-ja",
+  "name": "ひとつの山場",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "5歩でたどり、4歩目で腑に落ちる",
+  "use": "原因の説明、数字の変化の報告、勉強会",
+  "themes": [
+    {
+      "id": "",
+      "name": "藍と黄",
+      "tone": "#18124a"
+    },
+    {
+      "id": "a",
+      "name": "石と赤",
+      "tone": "#d9d6cd"
+    },
+    {
+      "id": "b",
+      "name": "夕方の橙",
+      "tone": "#ee8a4a"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

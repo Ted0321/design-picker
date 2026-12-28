@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-20-ja",
+  "name": "塩の棚",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "広い余白に、淡い板が段違いに並ぶ",
+  "use": "静かな専門店、作品の展示、少ない品ぞろえの通販",
+  "themes": [
+    {
+      "id": "",
+      "name": "淡い水色",
+      "tone": "#d4dfe1"
+    },
+    {
+      "id": "a",
+      "name": "苔色の夜",
+      "tone": "#2c332c"
+    },
+    {
+      "id": "b",
+      "name": "薄紅の土",
+      "tone": "#edd2c4"
+    }
+  ],
+  "source": {
+    "name": "White Gallery",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

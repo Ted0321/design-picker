@@ -1,0 +1,41 @@
+{
+  "id": "mockup-device-3d",
+  "name": "回る端末",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "見出しの間で、端末が回る",
+  "use": "製品の紹介、機器の予約販売、アプリの発表",
+  "themes": [
+    {
+      "id": "",
+      "name": "ワイン赤と薄緑",
+      "tone": "#751637"
+    },
+    {
+      "id": "a",
+      "name": "山吹と青",
+      "tone": "#f4b636"
+    },
+    {
+      "id": "b",
+      "name": "薄い青紫と朱",
+      "tone": "#b5c7f6"
+    }
+  ],
+  "source": {
+    "name": "Device 3D Showcase",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/mockup-device-3d",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  },
+  "parts": [
+    {
+      "name": "three.js r160",
+      "url": "https://github.com/mrdoob/three.js/tree/r160",
+      "license": "MIT",
+      "file": "LICENSE-threejs"
+    }
+  ]
+}

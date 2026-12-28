@@ -1,0 +1,32 @@
+{
+  "id": "block-frame-ja",
+  "name": "ブロックフレーム",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "太枠と原色の、元気な工作",
+  "use": "社内の呼びかけ、新機能の紹介、若い人向けの企画",
+  "themes": [
+    {
+      "id": "",
+      "name": "蛍光の菓子",
+      "tone": "#fefcf5"
+    },
+    {
+      "id": "a",
+      "name": "朱と紺の駄菓子屋",
+      "tone": "#fff6e7"
+    },
+    {
+      "id": "b",
+      "name": "夜のゲームセンター",
+      "tone": "#120b2d"
+    }
+  ],
+  "source": {
+    "name": "BlockFrame",
+    "author": "Zara Zhang（beautiful-html-templates）",
+    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/block-frame",
+    "license": "MIT",
+    "revision": "e5e204fb1f3b06290846e7dcd7aceddabeceec8c"
+  }
+}

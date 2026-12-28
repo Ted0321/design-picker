@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>売って終わりにしない｜事業方針 2027</title>
+<meta name="description" content="架空の靴メーカー「あゆみ靴工業」の事業方針（一面の色と宣言 日本語版）">
+<!-- 原案: huashu-design の見本 ppt/04（花叔 alchaincyf, MIT）。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .desk{display:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+:root{--ink:#fff;--g1:linear-gradient(118deg,#c24a00,#c9182c 48%,#98085a);--g2:linear-gradient(200deg,#cf1f3c,#b00d6c 50%,#6a1bb5);--g3:linear-gradient(150deg,#a81ba8,#5a22c9 48%,#1b45d8);--g4:linear-gradient(215deg,#3a2fd4,#0a5fc0 50%,#007468);--g5:linear-gradient(60deg,#5b1a9c,#c01f4e 48%,#c44a00);--h1:#c85200;--h2:#cc4a08;--h3:#cc1f68;--h4:#007a70;--h5:#b85a00;--b1:#ff9a1f;--b2:#ff6a3c;--b3:#ff4f9a;--b4:#00d0b4;--b5:#ffb52e;--bt:#fff;--btt:#b3124f;--room:#c0106f;--pager:#fff}
+#view{background:#c0106f;color:var(--ink);font-family:"M PLUS 1p","Hiragino Sans","Yu Gothic UI",sans-serif;font-weight:700}
+h1,h2,b{font-weight:900}section{isolation:isolate}
+section:before{content:"";position:absolute;z-index:-1;width:1300px;height:1300px;left:var(--x);top:var(--y);background:radial-gradient(closest-side,var(--h),transparent);opacity:.75;animation:fl 14s ease-in-out infinite alternate}
+section:after{content:"";position:absolute;z-index:-1;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);background:radial-gradient(closest-side,var(--b),color-mix(in srgb,var(--b) 62%,transparent) 34%,color-mix(in srgb,var(--b) 20%,transparent) 68%,transparent);pointer-events:none}
+@keyframes fl{to{transform:translate(var(--mx),var(--my)) scale(1.2)}}
+h1,h2{line-height:1.06;letter-spacing:-.055em;white-space:nowrap}p{font-size:26px;line-height:1.7}
+.up{position:absolute;left:64px;right:64px;top:38px;display:flex;justify-content:space-between;font-size:22px}
+.ru{position:absolute;left:64px;right:64px;height:4px;background:var(--ink)}
+.pr{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--ink);padding:16px 0;font-size:32px}.pr b{font-size:46px;line-height:1.2}
+.no{position:relative;display:inline-block}.no:after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:12px;background:var(--ink);transform-origin:left}.active .no:after{animation:grow-x .7s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--n)*.16s + .5s)}
+.navs{font-weight:900;right:58px;bottom:34px}#view .navs button{border-width:3px}
+#view .go{border:0;background:var(--bt);color:var(--btt);font-size:32px;font-weight:900;padding:26px 46px}
+
+/* ══ 配色 ══ */
+:root[data-theme=a]{--ink:#2a1450;--g1:linear-gradient(118deg,#fff3c4,#ffc9d2 50%,#cdbcff);--g2:linear-gradient(200deg,#ffd9e4,#dcc8ff 50%,#b8d8ff);--g3:linear-gradient(150deg,#d9ccff,#b9dcff 50%,#c4f5e2);--g4:linear-gradient(215deg,#c0e4ff,#c9f7dc 50%,#fbf5b8);--g5:linear-gradient(60deg,#d2f7d6,#fff0b0 50%,#ffc4b8);--b1:#fff;--b2:#fff2b8;--b3:#ffd0ea;--b4:#fff;--b5:#fff;--h1:#fff;--h2:#fff2b8;--h3:#ffd0ea;--h4:#fff;--h5:#fff;--bt:#2a1450;--btt:#fff3c4;--room:#ffc9d2;--pager:#2a1450}
+:root[data-theme=a] #view{background:#ffc9d2}
+:root[data-theme=b]{--ink:#d9ff5a;--g1:linear-gradient(118deg,#04140f,#06382c 55%,#0b6b4b);--g2:linear-gradient(200deg,#05261f,#06463f 55%,#0a7d74);--g3:linear-gradient(150deg,#04121c,#063a52 55%,#0a7390);--g4:linear-gradient(215deg,#0a1030,#182a70 55%,#2b5bbd);--g5:linear-gradient(60deg,#04140f,#0b5a3c 55%,#2a7a1e);--b1:#35b765;--b2:#17b89e;--b3:#14a3c0;--b4:#4d80f0;--b5:#7fc52e;--h1:#1a7a42;--h2:#0e7a69;--h3:#0c7288;--h4:#2f5cc4;--h5:#3c7f1c;--bt:#d9ff5a;--btt:#04140f;--room:#04140f;--pager:#d9ff5a}
+:root[data-theme=b] #view{background:#04140f}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="deck">
+<section style="background:var(--g1);--h:var(--h1);--b:var(--b1);--bx:870px;--by:80px;--bw:940px;--bh:540px;--x:-500px;--y:-700px;--mx:500px;--my:260px">
+  <div class="up"><span>あゆみ靴工業　事業方針 2027</span><span>架空の会社の例です</span></div>
+  <h1 class="abs" style="left:50px;top:84px;font-size:212px" data-fit="1330"><span style="display:block" data-a>売って</span><span style="display:block;--n:1" data-a>終わりに</span><span style="display:block;--n:2" data-a>しない</span></h1>
+  <p class="abs" style="left:792px;top:602px;font-size:27px;line-height:1.7" data-a>靴を渡した日から、<br>私たちの仕事が始まります。</p>
+</section>
+<section style="background:var(--g2);--h:var(--h2);--b:var(--b2);--bx:1010px;--by:480px;--bw:560px;--bh:250px;--x:600px;--y:-600px;--mx:-500px;--my:300px">
+  <h2 class="abs" style="left:46px;top:20px;font-size:560px;line-height:1.05;letter-spacing:-.08em" data-fit="860" data-a>十年</h2>
+  <h2 class="abs" style="left:64px;top:598px;font-size:96px" data-a>はける靴だけをつくる</h2>
+  <p class="abs" style="left:1052px;top:92px;font-size:27px" data-a>底を三回替えても<br>形がくずれないこと。<br>これを満たさない型は<br>来年の春でやめます。</p>
+  <p class="abs" style="left:1052px;top:352px;font-size:27px" data-a>62型のうち<br>残すのは <b style="font-size:60px;line-height:1.2">19型</b></p>
+</section>
+<section style="background:var(--g3);--h:var(--h3);--b:var(--b3);--bx:860px;--by:550px;--bw:330px;--bh:300px;--x:-300px;--y:200px;--mx:700px;--my:-400px">
+  <h2 class="abs" style="left:46px;top:24px;font-size:330px" data-fit="1340" data-a>直しに来て</h2>
+  <div class="abs" style="left:64px;top:408px;width:760px" data-a><div class="pr"><span>かかとを替える</span><b>2,400円</b></div><div class="pr"><span>底をまるごと替える</span><b>7,800円</b></div><div class="pr"><span>縫い目をなおす</span><b>何度でも0円</b></div></div>
+  <p class="abs" style="left:900px;top:414px;font-size:27px" data-a>全国31の売り場に、<br>直せる人を一人ずつ置きます。<br>いま育てているのは18人。</p>
+</section>
+<section style="background:var(--g4);--h:var(--h4);--b:var(--b4);--bx:1120px;--by:270px;--bw:520px;--bh:460px;--x:500px;--y:100px;--mx:-600px;--my:-300px">
+  <h2 class="abs" style="left:64px;top:44px;font-size:60px;letter-spacing:-.03em" data-a>来年やめること</h2>
+  <div class="abs" style="left:58px;top:128px;font-size:158px;line-height:1.28;letter-spacing:-.055em;font-weight:900;white-space:nowrap" data-fit="1290"><span data-a><span class="no" style="--n:1">半額の売り尽くし</span></span><br><span data-a><span class="no" style="--n:2">季節ごとの新型</span></span><br><span data-a><span class="no" style="--n:3">履けない見本</span></span></div>
+</section>
+<section style="background:var(--g5);--h:var(--h5);--b:var(--b5);--bx:770px;--by:316px;--bw:1100px;--bh:270px;--x:100px;--y:-500px;--mx:300px;--my:400px">
+  <h2 class="abs" style="left:50px;top:64px;font-size:232px" data-fit="1330"><span style="display:block" data-a>次に会うのは</span><span style="display:block;--n:1" data-a>三年後</span></h2>
+  <div class="ru" style="top:588px"></div>
+  <p class="abs" style="left:64px;top:618px;font-size:27px" data-a>底がすり減ったころに、また来てください。<br>同じ靴で帰れるようにしておきます。</p>
+  <button type="button" class="go abs" style="left:800px;top:640px" data-go="first" data-a>最初の宣言へ</button>
+</section>
+</div>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
+    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

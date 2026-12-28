@@ -1,0 +1,33 @@
+{
+  "id": "garden-collage-ja",
+  "name": "コラージュ",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "切り貼りの、頭の庭",
+  "use": "教室、出版、企画の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "朱と生成り",
+      "tone": "#ece4ce"
+    },
+    {
+      "id": "a",
+      "name": "群青とレモン",
+      "tone": "#e2e7ee"
+    },
+    {
+      "id": "b",
+      "name": "深緑と桃色",
+      "tone": "#dce5cf"
+    }
+  ],
+  "source": {
+    "name": "open-design の見本",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

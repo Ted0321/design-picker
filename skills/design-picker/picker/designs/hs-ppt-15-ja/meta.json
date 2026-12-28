@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-15-ja",
+  "name": "主張と証拠",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "1枚に、言うこと1つと証拠1つ",
+  "use": "経営会議の報告、調査の結果、原因の説明",
+  "themes": [
+    {
+      "id": "",
+      "name": "白と赤",
+      "tone": "#fefcf9"
+    },
+    {
+      "id": "a",
+      "name": "朝の水色",
+      "tone": "#8fc6d8"
+    },
+    {
+      "id": "b",
+      "name": "焼き色",
+      "tone": "#3b2316"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

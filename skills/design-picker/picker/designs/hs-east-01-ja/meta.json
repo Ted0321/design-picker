@@ -1,0 +1,32 @@
+{
+  "id": "hs-east-01-ja",
+  "name": "布張りの社史",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "糸でとじた本を、右から読む",
+  "use": "会社の沿革、記念誌、老舗や工房の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "麻布と生成り",
+      "tone": "#ccc1ae"
+    },
+    {
+      "id": "a",
+      "name": "夜の藍と金",
+      "tone": "#101523"
+    },
+    {
+      "id": "b",
+      "name": "青磁と山吹",
+      "tone": "#9cbaad"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 east/01",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

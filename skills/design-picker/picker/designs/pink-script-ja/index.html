@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真夜中の、仕立て屋。｜よなべ（架空の例）</title>
+<!-- 原案: After Hours / Zara Zhang (beautiful-html-templates, MIT). 日本語版の変更点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Yuji+Boku&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Yuji+Boku&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck h1, .deck h2, .deck h3, .deck p, .deck ul, .deck ol { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --bg: #0B090D; --bg2: #241019; --ink: #FFF6EF; --pk: #FF4A9E; --thread: #FF4A9E; --sub: #D9CCD3; --line: #4A2A3A; --glow: 0 0 46px rgba(255,74,158,.42); --steel: #F3E9EE; --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#CDB9F4; --bg2:#E6DBFC; --ink:#23104A; --pk:#C4103F; --thread:#C4103F; --sub:#3D2A66; --line:#9A82D0; --glow:none; --steel:#23104A; } /* 藤の朝 */
+  :root[data-theme="b"] { --bg:#A3122B; --bg2:#C21F36; --ink:#FFF0DC; --pk:#FFC9A8; --thread:#FFD9A0; --sub:#FFE3D3; --line:#D9606A; --glow:none; --steel:#FFF0DC; } /* 緋の幕 */
+  .deck section { background: radial-gradient(900px 620px at 78% 30%, var(--bg2), var(--bg) 72%); color: var(--ink); font: 500 22px/1.7 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .t { font-family: 'Yuji Boku','Hiragino Mincho ProN','Yu Mincho',serif; line-height: 1.12; letter-spacing: -.05em; } .n { font-family: 'DM Serif Display',serif; color: var(--pk); line-height: 1; }
+  .pk { color: var(--pk); text-shadow: var(--glow); } .top, .ft { position: absolute; left: 64px; right: 64px; display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; line-height: 1.4; letter-spacing: .08em; color: var(--sub); } .top { top: 42px; } .ft { bottom: 38px; } .top b, .ft b { color: var(--pk); }
+  .th { fill: none; stroke: var(--thread); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--thread) 55%, transparent)); }
+  :root[data-theme] .th { filter: none; } .nd { fill: var(--steel); }
+  .active .th.dr { stroke-dasharray: 1; animation: sew 1.4s .1s cubic-bezier(.5,.1,.2,1) both; } @keyframes sew { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .p1 h1 { position: absolute; left: 120px; top: 150px; font-size: 236px; } .p1 h1 span { display: block; } .p1 h1 span + span { margin-left: 150px; }
+  .p1 .meta { position: absolute; left: 64px; right: 64px; bottom: 40px; display: grid; grid-template-columns: repeat(4,auto); justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px; } .p1 .meta small { display: block; font-size: 18px; color: var(--sub); line-height: 1.4; } .p1 .meta b { font: 700 26px/1.4 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif; }
+  .p2 h2 { left: 64px; top: 130px; font-size: 122px; line-height: 1.24; } .p2 .q { left: 64px; bottom: 104px; width: 520px; } .p2 dl { position: absolute; left: 780px; right: 64px; top: 118px; margin: 0; } .p2 dl div { display: grid; grid-template-columns: 226px 1fr; align-items: center; border-top: 1px solid var(--line); height: 186px; } .p2 dl .n { font-size: 100px; } .p2 dl .n small { font: 700 34px 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif; margin-left: 6px; } .p2 dd { margin: 0; font-size: 22px; } .p2 dd b { display: block; white-space: nowrap; font: 700 28px/1.5 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif; }
+  .p3 h2 { left: 64px; top: 104px; font-size: 96px; } .p3 svg text { font: 700 18px 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--sub); } .p3 .big { right: 64px; top: 96px; font-size: 190px; text-shadow: var(--glow); } .p3 .big small { font: 700 54px 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif; } .p3 .cap { right: 64px; top: 296px; text-align: right; }
+  .p4 h2 { left: 64px; top: 104px; font-size: 104px; } .p4 .ex { right: 64px; top: 150px; width: 360px; } .p4 ol { position: absolute; left: 64px; right: 64px; top: 458px; display: grid; grid-template-columns: repeat(5,1fr); gap: 26px; } .p4 li .n { font-size: 46px; } .p4 li h3 { font: 400 54px/1.35 'Yuji Boku','Hiragino Mincho ProN','Yu Mincho',serif; } .p4 li p { font-size: 21px; line-height: 1.65; color: var(--sub); }
+  .bt { fill: var(--pk); } .bh { fill: var(--bg); }
+  .p5 h2 { left: 90px; top: 136px; font-size: 212px; } .p5 h2 span { display: block; } .p5 h2 span+span { margin-left: 120px; } .p5 ul { position: absolute; left: 64px; right: 64px; bottom: 90px; display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; } .p5 li { border-top: 1px solid var(--line); padding-top: 14px; } .p5 li b { display: block; font: 700 30px/1.4 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif; color: var(--pk); }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：針と、一本の糸 -->
+<section class="active p1">
+  <div class="top"><b>よなべ</b><span>夜に仕立てる、一着の記録</span><span>2026年 冬</span></div>
+  <svg class="ab" style="inset:0" width="1440" height="810" aria-hidden="true">
+    <path class="th dr" pathLength="1" d="M-20 640 C 180 700, 330 640, 300 560 S 120 520, 170 610 S 560 700, 820 620 S 1300 560, 1330 400 S 1190 250, 1130 330 S 1210 470, 1290 350 S 1270 170, 1216 108"/>
+    <g transform="translate(1210 100) rotate(-38)"><path class="nd" fill-rule="evenodd" d="M-9 0 Q-9 -24 0 -24 Q9 -24 9 0 L6 190 L0 420 L-6 190 Z M-3 -4 Q-3 -14 0 -14 Q3 -14 3 -4 L3 22 Q0 30 -3 22 Z" transform="rotate(8)"/></g>
+  </svg>
+  <h1 class="t"><span class="pk">真夜中の</span><span>仕立て屋。</span></h1>
+  <div class="meta"><div><small>店の名前</small><b>よなべ</b></div><div><small>受付</small><b>夜十時から</b></div><div><small>号</small><b>第十四号</b></div><div><small>おことわり</small><b>架空の店の例です</b></div></div>
+</section>
+<!-- 2 課題 -->
+<section class="p2">
+  <div class="top"><b>一　困りごと</b><span>服を直したい120人に聞いた</span></div>
+  <h2 class="t ab">昼のうちに、<br><span class="pk">服を直す</span><br>時間がない。</h2>
+  <p class="q ab">店が閉まるのは夕方六時。仕事が終わるのは、そのあと。直したい服が、押し入れで眠っている。</p>
+  <dl><div><dt class="n">68<small>%</small></dt><dd><b>店の時間に、間に合わない</b>仕事帰りには、もう閉まっている。</dd></div><div><dt class="n">3.4<small>着</small></dt><dd><b>直せずに、しまってある服</b>一人あたりの平均。上着がいちばん多い。</dd></div><div><dt class="n">41<small>%</small></dt><dd><b>あきらめて、買い直した</b>ほんとうは、着つづけたかった。</dd></div></dl>
+  <div class="ft"><span>聞き取りも数字も架空の例</span><span>2 / 5</span></div>
+</section>
+<!-- 3 グラフ：糸がそのまま折れ線になる -->
+<section class="p3">
+  <div class="top"><b>二　十二週の記録</b><span>一週あたりの受付（着）</span></div>
+  <h2 class="t ab">夜の受付が、<br>朝まで<span class="pk">埋まった。</span></h2>
+  <div class="n big ab">1.8<small>倍</small></div><p class="cap ab">一週目 40着 → 十二週目 72着</p>
+  <svg class="ab" style="left:64px;top:380px" width="1312" height="350" role="img" aria-label="夜の受付は1週目40着から12週目72着に増えた。昼の受付は38着から41着でほぼ横ばい">
+    <g style="stroke:var(--line)"><path d="M50 300H1312"/><path d="M50 228H1312"/><path d="M50 156H1312"/><path d="M50 84H1312"/></g>
+    <text x="34" y="306" text-anchor="end">0</text><text x="34" y="234" text-anchor="end">20</text><text x="34" y="162" text-anchor="end">40</text><text x="34" y="90" text-anchor="end">60</text>
+    <text x="90" y="336" text-anchor="middle">1週</text><text x="192" y="336" text-anchor="middle">2週</text><text x="294" y="336" text-anchor="middle">3週</text><text x="396" y="336" text-anchor="middle">4週</text><text x="498" y="336" text-anchor="middle">5週</text><text x="600" y="336" text-anchor="middle">6週</text><text x="702" y="336" text-anchor="middle">7週</text><text x="804" y="336" text-anchor="middle">8週</text><text x="906" y="336" text-anchor="middle">9週</text><text x="1008" y="336" text-anchor="middle">10週</text><text x="1110" y="336" text-anchor="middle">11週</text><text x="1212" y="336" text-anchor="middle">12週</text>
+    <polyline points="90,163 192,160 294,163 396,156 498,160 600,156 702,152 804,156 906,160 1008,152 1110,156 1212,152" style="fill:none;stroke:var(--sub);stroke-width:3;stroke-dasharray:3 10;stroke-linecap:round"/>
+    <path class="th dr" pathLength="1" d="M90 156 L192 149 L294 138 L396 142 L498 124 L600 109 L702 91 L804 84 L906 62 L1008 52 L1110 44 L1212 41" style="stroke-linejoin:round;stroke-width:6"/>
+    <path class="nd" d="M-5 0 L0 -7 L70 -3 L150 0 L70 3 L0 7Z" transform="translate(1212 41) rotate(-24)"/>
+    <text x="300" y="128" style="fill:var(--pk);font-size:22px">夜の受付</text><text x="1212" y="190" text-anchor="middle" style="font-size:22px">昼の受付</text>
+  </svg>
+  <div class="ft"><span>すべて架空の数字</span><span>3 / 5</span></div>
+</section>
+<!-- 4 進め方：ボタンを糸で留める -->
+<section class="p4">
+  <div class="top"><b>三　一夜の流れ</b><span>上着の丈つめの場合</span></div>
+  <h2 class="t ab">一着が、<br><span class="pk">朝を迎える</span>まで。</h2>
+  <p class="ex ab">夜十時に受け取り、朝の六時に手渡す。眠っているあいだに、服だけが直っていく。</p>
+  <svg class="ab" style="inset:0" width="1440" height="810" aria-hidden="true"><path class="th dr" pathLength="1" d="M-20 400 C 60 330, 60 420, 100 398 S 300 340, 368 398 S 570 450, 636 398 S 840 340, 904 398 S 1110 450, 1172 398 S 1380 330, 1460 380"/>
+  <g transform="translate(100 398) rotate(0)"><circle class="bt" r="34"/><circle r="25" style="fill:none;stroke:var(--bg);stroke-width:2.5"/><circle class="bh" cx="-8" cy="-8" r="4.6"/><circle class="bh" cx="-8" cy="8" r="4.6"/><circle class="bh" cx="8" cy="-8" r="4.6"/><circle class="bh" cx="8" cy="8" r="4.6"/></g><g transform="translate(368 398) rotate(23)"><circle class="bt" r="34"/><circle r="25" style="fill:none;stroke:var(--bg);stroke-width:2.5"/><circle class="bh" cx="-8" cy="-8" r="4.6"/><circle class="bh" cx="-8" cy="8" r="4.6"/><circle class="bh" cx="8" cy="-8" r="4.6"/><circle class="bh" cx="8" cy="8" r="4.6"/></g><g transform="translate(636 398) rotate(46)"><circle class="bt" r="34"/><circle r="25" style="fill:none;stroke:var(--bg);stroke-width:2.5"/><circle class="bh" cx="-8" cy="-8" r="4.6"/><circle class="bh" cx="-8" cy="8" r="4.6"/><circle class="bh" cx="8" cy="-8" r="4.6"/><circle class="bh" cx="8" cy="8" r="4.6"/></g><g transform="translate(904 398) rotate(69)"><circle class="bt" r="34"/><circle r="25" style="fill:none;stroke:var(--bg);stroke-width:2.5"/><circle class="bh" cx="-8" cy="-8" r="4.6"/><circle class="bh" cx="-8" cy="8" r="4.6"/><circle class="bh" cx="8" cy="-8" r="4.6"/><circle class="bh" cx="8" cy="8" r="4.6"/></g><g transform="translate(1172 398) rotate(92)"><circle class="bt" r="34"/><circle r="25" style="fill:none;stroke:var(--bg);stroke-width:2.5"/><circle class="bh" cx="-8" cy="-8" r="4.6"/><circle class="bh" cx="-8" cy="8" r="4.6"/><circle class="bh" cx="8" cy="-8" r="4.6"/><circle class="bh" cx="8" cy="8" r="4.6"/></g></svg>
+  <ol><li><div class="n">22:00</div><h3>採寸</h3><p>着たまま、鏡の前で印をつける。</p></li><li><div class="n">23:30</div><h3>ほどく</h3><p>もとの縫い目を、一目ずつ外す。</p></li><li><div class="n">1:00</div><h3>仮縫い</h3><p>しつけ糸で、形をたしかめる。</p></li><li><div class="n">3:00</div><h3>本縫い</h3><p>いちばん静かな時間に、縫い上げる。</p></li><li><div class="n">6:00</div><h3>手渡し</h3><p>湯気の立つうちに、袖を通す。</p></li></ol>
+  <div class="ft"><span>時刻は架空の例</span><span>4 / 5</span></div>
+</section>
+<!-- 5 締め：ボタンの月 -->
+<section class="p5">
+  <div class="top"><b>おわりに</b><span>はじめての方へ</span></div>
+  <svg class="ab" style="right:60px;top:92px" width="360" height="360" viewBox="-200 -200 400 400" aria-hidden="true"><g transform="rotate(18)"><circle class="bt" r="196"/><circle r="152" style="fill:none;stroke:var(--bg);stroke-width:7"/><circle class="bh" cx="-44" cy="-44" r="25"/><circle class="bh" cx="-44" cy="44" r="25"/><circle class="bh" cx="44" cy="-44" r="25"/><circle class="bh" cx="44" cy="44" r="25"/></g></svg>
+  <svg class="ab" style="inset:0" width="1440" height="810" aria-hidden="true"><path class="th dr" pathLength="1" style="stroke:var(--steel)" d="M1166 240 L1240 294 M1240 220 L1166 318 C 1070 470, 1180 560, 1290 520 S 1400 470, 1460 500"/></svg>
+  <h2 class="t ab"><span>夜は、</span><span class="pk">まだ長い。</span></h2>
+  <ul><li><b>持ってくる</b>押し入れの一着を、そのまま。</li><li><b>相談する</b>見積もりは十分。お茶が出ます。</li><li><b>眠る</b>朝、玄関にお届けします。</li></ul>
+  <div class="ft"><span>店も数字も、すべて架空の例です</span><span>5 / 5</span></div>
+</section>
+</main></div>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num" aria-live="polite">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false">拡大</button></nav>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-pressed', on); if (!on) scr.scrollLeft = 0; }
+    function go(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; var bar = document.getElementById('progress'); if (bar) bar.style.width = ((cur + 1) / pages.length * 100) + '%';
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0);
+  })();
+</script>
+</body>
+</html>

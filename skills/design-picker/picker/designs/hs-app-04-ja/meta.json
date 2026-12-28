@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-04-ja",
+  "name": "色の経費帳",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "数字を見渡す",
+  "catch": "使ったぶんだけ、色の面が育つ",
+  "use": "経費の確認、行事の会計、部門の予算、家計の画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "朱と紺の旅",
+      "tone": "#fbf2ec"
+    },
+    {
+      "id": "a",
+      "name": "深緑と桜の旅",
+      "tone": "#faf9f2"
+    },
+    {
+      "id": "b",
+      "name": "山吹と紫の旅",
+      "tone": "#f2ecfb"
+    }
+  ],
+  "source": {
+    "name": "Friendly Fintech",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

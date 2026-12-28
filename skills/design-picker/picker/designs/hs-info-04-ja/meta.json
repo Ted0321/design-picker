@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-04-ja",
+  "name": "極太のグラフ誌",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "太い字の横で、棒が縮んでいく",
+  "use": "社内の改善報告、調査の結果、総務や人事のお知らせ",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃と深緑",
+      "tone": "#0e372b"
+    },
+    {
+      "id": "a",
+      "name": "黒と黄",
+      "tone": "#17181a"
+    },
+    {
+      "id": "b",
+      "name": "空色と橙と紺",
+      "tone": "#cfeaff"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 info/04",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

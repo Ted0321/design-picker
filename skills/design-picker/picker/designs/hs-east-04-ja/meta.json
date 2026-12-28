@@ -1,0 +1,32 @@
+{
+  "id": "hs-east-04-ja",
+  "name": "百貨店の暦",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "金の扇と、催しの並ぶ暦",
+  "use": "店の営業案内、季節の催しの告知、顧客への案内状",
+  "themes": [
+    {
+      "id": "",
+      "name": "深緑と金",
+      "tone": "#eedcae"
+    },
+    {
+      "id": "a",
+      "name": "杏色と青緑",
+      "tone": "#fef3e2"
+    },
+    {
+      "id": "b",
+      "name": "夜の紺と銀",
+      "tone": "#101d40"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 east/04",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}
