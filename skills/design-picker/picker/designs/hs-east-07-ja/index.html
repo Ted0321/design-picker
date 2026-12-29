@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- 構図と、24色の帯の考え方だけを受け継ぎ、題材、文章、絵、動きを作り直した日本語版。出典は SOURCE.md -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はたおと｜二十四の季節の風呂敷</title>
+<meta name="description" content="二十四節気の色で染めた風呂敷を、季節ごとに並べる架空の店のサイト">
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&amp;family=Sawarabi+Gothic&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}body,h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}h1,h2,h3{font-weight:400}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}svg{display:block;overflow:visible}[hidden]{display:none!important}.nb{white-space:nowrap}
+/* --c 選んだ色、--ci その上の文字、--ct 地の上で読める濃さに直した同じ色。3つとも下の JavaScript が入れる */
+:root{--bg:#F5F0E4;--ink:#26221D;--sub:#6A5F50;--ln:#26221D;--pa:#FCF9F1;--c:#D03C1B;--ci:#fff;--ct:#D03C1B}
+[data-theme=a]{--bg:#17203A;--ink:#F3ECDC;--sub:#B7BDCF;--ln:#7F8AA8;--pa:#202C4E} /* 藍 */
+[data-theme=b]{--bg:#C9D3B4;--ink:#1E2A1C;--sub:#44523C;--ln:#1E2A1C;--pa:#DCE4CB} /* 若葉 */
+body{background:var(--bg);color:var(--ink);font:400 18px/1.95 'Sawarabi Gothic','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;word-break:auto-phrase;line-break:strict;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.m{font-family:'Zen Antique Soft','Hiragino Mincho ProN','Yu Mincho',serif}h1,h2,h3{font-family:'Zen Antique Soft','Hiragino Mincho ProN','Yu Mincho',serif;line-height:1.22}:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero{position:relative;height:max(100svh,720px);min-height:720px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:28px 64px 0;position:relative;z-index:3}.top .m{font-size:28px;letter-spacing:.2em}.top .m small{font:400 14px 'Sawarabi Gothic',sans-serif;letter-spacing:.06em;color:var(--sub);margin-left:12px}.top nav a{margin-left:34px;text-decoration:none;font-size:17px;letter-spacing:.1em;padding-bottom:5px}.top nav a:hover{border-bottom:2px solid var(--ct)}
+.lead{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding:0 64px 0;min-height:0}.l{padding-top:clamp(20px,5.2svh,56px)}.k{letter-spacing:.2em;font-size:17px;color:var(--sub)}
+h1{font-size:clamp(70px,min(8vw,14.4svh),138px);line-height:1.13;margin-top:10px;white-space:nowrap;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--ct);transition:color .5s}html:not(.wf) h1{font-size:clamp(60px,min(6.9vw,12.6svh),118px)}
+.l>p{margin-top:20px;max-width:27em;min-height:3.9em}.go{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);padding:12px 30px;text-decoration:none;letter-spacing:.14em;font-size:17px;transition:background .25s,color .25s}.go:hover{background:var(--c);color:var(--ci)}
+.fig{position:relative;min-height:0}.fig svg{position:absolute;left:0;top:-2%;width:100%;height:96%}.tagc{position:absolute;right:0;top:36px;writing-mode:vertical-rl;border:1.5px solid var(--ln);background:var(--pa);padding:18px 10px;font-size:23px;letter-spacing:.16em;line-height:1.35}.tagc small{font:400 15px 'Sawarabi Gothic',sans-serif;letter-spacing:.08em}
+.wrap path,.wrap ellipse{transition:fill .5s}
+/* 24色の帯。選んだ色だけが背を伸ばす */
+.strip{display:flex;align-items:flex-end;height:clamp(178px,27svh,226px);position:relative;z-index:2;flex:none}.strip button{flex:1 1 0;min-width:0;height:70%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:13px 0 11px;transition:height .45s cubic-bezier(.2,.9,.3,1),flex-grow .45s cubic-bezier(.2,.9,.3,1);writing-mode:horizontal-tb}.strip button:hover{height:80%}.strip span{writing-mode:vertical-rl;font:400 22px/1 'Zen Antique Soft','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.12em}.strip small{writing-mode:vertical-rl;font-size:14px;line-height:1;letter-spacing:.06em}.strip [aria-pressed=true]{height:100%;flex-grow:1.75}.strip [aria-pressed=true] span{font-size:30px}.strip [aria-pressed=true] small{font-size:16px}.strip button:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.sec{padding:110px max(64px,calc((100vw - 1312px)/2))}.sec h2{font-size:clamp(42px,4.9vw,74px);letter-spacing:-.01em}.sec h2+p{margin-top:16px;max-width:34em;color:var(--sub)}
+/* 大きさと使いみち */
+.size{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:70px;align-items:center;background:var(--c);color:var(--ci);transition:background .5s,color .5s}.size h2+p{color:inherit}.size svg{width:100%;height:auto}.size svg text{font:400 19px 'Sawarabi Gothic','Yu Gothic UI',sans-serif;fill:currentColor}.size svg text.on{font-size:24px}
+.ch{display:grid;gap:0;margin-top:28px;border-top:1.5px solid}.ch label{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1.5px solid;cursor:pointer;line-height:1.5}.ch input{appearance:none;width:22px;height:22px;border:2px solid;border-radius:50%;margin:0}.ch input:checked{background:radial-gradient(circle,currentColor 0 45%,transparent 50%)}.ch .m{font-size:27px}.ch small{display:block;font-size:15.5px}.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}.sum .m{font-size:50px;line-height:1.1}.size .go{width:100%;text-align:center;border:1.5px solid var(--ci);background:var(--ci);color:var(--cz)}.size .go:hover{background:transparent;color:var(--ci)}.ok{min-height:3.8em;margin-top:12px;font-size:16.5px;line-height:1.8}
+/* 包み方 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border:1.5px solid var(--ln);background:var(--pa)}.steps li{padding:22px 24px 26px;border-left:1.5px solid var(--ln)}.steps li:first-child{border:0}.steps svg{width:100%;height:auto}.steps b{font:400 25px/1.4 'Zen Antique Soft','Yu Mincho',serif;display:block;margin:10px 0 4px}.steps p{font-size:16.5px;line-height:1.8}.tab{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.tab button{border:1.5px solid var(--ln);padding:8px 24px;letter-spacing:.06em}.tab button:hover{background:var(--pa)}.tab button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* 色の暦 */
+.cal{border-top:1.5px solid var(--ln)}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:46px}.four h3{font-size:34px;border-bottom:1.5px solid var(--ln);padding-bottom:10px;margin-bottom:8px}.four button{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;width:100%;padding:7px 0;line-height:1.4;font-size:17px}.four i{height:42px;background:var(--x);transition:width .3s;width:44px}.four button:hover i{width:62px}.four button[aria-pressed=true] i{width:62px;outline:2px solid var(--ink);outline-offset:2px}.four small{color:var(--sub);font-size:15px;font-weight:400}
+footer{background:var(--ink);color:var(--bg);padding:32px max(64px,calc((100vw - 1312px)/2));display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 30px;font-size:16px}
+@media(max-width:1080px) and (min-width:761px){.size{grid-template-columns:1fr}.steps,.four{grid-template-columns:1fr 1fr}.steps li:nth-child(3){border-left:0}.strip small{display:none}}
+@media(max-width:760px){.pc{display:none}.top nav{white-space:nowrap}body{font-size:17px}.hero{height:auto;min-height:100svh;overflow:visible}.top{padding:16px 18px 0}.top .m{font-size:23px;letter-spacing:.12em}.top .m small{font-size:13px;margin-left:6px}.top nav a{margin-left:14px;font-size:15px;letter-spacing:0}.top nav a:nth-child(2){display:none}.lead{grid-template-columns:minmax(0,1fr);padding:0 18px;flex:none}.l{padding-top:26px}.k{font-size:15px;letter-spacing:.08em}h1{font-size:15.4vw}html:not(.wf) h1{font-size:13.4vw}.l>p{margin-top:14px;min-height:5.8em}.go{margin-top:12px}.fig{height:300px;margin-top:10px}.fig svg{height:100%;top:0;left:-6%}.tagc{top:14px;font-size:19px;padding:12px 7px}.tagc small{font-size:13.5px}
+.strip{height:190px;overflow-x:auto;scrollbar-width:none}.strip button,.strip [aria-pressed=true]{flex:0 0 46px}.strip [aria-pressed=true]{flex-basis:74px}.sec{padding:66px 18px}.sec h2{font-size:10.4vw}.size{grid-template-columns:minmax(0,1fr);gap:30px}.size svg text{font-size:31px}.size svg text.on{font-size:35px}.steps{grid-template-columns:1fr}.steps li,.steps li:first-child{border-left:0;border-top:1.5px solid var(--ln);display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 16px;padding:18px}.steps li:first-child{border-top:0}.steps svg{grid-row:1/3}.steps b{margin:0;font-size:22px;align-self:end}.steps p{font-size:15.5px}.four{grid-template-columns:minmax(0,1fr);gap:34px}footer{padding:26px 18px 32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+// 見出しの書体が届いたら html に wf を付ける。付くまでは、少し小さく出して切れを防ぐ
+(() => { const c = () => { if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'Zen Antique Soft' && f.status === 'loaded')) document.documentElement.classList.add('wf'); }; document.fonts.addEventListener('loadingdone', c); document.fonts.ready.then(c); addEventListener('load', c); })();
+</script>
+<main>
+<section class="hero" id="top">
+  <div class="top"><div class="m">はたおと<small><span class="pc">風呂敷の店</span>（架空の例）</small></div><nav aria-label="ページの中"><a href="#size">えらぶ</a><a href="#tsutsumi">包み方</a><a href="#koyomi">色の暦</a></nav></div>
+  <div class="lead"><div class="l"><p class="k" id="k" style="min-height:0;margin:0"></p><h1 id="h"></h1><p id="p"></p><a class="go" href="#size">この色をえらぶ</a></div>
+    <div class="fig"><svg class="wrap" id="wrap" viewBox="0 0 620 460" role="img" aria-label="選んだ色の風呂敷で包んだ箱"></svg><div class="tagc m" id="tg"></div></div></div>
+  <div class="strip" id="strip" role="group" aria-label="二十四の季節の色。左右の矢印キーでも選べます"></div>
+  <div class="sr" role="status" id="say"></div>
+</section>
+<section class="sec size" id="size">
+  <div><h2>何を包むかで、<br>大きさを決める</h2><p>はばは4つ。迷ったら、箱の対角線の3倍がめやすです。</p><svg id="cmp" viewBox="0 0 720 470" role="img" aria-label="4つの大きさの布を重ねた図" style="margin-top:30px"></svg></div>
+  <div><fieldset class="ch" id="ch"><legend class="sr">大きさ</legend></fieldset><div class="sum"><span id="nm"></span><span class="m" id="yen"></span></div><button class="go" id="buy">1枚、取り置く</button><p class="ok" id="ok" role="status"></p></div>
+</section>
+<section class="sec" id="tsutsumi"><h2>結び目は、<br>真結びひとつ</h2><p>しっかり締まって、片方を引けばすぐ解けます。箱も瓶も、この結び方で包めます。</p><div class="tab" id="tab"></div><ol class="steps" id="steps"></ol></section>
+<section class="sec cal" id="koyomi"><h2>色の暦</h2><p>およそ15日ごとに、店先の1枚を替えています。押すと、上の布もその色になります。</p><div class="four" id="four"></div></section>
+</main>
+<footer><span>はたおと　二十四の季節の風呂敷</span><span>店、品物、値段はすべて架空の例です。節気の日は年によって1日ほどずれます</span></footer>
+<script>
+const $ = i => document.getElementById(i);
+// 24の季節：[節気, 日, 色名, 色, 見出し（{ } の中が選んだ色になる。/ で改行）, 説明]。立春から順に並べる
+const S = [['立春', '2月4日', '薄青磁', '#8CC7B5', '{薄氷}が、/まだ残る', '風はまだ冷たいけれど、水の色がゆるみはじめます。手みやげの小箱に。'], ['雨水', '2月19日', '柳染', '#B4C98B', '{柳}の芽が、/先に知る', '雪が雨に変わるころ。黄みの緑は、どんな着物ともけんかをしません。'], ['啓蟄', '3月6日', '鶯', '#8E9A4C', '{鶯}の声を、/包む', '土の中の虫が起きる日。くすんだ緑は、男の人への贈り物に選ばれます。'], ['春分', '3月21日', '桃', '#F0A3AC', '{桃}がひらく、/昼と夜の間', '卒業の花束や、お祝いの赤飯に。1年でいちばん枚数の出る色です。'],
+  ['清明', '4月5日', '若草', '#7FA65A', '{若草}を、/敷いてすわる', '大判を広げれば敷物になります。土の汚れは、水だけで落ちます。'], ['穀雨', '4月20日', '青竹', '#4FA58F', '{竹}の子が、/届いた朝', '種まきを助ける雨のころ。泥つきの野菜も、そのまま包めます。'], ['立夏', '5月6日', '緑青', '#1A8171', '{緑}が、急に/濃くなった', '初夏の濃い緑。弁当箱を包むと、中の色がきれいに見えます。'], ['小満', '5月21日', '麦藁', '#D9BE62', '{麦}の穂が、/そろう', '麦が実る季節。乾いた黄色は、籠やかばんの目かくしに。'],
+  ['芒種', '6月6日', '梔子', '#F2B81F', '{梔子}色で、/雨を待つ', '梅雨の前のひとさし。暗い日ほど、玄関で目をひく黄です。'], ['夏至', '6月21日', '瑠璃', '#1F5FA5', '{瑠璃}いろの、/長い一日', '昼がいちばん長い日。ゆかたの帯の色に、合わせる人が増えます。'], ['小暑', '7月7日', '瓶覗', '#BFE0E6', '{水}に、一度/くぐらせた', '藍の甕を、少しのぞいただけの淡い青。冷たい菓子の箱に。'], ['大暑', '7月23日', '紅蓮', '#E0728A', '{蓮}は、朝の/うちだけ', '花が閉じる前に見に行く色。暑中のごあいさつに。'],
+  ['立秋', '8月8日', '刈安', '#C5AE36', '{刈安}で、/夏をたたむ', '草で染める古い黄。暦の上では、もう秋です。'], ['処暑', '8月23日', '杏', '#F0A048', '{杏}いろの、/夕方が来る', '暑さの落ち着くころ。果物の籠に、よく似合います。'], ['白露', '9月8日', '白練', '#EFE6D6', '{白}は、/露のいろ', '草に露が降りはじめます。無地の白は、あらたまった席に。'], ['秋分', '9月23日', '琥珀', '#BF8230', '{琥珀}の月を、/分けて持つ', '月見の団子を、重箱ごと。落ち着いた茶は年中使えます。'],
+  ['寒露', '10月8日', '朱', '#D03C1B', '山はもう、/{朱}の色。', '里より先に、山の上から赤くなります。新しい酒を1本、この色で。'], ['霜降', '10月23日', '煉瓦', '#A2573A', '{柿}の葉に、/霜が降りる', '初霜のころの赤茶。厚手の綿で、重い瓶も安心です。'], ['立冬', '11月7日', '紫紺', '#4A3F6B', '{紫紺}の空を、/背負って帰る', '冬のはじまり。大判は、かばんの代わりに背負えます。'], ['小雪', '11月22日', '鳩羽', '#746A86', '{鳩羽}いろの、/雪もよい', '降りそうで降らない空の、灰がかった紫。お歳暮の下見に。'],
+  ['大雪', '12月7日', '銀鼠', '#C4C6C4', '{銀鼠}に、/音が消える', '雪の朝の、静かな灰色。本を1冊、そのまま渡すときに。'], ['冬至', '12月22日', '墨', '#2B2A2C', '{墨}いろの、/長い夜', '夜がいちばん長い日。柚子を5つ、黒い布に。'], ['小寒', '1月5日', '紺', '#27477A', '{紺}で、年を/はじめる', '寒の入り。年始のあいさつは、紺なら相手を選びません。'], ['大寒', '1月20日', '青鈍', '#617385', '{鈍色}の底で、/春を待つ', '1年でいちばん寒いころ。次の布は、もう染め場にあります。']];
+const Z = [['小風呂敷', 50, 1400, '弁当、本1冊、手みやげの小箱'], ['二はば', 68, 2600, '酒瓶1本、菓子折り'], ['二四はば', 90, 3800, '重箱、買い物の袋の代わり'], ['大判', 128, 6400, '敷物、背負い袋、布団の片づけ']];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join(''), mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
+const lum = h => { const [r, g, b] = rgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, con = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const on = c => con(c, '#1F1A15') >= con(c, '#FFFFFF') ? '#1F1A15' : '#FFFFFF'; // 色の上の文字は、黒か白の読みやすいほう
+function readable(c, bg) { const to = lum(bg) > .3 ? '#120C08' : '#FFFFFF'; let t = 0, x = c; while (con(x, bg) < 3.4 && t < 1) x = mix(c, to, t += .04); return x; }
+let cur = 16, size = 1, way = 0;
+
+// 包んだ箱：布の面を、明るさの違う同じ色で塗り分ける
+function parcel(c) { const l = mix(c, '#FFFFFF', .2), l2 = mix(c, '#FFFFFF', .36), d = mix(c, '#140A14', .2), d2 = mix(c, '#140A14', .38), p = (f, q) => `<path d="${q}" fill="${f}"/>`, line = q => `<path d="${q}" fill="none" stroke="${d2}" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>`;
+  const dots = [[150, 262], [196, 300], [168, 344], [236, 352], [244, 286], [278, 330], [122, 306]].map(([x, y]) => `<g transform="translate(${x} ${y}) skewY(14)"><circle r="8" fill="none" stroke="${l2}" stroke-width="3"/></g>`).join('') + [[362, 338], [408, 296], [404, 350], [456, 312], [462, 260], [498, 288]].map(([x, y]) => `<g transform="translate(${x} ${y}) skewY(-17)"><circle r="8" fill="none" stroke="${l}" stroke-width="3"/></g>`).join('');
+  return `<ellipse cx="318" cy="424" rx="256" ry="24" fill="#000" opacity=".13"/>` + p(c, 'M84 214Q200 246 316 274L320 428Q196 404 96 366Q82 290 84 214z') + p(d, 'M316 274Q430 236 548 204Q552 286 536 352Q430 398 320 428z') + p(l, 'M84 214Q196 168 306 150Q430 168 548 204Q436 246 316 274Q198 250 84 214z') + dots +
+    p(l2, 'M84 214Q180 196 290 168Q306 196 304 214Q210 262 136 330Q100 280 84 214z') + p(l, 'M548 204Q440 190 340 168Q322 192 324 214Q420 254 492 318Q534 262 548 204z') + p(d, 'M304 214Q316 208 324 214L336 262Q318 282 300 264z') +
+    p(c, 'M300 190C250 176 196 120 128 118C98 118 96 92 128 78C206 46 286 118 314 178z') + p(l, 'M128 78C206 46 286 118 314 178C270 130 206 92 128 104C112 106 108 92 128 78z') + p(d, 'M326 188C368 172 412 104 482 92C512 86 522 62 494 48C424 18 344 104 314 178z') + p(c, 'M494 48C424 18 344 104 314 178C358 116 424 66 490 74C508 74 512 60 494 48z') +
+    p(l2, 'M272 184Q282 156 314 156Q350 154 360 184Q362 214 316 222Q274 216 272 184z') + p(c, 'M286 196Q312 214 350 192Q346 216 316 222Q288 218 286 196z') + line('M286 178Q300 166 318 166M340 170Q350 178 350 190M276 214Q214 262 158 318M350 214Q420 252 470 300M316 284L319 418M150 100Q214 84 276 146M470 72Q400 74 344 146M108 224Q190 208 262 186M526 212Q440 204 372 186'); }
+
+$('strip').innerHTML = S.map((s, i) => `<button data-i="${i}" style="background:${s[3]};color:${on(s[3])}" aria-label="${s[0]}、${s[2]}"><span>${s[0]}</span><small>${s[2]}</small></button>`).join('');
+$('four').innerHTML = ['春', '夏', '秋', '冬'].map((n, q) => `<div><h3>${n}</h3>${S.slice(q * 6, q * 6 + 6).map((s, j) => `<button data-i="${q * 6 + j}" style="--x:${s[3]}"><i></i><span>${s[0]}<br><small>${s[2]}</small></span><small>${s[1]}</small></button>`).join('')}</div>`).join('');
+function pick(i, how) { cur = (i + 24) % 24; const s = S[cur], r = document.documentElement.style, bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); r.setProperty('--c', s[3]); r.setProperty('--ci', on(s[3])); r.setProperty('--cz', on(s[3]) === '#FFFFFF' ? '#1F1A15' : '#FFFFFF'); r.setProperty('--ct', readable(s[3], bg));
+  $('k').textContent = `${s[1]}ごろ　${s[0]}　・　二十四節気の第${cur + 1}`; $('h').innerHTML = s[4].replace('/', '<br>').replace('{', '<em>').replace('}', '</em>'); $('p').textContent = s[5]; $('tg').innerHTML = `${s[2]}<small>　綿　<span style="text-combine-upright:all">${Z[size][1]}</span>センチ</small>`; $('wrap').innerHTML = parcel(s[3]);
+  document.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === cur)); if (how) { $('say').textContent = `${s[0]}、${s[2]}に替えました`; const b = $('strip').children[cur], box = $('strip'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + 37, behavior: 'smooth' }); } sizes(); steps(); }
+$('strip').onclick = $('four').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i, 1); };
+$('strip').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(cur + d, 1); $('strip').children[cur].focus(); } };
+
+// 大きさ
+$('ch').insertAdjacentHTML('beforeend', Z.map((z, i) => `<label><input type="radio" name="z" value="${i}" ${i === 1 ? 'checked' : ''}><span><span class="m">${z[0]}</span><small>${z[3]}</small></span><span>${z[1]}センチ</span></label>`).join(''));
+function sizes() { const s = S[cur], z = Z[size]; $('nm').textContent = `${s[2]}の${z[0]}`; $('yen').textContent = z[2].toLocaleString() + '円'; $('ok').textContent = '';
+  const k = 3.4, dk = on(s[3]) === '#FFFFFF', X = 20, Y = 452; $('cmp').innerHTML = Z.map((q, i) => ({ q, i })).reverse().map(({ q, i }) => { const w = q[1] * k, me = i === size; return `<rect x="${X}" y="${Y - w}" width="${w}" height="${w}" fill="${me ? (dk ? '#000' : '#FFF') : 'none'}" fill-opacity="${me ? (dk ? .14 : .24) : 0}" stroke="var(--ci)" stroke-width="${me ? 5 : 1.6}" ${me ? '' : 'stroke-dasharray="5 7"'}/>`; }).join('') + Z.map((q, i) => `<path d="M${X + q[1] * k} ${Y - q[1] * k + 14}H484" stroke="var(--ci)" stroke-width="1.4" opacity="${i === size ? 1 : .55}"/><text x="494" y="${Y - q[1] * k + 21}" class="${i === size ? 'on' : ''}">${q[0]}　${q[1]}</text>`).join('') + `<g transform="translate(62 ${Y - 6})"><path d="M0 0V-62q0-18 12-24v-34h16v34q12 6 12 24V0z" fill="var(--ci)"/><path d="M4-22h32v-32H4z" fill="var(--c)"/><text x="54" y="-50">酒の瓶</text><text x="54" y="-12">高さ36</text></g>`; }
+$('ch').onchange = e => { size = +e.target.value; sizes(); $('tg').innerHTML = `${S[cur][2]}<small>　綿　<span style="text-combine-upright:all">${Z[size][1]}</span>センチ</small>`; };
+$('buy').onclick = () => { $('ok').textContent = `${S[cur][2]}の${Z[size][0]}を1枚、来週の金曜まで取り置きます（見本なので、本当には届きません）。`; };
+
+// 包み方：箱と瓶。布の絵は、選んだ色で塗る
+const Y4 = [['箱を包む', [['ななめに置く', '布を広げ、箱を角に向けて置く。', '<path d="M100 12L188 90L100 168L12 90z" fill="A"/><path d="M70 74h60v36H70z" fill="W"/>'], ['手前と奥をかける', '手前の角を箱の下へ。奥もかぶせる。', '<path d="M12 90L70 60h60l58 30-58 34H70z" fill="A"/><path d="M62 60h76v62H62z" fill="L"/><path d="M62 60L100 104L138 60z" fill="D"/>'], ['左右を持ち上げる', '残った2つの角を、真上でそろえる。', '<path d="M46 84h108v66H46z" fill="A"/><path d="M46 84Q70 40 92 20Q104 50 100 84zM154 84Q130 40 108 20Q96 50 100 84z" fill="L"/><path d="M100 84V150" stroke="D" stroke-width="3"/>'], ['真結び', '2回結ぶ。2回目は左右を逆に。', '<path d="M46 88h108v66H46z" fill="A"/><path d="M96 74Q60 28 34 44Q28 62 96 80zM104 74Q140 28 166 44Q172 62 104 80z" fill="L"/><path d="M82 66h36v24H82z" fill="D"/>']]],
+  ['瓶を包む', [['まん中に立てる', '布をひし形に広げ、瓶を立てる。', '<path d="M100 44L188 104L100 164L12 104z" fill="A"/><path d="M88 108V52q0-10 7-13V18h10v21q7 3 7 13v56z" fill="W"/>'], ['上で1回結ぶ', '手前と奥の角を、瓶の口の上で結ぶ。', '<path d="M68 160Q58 90 92 58h16Q142 90 132 160z" fill="A"/><path d="M92 52Q66 14 50 26Q50 44 96 60zM108 52Q134 14 150 26Q150 44 104 60z" fill="L"/><path d="M88 48h24v16H88z" fill="D"/>'], ['前で交わす', '左右の角を後ろへ回し、前に戻す。', '<path d="M68 164Q58 94 92 62h16Q142 94 132 164z" fill="A"/><path d="M62 104L140 140M138 104L60 140" stroke="L" stroke-width="15"/><path d="M92 58L84 22L100 40L116 22L108 58z" fill="D"/>'], ['前で真結び', '上の結び目が、そのまま持ち手になる。', '<path d="M68 164Q58 94 92 62h16Q142 94 132 164z" fill="A"/><path d="M96 122Q60 92 48 112Q52 134 98 130zM104 122Q140 92 152 112Q148 134 102 130z" fill="L"/><path d="M89 114h22v22H89z" fill="D"/><path d="M92 62Q62 8 100 10Q138 8 108 62" fill="none" stroke="L" stroke-width="9"/>']]]];
+$('tab').innerHTML = Y4.map((y, i) => `<button data-w="${i}">${y[0]}</button>`).join('');
+function steps() { const c = S[cur][3], m = { A: c, L: mix(c, '#FFFFFF', .32), D: mix(c, '#140A14', .32), W: '#FFFDF6" stroke="#26221D" stroke-width="2' }; document.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === way));
+  $('steps').innerHTML = Y4[way][1].map((s, i) => `<li><svg viewBox="0 0 200 180" aria-hidden="true">${s[2].replace(/"([ALDW])"/g, (_, k) => `"${m[k]}"`)}</svg><b>${i + 1}　${s[0]}</b><p>${s[1]}</p></li>`).join(''); }
+$('tab').onclick = e => { const b = e.target.closest('button'); if (b) { way = +b.dataset.w; steps(); } };
+pick(16); if ($('strip').scrollWidth > $('strip').clientWidth) $('strip').scrollLeft = 16 * 46 - 150;
+</script>
+</body>
+</html>

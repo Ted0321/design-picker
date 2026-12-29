@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-14-ja",
+  "name": "絵記号の案内板",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "太い線の記号を、色の札で格子に並べる",
+  "use": "手順書、機能の一覧、施設や売り場の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "空色と若草と灰",
+      "tone": "#eef1f2"
+    },
+    {
+      "id": "a",
+      "name": "黒に工事の橙",
+      "tone": "#141619"
+    },
+    {
+      "id": "b",
+      "name": "桃と卵と葡萄",
+      "tone": "#fff3ea"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 info/14",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

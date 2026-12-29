@@ -41,11 +41,21 @@ svg [data-y]{transform-box:fill-box}
 .navs span{min-width:64px;text-align:center}
 .pager{display:none}
 @media (max-width:700px){
-  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{flex:none;width:56px;height:56px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
   .pager button:disabled{opacity:.3}
+  .pager span{white-space:nowrap}
+  .pager button{border-width:3px}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font:700 18px/1 "WDXL Lubrifont JP N","BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",sans-serif;white-space:nowrap}
+  /* 「拡大」：紙面を送りのボタンより上の枠に入れ、縦と横に動かして読む */
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoomed #view{position:absolute;left:0;top:var(--top,0);transform-origin:0 0;transform:scale(var(--s,1))}
   .desk{display:none!important}
 }
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ══ このデザインの見た目 ══ */
 :root{--bg:#f2ead8;--ink:#15140f;--pap:#f2ead8;--c1:#e0341f;--c2:#f5b800;--c3:#1b49b5;--c4:#fff;--sub:#4a463a;--room:#f2ead8;--pager:#15140f;--on1:#fff;--b2:var(--c2);--on2:#15140f;--big:var(--c1);--end:var(--c1);--onend:#fff}
@@ -70,7 +80,7 @@ h2{font-size:104px;line-height:1.12}p{font-size:23px;line-height:1.85}.s{font-si
 <style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
 </head>
 <body>
-<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="scr"><div id="view" data-mode="toggle" data-w="1440" data-h="810">
 <div id="deck">
 <section>
   <svg class="art" viewBox="0 0 1440 810" aria-hidden="true"><g class="pop" style="--n:2"><rect x="900" y="0" width="135" height="135" fill="var(--pap)"/><path d="M1035 0v135h-135a135 135 0 0 1 135-135z" fill="var(--c1)"/></g><g class="pop" style="--n:3"><rect x="1035" y="0" width="135" height="135" fill="var(--c3)"/><path d="M1035 135a67.5 67.5 0 0 1 135 0z" fill="var(--c2)"/><path d="M1035 67.5a67.5 67.5 0 0 1 135 0z" fill="var(--c2)"/></g><g class="pop" style="--n:4"><rect x="1170" y="0" width="135" height="135" fill="var(--pap)"/><path d="M1170 0a135 135 0 0 1 135 135h-135z" fill="var(--ink)"/></g><g class="pop" style="--n:2"><rect x="765" y="135" width="135" height="135" fill="var(--pap)"/><path d="M900 135v135h-135a135 135 0 0 1 135-135z" fill="var(--c3)"/></g><g class="pop" style="--n:3"><rect x="900" y="135" width="135" height="135" fill="var(--c1)"/><rect x="918.9" y="153.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="918.9" y="207.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="972.9" y="153.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="972.9" y="207.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:4"><rect x="1035" y="135" width="135" height="135" fill="var(--ink)"/><circle cx="1102.5" cy="202.5" r="67.5" fill="var(--c2)"/></g><g class="pop" style="--n:5"><rect x="1170" y="135" width="135" height="135" fill="var(--ink)"/><rect x="1188.9" y="153.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1188.9" y="207.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1242.9" y="153.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1242.9" y="207.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:6"><rect x="1305" y="135" width="135" height="135" fill="var(--pap)"/><path d="M1305 270h135V135z" fill="var(--c1)"/></g><g class="pop" style="--n:2"><rect x="630" y="270" width="135" height="135" fill="var(--pap)"/><path d="M630 405l67.5-135 67.5 135z" fill="var(--ink)"/></g><g class="pop" style="--n:3"><rect x="765" y="270" width="135" height="135" fill="var(--c3)"/><rect x="783.9" y="288.9" width="43.2" height="43.2" fill="var(--c2)"/><rect x="783.9" y="342.9" width="43.2" height="43.2" fill="var(--c2)"/><rect x="837.9" y="288.9" width="43.2" height="43.2" fill="var(--c2)"/><rect x="837.9" y="342.9" width="43.2" height="43.2" fill="var(--c2)"/></g><g class="pop" style="--n:4"><rect x="900" y="270" width="135" height="135" fill="var(--c1)"/><path d="M900 270h135a135 135 0 0 1-135 135z" fill="var(--pap)"/></g><g class="pop" style="--n:5"><rect x="1035" y="270" width="135" height="135" fill="var(--pap)"/><rect x="1035" y="270" width="135" height="16.9" fill="var(--ink)"/><rect x="1035" y="303.8" width="135" height="16.9" fill="var(--ink)"/><rect x="1035" y="337.5" width="135" height="16.9" fill="var(--ink)"/><rect x="1035" y="371.2" width="135" height="16.9" fill="var(--ink)"/></g><g class="pop" style="--n:6"><rect x="1170" y="270" width="135" height="135" fill="var(--c3)"/><circle cx="1237.5" cy="337.5" r="67.5" fill="var(--c1)"/><circle cx="1237.5" cy="337.5" r="33.75" fill="var(--c3)"/></g><g class="pop" style="--n:7"><rect x="1305" y="270" width="135" height="135" fill="var(--c2)"/><rect x="1323.9" y="288.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1323.9" y="342.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1377.9" y="288.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1377.9" y="342.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:3"><rect x="630" y="405" width="135" height="135" fill="var(--ink)"/><rect x="648.9" y="423.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="648.9" y="477.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="702.9" y="423.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="702.9" y="477.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:4"><rect x="765" y="405" width="135" height="135" fill="var(--c2)"/><path d="M765 540v-33.8h33.8v33.8z" fill="var(--c1)"/><path d="M798.8 540v-67.5h33.8v67.5z" fill="var(--c1)"/><path d="M832.5 540v-101.2h33.8v101.2z" fill="var(--c1)"/><path d="M866.2 540v-135h33.8v135z" fill="var(--c1)"/></g><g class="pop" style="--n:5"><rect x="900" y="405" width="135" height="135" fill="var(--c3)"/><rect x="918.9" y="423.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="918.9" y="477.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="972.9" y="423.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="972.9" y="477.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:6"><rect x="1035" y="405" width="135" height="135" fill="var(--c2)"/><path d="M1035 405h135v135a135 135 0 0 1-135-135z" fill="var(--c3)"/></g><g class="pop" style="--n:7"><rect x="1170" y="405" width="135" height="135" fill="var(--c1)"/><rect x="1188.9" y="423.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1188.9" y="477.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1242.9" y="423.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1242.9" y="477.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:8"><rect x="1305" y="405" width="135" height="135" fill="var(--pap)"/><path d="M1305 540a67.5 67.5 0 0 1 135 0z" fill="var(--ink)"/><path d="M1305 472.5a67.5 67.5 0 0 1 135 0z" fill="var(--ink)"/></g><g class="pop" style="--n:4"><rect x="630" y="540" width="135" height="135" fill="var(--c2)"/><circle cx="697.5" cy="607.5" r="67.5" fill="var(--c1)"/></g><g class="pop" style="--n:5"><rect x="765" y="540" width="135" height="135" fill="var(--pap)"/><rect x="783.9" y="558.9" width="43.2" height="43.2" fill="var(--ink)"/><rect x="783.9" y="612.9" width="43.2" height="43.2" fill="var(--ink)"/><rect x="837.9" y="558.9" width="43.2" height="43.2" fill="var(--ink)"/><rect x="837.9" y="612.9" width="43.2" height="43.2" fill="var(--ink)"/></g><g class="pop" style="--n:6"><rect x="900" y="540" width="135" height="135" fill="var(--c2)"/><path d="M924.3 675V607.5a43.2 43.2 0 0 1 86.4 0v67.5z" fill="var(--pap)"/></g><g class="pop" style="--n:7"><rect x="1035" y="540" width="135" height="135" fill="var(--ink)"/><rect x="1053.9" y="558.9" width="43.2" height="43.2" fill="var(--c1)"/><rect x="1053.9" y="612.9" width="43.2" height="43.2" fill="var(--c1)"/><rect x="1107.9" y="558.9" width="43.2" height="43.2" fill="var(--c1)"/><rect x="1107.9" y="612.9" width="43.2" height="43.2" fill="var(--c1)"/></g><g class="pop" style="--n:8"><rect x="1170" y="540" width="135" height="135" fill="var(--c3)"/><path d="M1170 675V540l135 135z" fill="var(--c2)"/></g><g class="pop" style="--n:9"><rect x="1305" y="540" width="135" height="135" fill="var(--ink)"/><rect x="1323.9" y="558.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1323.9" y="612.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1377.9" y="558.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1377.9" y="612.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:5"><rect x="630" y="675" width="135" height="135" fill="var(--pap)"/><rect x="630" y="675" width="16.9" height="135" fill="var(--ink)"/><rect x="663.8" y="675" width="16.9" height="135" fill="var(--ink)"/><rect x="697.5" y="675" width="16.9" height="135" fill="var(--ink)"/><rect x="731.2" y="675" width="16.9" height="135" fill="var(--ink)"/></g><g class="pop" style="--n:6"><rect x="765" y="675" width="135" height="135" fill="var(--c1)"/><rect x="783.9" y="693.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="783.9" y="747.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="837.9" y="693.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="837.9" y="747.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:7"><rect x="900" y="675" width="135" height="135" fill="var(--c3)"/><path d="M924.3 810V742.5a43.2 43.2 0 0 1 86.4 0v67.5z" fill="var(--ink)"/></g><g class="pop" style="--n:8"><rect x="1035" y="675" width="135" height="135" fill="var(--c2)"/><rect x="1053.9" y="693.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1053.9" y="747.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1107.9" y="693.9" width="43.2" height="43.2" fill="var(--pap)"/><rect x="1107.9" y="747.9" width="43.2" height="43.2" fill="var(--pap)"/></g><g class="pop" style="--n:9"><rect x="1170" y="675" width="135" height="135" fill="var(--pap)"/><path d="M1170 675a135 135 0 0 1 135 135h-135z" fill="var(--c1)"/></g><g class="pop" style="--n:10"><rect x="1305" y="675" width="135" height="135" fill="var(--c1)"/><path d="M1329.3 810V742.5a43.2 43.2 0 0 1 86.4 0v67.5z" fill="var(--ink)"/></g><rect x="0" y="800" width="1440" height="10" fill="var(--ink)"/></svg>
@@ -105,14 +115,27 @@ h2{font-size:104px;line-height:1.12}p{font-size:23px;line-height:1.85}.s{font-si
   <button type="button" class="go abs" style="right:64px;top:290px" data-go="first" data-a>最初から見る</button>
 </section>
 </div>
-<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
-<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button></nav>
+<p id="say" role="status"></p>
 <script>
 (function () {
   var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
-  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
   // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
-  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  // スマホの「拡大」では2.8倍にし、#scr の中を縦と横に動かして読む
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false;
+  function fit() {
+    if (zoomed && innerWidth > 700) return setZoom(false);
+    var s = Math.min(innerWidth / W, innerHeight / H) * (zoomed ? 2.8 : 1); view.style.setProperty('--s', s);
+    view.style.setProperty('--top', Math.max(0, (scr.clientHeight - H * s) / 2) + 'px');
+    document.dispatchEvent(new CustomEvent('fit'));
+  }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; scr.scrollLeft = scr.scrollTop = 0; fit();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
   addEventListener('resize', fit); fit();
   // data-fit: 代わりの書体で字幅が広がったときだけ、その幅まで字を縮める
   function fitText() { document.querySelectorAll('.active [data-fit]').forEach(function (e) { e.style.whiteSpace = 'nowrap'; var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var w = e.offsetWidth, m = +e.dataset.fit; if (w > m) e.style.fontSize = Math.floor(parseFloat(z) * m / w * 10) / 10 + 'px'; }); }
@@ -131,6 +154,10 @@ h2{font-size:104px;line-height:1.12}p{font-size:23px;line-height:1.85}.s{font-si
     document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     fitText();
     document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    var h = slides[i].querySelector('h1,h2');
+    if (!first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent.trim() : ''));
+    first = false;
+    scr.scrollLeft = scr.scrollTop = 0;
     if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
   }
   document.querySelectorAll('[data-dots]').forEach(function (d) {
@@ -150,7 +177,7 @@ h2{font-size:104px;line-height:1.12}p{font-size:23px;line-height:1.85}.s{font-si
   });
   var x0 = 0;
   addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('touchend', function (e) { if (zoomed) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
   function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
   addEventListener('hashchange', function () { go(fromHash(), true); });
   go(fromHash(), true);

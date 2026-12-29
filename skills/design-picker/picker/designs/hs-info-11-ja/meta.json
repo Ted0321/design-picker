@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-11-ja",
+  "name": "広さで見る内訳",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "金額をそのまま面の広さにする",
+  "use": "費用の内訳、時間の使い方、予算の組み替え",
+  "themes": [
+    {
+      "id": "",
+      "name": "五色",
+      "tone": "#fbf8f1"
+    },
+    {
+      "id": "a",
+      "name": "夜の電飾",
+      "tone": "#11141d"
+    },
+    {
+      "id": "b",
+      "name": "からし",
+      "tone": "#f6c945"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

@@ -280,6 +280,17 @@
     .pager button { width: 56px; height: 56px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; cursor: pointer; }
     .pager button:disabled { opacity: .3; }
   }
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* スマホの「拡大」：紙面を送りのボタンより上の枠（#scr）に入れ、縦と横に動かして読む */
+@media (max-width:700px){
+  .pager{gap:12px}.pager span{white-space:nowrap}.pager button{flex:none;padding:0}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font:700 14px/1 "Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;white-space:nowrap}
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoomed #stage{position:absolute;left:0;top:0;transform-origin:0 0}
+}
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
 
   @media (max-width: 700px) { #hint, #counter { display: none; } }
   @media (prefers-reduced-motion: reduce) { .slide.active .vs-bar { animation: none; } }
@@ -293,7 +304,7 @@
 <style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
 </head>
 <body>
-<div id="stage">
+<div id="scr"><div id="stage">
 
   <!-- 1 表紙：舞台の中央に、ひとつの問い -->
   <section class="slide active" data-screen-label="01 表紙">
@@ -305,7 +316,7 @@
   </section>
 
   <!-- 2 課題：数字ひとつ -->
-  <section class="slide" data-screen-label="02 課題">
+  <section data-say="59%が、終わらない" class="slide" data-screen-label="02 課題">
     <div class="whisper">いま起きていること</div>
     <div class="spotlight"></div>
     <div style="display:flex; align-items:baseline; gap:36px;">
@@ -317,7 +328,7 @@
   </section>
 
   <!-- 3 数字とグラフ：前と後の対決 -->
-  <section class="slide" data-screen-label="03 結果">
+  <section data-say="8週間、3チーム24人で試した結果" class="slide" data-screen-label="03 結果">
     <div class="whisper">8週間、3チーム24人で試した結果</div>
     <div class="vs">
       <div class="vs-row">
@@ -351,21 +362,26 @@
   </section>
 
   <!-- 5 締め -->
-  <section class="slide" data-screen-label="05 締め">
+  <section data-say="動かそう。" class="slide" data-screen-label="05 締め">
     <div class="spotlight"></div>
     <div class="hero-word" style="font-size:300px; line-height:1.15">動かそう<span class="a">。</span></div>
     <div class="caption">1チーム、4週間から。最初の設定は30分で終わります。<br>次の会議のメモを、一枚だけ持ってきてください。</div>
     <div class="footnote">みちる ・ この資料に出てくるサービスと数字は架空の例です</div>
   </section>
-</div>
+</div></div>
 
 <div id="counter">01 <b>/</b> 05</div>
 <div id="hint"><button type="button" data-key="ArrowLeft" aria-label="前のページ">←</button><button type="button" data-key="ArrowRight" aria-label="次のページ">→</button></div>
-<nav class="pager" aria-label="ページ送り"><button type="button" data-key="ArrowLeft" aria-label="前のページ">←</button><span id="pager-n" aria-live="polite">1 / 5</span><button type="button" data-key="ArrowRight" aria-label="次のページ">→</button></nav>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-key="ArrowLeft" aria-label="前のページ">←</button><span id="pager-n">1 / 5</span><button type="button" data-key="ArrowRight" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button></nav>
+<p id="say" class="sr" role="status"></p>
 
 <script>
+  // スマホの「拡大」では3.4倍にし、#scr の中を縦と横に動かして読む。zoomed は拡大中の印
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false, shown = -1;
   // ページ送りボタンは矢印キーと同じ処理を呼ぶ
   function syncPager(i, n) {
+    var s = document.querySelectorAll('.slide')[i], h = s.querySelector('h1,h2');
+    if (shown !== i) { if (shown >= 0) say.textContent = n + 'ページ中' + (i + 1) + 'ページ目。' + (s.getAttribute('aria-label') || s.dataset.say || (h ? h.textContent.replace(/\s+/g, ' ').trim() : '')); shown = i; scr.scrollLeft = scr.scrollTop = 0; }
     document.getElementById('pager-n').textContent = (i + 1) + ' / ' + n;
     document.querySelectorAll('[data-key="ArrowLeft"]').forEach(function (b) { b.disabled = i === 0; });
     document.querySelectorAll('[data-key="ArrowRight"]').forEach(function (b) { b.disabled = i === n - 1; });
@@ -383,9 +399,16 @@
 
   // fit(): scale the fixed 1920×1080 canvas into the viewport (letterbox)
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    if (zoomed && window.innerWidth > 700) return setZoom(false);
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * (zoomed ? 3.4 : 1), el = stage;
+    el.style.transform = zoomed ? 'scale(' + s + ')' : 'translate(-50%, -50%) scale(' + s + ')';
+    el.style.top = zoomed ? Math.max(0, (scr.clientHeight - 1080 * s) / 2) + 'px' : '';
   }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; scr.scrollLeft = scr.scrollTop = 0; fit();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -418,7 +441,7 @@
   // 左右のスワイプでも送る
   var tx = null;
   addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-  addEventListener('touchend', function (e) { if (tx === null) return; var d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40) go(current + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40) go(current + (d < 0 ? 1 : -1)); }, { passive: true });
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -449,6 +472,7 @@
 
   // click: left third of the window goes back, the rest goes forward
   stage.addEventListener('click', function (e) {
+    if (zoomed) return; // 拡大中は、読むために触れてもページを送らない
     if (e.clientX < window.innerWidth / 3) { go(current - 1); }
     else { go(current + 1); }
   });

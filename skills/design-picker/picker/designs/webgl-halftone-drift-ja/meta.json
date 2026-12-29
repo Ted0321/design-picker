@@ -1,0 +1,32 @@
+{
+  "id": "webgl-halftone-drift",
+  "name": "網点のうねり",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "印刷の点が集まり、数字にも球にもなる",
+  "use": "技術や新製品の発表、印刷・映像・計測の紹介",
+  "themes": [
+    {
+      "id": "",
+      "name": "熾火の橙",
+      "tone": "#140a14"
+    },
+    {
+      "id": "a",
+      "name": "生成りに桃と青の2色刷り",
+      "tone": "#f4eee1"
+    },
+    {
+      "id": "b",
+      "name": "夜の紫と檸檬",
+      "tone": "#1b1151"
+    }
+  ],
+  "source": {
+    "name": "Halftone Drift",
+    "author": "OpenDesign（nexu-io）",
+    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-halftone-drift",
+    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb"
+  }
+}

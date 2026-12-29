@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- 9枚の図形の壁と、右の題字、図形つきの3行という構図を受け継ぎ、題材、文章、図形、動き、下の区画を作り直した日本語版。出典は SOURCE.md -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かどまる会館｜座りかたで選ぶ貸し会議室</title>
+<meta name="description" content="架空の貸し会議室「かどまる会館」のサイト。部屋を選ぶと、9枚の図形の壁が組み変わる">
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800;900&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}body,h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;overflow-x:clip;-webkit-font-smoothing:antialiased}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}svg{display:block}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* c1〜c4 は図形の色、k は図形の濃い色、w は図形の明るい色 */
+:root{--bg:#f6efdf;--ink:#16241d;--sub:#46544b;--c1:#e9472a;--c2:#f6adc0;--c3:#0c5f49;--c4:#f8c83f;--k:#16241d;--w:#f6efdf;--on1:#fff;--band:#f6adc0;--bandi:#16241d;--foot:#0c5f49;--footi:#f6efdf}
+[data-theme=a]{--bg:#121a45;--ink:#fdf3dc;--sub:#c3cbee;--c1:#ff7d45;--c2:#9bd6ff;--c3:#3f5bff;--c4:#ffe07a;--k:#0a0f2c;--w:#fdf3dc;--on1:#0a0f2c;--band:#9bd6ff;--bandi:#121a45;--foot:#0a0f2c;--footi:#fdf3dc}
+[data-theme=b]{--bg:#d3c1f7;--ink:#2b0f4d;--sub:#4b2f70;--c1:#ff5733;--c2:#fffaf0;--c3:#5c2ccb;--c4:#c9f24b;--k:#2b0f4d;--w:#fffaf0;--on1:#2b0f4d;--band:#fffaf0;--bandi:#2b0f4d;--foot:#2b0f4d;--footi:#fffaf0}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.8 'M PLUS 1','Hiragino Sans','Yu Gothic UI',sans-serif}
+h1,h2,.num{font-weight:900;line-height:1.14}
+.hero{display:grid;grid-template-columns:min(56.25vw,max(100svh,690px)) 1fr;min-height:max(100svh,690px)}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);height:max(100svh,690px);position:sticky;top:0}.wall button{overflow:hidden;position:relative;min-width:0}.wall svg{position:absolute;inset:0;width:100%;height:100%}.wall button:focus-visible{outline-offset:-8px;outline-color:var(--w);z-index:1}
+.txt{padding:26px 48px 34px;display:flex;flex-direction:column;min-width:0}
+nav{display:flex;align-items:center;gap:26px;font-weight:700;font-size:16px}nav b{font-size:20px;font-weight:800;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}nav b i{display:flex;gap:3px}nav a{text-decoration:none;white-space:nowrap}nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+h1{font-size:clamp(46px,min(5.35vw,11svh),92px);margin-top:auto;letter-spacing:-.045em;white-space:nowrap}html:not(.wf) h1{font-size:clamp(40px,4.7vw,72px)}
+h1 span{display:block}h1 .hi{color:var(--c1)}[data-theme=b] h1 .hi{color:var(--c3)}
+.rule{height:14px;background:var(--ink);margin:24px 0 20px;position:relative;flex:none}.rule::after{content:"";position:absolute;right:0;top:0;height:14px;width:33.4%;background:var(--c4);transition:transform .5s cubic-bezier(.3,.8,.2,1);transform:translateX(var(--rx,0))}
+.lead{max-width:29em;min-height:3.6em}
+.rooms{margin-top:14px}.rooms button{display:grid;grid-template-columns:48px 1fr auto;gap:18px;align-items:center;width:100%;border-top:2px solid var(--ink);padding:11px 0;transition:padding .25s}.rooms li:last-child button{border-bottom:2px solid var(--ink)}.rooms svg{width:44px;height:44px;transition:transform .35s}.rooms b{display:block;font-size:21px;font-weight:800;line-height:1.4}.rooms small{font-size:16px;color:var(--sub);line-height:1.4;display:block}.rooms em{font-style:normal;font-weight:700;font-size:17px}.rooms button:hover svg{transform:scale(1.12)}.rooms [aria-pressed=true]{background:var(--ink);color:var(--bg);padding-left:14px;padding-right:14px}.rooms [aria-pressed=true] small{color:inherit}
+.act{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}.cta{background:var(--c1);color:var(--on1);font-weight:800;font-size:19px;padding:13px 26px;text-decoration:none;display:inline-flex;gap:22px;white-space:nowrap;transition:gap .2s}.cta:hover{gap:32px}.cta:disabled{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);cursor:not-allowed}:root:not([data-theme]) .cta:not(:disabled){background:#c9331a}.fic{font-size:15px;color:var(--sub)}
+section{padding:104px 0}.w{max-width:1320px;margin:0 auto;padding:0 48px}h2{font-size:clamp(42px,5vw,76px);letter-spacing:-.02em}html:not(.wf) h2{font-size:clamp(36px,4.2vw,62px)}
+.pick{display:flex;gap:10px;margin:26px 0 0}.pick button{display:flex;align-items:center;gap:11px;font-weight:800;padding:9px 18px 9px 12px;box-shadow:inset 0 0 0 2px currentColor;white-space:nowrap}.pick svg{width:26px;height:26px}
+.seat{background:var(--band);color:var(--bandi)}.seat .w{display:grid;grid-template-columns:1fr minmax(0,620px);gap:70px;align-items:center}.plan{background:var(--k);aspect-ratio:1}.plan svg{width:100%;height:100%}.plan circle.s{transition:cx .55s cubic-bezier(.3,.8,.2,1),cy .55s cubic-bezier(.3,.8,.2,1)}
+.pick [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}.seat .pick [aria-pressed=true]{background:var(--bandi);color:var(--band)}.seat :focus-visible{outline-color:var(--bandi)}
+.many{display:flex;align-items:baseline;gap:8px;margin-top:26px;font-weight:800;font-size:22px}.many .num{font-size:120px;line-height:1;min-width:1.1em;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;display:block;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:14px;background:currentColor}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-15px;background:var(--c1);border:4px solid var(--bandi);border-radius:var(--tr,50%)}input[type=range]::-moz-range-track{height:14px;background:currentColor}input[type=range]::-moz-range-thumb{width:36px;height:36px;background:var(--c1);border:4px solid var(--bandi);border-radius:var(--tr,50%)}
+.say{margin-top:18px;min-height:5.4em;max-width:27em}
+.cal{display:grid;grid-template-columns:78px repeat(7,1fr);gap:8px;margin-top:34px}.cal>*{min-width:0}.cal .d{font-weight:800;text-align:center;line-height:1.3;padding-bottom:6px}.cal .d small{display:block;font-size:15px;font-weight:500;color:var(--sub)}.cal .t{font-weight:800;align-self:center;line-height:1.35}.cal .t small{display:block;font-size:14px;font-weight:500;color:var(--sub);white-space:nowrap}
+.cell{height:112px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);transition:background .2s}.cell svg{width:66px;height:66px;transition:transform .25s}.cell:not(:disabled):hover svg{transform:scale(1.14)}.cell:disabled{cursor:not-allowed;background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 16%,transparent)}.cell[aria-pressed=true]{background:var(--ink)}
+.key{display:flex;gap:26px;margin-top:16px;font-size:16px;flex-wrap:wrap}.key span{display:flex;align-items:center;gap:9px}.key i{width:22px;height:22px;display:block}
+.sum{display:flex;align-items:center;gap:34px;margin-top:30px;border-top:14px solid var(--ink);padding-top:24px}.sum .num{font-size:64px;line-height:1.1;white-space:nowrap}.sum p{flex:1}
+.how{background:var(--foot);color:var(--footi)}.how :focus-visible{outline-color:var(--footi)}.how ul{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px}.how li svg{width:100%;aspect-ratio:1.5}.how li div{padding:22px 34px 0 0}.how b{font-size:25px;font-weight:800;line-height:1.45;display:block;margin-bottom:6px}
+footer{background:var(--k);color:var(--w);padding:28px 0;font-size:16px}footer .w{display:flex;justify-content:space-between;gap:20px}
+.sp{display:none}@media(max-width:760px){.sp{display:inline}}
+@media(max-width:1100px) and (min-width:761px){.hero{grid-template-columns:1fr}.wall{position:static;height:auto;aspect-ratio:1;order:2}.txt{gap:0;padding-top:20px}h1{margin-top:40px}.seat .w{gap:36px}}
+@media(max-width:760px){body{font-size:16.5px}.hero{display:flex;flex-direction:column}.wall{position:static;height:auto;aspect-ratio:1;order:1}.txt{display:contents}nav{order:0;padding:13px 18px;gap:16px;font-size:16px}nav b{font-size:18px}nav a:nth-of-type(3){display:none}h1,html:not(.wf) h1{order:2;font-size:12.6vw;margin:22px 18px 0}.rule{order:3;margin:16px 18px 14px;height:10px}.rule::after{height:10px}.lead{order:4;margin:0 18px;min-height:5.4em}.rooms{order:5;margin:12px 18px 0}.act{order:6;margin:20px 18px 40px}
+html:not(.wf) h1{font-size:11vw}section{padding:64px 0}.w{padding:0 18px}h2,html:not(.wf) h2{font-size:10.6vw}.seat .w{display:block}.plan{margin-top:20px}.pick{gap:6px}.pick button{padding:9px 9px 9px 7px;gap:6px;font-size:16px}.pick svg{width:22px;height:22px}.many .num{font-size:92px}
+.cal{grid-template-columns:34px repeat(7,1fr);gap:4px}.cal .t small{display:none}.cal .d small{font-size:12.5px}.cell{height:66px}.cell svg{width:34px;height:34px}.sum{display:block}.sum p{margin:6px 0 18px}.sum .num{font-size:50px}.how ul{grid-template-columns:1fr;gap:34px}.how li div{padding:14px 0 0}footer .w{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="wall" id="wall"></div>
+<div class="txt"><nav aria-label="ページの中"><b><i id="mk" aria-hidden="true"></i>かどまる会館</b><a href="#seat">席の図</a><a href="#cal">空き</a><a href="#how">使いかた</a></nav>
+<h1 id="h1" aria-live="polite"></h1><div class="rule" aria-hidden="true"></div><p class="lead" id="lead"></p><ul class="rooms" id="rooms"></ul>
+<div class="act"><a class="cta" href="#cal">空きを見る<span aria-hidden="true">→</span></a><span class="fic">架空の会館の例です</span></div></div>
+</header>
+<main>
+<section class="seat" id="seat"><div class="w"><div><h2>何人で、<br>どう座る</h2><div class="pick" data-pick aria-label="部屋を選ぶ" role="group"></div><div class="many"><span class="num" id="n"></span>人</div><input type="range" id="r" min="6" aria-label="人数"><p class="say" id="say" role="status"></p></div><div class="plan"><svg viewBox="0 0 400 400" id="plan" role="img"></svg></div></div></section>
+<section id="cal"><div class="w"><h2>来週の空き</h2><div class="pick" data-pick aria-label="部屋を選ぶ" role="group"></div><div class="cal" id="grid"></div><div class="key" id="key"></div><div class="sum"><span class="num" id="yen"></span><p id="msg" role="status"></p><button class="cta" type="button" id="go">この枠を仮おさえ</button></div></div></section>
+<section class="how" id="how"><div class="w"><h2>形には、<br class="sp">わけがある</h2><ul id="why"></ul></div></section>
+</main>
+<footer><div class="w"><span>かどまる会館（架空の会館の例です。部屋も料金も実在しません）</span><a href="#top">上へ戻る</a></div></footer>
+<script>
+// 見出しの書体が届いたら html に wf を付ける。付くまでは、幅の広い手元の書体でも切れない大きさで出す
+(() => { const c = () => { if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'M PLUS 1' && f.status === 'loaded')) document.documentElement.classList.add('wf'); }; document.fonts.addEventListener('loadingdone', c); document.fonts.ready.then(c); addEventListener('load', c); })();
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], v = n => `var(--${n})`, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R = [
+  { n: '丸の間', c: 'c1', max: 48, min: 6, yen: 12000, d: '輪になる話し合いに', h: ['丸く座ると、', '話が回る。'], l: '上座も下座もない部屋です。全員の顔が見えるので、黙っている人にも順番が届きます。', s: '全員が中心から同じ距離に座ります。端の席がないので、声の大きさがそろいます。' },
+  { n: '四角の間', c: 'c3', max: 60, min: 8, yen: 14000, d: '向きあう打ち合わせに', h: ['四角く座ると、', '話が決まる。'], l: '机をはさんで向きあう部屋です。書類を広げて、その場で決めて帰る会議に使えます。', s: '四つの辺に分かれて向きあいます。一辺に一つの部署を置くと、役割が見えます。' },
+  { n: '三角の間', c: 'c4', max: 80, min: 10, yen: 22000, d: '説明会や発表に', h: ['三角に座ると、', '前を向く。'], l: '話す人を頂点に、席が後ろへ広がる部屋です。いちばん後ろからも、手元がよく見えます。', s: '話す人の前は4席だけ。後ろの列ほど席が増え、床も少しずつ高くなります。' }];
+const SH = [f => `<circle cx="50" cy="50" r="47" fill="${f}"/>`, f => `<path d="M5 5h90v90H5z" fill="${f}"/>`, f => `<path d="M50 4 98 94H2z" fill="${f}"/>`], ico = (i, f = v(R[i].c)) => `<svg viewBox="0 0 100 100" aria-hidden="true">${SH[i](f)}</svg>`;
+// ---- 壁。1枚は 100×100。mix は9枚ばらばら、部屋を選ぶと9枚で1つの大きな形になる
+const box = (f, x = 0, y = 0, w = 100, h = 100) => `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${v(f)}"/>`, cir = (f, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${v(f)}"/>`, p = (f, d) => `<path d="${d}" fill="${v(f)}"/>`;
+const MIX = [
+  box('c4') + cir('c3', 0, 0, 78) + cir('c1', 72, 74, 17),
+  box('c2') + p('c1', 'M0 100A100 100 0 0 1 100 0V100z') + p('w', 'M50 100A50 50 0 0 1 100 50V100z'),
+  box('k') + p('c4', 'M0 0H100L0 100z') + box('c2', 64, 64, 22, 22),
+  box('c1') + p('k', 'M0 50A50 50 0 0 1 100 50z') + p('w', 'M0 100A50 50 0 0 1 100 100z'),
+  box('w') + [0, 1, 2, 3, 4].map(i => box('k', i * 20, 0, 10, 100)).join('') + cir('c3', 50, 50, 37) + cir('c4', 50, 50, 14),
+  box('c3') + p('c2', 'M100 0A100 100 0 0 1 0 100V0z') + cir('k', 24, 24, 11),
+  box('c2') + p('c3', 'M0 100 50 0 100 100z') + p('c4', 'M25 100 50 50 75 100z'),
+  box('c4') + box('c1', 0, 0, 50, 50) + box('c1', 50, 50, 50, 50) + cir('w', 25, 25, 15) + cir('k', 75, 75, 15),
+  box('w') + p('c1', 'M0 0A100 100 0 0 0 100 100V0z') + p('k', 'M50 0A50 50 0 0 0 100 50V0z')];
+// 大きな形：地と形の色を1枚ごとに入れ替える
+const PAL = [[['c4', 'c1', 'w'], ['c2', 'k', 'c4'], ['c3', 'c4', 'k'], ['k', 'c2', 'c3'], ['c4', 'c1', 'w'], ['w', 'c3', 'c2'], ['c2', 'c3', 'c4'], ['c1', 'w', 'k'], ['k', 'c1', 'c2']], [['c2', 'c3', 'w'], ['k', 'c4', 'c2'], ['c4', 'c3', 'k'], ['c1', 'w', 'c3'], ['c4', 'k', 'c1'], ['c2', 'c1', 'c4'], ['c3', 'c4', 'c2'], ['w', 'c1', 'c3'], ['k', 'c2', 'c1']], [['k', 'c4', 'c1'], ['c3', 'c4', 'c1'], ['c2', 'c1', 'k'], ['c1', 'w', 'c3'], ['c2', 'k', 'c4'], ['c4', 'c3', 'w'], ['c3', 'c2', 'c4'], ['k', 'c4', 'c1'], ['w', 'c1', 'c3']]];
+const BIG = [(a, b) => `<circle cx="150" cy="150" r="138" fill="${v(a)}"/><circle cx="150" cy="150" r="74" fill="${v(b)}"/>`, (a, b) => `<path d="M16 16h268v268H16z" fill="${v(a)}"/><path d="M76 76h148v148H76z" fill="${v(b)}"/>`, (a, b) => `<path d="M150 8 294 288H6z" fill="${v(a)}"/><path d="M78 148h144l-72 140z" fill="${v(b)}"/>`];
+const face = (st, i) => st < 0 ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${MIX[i]}</svg>` : `<svg viewBox="${i % 3 * 100} ${(i / 3 | 0) * 100} 100 100" preserveAspectRatio="none"><path d="M-9 -9h400v400H-9z" fill="${v(PAL[st][i][0])}"/>${BIG[st](PAL[st][i][1], PAL[st][i][2])}${st === 0 && i === 4 ? cir('k', 150, 150, 24).replace('/>', '/>') : st === 1 && i === 4 ? box('w', 128, 128, 44, 44) : ''}</svg>`;
+let st = -1, room = 0, n = [24, 28, 40], picked = new Set();
+$('#wall').innerHTML = MIX.map((_, i) => `<button type="button" tabindex="${i ? -1 : 0}" aria-label="壁を回す">${face(-1, i)}</button>`).join('');
+const tiles = $$('#wall button'); tiles.forEach((b, i) => { b.onclick = () => show(st >= 2 ? -1 : st + 1, i); });
+let turn = 0;
+function show(s, from = 4) { st = s; const me = ++turn; if (s >= 0) room = s;
+  tiles.forEach((b, i) => { const far = Math.abs(i % 3 - from % 3) + Math.abs((i / 3 | 0) - (from / 3 | 0)), put = () => b.innerHTML = face(st, i); if (calm) return put(); setTimeout(() => { if (me !== turn) return; const ax = i % 2 ? 'scaleY' : 'scaleX'; b.animate({ transform: [ax + '(1)', ax + '(0)'] }, { duration: 170, easing: 'ease-in' }).onfinish = () => { put(); b.animate({ transform: [ax + '(0)', ax + '(1)'] }, { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' }); }; }, far * 70); });
+  words(); if (s >= 0) all(); }
+function words() { const h = st < 0 ? ['座りかたで、', '会議は変わる。'] : R[st].h; $('#h1').innerHTML = `<span${st < 0 ? '' : ' class="hi"'}>${h[0]}</span><span>${h[1]}</span>`; $('#lead').textContent = st < 0 ? '丸、四角、三角。形のちがう3つの部屋を、半日から貸しています。会議の中身で、部屋の形を選んでください。' : R[st].l; $('.rule').style.setProperty('--rx', st < 0 ? '0%' : `${(st - 2) * 99.7}%`); $$('#rooms button').forEach((b, i) => b.setAttribute('aria-pressed', i === st)); }
+$('#rooms').innerHTML = R.map((r, i) => `<li><button type="button">${ico(i)}<span><b>${r.n}</b><small>${r.d}</small></span><em>${r.max}人まで</em></button></li>`).join(''); $$('#rooms button').forEach((b, i) => b.onclick = () => show(st === i ? -1 : i, i * 3 + 2));
+$('#mk').innerHTML = [0, 1, 2].map(i => ico(i).replace('<svg', '<svg width="17" height="17"')).join('');
+$$('[data-pick]').forEach(g => { g.innerHTML = R.map((r, i) => `<button type="button">${ico(i)}${r.n}</button>`).join(''); [...g.children].forEach((b, i) => b.onclick = () => { room = i; if (st !== i) show(i); else all(); }); });
+// ---- 席の図
+const spots = (k, m) => { const o = []; if (k === 0) { const r = m > 36 ? 174 : 158; for (let i = 0; i < m; i++) { const a = i / m * Math.PI * 2 - Math.PI / 2; o.push([200 + r * Math.cos(a), 200 + r * Math.sin(a)]); } }
+  if (k === 1) { const side = (h, t) => { for (let s = 0; s < 4; s++) { const c = Math.floor(t / 4) + (s < t % 4 ? 1 : 0); for (let i = 0; i < c; i++) { const u = (i + 1) / (c + 1) * 2 * h - h; o.push([[200 + u, 200 - h], [200 + u, 200 + h], [200 - h, 200 + u], [200 + h, 200 + u]][s]); } } }; if (m <= 40) side(152, m); else { const a = Math.min(40, Math.ceil(m * .58)); side(160, a); side(118, m - a); } }
+  // 三角：前は4席。後ろの列ほど必ず多くなるように、列の数と席を割りふる
+  if (k === 2) { let q = 2; for (let t = 3; t * 4 + t * (t - 1) / 2 <= m; t++) if (Math.abs(m - t * (t + 2)) < Math.abs(m - q * (q + 2))) q = t; const e = m - q * 4 - q * (q - 1) / 2, row = Array.from({ length: q }, (_, y) => 4 + y + Math.floor(e * y * 2 / (q * (q - 1)))); let left = m - row.reduce((a, x) => a + x, 0); for (let y = q - 1; left > 0; y--, left--) row[y]++;
+    row.forEach((c, y) => { for (let i = 0; i < c; i++) o.push([200 + (i - (c - 1) / 2) * 21.4, 108 + y * 35]); }); } return o; };
+const NS = 'http://www.w3.org/2000/svg', plan = $('#plan'); plan.innerHTML = '<g id="mid"></g>'; const dots = Array.from({ length: 80 }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 's'); c.style.cx = '200px'; c.style.cy = '200px'; plan.append(c); return c; });
+function seats() { const r = R[room], m = n[room], S = spots(room, m), rad = room === 2 ? 8.6 : room === 0 && m > 36 ? 9 : 11; $('#n').textContent = m; const i = $('#r'); i.max = r.max; i.min = r.min; i.value = m; i.style.setProperty('--tr', room === 0 ? '50%' : '0'); i.setAttribute('aria-valuetext', m + '人');
+  dots.forEach((d, k) => { const s = S[k]; d.style.opacity = s ? 1 : 0; if (s) { d.style.cx = s[0] + 'px'; d.style.cy = s[1] + 'px'; } d.setAttribute('r', rad); d.setAttribute('fill', v(['c2', 'c4', 'w', 'c1'][k % 4])); });
+  $('#mid').innerHTML = room === 0 ? cir('c1', 200, 200, m > 36 ? 100 : 84) : room === 1 ? box('c3', m > 40 ? 146 : 92, m > 40 ? 146 : 92, m > 40 ? 108 : 216, m > 40 ? 108 : 216) : p('c4', 'M200 28 232 78H168z'); plan.setAttribute('aria-label', `${r.n}に${m}人が座る図`);
+  const free = r.max - m; $('#say').textContent = r.s + (room === 1 && m > 40 ? '40人をこえたので、前後二列です。' : '') + (free ? `あと${free}人まで入れます。` : 'これで満席です。'); }
+$('#r').oninput = e => { n[room] = +e.target.value; seats(); };
+// ---- 空き
+const DAY = ['月', '火', '水', '木', '金', '土', '日'], TM = [['朝', '9–12時'], ['昼', '13–17時'], ['夜', '18–21時']], BUSY = ['011000101100010100110', '100110010010100110001', '110010100110111011110'];
+function cal() { $('#grid').innerHTML = '<span></span>' + DAY.map((d, i) => `<span class="d">${d}<small>${i + 12}日</small></span>`).join('') + TM.map((t, y) => `<span class="t">${t[0]}<small>${t[1]}</small></span>` + DAY.map((d, x) => { const k = `${room}-${y * 7 + x}`, b = +BUSY[room][y * 7 + x], on = picked.has(k); return `<button class="cell" type="button" data-k="${k}" ${b ? 'disabled' : ''} aria-pressed="${on}" aria-label="${d}曜の${t[0]}、${b ? '予約ずみ' : '空き'}">${b ? '' : ico(room, on ? v('c4') : undefined)}</button>`; }).join('')).join('');
+  $$('.cell').forEach(b => b.onclick = () => { const k = b.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); cal(); $(`[data-k="${k}"]`).focus(); });
+  $('#key').innerHTML = `<span><i>${ico(room)}</i>空き</span><span><i style="box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 40%,transparent)"></i>予約ずみ</span><span>1枠 ${R[room].yen.toLocaleString('ja-JP')}円</span>`;
+  const sum = [...picked].reduce((a, k) => a + R[+k[0]].yen, 0), by = R.map((r, i) => [r.n, [...picked].filter(k => +k[0] === i).length]).filter(x => x[1]); $('#yen').textContent = sum.toLocaleString('ja-JP') + '円'; $('#msg').textContent = by.length ? by.map(x => `${x[0]} ${x[1]}枠`).join('、') + 'を選んでいます。' : '図形を押すと、枠を選べます。'; $('#go').disabled = !by.length; }
+$('#go').onclick = () => { $('#msg').textContent = `${picked.size}枠を仮おさえしました。（見本なので、どこにも送信していません）`; };
+function all() { $$('[data-pick]').forEach(g => [...g.children].forEach((b, i) => b.setAttribute('aria-pressed', i === room))); seats(); cal(); }
+$('#why').innerHTML = [['壁まで同じ遠さ', '丸い壁は、声をまん中へ返します。小さな声の人も、マイクなしで話せます。', '<svg viewBox="0 0 300 200" aria-hidden="true">' + box('c1', 0, 0, 300, 200) + cir('w', 150, 200, 150) + cir('k', 150, 200, 96) + cir('c4', 150, 200, 42) + '</svg>'], ['机が壁にそろう', '角があるから、長い机がすき間なく並びます。大きな図面も、折らずに広げられます。', '<svg viewBox="0 0 300 200" aria-hidden="true">' + box('c4', 0, 0, 300, 200) + box('c3', 100, 0, 100, 100) + box('k', 0, 100, 100, 100) + box('c1', 200, 100, 100, 100) + box('w', 125, 125, 50, 50) + '</svg>'], ['後ろほど広い', '前が狭いので、話す人は首を振らずに全員を見渡せます。床は後ろへ少し高くなります。', '<svg viewBox="0 0 300 200" aria-hidden="true">' + box('c2', 0, 0, 300, 200) + p('k', 'M150 0 300 200H0z') + p('c4', 'M150 66 250 200H50z') + p('c1', 'M150 132 200 200H100z') + '</svg>']].map(x => `<li>${x[2]}<div><b>${x[0]}</b><p>${x[1]}</p></div></li>`).join('');
+words(); all();
+})();
+</script>
+</body>
+</html>

@@ -46,6 +46,16 @@ svg [data-y]{transform-box:fill-box}
   .pager button:disabled{opacity:.3}
   .desk{display:none!important}
 }
+/* スマホの「拡大」：紙面を送りのボタンより上の枠（#scr）に入れ、縦と横に動かして読む */
+@media (max-width:700px){
+  .pager{gap:12px}.pager span{white-space:nowrap}.pager button{flex:none;padding:0}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font:700 14px/1 "LINE Seed JP","Hiragino Sans","Yu Gothic UI",sans-serif;white-space:nowrap}
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoomed #view{position:absolute;left:0;top:var(--top,0);transform-origin:0 0;transform:scale(var(--s,1))}
+}
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ══ このデザインの見た目 ══ */
@@ -75,7 +85,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;font-size:23px;line
 <style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
 </head>
 <body>
-<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="scr"><div id="view" data-mode="toggle" data-w="1440" data-h="810">
 <div id="deck">
 <section>
   <div class="abs" style="left:0;top:0;width:768px;height:810px;background:var(--key)"></div>
@@ -110,15 +120,27 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;font-size:23px;line
   <div class="abs" style="left:180px;top:86px;width:830px;height:560px;background:var(--bg);border-radius:0;padding:58px 64px" data-a><h2 style="font-size:84px;line-height:1.24">迷ったら<br>大きく、ひとつ</h2><p style="margin:26px 0 34px;font-size:25px">困ったときは広報室へ。袋の見本と印のデータを、<br>その日のうちに送ります。店も印も架空の例です。</p><button type="button" class="go" data-go="first">印をもう一度見る</button></div>
 </section>
 </div>
-<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
-<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button></nav>
 <p id="say" class="sr" role="status"></p>
 <script>
 (function () {
   var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
   var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
   // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
-  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  // スマホの「拡大」では2.8倍にし、#scr の中を縦と横に動かして読む
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false;
+  function fit() {
+    if (zoomed && innerWidth > 700) return setZoom(false);
+    var s = Math.min(innerWidth / W, innerHeight / H) * (zoomed ? 2.8 : 1); view.style.setProperty('--s', s);
+    view.style.setProperty('--top', Math.max(0, (scr.clientHeight - H * s) / 2) + 'px');
+    document.dispatchEvent(new CustomEvent('fit'));
+  }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; scr.scrollLeft = scr.scrollTop = 0; fit();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
   addEventListener('resize', fit); fit();
   // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
   function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
@@ -136,9 +158,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;font-size:23px;line
     document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
     document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     fitText();
-    var h = slides[i].querySelector('h1,h2'), say = document.getElementById('say');
-    if (say && !first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
-    first = false;
+    var h = slides[i].querySelector('h1,h2');
+    if (!first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ目。' + (slides[i].getAttribute('aria-label') || slides[i].dataset.say || (h ? h.textContent.replace(/\s+/g, ' ').trim() : ''));
+    first = false; scr.scrollLeft = scr.scrollTop = 0;
     document.dispatchEvent(new CustomEvent('page', { detail: i }));
     if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
   }
@@ -159,7 +181,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;font-size:23px;line
   });
   var x0 = 0;
   addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('touchend', function (e) { if (zoomed) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
   function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
   addEventListener('hashchange', function () { go(fromHash(), true); });
   go(fromHash(), true);

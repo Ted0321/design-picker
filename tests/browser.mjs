@@ -15,15 +15,19 @@ const h1 = `document.querySelector('h1').textContent`, same = a => a.length - ne
 
 // 本当に別々に open し、並んだ見本の名前を読んで閉じる。more は「ほかの6枚」を押す回数
 async function hands(home, args, more = 0) {
-  const env = { DESIGN_PICKER_HOME: home, DESIGN_PICKER_BROWSER: br.opener }, o = await run(['open', ...args], { env });
-  if (!o.connected) return { o, hands: [] };
-  const t = await br.find(o.url.split('/')[3]), now = () => t.ev(`(async()=>{${Z}await w(()=>q('.grid .card'));return [...document.querySelectorAll('.grid .card b')].map(b=>b.textContent)})()`), out = [await now()];
+  // 記録は、home と一時フォルダのうち新しいほうが読まれる。並んで動くほかの試験の記録を読まないように、一時フォルダも home ごとに分ける
+  const own = path.join(temp, path.relative(tmp, home).replace(/[\\/]/g, '_')); fs.mkdirSync(own, { recursive: true });
+  const env = { DESIGN_PICKER_HOME: home, DESIGN_PICKER_BROWSER: br.opener, TEMP: own, TMP: own, TMPDIR: own }, o = await run(['open', ...args], { env });
+  // PC が混んでいると、open は画面が開く前に connected:false で返る。画面が出るまで待ち、出なければ失敗にする
+  const t = o.url && await until(() => br.find(o.url.split('/')[3]).catch(() => null));
+  if (!t) throw Error('20秒待っても、選ぶ画面が開かない ' + JSON.stringify(o));
+  const now = () => t.ev(`(async()=>{${Z}await w(()=>q('.grid .card'));return [...document.querySelectorAll('.grid .card b')].map(b=>b.textContent)})()`), out = [await now()];
   for (let i = 0; i < more; i++) { await t.ev(`(async()=>{${Z}const old=q('.grid');await hit('[data-go=deal]');await w(()=>q('.grid')&&q('.grid')!==old)})()`); out.push(await now()); }
   // 出した見本が記録されるまで待ってから閉じる。決まった場所に書けないときは、一時フォルダのほうに入る
-  const last = out.at(-1), files = () => [home, ...fs.readdirSync(temp).map(f => path.join(temp, f))].map(d => path.join(d, 'seen.json'));
+  const last = out.at(-1), files = () => [home, ...fs.readdirSync(own).map(f => path.join(own, f))].map(d => path.join(d, 'seen.json'));
   const kept = f => { try { return Object.values(JSON.parse(fs.readFileSync(f, 'utf8')).recent).some(ids => { const names = ids.slice(-last.length).map(id => designs.find(d => d.id === id)?.name); return last.every(n => names.includes(n)); }); } catch { return false; } };
   if (!await until(() => files().some(kept))) ok(false, '出した見本が記録される', { home, last });
-  await t.close(); await run(['cancel', o.session]);
+  await t.close(); await run(['cancel', o.session], { env });
   return { o, hands: out };
 }
 const flat = rs => rs.flatMap(r => r.hands.flat());

@@ -14,12 +14,12 @@ This project is not affiliated with or endorsed by the authors below, or by any 
 
 | Source | Designs | Copyright | License, as stated by the source | Revision used |
 |---|---:|---|---|---|
-| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 44 | Copyright (c) 2026 alchaincyf (花叔 · 花生)<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0）<br>MIT | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f`<br>`ba83cc2e3b65` |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | 29 | Copyright (c) 2026 Aster Atelier template contributors<br>Copyright 2026 Open Design contributors<br>Copyright (c) 2026 Zara Zhang<br>Three.js r160: Copyright 2010-2023 Three.js Authors (MIT). | MIT（専用のLICENSEあり）／Apache-2.0（リポジトリ全体）<br>MIT（個別表示）／Apache-2.0（リポジトリ全体）<br>MIT（配布元の open-design 全体は Apache-2.0） | `43b970b4769f` |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 54 | Copyright (c) 2026 alchaincyf (花叔 · 花生)<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0）<br>MIT | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f`<br>`ba83cc2e3b65` |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | 30 | Copyright (c) 2026 Aster Atelier template contributors<br>Copyright 2026 Open Design contributors<br>Copyright (c) 2026 Zara Zhang<br>Three.js r160: Copyright 2010-2023 Three.js Authors (MIT). | MIT（専用のLICENSEあり）／Apache-2.0（リポジトリ全体）<br>MIT（個別表示）／Apache-2.0（リポジトリ全体）<br>MIT（配布元の open-design 全体は Apache-2.0） | `43b970b4769f` |
 | [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates) | 28 | Copyright (c) 2026 Zara Zhang | MIT | `e5e204fb1f3b` |
 | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) | 4 | Copyright (c) 2026 lewis <sudolewis@gmail.com><br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | 2 | Copyright (c) 2025 Zara Zhang<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
 | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | 1 | Copyright (c) 2025 nicobailon (visual-explainer)<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | 1 | Copyright (c) 2025 Zara Zhang<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
 
 ## Included or adapted parts
 
@@ -57,6 +57,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 比較の棒が伸びる動き、送りボタン、スマホ対応を足した。元では隠されていたページ数を表示した。
 - 配色を2種（白い会場に赤、藍に金）足した。直書きの色は変数に置き換え、構図は変えていない。
 - 書体の読み込みを後回しにし、書体を待たずに手元の書体で表示と操作ができるようにした。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を3.4倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -252,6 +253,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 夜の藍と金、`?theme=b` 青磁と山吹）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -279,6 +281,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 杏色と青緑、`?theme=b` 夜の紺と銀）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -307,6 +310,31 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 写真は使っていない。絵はすべてコードで描いた自作。
 - 会社、サービス、人、数字、値段は架空。
 
+### 二十四色の帯 (`hs-east-07-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/east/07-traditional-colors-solar-terms.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/east/07-traditional-colors-solar-terms.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVG。
+
+#### 変えた点
+
+- 1画面だけの見本に、大きさ、包み方、色の暦の区画を足した。
+- 題材を、山歩きの案内から、架空の風呂敷の店に替えた。右の札は、色の替わる風呂敷の絵にした。
+- 24の節気は日本の書き方にし、色名と色を日本の季節に合わせて選び直した。
+- 帯を押すと、見出し、品物、下の区画の色まで替わるようにした。
+- 配色を2つ足し（藍、若葉）、スマホの組み方を作った。
+- キーボード操作、読み上げ、書体が届かないとき、動きを減らす設定に対応した。
+
+#### 架空の例について
+
+店、品物、値段はすべて架空です。節気の日はおよその日付で、年によって1日ほどずれます。画面の中にもそう書いています。
+
 ### ひと文字の印 (`hs-east-11-ja`)
 
 - License files: `LICENSE`
@@ -329,6 +357,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 黒と朱橙、`?theme=b` 藤色と紫）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -356,6 +385,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 紺と黄、`?theme=b` 桃色と赤）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -387,6 +417,35 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 経理の仕事、数字、期間はすべて架空です。画面の中にもそう書いています。
 
+### 断面の大図解 (`hs-info-03-ja`)
+
+- License files: `LICENSE`
+- 元の名前：`03-cross-section-epic`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design（見本の場所：`assets/style-specimens/` の info）
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 元のファイル（取得した版）：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/info/03-cross-section-epic.html
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）
+- 写し：同梱の `LICENSE`。
+- 書体：Kaisei Tokumin、Zen Kaku Gothic New。Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 画像：使っていない。建物、機械、人、木は、すべてこの日本語版のためにコードで描いた。
+- 外から読むもの：Google Fonts だけ。
+
+#### 変えた点
+
+- 題材を、市場の改修から、架空のチョコレート工場の建て替えに替えた。1枚から5枚（断面図、課題、数字、進め方、締め）に広げた。
+- 元の、暗い地に細い線の断面図、斜線の壁と地面、番号つきの引き出し線を残した。
+- 建物の絵は描き直し、焙煎の釜、ひき臼、練り桶、型、棚を足した。豆の通り道は点が流れ、釜と臼は回る。
+- 塔の高さは電気の量に、山の数は持ち上げる回数に合わせた。
+- 日本語の見出し書体を選び直し、注釈を18px以上（1440×810のとき）にした。
+- 配色を2つ足した（`?theme=a` 若草の紙に朱、`?theme=b` 葡萄酒色に黄）。
+- ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
+
+#### 架空の例について
+
+会社、工場、数字はすべて架空です。画面の中にもそう書いています。
+
 ### 極太のグラフ誌 (`hs-info-04-ja`)
 
 - License files: `LICENSE`
@@ -409,6 +468,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 黒と黄、`?theme=b` 空色と橙と紺）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -440,6 +500,32 @@ Web fonts are loaded from Google Fonts. No font files are included.
 #### 架空の例について
 
 はなみず製作所、数字、期間はすべて架空です。画面の中にもそう書いています。
+
+### 粒の道 (`hs-info-06-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/info/06-data-humanism.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/info/06-data-humanism.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVG。
+
+#### 変えた点
+
+- 1枚の見本から、5枚の日本語の資料に広げた。文章と数字はすべて差し替えた。
+- 題材を、茶館の会話から、架空のスーパーの買い物調査に替えた。粒の大きさ、とげ、しっぽの意味も替えた。
+- 元の粒の描き方を受け継ぎ、手で描いたようなゆれと、輪の線を足した。
+- 店の見取り図、粒の列、花の図、棚の絵を新しく描いた。
+- 配色を2つ足した（夜の紺、水色）。
+- ページ送りを共通の短いコードに置き換えた。矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+スーパー、調査、人、つぶやき、数字はすべて架空です。画面の中にもそう書いています。
 
 ### ひとつの山場 (`hs-info-07-ja`)
 
@@ -495,6 +581,62 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 ならのき家具、数字、期間はすべて架空です。画面の中にもそう書いています。
 
+### 広さで見る内訳 (`hs-info-11-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/info/11-beautiful-information.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/info/11-beautiful-information.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVG。
+
+#### 変えた点
+
+- 1枚の見本から、5枚の日本語の資料に広げた。文章と数字はすべて差し替えた。
+- 題材を、海のごみから、架空の会社の展示会の費用に替えた。
+- 升目の並べ方（面積で割り付ける計算）は元の考え方を受け継ぎ、書き直した。細い升目は縦書きにした。
+- 見出しと数字を大きくし、色を鮮やかにした。
+- 効いた費目だけを残す升目、1件あたりの四角、同じ縮尺の前と後、動かす金額の面を足した。
+- 配色を2つ足した（夜の電飾、からし）。
+- ページ送りを共通の短いコードに置き換えた。矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、展示会、金額、件数はすべて架空です。画面の中にもそう書いています。
+
+### 絵記号の案内板 (`hs-info-14-ja`)
+
+- License files: `LICENSE`
+- 元の名前：`14-pictogram-system`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design（見本の場所：`assets/style-specimens/` の info）
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 元のファイル（取得した版）：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/info/14-pictogram-system.html
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）
+- 写し：同梱の `LICENSE`。
+- 書体：Jost、M PLUS 1。Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 画像：使っていない。記号は13種とも、この日本語版のためにコードで描いた。元の記号は使っていない。
+- 外から読むもの：Google Fonts だけ。
+
+#### 変えた点
+
+- 題材を、山道の施設の記号から、架空の引っ越し会社の「箱に貼る記号」に替えた。1枚から5枚（一覧、課題、数字、手順、締め）に広げた。
+- 元の、左に大きな記号と下書きの格子、右に4×2の札、上の太い線という組み方を残した。
+- 記号は、水平・垂直・45度の太い線で、端を平らにする決まりを守って描き直した。
+- 箱の数、四角の数は、書いてある数字と同じにした。
+- 日本語の書体を選び直し、本文を18px以上（1440×810のとき）にした。
+- 配色を2つ足した（`?theme=a` 黒に工事の橙、`?theme=b` 桃と卵と葡萄）。
+- ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
+
+#### 架空の例について
+
+会社、数字はすべて架空です。画面の中にもそう書いています。
+
 ### 計画の路線図 (`hs-info-16-ja`)
 
 - License files: `LICENSE`
@@ -545,6 +687,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 夜と琥珀、`?theme=b` 青磁と赤）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大したままページを送れる。パソコンの見た目は変えていない。
 
 #### 架空の例について
 
@@ -572,6 +715,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 墨と柑子色、`?theme=b` 水色と桃）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -599,10 +743,36 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 紺と水色、`?theme=b` 砂色と深緑）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
 店、会社、催し、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
+
+### ひとつの大つまみ (`hs-paradigm-02-ja`)
+
+- License files: `LICENSE`
+- 元の見本：`assets/style-specimens/paradigm/02-signature-object.html`
+- 元の見本の場所（版を固定）：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/paradigm/02-signature-object.html
+- 作者：花叔（alchaincyf）
+- 置き場所：https://github.com/alchaincyf/huashu-design
+- 版：`ba83cc2e3b6554b353edda6bc1cf2254a1c697f7`
+- 許諾：MIT（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。全文は `LICENSE`
+
+#### 元から受け継いだもの
+構図と、情報の見せ方の考え方。元の見本は1画面だけの止まった絵で、下の区画と操作はない。
+
+#### 変えたところ
+- 題材を煮込みの時計から、温室の水やりに替えた。
+- 横に置いた拡大図をやめ、画面からはみ出す大きなつまみにした。
+- つまみの絵を作り直し、回す、押す、キーで動かす操作を付けた。
+- 使い方の拡大図3枚と、一週間の輪を足した。
+- 文章、配色（3種類）、動き、スマホの組み方は、すべて作り直した。
+
+#### 素材
+- 書体：Murecho、Sora（Google Fonts、SIL Open Font License 1.1）。外から読むのはこれだけ。
+- 写真は使っていない。絵はすべてコードで描いた自作。
+- 会社、サービス、人、数字、値段は架空。
 
 ### 時間の波 (`hs-paradigm-03-ja`)
 
@@ -698,6 +868,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 墨と山吹、`?theme=b` 桃と赤）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大したままページを送れる。パソコンの見た目は変えていない。
 
 #### 架空の例について
 
@@ -729,6 +900,35 @@ Web fonts are loaded from Google Fonts. No font files are included.
 #### 架空の例について
 
 店、会社、催し、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
+
+### ふくらむ数字 (`hs-ppt-08-ja`)
+
+- License files: `LICENSE`
+- 元の名前：`08-y2k-inflated-wrapped`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design（見本の場所：`assets/style-specimens/` の ppt）
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 元のファイル（取得した版）：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/ppt/08-y2k-inflated-wrapped.html
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）
+- 写し：同梱の `LICENSE`。
+- 書体：Titan One、M PLUS Rounded 1c。Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 画像：使っていない。窓みがきの絵、記号、グラフは、すべてこの日本語版のためにコードで描いた。
+- 外から読むもの：Google Fonts だけ。
+
+#### 変えた点
+
+- 題材を架空の窓清掃会社の年間実績に替え、1枚から5枚（表紙、課題、数字、比較、締め）に広げた。
+- 元の、傾いた巨大な立体数字、斜めに割れる色面、アーチ形の窓、下の太い帯を残した。
+- 数字の書体を丸くふくらんだものに替え、厚みを1pxずつ重ねてなめらかにし、つやを足した。
+- 元は人物写真を入れる枠だったアーチに、ビルの窓をみがく2人の絵を描いた。吊り台は枠の手前に飛び出し、ゆっくり揺れる。
+- 丸の広さ、棒の高さは数字に合わせた。
+- 配色を2つ足した（`?theme=a` 夜の紫に黄緑、`?theme=b` たまご色に朱と空）。
+- ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
+
+#### 架空の例について
+
+会社、数字はすべて架空です。画面の中にもそう書いています。
 
 ### 言い切り提案 (`hs-ppt-11-ja`)
 
@@ -889,6 +1089,31 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 写真は使っていない。絵はすべてコードで描いた自作。
 - 会社、サービス、人、数字、値段は架空。
 
+### 重ねた色紙 (`hs-web-03-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/web/03-memphis-maximalism.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/web/03-memphis-maximalism.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVG。
+
+#### 変えた点
+
+- 1画面だけの見本に、量り台、選び方、夜の会、道順の区画を足した。
+- 題材を、レコード店から、架空のボタンの量り売りの店に替えた。レコードの場所には、描いたボタンを置いた。
+- 傾いた色紙、影のついた見出し、散らした札、波線、点の並びは、元の考え方を受け継いだ。コードは書き直した。
+- 箱を押すと皿に山ができ、針と値段が動くようにした。
+- 配色を2つ足し（夜店、桃）、スマホの組み方を作った。
+- キーボード操作、読み上げ、書体が届かないとき、動きを減らす設定に対応した。
+
+#### 架空の例について
+
+店、町、値段、催しはすべて架空です。画面の中にもそう書いています。
+
 ### 丸と四角の橋 (`hs-web-05-ja`)
 
 - License files: `LICENSE`
@@ -978,6 +1203,56 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 #### 素材
 - 書体：Zen Kaku Gothic Antique（Google Fonts、SIL Open Font License 1.1）。外から読むのはこれだけ。
+- 写真は使っていない。絵はすべてコードで描いた自作。
+- 会社、サービス、人、数字、値段は架空。
+
+### 横に歩く杉 (`hs-web-09-ja`)
+
+- License files: `LICENSE`
+- 元の見本：`assets/style-specimens/web/09-pixel-side-scroller.html`
+- 元の見本の場所（版を固定）：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/web/09-pixel-side-scroller.html
+- 作者：花叔（alchaincyf）
+- 置き場所：https://github.com/alchaincyf/huashu-design
+- 版：`ba83cc2e3b6554b353edda6bc1cf2254a1c697f7`
+- 許諾：MIT（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。全文は `LICENSE`
+
+#### 元から受け継いだもの
+構図と、情報の見せ方の考え方。元の見本は1画面だけの止まった絵で、下の区画と操作はない。
+
+#### 変えたところ
+- 題材を山歩きの道から、杉が机になるまでの道のりに替えた。
+- 3面の止まった絵を、送ると横へ動く6面にし、絵をすべて描き起こした。
+- 歩く木を足し、面ごとに姿を変えた。
+- 机の注文、丸太の行き先、見学の区画を足した。
+- 文章、配色（3種類）、動き、スマホの組み方は、すべて作り直した。
+
+#### 素材
+- 書体：M PLUS 1p、DotGothic16（Google Fonts、SIL Open Font License 1.1）。外から読むのはこれだけ。
+- 写真は使っていない。絵はすべてコードで描いた自作。
+- 会社、サービス、人、数字、値段は架空。
+
+### 組み変わる図形の壁 (`hs-web-10-ja`)
+
+- License files: `LICENSE`
+- 元の見本：`assets/style-specimens/web/10-bauhaus-geometric.html`
+- 元の見本の場所（版を固定）：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/web/10-bauhaus-geometric.html
+- 作者：花叔（alchaincyf）
+- 置き場所：https://github.com/alchaincyf/huashu-design
+- 版：`ba83cc2e3b6554b353edda6bc1cf2254a1c697f7`
+- 許諾：MIT（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。全文は `LICENSE`
+
+#### 元から受け継いだもの
+構図と、情報の見せ方の考え方。元の見本は1画面だけの止まった絵で、下の区画と操作はない。
+
+#### 変えたところ
+- 題材を小劇場から、貸し会議室に替えた。
+- 図形9枚を描き起こし、赤、青、黄の配色をやめた。
+- 部屋を選ぶと9枚が組み変わり、見出しも替わるようにした。
+- 席の図、空きの表、形のわけの区画を足した。
+- 文章、配色（3種類）、動き、スマホの組み方は、すべて作り直した。
+
+#### 素材
+- 書体：M PLUS 1（Google Fonts、SIL Open Font License 1.1）。外から読むのはこれだけ。
 - 写真は使っていない。絵はすべてコードで描いた自作。
 - 会社、サービス、人、数字、値段は架空。
 
@@ -1100,6 +1375,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を3.2倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -1128,6 +1404,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 深緑と黄、`?theme=b` 桃と赤紫）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大したままページを送れる。パソコンの見た目は変えていない。
 
 #### 架空の例について
 
@@ -1157,6 +1434,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- スマホ向けに「拡大」ボタンを足した。紙面を3.7倍にし、縦と横に動かして読む。拡大したままページを送れる。パソコンの見た目は変えていない。
 
 #### 架空の例について
 
@@ -1340,6 +1618,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 深緑の庭、`?theme=b` 空色の朝）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -1774,6 +2053,50 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 「花の奥へ」、花の説明の言い回し、時間、残りの人数は、すべて架空です。画面の中にもそう書いています。
 
+### 網点のうねり (`webgl-halftone-drift-ja`)
+
+- License files: `LICENSE-Apache-2.0`, `LICENSE-MIT`
+- 元の名前：Halftone Drift（webgl-halftone-drift）
+- 作者：OpenDesign（nexu-io）
+- URL：https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-halftone-drift
+- 取得した版：43b970b4769fb848cb8e551e2b03a8d587cf3cfb
+- 元のファイル（取得した版）：https://github.com/nexu-io/open-design/blob/43b970b4769fb848cb8e551e2b03a8d587cf3cfb/plugins/_official/examples/webgl-halftone-drift/example.html
+- 許諾：MIT（個別表示）／Apache-2.0（リポジトリ全体）
+- 写し：`LICENSE-MIT` と `LICENSE-Apache-2.0`。元のリポジトリ全体は Apache-2.0 で、この見本の情報欄には MIT、作者 OpenDesign とある。どちらの条件も満たせるように、両方の全文を置いた。情報欄に著作権者の行は無いので、足していない。
+- 書体：LINE Seed JP。Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の書体のページにある。
+- 画像：使っていない。背景はすべて計算で描いている。
+- 外から読むもの：Google Fonts だけ。
+
+#### シェーダーの出どころ
+
+調べて確かめたこと（2026-12-29）
+- 元の SKILL.md に「Original, self-contained (no third-party assets)」と書いてある。これは作者の申告で、第三者の証明ではない。
+- 元の example.html に、ほかの人の名前、出典、許諾の表示はない。
+- 元に出てくる定数の組（41.3、289.1）は、同じ公開元のほかの WebGL の見本にも使われている。
+- 定数と作品名でWebを2回検索し、出てきた結果の一覧と要約の中に、元だと名乗る別の作品は見つからなかった。似た手法の記事や部品はあった。
+- この日本語版の計算の式は書き直した。元のシェーダーのコードは写していない。手法（ノイズの重ね合わせ、模様で模様をゆがめる、回した格子の網点）と、構図の考え方は元から受け継いでいる。
+
+確かめられていないこと
+- 元のシェーダーが、ほかの人の作品を下敷きにしていないこと。検索に出た似た作品とは、コードを1つずつ見比べていない。
+- 作品の投稿サイトや、検索に出ない場所にあるシェーダーとの一致。
+
+`LICENSE-MIT` の3〜7行は、元のファイルの写しではなく、この日本語版で付けた説明書き。元のフォルダには許諾の全文のファイルがなく、情報欄（open-design.json）に MIT とだけある。
+
+#### 変えた点
+
+- 1画面の見本を、5枚の資料（表紙、課題、数字、進め方、締め）にした。題材は架空の印刷検査機。
+- 元の、画面いっぱいにうねる網点、左下の大きな題字、太い字と細い字の組み合わせを残した。
+- ページを送ると、網点が大きな数字、棒グラフ、3つの円、球に形を変えるようにした。
+- 文字の後ろだけ点を小さくし、読めるようにした。元の、地の色を反転させる文字は使っていない。
+- 日本語の書体を選び、見出しの改行は手で決めた。
+- 配色を2つ足した（`?theme=a` 生成りに桃と青の2色刷り、`?theme=b` 夜の紫と檸檬）。
+- 動きを止めるボタン（スマホでは下の列の「止める」）、動きを減らす設定、画面が隠れた時の停止、3Dが使えない時の静止画を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
+
+#### 架空の例について
+
+製品、会社、数字はすべて架空です。画面の中にもそう書いています。
+
 ### リキッドメタル (`webgl-liquid-metal-ja`)
 
 - License files: `LICENSE-Apache-2.0`, `LICENSE-MIT`
@@ -1876,6 +2199,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 淡い乳白と紺、`?theme=b` 炎の色と黒）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -1931,6 +2255,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 携帯ゲームの緑、`?theme=b` 夕焼けの町）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -1957,6 +2282,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - `vw`/`vh` を 1440×810 の固定の紙面に置き換え、送りボタン、スマホ対応、動きを減らす設定への対応を足した。
 - 配色を2種（夕焼けの紺、桜と深緑）足した。直書きの色は変数に置き換え、構図は変えていない。
 - 書体の読み込みを後回しにし、書体を待たずに手元の書体で表示と操作ができるようにした。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を3.4倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -1985,6 +2311,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を3倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -2041,6 +2368,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 元のCSSには「SPACE10 の資料から着想」という注釈があった。記録はここに残し、コードからは外した。
 - 配色を2種（白地に群青、深緑に桃色）足した。直書きの色は変数に置き換え、構図は変えていない。
 - 書体の読み込みを後回しにし、書体を待たずに手元の書体で表示と操作ができるようにした。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を3.4倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -2069,6 +2397,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -2233,6 +2562,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -2315,6 +2645,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を3.2倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -2560,6 +2891,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - `vw`/`vh` を 1440×810 の固定の紙面に置き換え、送りボタン、スマホ対応、動きを減らす設定への対応を足した。
 - 配色を2種（夜の遊園地、海辺のソーダ）足した。直書きの色は変数に置き換え、構図は変えていない。
 - 書体の読み込みを後回しにし、書体を待たずに手元の書体で表示と操作ができるようにした。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を3.4倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -2673,6 +3005,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- スマホの幅（700px以下）に「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大中も矢印のボタンでページを送れる。
 
 #### 架空の例について
 
@@ -2703,6 +3036,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 赤一面と墨、`?theme=b` 薄荷と紺と珊瑚）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -2731,6 +3065,7 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 青緑と珊瑚、`?theme=b` 夜の紫と蛍光）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
@@ -2786,10 +3121,66 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 画面の大きさに合わせて変わる単位を、固定の紙面の px に直し、紙面ごと縮小・拡大するようにした。
 - 元のCSSは、使っていない構図も含めて `index.html` に残した。画面の幅による並べ替えと印刷用の指定は外した。
 - スマホ用の送りボタンと、動きを減らす設定への対応を足した。書体の読み込みを待たずに表示する。
+- 390px幅のスマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。送りのボタンは紙面の外にあり、重ならない。
 
 #### 架空の例について
 
 店、サービス、商品、人名、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
+
+## zarazhangrui/frontend-slides
+
+### 電気の青 (`fs-creative-voltage-ja`)
+
+- License files: `LICENSE`, `LICENSE-open-design`
+- 元の名前：open-design の見本 `plugins/_official/examples/fs-creative-voltage/example.html`。元の元は frontend-slides の Creative Voltage
+- 作者：Zara Zhang（frontend-slides）。open-design に収めたのは nexu-io
+- URL：https://github.com/nexu-io/open-design/blob/43b970b4769fb848cb8e551e2b03a8d587cf3cfb/plugins/_official/examples/fs-creative-voltage/example.html
+- 元の元の場所：https://github.com/zarazhangrui/frontend-slides
+- 取得した版：43b970b4769fb848cb8e551e2b03a8d587cf3cfb（open-design の版）
+- 許諾：フォルダの中の表示は MIT License（Copyright (c) 2025 Zara Zhang）。リポジトリ全体は Apache License 2.0。
+- 写し：MIT は `LICENSE`、Apache-2.0 は `LICENSE-open-design`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVG。
+
+#### 変えた点
+
+- 10枚の英語の資料から、5枚の日本語の資料に作り直した。文章、数字、題材はすべて差し替えた。
+- 1920×1080 の紙面を、1440×810 に書き直した。左右割り、網点、傾いた札、右上の目次、縁だけの数字は、元の考え方を受け継いだ。
+- 英字の Syne で組んだ見出しを、横に伸ばした日本語の極太にした。筆記体の英文は、かなの手書きにした。
+- 右半分が空いていた表紙に、網点で描いた氷の箱と稲妻を足した。自作で、写真は使っていない。
+- 配色を2つ足した（橙と生成り、黒と紅）。
+- ページ送りを共通の短いコードに置き換えた。矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、倉庫、電気の量、金額はすべて架空です。画面の中にもそう書いています。
+
+### 見出し手帳 (`fs-notebook-tabs-ja`)
+
+- License files: `LICENSE`, `LICENSE-open-design`
+- 元の名前：Notebook Tabs（`fs-notebook-tabs`）
+- 作者：Zara Zhang（zarazhangrui）
+- URL：https://github.com/zarazhangrui/frontend-slides（取得元: https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/fs-notebook-tabs）
+- 取得した版：43b970b4769fb848cb8e551e2b03a8d587cf3cfb
+- 許諾：見本フォルダの表示は MIT License（Copyright (c) 2025 Zara Zhang）。
+- 許諾の食い違い：取得元の open-design はリポジトリ全体を Apache-2.0 としていて、個別の MIT と表記が異なる。
+- 写し：同梱の `LICENSE`（見本フォルダの写し）、`LICENSE-open-design`（取得元全体の写し）。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真：使っていない。絵はすべて、この日本語版のために SVG・CSS・canvas で描いたもの。元の画像は使っていない。
+
+#### 変えた点
+
+- 学位審査の資料を、架空の焼き菓子店「こむぎ座」の試作帳に組み直した。実在のソフトや製品の名前は外した。
+- 黒い机を芥子色の木目に替え、右の見出しを大きくして日本語の縦書きにした。
+- 枚数による分量の計算と天板の絵、検索、1枚書く、はがすともとに戻す、買い物の印と追加、点数、焼く日の切り替えが働く。
+- 絵（ボウル、電球、天板など）はすべて自作。
+- 配色を3種（芥子の机、藍の机、牡丹の机）に作り直した。構図は同じ。
+- 日本語の書体に替え、見出しの改行、行の高さ、スマホの幅、「動きを減らす」設定に合わせた。
+
+#### 架空の例について
+
+名前、人、場所、数字、日付、値段はすべて架空です。画面の中にもそう書いています。
 
 ## nicobailon/visual-explainer
 
@@ -2817,35 +3208,8 @@ Web fonts are loaded from Google Fonts. No font files are included.
 - 日本語の見出し書体を選び直し、本文をおおむね20px以上（1440×810のとき）にした。見出しの改行は手で決めた。
 - 配色を2つ足した（`?theme=a` 朝もやと銅、`?theme=b` 深緑と桃色の月）。
 - ページ送り（矢印、Home/End、スペース、ボタン、横になぞる操作）と、動きを減らす設定への対応を入れた。
+- スマホ向けに「拡大」ボタンを足した。紙面を2.8倍にし、縦と横に動かして読む。拡大したままページを送れる。パソコンの見た目は変えていない。
 
 #### 架空の例について
 
 店、会社、催し、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
-
-## zarazhangrui/frontend-slides
-
-### 見出し手帳 (`fs-notebook-tabs-ja`)
-
-- License files: `LICENSE`, `LICENSE-open-design`
-- 元の名前：Notebook Tabs（`fs-notebook-tabs`）
-- 作者：Zara Zhang（zarazhangrui）
-- URL：https://github.com/zarazhangrui/frontend-slides（取得元: https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/fs-notebook-tabs）
-- 取得した版：43b970b4769fb848cb8e551e2b03a8d587cf3cfb
-- 許諾：見本フォルダの表示は MIT License（Copyright (c) 2025 Zara Zhang）。
-- 許諾の食い違い：取得元の open-design はリポジトリ全体を Apache-2.0 としていて、個別の MIT と表記が異なる。
-- 写し：同梱の `LICENSE`（見本フォルダの写し）、`LICENSE-open-design`（取得元全体の写し）。
-- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
-- 写真：使っていない。絵はすべて、この日本語版のために SVG・CSS・canvas で描いたもの。元の画像は使っていない。
-
-#### 変えた点
-
-- 学位審査の資料を、架空の焼き菓子店「こむぎ座」の試作帳に組み直した。実在のソフトや製品の名前は外した。
-- 黒い机を芥子色の木目に替え、右の見出しを大きくして日本語の縦書きにした。
-- 枚数による分量の計算と天板の絵、検索、1枚書く、はがすともとに戻す、買い物の印と追加、点数、焼く日の切り替えが働く。
-- 絵（ボウル、電球、天板など）はすべて自作。
-- 配色を3種（芥子の机、藍の机、牡丹の机）に作り直した。構図は同じ。
-- 日本語の書体に替え、見出しの改行、行の高さ、スマホの幅、「動きを減らす」設定に合わせた。
-
-#### 架空の例について
-
-名前、人、場所、数字、日付、値段はすべて架空です。画面の中にもそう書いています。

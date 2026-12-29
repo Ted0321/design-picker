@@ -247,11 +247,20 @@ svg [data-y]{transform-box:fill-box}
 .active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
 .pager{display:none}
 @media (max-width:700px){
-  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:22px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-  .pager button{width:56px;height:56px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{flex:none;width:56px;height:56px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
   .pager button:disabled{opacity:.3}
+  .pager span{white-space:nowrap}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font:700 14px/1 var(--sans);white-space:nowrap}
+  /* 「拡大」：紙面を送りのボタンより上の枠に入れ、縦と横に動かして読む */
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .zoomed #view{position:absolute;left:0;top:var(--top,0);transform-origin:0 0;transform:scale(var(--s,1))}
   .desk{display:none!important}
 }
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ══ 日本語版の調整 ══ */
 :root{--sans:"Archivo","Zen Kaku Gothic Antique","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;--muted:#6f6f6f;--muted-2:#4a4a4a;--night-mut:#a8a8a8;--bar-text:#fff;--on-accent:#fff;--rise:16px;--accent-dark:#ff4d59}
@@ -300,7 +309,7 @@ svg [data-y]{transform-box:fill-box}
 <style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
 </head>
 <body>
-<div id="view" data-mode="toggle" data-w="1920" data-h="1080">
+<div id="scr"><div id="view" data-mode="toggle" data-w="1920" data-h="1080">
 <div id="deck" class="">
 <!-- 1 表紙 -->
 <section class="slide">
@@ -379,10 +388,10 @@ svg [data-y]{transform-box:fill-box}
   <div class="grid-line-v" style="left:80px"></div><div class="grid-line-v" style="right:80px"></div><div class="grid-line-h" style="top:348px"></div>
   <div style="position:absolute;left:80px;top:140px"><div class="tag" data-a>進め方</div><h2 class="big" data-a style="--n:1;font-size:92px;margin-top:14px">メモから、次の会議まで<span class="red">。</span></h2></div>
   <div class="steps4" style="position:absolute;left:80px;right:80px;top:414px;display:flex">
-    <div class="bench-col" data-a style="--n:2;padding-right:40px"><div class="no" style="color:var(--bar-base)">01</div><h3>メモを貼る</h3><p>走り書きのままでよい。ホワイトボードの写真でも読み取る。</p><div class="when">書いた人・1分</div></div>
-    <div class="bench-col" data-a style="--n:3;padding:0 40px"><div class="no" style="color:var(--muted)">02</div><h3>3つに分かれる</h3><p>決まったこと、やること、まだ決まっていないことに整う。</p><div class="when">みちる・すぐ</div></div>
-    <div class="bench-col" data-a style="--n:4;padding:0 40px"><div class="no">03</div><h3>空きを埋める</h3><p>担当と期日のない行に印がつく。席を立つ前に全員で決める。</p><div class="when">全員・3分</div></div>
-    <div class="bench-col" data-a style="--n:5;padding:0 0 0 40px"><div class="no red">04</div><h3>残りから始める</h3><p>終わっていない件が、次の議題の先頭に並ぶ。</p><div class="when" style="border-color:var(--accent)">みちる・前日の夕方</div></div>
+    <div class="bench-col" data-a style="--n:2;padding-right:40px"><div aria-hidden="true" class="no" style="color:var(--bar-base)">01</div><h3>メモを貼る</h3><p>走り書きのままでよい。ホワイトボードの写真でも読み取る。</p><div class="when">書いた人・1分</div></div>
+    <div class="bench-col" data-a style="--n:3;padding:0 40px"><div aria-hidden="true" class="no" style="color:var(--muted)">02</div><h3>3つに分かれる</h3><p>決まったこと、やること、まだ決まっていないことに整う。</p><div class="when">みちる・すぐ</div></div>
+    <div class="bench-col" data-a style="--n:4;padding:0 40px"><div aria-hidden="true" class="no">03</div><h3>空きを埋める</h3><p>担当と期日のない行に印がつく。席を立つ前に全員で決める。</p><div class="when">全員・3分</div></div>
+    <div class="bench-col" data-a style="--n:5;padding:0 0 0 40px"><div aria-hidden="true" class="no red">04</div><h3>残りから始める</h3><p>終わっていない件が、次の議題の先頭に並ぶ。</p><div class="when" style="border-color:var(--accent)">みちる・前日の夕方</div></div>
   </div>
   <div class="bottom-bar"><div class="bottom-left"><span class="bottom-logo">みちる</span><div class="bottom-divider"></div><span class="bottom-note">メモの書き方は変えなくてよい。架空のサービスの例</span></div><span class="bottom-right-text">進め方</span></div>
 </section>
@@ -400,14 +409,32 @@ svg [data-y]{transform-box:fill-box}
 </section>
 </div>
 <div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count="pad">01 / 05</span><button type="button" data-go="1" aria-label="次のページ">→</button></div>
-</div>
-<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+</div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button></nav>
+<p id="say" class="sr" role="status"></p>
 <script>
 (function () {
   var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
-  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
   // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
-  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  // スマホの「拡大」では3.7倍にし、#scr の中を縦と横に動かして読む
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false;
+  function fit() {
+    if (zoomed && innerWidth > 700) return setZoom(false);
+    var s = Math.min(innerWidth / W, innerHeight / H) * (zoomed ? 3.7 : 1); view.style.setProperty('--s', s);
+    view.style.setProperty('--top', Math.max(0, (scr.clientHeight - H * s) / 2) + 'px');
+  }
+  // 拡大したときの見はじめ。ふつうは左上。見出しが中央にあるページは、見出しの左端から
+  function home() {
+    scr.scrollLeft = scr.scrollTop = 0; if (!zoomed || cur < 0) return;
+    var h = slides[cur].querySelector('h1,h2'), r = document.createRange(); if (!h) return;
+    r.selectNodeContents(h); var x = r.getBoundingClientRect().left; if (x > innerWidth / 2) scr.scrollLeft = x - 24;
+  }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; fit(); home();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
   addEventListener('resize', fit); fit();
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   // go(i): i枚目を開く。番号は URL の #/N と同期する
@@ -421,6 +448,10 @@ svg [data-y]{transform-box:fill-box}
     document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
     document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
     document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    home();
+    var h = slides[i].querySelector('h1,h2');
+    if (!first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ、' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
     if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
   }
   document.querySelectorAll('[data-dots]').forEach(function (d) {
@@ -440,7 +471,7 @@ svg [data-y]{transform-box:fill-box}
   });
   var x0 = 0;
   addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('touchend', function (e) { if (zoomed) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
   function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
   addEventListener('hashchange', function () { go(fromHash(), true); });
   go(fromHash(), true);

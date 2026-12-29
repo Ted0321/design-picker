@@ -1,0 +1,33 @@
+{
+  "id": "fs-creative-voltage-ja",
+  "name": "電気の青",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "左右に割った面を、見出しがまたぐ",
+  "use": "新規事業の提案、採用の発表、企画の売り込み",
+  "themes": [
+    {
+      "id": "",
+      "name": "電気の青",
+      "tone": "#15152b"
+    },
+    {
+      "id": "a",
+      "name": "橙と生成り",
+      "tone": "#fff5e4"
+    },
+    {
+      "id": "b",
+      "name": "黒と紅",
+      "tone": "#de0b38"
+    }
+  ],
+  "source": {
+    "name": "Creative Voltage（frontend-slides）",
+    "author": "Zara Zhang",
+    "url": "https://github.com/zarazhangrui/frontend-slides",
+    "license": "MIT（配布元の open-design 全体は Apache-2.0）",
+    "revision": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+    "via": "nexu-io/open-design"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-09-ja",
+  "name": "横に歩く杉",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "送るとドット絵が横に歩く",
+  "use": "会社の紹介、工程の案内、催しの道順",
+  "themes": [
+    {
+      "id": "",
+      "name": "昼と夜の六景",
+      "tone": "#14102a"
+    },
+    {
+      "id": "a",
+      "name": "夕焼け",
+      "tone": "#3a0d2e"
+    },
+    {
+      "id": "b",
+      "name": "四色の緑",
+      "tone": "#0f2f1c"
+    }
+  ],
+  "source": {
+    "name": "Pixel Side Scroller",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

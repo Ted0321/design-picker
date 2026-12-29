@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>展示会3日間、980万円のゆくえ（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&family=IBM+Plex+Sans+JP:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&family=IBM+Plex+Sans+JP:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --bg:#FBF8F1; --ink:#14232C; --sub:#50616A; --off:#E4E2D9; --offt:#59646A; --c0:#4FA8EE; --c1:#F58A4B; --c2:#F56FA8; --c3:#43CF85; --c4:#AE7BF2; --h0:#0E4C80; --h1:#8A3A0C; --h2:#8E1650; --h3:#0B6238; --h4:#4C1F94; --hi:#FFFFFF; --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#10131C; --ink:#F4F1E8; --sub:#B6BCCB; --off:#262C3B; --offt:#A9B1C4; --c0:#FFD23D; --c1:#FF7A5C; --c2:#5FD6E8; --c3:#C6F25B; --c4:#F49BE0; --h0:#FFD23D; --h1:#FF7A5C; --h2:#5FD6E8; --h3:#C6F25B; --h4:#F49BE0; --hi:#10131C; } /* 夜の電飾 */
+  :root[data-theme="b"] { --bg:#F6C945; --ink:#2A1608; --sub:#5B3B14; --off:#E5B22B; --offt:#5B3B14; --c0:#F2673C; --c1:#FFF3D6; --c2:#6FB7A8; --c3:#F7A7A0; --c4:#C9D86A; --h0:#6E1C06; --h1:#4A2A0C; --h2:#0C463C; --h3:#7A1F28; --h4:#45500B; --hi:#FFFFFF; } /* からし */
+  .deck section { background: var(--bg); color: var(--ink); font: 500 20px/1.7 'IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .t, svg .t { font-family: 'Mochiy Pop P One','Hiragino Maru Gothic ProN','Yu Gothic UI',Meiryo,sans-serif; font-weight: 400 !important; line-height: 1.2; letter-spacing: -.01em; } h2.t { position: absolute; left: 48px; top: 34px; font-size: 52px; } .sb { position: absolute; left: 50px; top: 106px; font-size: 20px; color: var(--sub); }
+  .ft { position: absolute; left: 48px; right: 48px; bottom: 20px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--sub); }
+  svg text { font: 500 19px 'IBM Plex Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--ink); } svg .d { fill: #14181F; } svg .o { fill: var(--offt); }
+  .active .b { transform-box: fill-box; transform-origin: center; animation: pop .55s cubic-bezier(.2,1.1,.3,1) both; } @keyframes pop { from { transform: scale(.72); opacity: 0; } }
+  .p1 h1 { position: absolute; left: 44px; top: 24px; font-size: 74px; } .p1 .nt { position: absolute; right: 48px; top: 30px; text-align: right; font-size: 18px; line-height: 1.6; color: var(--sub); } .p1 .nt b { color: var(--ink); font-weight: 700; }
+  .p5 .c { position: absolute; color: #14181F; padding: 22px 28px; } .p5 .c h3 { font-size: 36px; } .p5 .c ul { position: absolute; left: 28px; right: 28px; bottom: 16px; } .p5 .c li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 2px solid; padding: 10px 0; font-size: 20px; line-height: 1.5; } .p5 .c i { font: 400 27px 'Mochiy Pop P One','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif; white-space: nowrap; } .p5 .c small { font-size: 34px; margin-left: 4px; } .p5 .c b { font-family: 'Mochiy Pop P One','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif; font-weight: 400; font-size: 88px; line-height: 1.2; display: block; white-space: nowrap; } .p5 .c.c3 b { font-size: 74px; } .p5 .c p { font-size: 19.5px; line-height: 1.65; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：金額を面積にした升目 -->
+<section class="active p1"><h1 class="t" data-w="1010">展示会3日間、980万円のゆくえ</h1>
+<p class="nt">20の費目、合計 <b>980万円</b><br>升目の広さが、使った金額</p>
+<svg class="ab" id="all" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="展示会の費用980万円の内訳。ブース372、人248、配るもの168、会う前122、会った後70万円"></svg>
+<div class="ft"><span>架空の会社「ハコブネ計器」の出展費、2026年10月（架空の例）</span><span>1 / 5</span></div></section>
+<!-- 2 課題：同じ升目で、商談のきっかけだけに色を残す -->
+<section class="p2"><h2 class="t" data-w="1090">商談を生んだのは、色のついた212万円</h2><p class="sb">商談になった71社に「きっかけは何でしたか」と聞いた。答えに出た費目だけに色をつけた</p>
+<svg class="ab" id="cause" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="980万円の升目のうち、説明員の日当96、招待状46、電話38、動画32の合計212万円だけに色がついている"></svg>
+<div class="ft"><span>残りの768万円がむだ、という意味ではない。小間代がなければ出展できない（架空の例）</span><span>2 / 5</span></div></section>
+<!-- 3 数字：1件あたりの費用を正方形の広さで -->
+<section class="p3"><h2 class="t" data-w="1060">1件の商談がいちばん安いのは、招待状</h2><p class="sb">四角の広さが、商談1件にかかった費用。丸1つが、商談1件</p>
+<svg class="ab" id="per" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="商談1件あたりの費用。招待状2.4万円で19件、電話2.7万円で14件、説明員3.1万円で31件、動画4.6万円で7件"></svg>
+<div class="ft"><span>費用を、きっかけに挙げた会社の数で割った。4つで71件（架空の例）</span><span>3 / 5</span></div></section>
+<!-- 4 比べる：同じ縮尺の升目を2つ -->
+<section class="p4"><h2 class="t" data-w="1130">次は820万円。会う前と、会った後に厚く</h2><p class="sb">左右とも、同じ広さが同じ金額</p>
+<svg class="ab" id="cmpmap" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="2026年は980万円、2027年の案は820万円。ブースは372から250、人は248から210、配るものは168から90、会う前は122から160、会った後は70から110万円"></svg>
+<div class="ft"><span>2027年の案は、同じ会場、同じ3日間で見積もった（架空の例）</span><span>4 / 5</span></div></section>
+<!-- 5 締め：変える額を、同じ縮尺の面で -->
+<section class="p5"><h2 class="t" data-w="900">238万円けずって、78万円足す</h2><p class="sb">面の広さは、動かす金額。左の3つが減らす分、右はしが増やす分</p>
+<div class="c b" style="left:48px;top:156px;width:514px;height:586px;background:var(--c0);animation-delay:0s"><h3 class="t">ブースを軽くする</h3><b>−122<small>万円</small></b><ul><li><span>木工の造作をやめ、布の壁にする</span><i>−62</i></li><li><span>設営を2日から1日に縮める</span><i>−48</i></li><li><span>照明を半分に減らす</span><i>−12</i></li></ul></div>
+<div class="c b" style="left:566px;top:156px;width:488px;height:392px;background:var(--c2);animation-delay:0.1s"><h3 class="t">配る物をしぼる</h3><b>−78<small>万円</small></b><ul><li><span>ノベルティをやめる</span><i>−48</i></li><li><span>紙袋をやめる</span><i>−26</i></li><li><span>パンフレットは1種類</span><i>−4</i></li></ul></div>
+<div class="c b" style="left:566px;top:552px;width:488px;height:190px;background:var(--c1);animation-delay:0.2s"><h3 class="t">宿を早く取る</h3><b>−38<small>万円</small></b></div>
+<div class="c b c3" style="left:1058px;top:156px;width:334px;height:586px;background:var(--c3);animation-delay:0.3s"><h3 class="t">前と後を厚く</h3><b>＋78<small>万円</small></b><ul><li><span>名刺の翌日に電話する<br>3人を1週間空ける</span><i>＋40</i></li><li><span>招待状を送る先を<br>増やす</span><i>＋38</i></li></ul></div>
+<div class="ft"><span>差し引き160万円の減。返事は1月末まで（会社も数字も架空の例）</span><span>5 / 5</span></div></section>
+</main></div>
+<script>
+  // 費用の表。[まとまり, 色の番号, [[費目, 万円], …]]。数字を替えると、升目は自動で並び直す
+  var D = [['ブース', 0, [['設営と撤去', 128], ['小間代', 118], ['造作と什器', 72], ['電気と回線', 34], ['床と照明', 20]]], ['人', 1, [['説明員の日当', 96], ['交通費', 62], ['宿泊', 54], ['研修', 22], ['弁当', 14]]],
+    ['配るもの', 2, [['パンフレット', 62], ['ノベルティ', 48], ['動画', 32], ['紙袋', 26]]], ['会う前', 3, [['広告', 52], ['招待状', 46], ['案内メール', 24]]], ['会った後', 4, [['電話', 38], ['名刺入力', 20], ['お礼状', 12]]]];
+  var NEXT = [['ブース', 0, 250], ['人', 1, 210], ['会う前', 3, 160], ['会った後', 4, 110], ['配るもの', 2, 90]], CAUSE = { '説明員の日当': 31, '招待状': 19, '電話': 14, '動画': 7 };
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, tot = function (a) { return a.reduce(function (s, x) { return s + x.v; }, 0); }, f = function (v) { return v.toFixed(1); };
+    // 升目を、なるべく正方形に近い形で敷き詰める（squarified treemap）
+    function fill(items, x, y, w, h) {
+      var k = w * h / tot(items), out = [], it = items.slice().sort(function (a, b) { return b.v - a.v; });
+      var worst = function (r, s) { var a = r.map(function (i) { return i.v * k; }), t = a.reduce(function (p, q) { return p + q; }, 0); return Math.max(s * s * Math.max.apply(0, a) / (t * t), t * t / (s * s * Math.min.apply(0, a))); };
+      while (it.length) { var s = Math.min(w, h), n = 1; while (n < it.length && worst(it.slice(0, n + 1), s) <= worst(it.slice(0, n), s)) n++; var row = it.splice(0, n), a = tot(row) * k, p = 0;
+        row.forEach(function (i) { var z = i.v * k, o = Object.assign({}, i); if (w >= h) { o.x = x; o.y = y + p; o.w = a / h; o.h = z / o.w; p += o.h; } else { o.x = x + p; o.y = y; o.h = a / w; o.w = z / o.h; p += o.w; } out.push(o); });
+        if (w >= h) { x += a / h; w -= a / h; } else { y += a / w; h -= a / w; } }
+      return out; }
+    function R(x, y, w, h, c, wait, more) { return '<rect class="b" x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" style="fill:' + c + ';animation-delay:' + (wait || 0).toFixed(2) + 's' + (more || '') + '"/>'; }
+    function T(x, y, s, size, cls, more) { return '<text x="' + f(x) + '" y="' + f(y) + '" class="' + (cls || '') + '" style="font-size:' + size + 'px" ' + (more || '') + '>' + s + '</text>'; }
+    var G = D.map(function (g) { return { n: g[0], c: g[1], k: g[2].map(function (i) { return { n: i[0], v: i[1] }; }), v: g[2].reduce(function (s, i) { return s + i[1]; }, 0) }; });
+    // 表紙と2枚目：まとまりごとの升目。only があれば、そこにある費目だけに色を残す
+    function map(X, Y, W, H, only) { var o = '', j = 0;
+      fill(G, X, Y, W, H).forEach(function (g) { var hh = 34, x = g.x + 2, y = g.y + 2, w = g.w - 4, h = g.h - 4; o += R(x, y, w, hh, only ? 'var(--off)' : 'var(--h' + g.c + ')', j * .03) + T(x + 13, y + 24, g.n + '　' + g.v + '万円', 19, only ? 'o' : '', 'fill-opacity="1"' + (only ? '' : ' data-hi="1"'));
+        fill(g.k, x, y + hh, w, h - hh).forEach(function (c, i) { var on = !only || only[c.n], cl = on ? 'd' : 'o', big = Math.min(46, c.w / (c.n.length + 1.1), c.h * .3), s = Math.max(17, big), num = Math.max(18, Math.min(92, c.w * .36, c.h * .42)), tall = c.w < c.n.length * 18 + 22; if (only && on) num = Math.min(num, c.w * .29); if (only && !on) { num = Math.min(num, 30); s = Math.min(s, 20); }
+          o += R(c.x + 1.5, c.y + 3, c.w - 3, c.h - 3, on ? 'var(--c' + g.c + ')' : 'var(--off)', j++ * .03, on && !only ? ';filter:brightness(' + (1 + Math.min(i, 4) * .035) + ')' : '');
+          o += (tall ? T(c.x + c.w / 2, c.y + 16, c.n, 18, 't ' + cl, 'writing-mode="vertical-rl"') + T(c.x + c.w / 2, c.y + c.h - 16, c.v, 22, 't ' + cl, 'text-anchor="middle"') : T(c.x + 14, c.y + 12 + s, c.n, f(s), 't ' + cl) + (c.h > s + num + 24 ? T(c.x + 13, c.y + c.h - 16, c.v, f(num), 't ' + cl) : T(c.x + c.w - 14, c.y + 12 + s, c.v, f(s), 't ' + cl, 'text-anchor="end"')));
+          if (only && on) o += T(c.x + c.w - 16, c.y + c.h - 18, only[c.n] + '社', Math.min(27, c.w * .15), 't d', 'text-anchor="end"'); }); });
+      return o; }
+    $('all').innerHTML = map(46, 130, 1348, 624); $('cause').innerHTML = map(46, 152, 1348, 602, CAUSE);
+    // 3枚目：1件あたりの費用と、件数
+    var it = [['招待状', 46, 3], ['電話', 38, 4], ['説明員の日当', 96, 1], ['動画', 32, 2]], o = '', x = 48;
+    it.forEach(function (i, n) { var c = CAUSE[i[0]], per = i[1] / c, s = Math.sqrt(per) * 150, y = 512; o += R(x, y - s, s, s, 'var(--c' + i[2] + ')', n * .1) + T(x + 18, y - s + 44, i[0].replace('の日当', ''), 30, 't d') + T(x + 16, y - 24, per.toFixed(1), 78, 't d') + T(x + 16 + 140, y - 26, '万円', 26, 't d');
+      for (var j = 0; j < c; j++) o += '<circle class="b" cx="' + (x + 13 + (j % 8) * 30) + '" cy="' + (552 + Math.floor(j / 8) * 30) + '" r="11.5" style="fill:var(--c' + i[2] + ');stroke:var(--ink);stroke-width:1.5;animation-delay:' + (n * .1 + j * .012).toFixed(2) + 's"/>';
+      o += T(x, 552 + Math.ceil(c / 8) * 30 + 22, c + '件', 34, 't') + T(x + (c > 9 ? 88 : 66), 552 + Math.ceil(c / 8) * 30 + 20, '費用 ' + i[1] + '万円', 19); x += n === 3 ? 0 : [322, 334, 354][n]; });
+    $('per').innerHTML = o;
+    // 4枚目：同じ縮尺。1万円が何平方pxかを左右でそろえる
+    var A = 640 * 520 / 980, pair = function (list, X, w) { var t = tot(list), h = t * A / w; return fill(list, X, 214 + 520 - h, w, h).map(function (g, i) { var old = G.filter(function (q) { return q.c === g.c; })[0].v, df = g.v - old, s = Math.min(34, (g.w - 30) / g.n.length, g.h * .28), num = Math.min(96, g.w * .36, g.h * .36), nar = g.w < 200; return R(g.x + 2, g.y + 2, g.w - 4, g.h - 4, 'var(--c' + g.c + ')', i * .07) + T(g.x + 18, g.y + 16 + s, g.n, f(s), 't d') + T(g.x + 16, g.y + g.h - 20, g.v, f(num), 't d') + (df ? T(nar ? g.x + 18 : g.x + g.w - 16, nar ? g.y + s + 54 : g.y + g.h - 22, (df > 0 ? '＋' : '−') + Math.abs(df), 26, 't d', nar ? '' : 'text-anchor="end"') : ''); }).join(''); };
+    $('cmpmap').innerHTML = pair(G, 48, 640) + pair(NEXT.map(function (n) { return { n: n[0], c: n[1], v: n[2] }; }), 752, 640) + T(48, 198, '2026年　980万円', 27, 't') + T(752, 282, '2027年の案　820万円', 27, 't') + '<path d="M752 216H1392" style="stroke:var(--sub);stroke-width:2;stroke-dasharray:3 7"/>' + T(1392, 204, 'ここまでが2026年の広さ', 18, '', 'text-anchor="end"');
+    document.querySelectorAll('[data-hi]').forEach(function (e) { e.style.fill = 'var(--hi)'; });
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

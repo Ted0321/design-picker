@@ -46,6 +46,17 @@ svg [data-y]{transform-box:fill-box}
   .pager button:disabled{opacity:.3}
   .desk{display:none!important}
 }
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* スマホの「拡大」：紙面を送りのボタンより上の枠（#scr）に入れ、縦と横に動かして読む */
+@media (max-width:700px){
+  .pager{gap:12px}.pager span{white-space:nowrap}.pager button{flex:none;padding:0}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font:400 15px/1 "DotGothic16","MS Gothic",monospace;white-space:nowrap}
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoomed #view{position:absolute;left:0;top:var(--top,0);transform-origin:0 0;transform:scale(var(--s,1))}
+}
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
 
 /* ══ このデザインの見た目 ══ */
 :root{--sky:#0b1030;--sky2:#1a2160;--sky3:#3b2a86;--ink:#0b1030;--lt:#fff6d8;--c1:#5ce1ff;--c2:#ff8fc7;--c3:#ffd84a;--c4:#9d7bff;--c5:#ff5a5f;--c6:#4ee08a;--p2:#ff9fce;--p3:#62dbf5;--p4:#cbb8ff;--room:#0b1030;--pager:#fff6d8;--title:#5ce1ff;--ts1:#ff8fc7;--ts2:#ffd84a;--hud:#fff6d8}
@@ -86,7 +97,7 @@ h2{font-size:66px;line-height:1.28;-webkit-text-stroke:2.5px currentColor}
 <style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
 </head>
 <body>
-<div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<div id="scr"><div id="view" data-mode="toggle" data-w="1440" data-h="810">
 <canvas id="px" width="240" height="135" aria-hidden="true"></canvas>
 <div id="deck">
 <section>
@@ -126,8 +137,9 @@ h2{font-size:66px;line-height:1.28;-webkit-text-stroke:2.5px currentColor}
   <p class="abs" style="left:48px;bottom:30px;font-size:22px;background:var(--ink);color:var(--lt);padding:6px 14px">商店街も 数字も 架空の例です</p>
 </section>
 </div>
-<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div>
-<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count aria-live="polite">1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></nav>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button></nav>
+<p id="say" class="sr" role="status"></p>
 <script>
 (function () {
   // 240×135 マスのドット絵を、ページごとに計算で描く
@@ -179,9 +191,21 @@ h2{font-size:66px;line-height:1.28;-webkit-text-stroke:2.5px currentColor}
 <script>
 (function () {
   var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
-  var total = slides.length, cur = -1, W = +view.dataset.w, H = +view.dataset.h;
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
   // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
-  function fit() { view.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H)); }
+  // スマホの「拡大」では2.8倍にし、#scr の中を縦と横に動かして読む
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false;
+  function fit() {
+    if (zoomed && innerWidth > 700) return setZoom(false);
+    var s = Math.min(innerWidth / W, innerHeight / H) * (zoomed ? 2.8 : 1); view.style.setProperty('--s', s);
+    view.style.setProperty('--top', Math.max(0, (scr.clientHeight - H * s) / 2) + 'px');
+    document.dispatchEvent(new CustomEvent('fit'));
+  }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; scr.scrollLeft = scr.scrollTop = 0; fit();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
   addEventListener('resize', fit); fit();
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   // go(i): i枚目を開く。番号は URL の #/N と同期する
@@ -194,6 +218,9 @@ h2{font-size:66px;line-height:1.28;-webkit-text-stroke:2.5px currentColor}
     view.style.setProperty('--p', (i + 1) / total);
     document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
     document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    var h = slides[i].querySelector('h1,h2');
+    if (!first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ目。' + (slides[i].getAttribute('aria-label') || slides[i].dataset.say || (h ? h.textContent.replace(/\s+/g, ' ').trim() : ''));
+    first = false; scr.scrollLeft = scr.scrollTop = 0;
     document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     document.dispatchEvent(new CustomEvent('page', { detail: i }));
     if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
@@ -215,7 +242,7 @@ h2{font-size:66px;line-height:1.28;-webkit-text-stroke:2.5px currentColor}
   });
   var x0 = 0;
   addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('touchend', function (e) { if (zoomed) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
   function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
   addEventListener('hashchange', function () { go(fromHash(), true); });
   go(fromHash(), true);

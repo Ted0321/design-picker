@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-03-ja",
+  "name": "重ねた色紙",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "傾けた色紙に、品物を重ねる",
+  "use": "個人の店、品物の紹介、催しの案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "包み紙",
+      "tone": "#ebddbf"
+    },
+    {
+      "id": "a",
+      "name": "夜店",
+      "tone": "#201b45"
+    },
+    {
+      "id": "b",
+      "name": "桃",
+      "tone": "#f6a3b9"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

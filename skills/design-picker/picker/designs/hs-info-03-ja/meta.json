@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-03-ja",
+  "name": "断面の大図解",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "建物を縦に切り、中の仕組みを丸ごと見せる",
+  "use": "工場や店の仕組みの説明、設備の計画、施設の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "焦げ茶に橙",
+      "tone": "#241911"
+    },
+    {
+      "id": "a",
+      "name": "若草の紙に朱",
+      "tone": "#e6ebdb"
+    },
+    {
+      "id": "b",
+      "name": "葡萄酒色に黄",
+      "tone": "#541028"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 info/03",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

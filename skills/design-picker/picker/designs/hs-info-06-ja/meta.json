@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-06-ja",
+  "name": "粒の道",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "1人1つの粒で、記録を並べる",
+  "use": "利用者調査の報告、聞き取りのまとめ、日々の記録",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成り",
+      "tone": "#f5edda"
+    },
+    {
+      "id": "a",
+      "name": "夜の紺",
+      "tone": "#1b2342"
+    },
+    {
+      "id": "b",
+      "name": "水色",
+      "tone": "#a9d3cc"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

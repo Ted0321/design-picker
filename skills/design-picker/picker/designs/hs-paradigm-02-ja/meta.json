@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-02-ja",
+  "name": "ひとつの大つまみ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "大きなつまみ1つで全部決まる",
+  "use": "時間や量を決める道具、設備の操作",
+  "themes": [
+    {
+      "id": "",
+      "name": "黒い金属と橙",
+      "tone": "#e3dfd6"
+    },
+    {
+      "id": "a",
+      "name": "真鍮と深緑",
+      "tone": "#0e352c"
+    },
+    {
+      "id": "b",
+      "name": "白磁と青",
+      "tone": "#9ecfef"
+    }
+  ],
+  "source": {
+    "name": "Signature Object",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

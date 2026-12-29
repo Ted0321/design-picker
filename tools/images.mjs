@@ -1,6 +1,6 @@
 // README の冒頭に置く「見本の並ぶ画像」を、いまある見本から作る。Node 22 以上と Chrome か Edge が要る。
 //   node tools/images.mjs
-// 雰囲気ごとに順番に拾い、色が続かないように並べる。使った見本は docs/images/samples.json に残り、試験が照らし合わせる。
+// NEW に書いた見本を先に入れ、残りは雰囲気ごとに順番に拾う。色が続かないように並べる。使った見本は docs/images/samples.json に残り、試験が照らし合わせる。
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,6 +10,10 @@ const COLS = 6, ROWS = 5, W = 320, G = 8, H = Math.round(W * 9 / 16), out = path
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
 
 const groups = {}; for (const d of loadDesigns()) (groups[d.kind + (d.look || d.taste)] ??= []).push(d);
+// 新しい版で足した見本のうち、画像に必ず入れるもの（フォルダ名）。版を上げるときに書き替える
+const NEW = ['hs-web-09-ja', 'hs-info-03-ja', 'hs-ppt-08-ja', 'hs-paradigm-02-ja', 'hs-web-10-ja', 'fs-creative-voltage-ja', 'hs-east-07-ja', 'webgl-halftone-drift-ja'];
+for (const f of NEW) if (!Object.values(groups).some(g => g.some(d => d.folder === f))) throw Error('NEW に書いた見本がない：' + f);
+for (const g of Object.values(groups)) g.sort((a, b) => NEW.includes(b.folder) - NEW.includes(a.folder));
 const queue = []; for (let i = 0; Object.values(groups).some(g => g[i]); i++) for (const g of Object.values(groups)) if (g[i]) queue.push(g[i]);
 const cells = []; // 左と上の隣から、いちばん色の離れた見本と配色を選ぶ
 while (cells.length < COLS * ROWS && queue.length) {

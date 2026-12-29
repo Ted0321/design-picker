@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余る電気を氷にする（架空の例）</title>
+<!-- 原案: Creative Voltage / frontend-slides（Zara Zhang）, MIT、open-design（nexu-io）, Apache-2.0. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@900&family=Syne:wght@800&family=Space+Mono:wght@700&family=Slackside+One&family=Zen+Kaku+Gothic+Antique:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@900&family=Syne:wght@800&family=Space+Mono:wght@700&family=Slackside+One&family=Zen+Kaku+Gothic+Antique:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --pn:#0A5CFF; --pd:#0047D1; --dk:#15152B; --d2:#26264D; --on:#FFFFFF; --vo:#D4FF00; --tx:#FFFFFF; --mu:#B9BAD3; --vt:#D4FF00; --bk:#15152B; --dot:rgba(255,255,255,.3); --sd:rgba(0,0,0,.38); --stage: var(--dk); }
+  :root[data-theme="a"] { --pn:#D23B10; --pd:#CC380E; --dk:#FFF4E2; --d2:#FFE2BD; --on:#FFFFFF; --vo:#1F0668; --tx:#1E0B52; --mu:#5B4A6B; --vt:#1F0668; --bk:#FFF4E2; --dot:rgba(255,255,255,.34); --sd:rgba(43,10,140,.25); } /* 橙と生成り */
+  :root[data-theme="b"] { --pn:#121013; --pd:#050406; --dk:#DE0B38; --d2:#B70429; --on:#FFFFFF; --vo:#FFC9DA; --tx:#FFFFFF; --mu:#FFF4F7; --vt:#FFC9DA; --bk:#2A0410; --dot:rgba(255,201,218,.3); --sd:rgba(0,0,0,.35); } /* 黒と紅 */
+  .deck section { background: var(--dk); color: var(--tx); font: 500 21px/1.75 'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; overflow: hidden; }
+  .bl { position: absolute; top: 0; bottom: 0; left: 0; width: 662px; background: linear-gradient(160deg,var(--pn),var(--pd)); } .bl.r { left: auto; right: 0; }
+  .ht { position: absolute; inset: 0; background: radial-gradient(circle,var(--dot) 1.9px,transparent 2.5px) 0 0/16.5px 16.5px; -webkit-mask-image: linear-gradient(135deg,#000 25%,transparent 72%); mask-image: linear-gradient(135deg,#000 25%,transparent 72%); }
+  /* 見出しは横に1.2倍。data-w は伸ばす前の幅 */
+  .v { font-family: 'M PLUS 1p','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; font-weight: 900 !important; line-height: 1.04; letter-spacing: -.02em; } .w { display: block; width: max-content; transform: scaleX(1.2); transform-origin: 0 50%; }
+  .no { position: absolute; left: 72px; top: 42px; font: 700 18px/1 'Space Mono','M PLUS 1p',monospace; letter-spacing: .12em; color: var(--vo); }
+  .cr { position: absolute; right: 72px; top: 40px; display: flex; gap: 28px; font: 700 17px/1.2 'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',sans-serif; letter-spacing: .06em; color: var(--mu); } .cr b { color: var(--vt); } .bl.r ~ .cr { color: var(--on); } .bl.r ~ .cr b { color: var(--vo); } .bl.r ~ .no { color: var(--vt); }
+  /* 小さい字は、明るさの差を4.5以上に保つ。今いる所は、色でなく下線で示す */
+  :root[data-theme="a"] .bl:not(.r) ~ .no, :root[data-theme="b"] .bl.r ~ .no { color: var(--on); }
+  :root[data-theme="b"] .bl:not(.r) ~ .cr b, :root[data-theme="a"] .bl.r ~ .cr b { color: var(--on); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  .ft { position: absolute; left: 72px; right: 72px; bottom: 34px; padding-top: 13px; border-top: 1.5px solid color-mix(in srgb,var(--tx) 32%,transparent); display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--tx); } .bl:not(.r) ~ .ft span:first-child { color: var(--on); } .bl.r ~ .ft span:last-child { color: var(--on); }
+  .bg { display: inline-block; background: var(--vo); color: var(--pn); font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: .06em; padding: 10px 22px; rotate: -2deg; box-shadow: 6px 6px 0 var(--sd); } :root:not([data-theme]) .bg, :root[data-theme="b"] .bg { color: #121013; } :root[data-theme="a"] .bg { color: #FFF4E2; }
+  .s { font: 400 44px/1.3 'Slackside One','Hiragino Maru Gothic ProN','Yu Gothic UI',cursive !important; -webkit-text-stroke: .035em currentColor; rotate: -3deg; white-space: nowrap; }
+  .vo { color: var(--vo); } .vt { color: var(--vt); } .on { color: var(--on); } .mu { color: var(--mu); } .bar { width: 90px; height: 5px; background: var(--vt); }
+  .active .up { animation: up .7s cubic-bezier(.16,1,.3,1) both; } .active .up:nth-of-type(2) { animation-delay: .1s; } @keyframes up { from { transform: translateY(26px); opacity: 0; } }
+  svg text { font: 700 19px 'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--tx); } svg .m { font: 700 20px 'Space Mono',monospace; }
+  .p1 h1 { position: absolute; left: 68px; top: 330px; font-size: 168px; line-height: 1.06; } .p1 h1 .on { font-size: 124px; }
+  .p2 .big { position: absolute; left: 60px; top: 150px; font: 800 425px/.8 Syne,'M PLUS 1p',sans-serif; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 5px var(--vo); }
+  .p4 .row { position: absolute; height: 118px; border-top: 1.5px solid; padding-top: 14px; } .p4 .row p { font-size: 19px; line-height: 1.4; } .p4 .row b { font: 900 54px/1.2 'M PLUS 1p','Hiragino Sans','Yu Gothic UI',sans-serif; letter-spacing: -.02em; } .p4 .row b small { font: 900 27px 'M PLUS 1p',sans-serif; margin-left: 6px; }
+  .p5 li { display: grid; grid-template-columns: 112px 1fr; gap: 24px; padding: 19px 0 17px; border-top: 1.5px solid color-mix(in srgb,var(--tx) 35%,transparent); } .p5 li b { font: 900 34px/1.2 'M PLUS 1p','Hiragino Sans','Yu Gothic UI',sans-serif; color: var(--vt); } .p5 li strong { font-size: 25px; line-height: 1.4; display: block; } .p5 li span { color: var(--mu); font-size: 19px; line-height: 1.55; display: block; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：左右の面を、見出しがまたぐ -->
+<section class="active p1"><div class="bl"><div class="ht"></div></div><div class="no">01 / 05</div><div class="cr"><b>はじめに</b><span>課題</span><span>効き目</span><span>比べる</span><span>お願い</span></div>
+<svg class="ab ice" style="left:760px;top:96px" width="600" height="420" viewBox="0 0 600 420" role="img" aria-label="網点で描いた氷の箱。中に稲妻が入っている"></svg>
+<div class="ab bg" style="left:72px;top:250px">新規事業のご提案　2027</div>
+<h1 class="v"><span class="w on" data-w="500">余る電気を</span><span class="w vo" data-w="830">氷にする。</span></h1>
+<p class="ab s vo" style="left:80px;top:668px;font-size:42px">おひさまを、ためておく！</p>
+<div class="ab" style="left:984px;top:560px;width:390px"><div class="bar"></div><p style="margin-top:16px;font-size:20px;line-height:1.75"><strong>昼に余る太陽光で氷をつくり、<br>電気の高い夕方を冷やす。</strong><br><span class="mu">冷蔵倉庫むけの新しい事業です</span></p></div>
+<div class="ft"><span>みなと台冷蔵　事業開発室（架空の例）</span><span>1 / 5</span></div></section>
+<!-- 2 課題：縁だけの大きな数字 -->
+<section class="p2"><div class="bl"><div class="ht"></div></div><div class="no">02 / 05</div><div class="cr"><span>はじめに</span><b>課題</b><span>効き目</span><span>比べる</span><span>お願い</span></div>
+<div class="big" aria-hidden="true">31</div>
+<p class="ab on" style="left:76px;top:548px;font-size:25px;line-height:1.6;font-weight:700"><span class="v vo" style="font-size:64px">％</span><br>屋根の太陽光のうち、<br>使い切れずに捨てている分</p>
+<h2 class="ab v" style="left:726px;top:150px;font-size:86px;line-height:1.12"><span class="w" data-w="430">毎日、昼に</span><span class="w vt" data-w="530">捨てている。</span></h2>
+<div class="ab" style="left:726px;top:392px;width:640px"><div class="bar"></div>
+<p style="margin-top:22px;font-size:23px">倉庫の屋根は、昼の11時から14時に<br>いちばん多く発電します。<br>けれど冷蔵庫がいちばん働くのは、夕方です。</p>
+<div style="display:flex;gap:44px;margin-top:26px"><p style="font-size:19px;line-height:1.5"><span class="v vt" style="font-size:46px;display:block">412<small style="font-size:24px">MWh</small></span>半年で捨てた電気</p><p style="font-size:19px;line-height:1.5"><span class="v vt" style="font-size:46px;display:block">2.4<small style="font-size:24px">倍</small></span>昼と比べた、夕方の電気代</p></div></div>
+<div class="ft"><span>第3倉庫の実測、2026年4月から9月</span><span>2 / 5</span></div></section>
+<!-- 3 数字：15時の境目が、左右の面の境目 -->
+<section class="p3"><div class="bl"><div class="ht"></div></div><div class="no">03 / 05</div><div class="cr"><span>はじめに</span><span>課題</span><b>効き目</b><span>比べる</span><span>お願い</span></div>
+<h2 class="ab v" style="left:70px;top:84px;font-size:70px"><span class="w" data-w="1000"><span class="on">昼に凍らせ</span><span class="vt">、夕方を休ませる。</span></span></h2>
+<svg class="ab" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="9時から20時までの冷蔵庫の電気。これまでは42から50でほぼ一定。氷を使うと、10時から14時は70から80に増え、16時から19時は18、16、15、17に減る"><rect x="78.0" y="476.20000000000005" width="82.3" height="163.79999999999998" class="gy" style="fill:var(--vo);animation-delay:0s"/><path d="M78.0 640V476.20000000000005h82.3V640" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="119.2" y="670" text-anchor="middle" class="m" style="fill:var(--on)">9</text><rect x="176.3" y="367" width="82.3" height="273" class="gy" style="fill:var(--vo);animation-delay:0.04s"/><path d="M176.3 640V468.4h82.3V640" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="217.5" y="670" text-anchor="middle" class="m" style="fill:var(--on)">10</text><rect x="274.7" y="343.6" width="82.3" height="296.4" class="gy" style="fill:var(--vo);animation-delay:0.08s"/><path d="M274.7 640V460.6h82.3V640" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="315.8" y="670" text-anchor="middle" class="m" style="fill:var(--on)">11</text><rect x="373.0" y="328" width="82.3" height="312" class="gy" style="fill:var(--vo);animation-delay:0.12s"/><path d="M373.0 640V452.8h82.3V640" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="414.2" y="670" text-anchor="middle" class="m" style="fill:var(--on)">12</text><rect x="471.3" y="328" width="82.3" height="312" class="gy" style="fill:var(--vo);animation-delay:0.16s"/><path d="M471.3 640V445h82.3V640" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="512.5" y="670" text-anchor="middle" class="m" style="fill:var(--on)">13</text><rect x="569.6" y="351.40000000000003" width="82.3" height="288.59999999999997" class="gy" style="fill:var(--vo);animation-delay:0.2s"/><path d="M569.6 640V445h82.3V640" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="610.8" y="670" text-anchor="middle" class="m" style="fill:var(--on)">14</text><rect x="668.0" y="452.8" width="82.3" height="187.2" class="gy" style="fill:var(--vt);animation-delay:0.24s"/><path d="M668.0 640V452.8h82.3V640" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="709.1" y="670" text-anchor="middle" class="m" style="fill:var(--tx)">15</text><rect x="766.3" y="569.8" width="82.3" height="70.2" class="gy" style="fill:var(--vt);animation-delay:0.28s"/><path d="M766.3 640V456.70000000000005h82.3V640" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="807.5" y="670" text-anchor="middle" class="m" style="fill:var(--tx)">16</text><rect x="864.6" y="577.6" width="82.3" height="62.4" class="gy" style="fill:var(--vt);animation-delay:0.32s"/><path d="M864.6 640V460.6h82.3V640" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="905.8" y="670" text-anchor="middle" class="m" style="fill:var(--tx)">17</text><rect x="963.0" y="581.5" width="82.3" height="58.5" class="gy" style="fill:var(--vt);animation-delay:0.36s"/><path d="M963.0 640V464.5h82.3V640" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="1004.1" y="670" text-anchor="middle" class="m" style="fill:var(--tx)">18</text><rect x="1061.3" y="573.7" width="82.3" height="66.3" class="gy" style="fill:var(--vt);animation-delay:0.4s"/><path d="M1061.3 640V472.3h82.3V640" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="1102.5" y="670" text-anchor="middle" class="m" style="fill:var(--tx)">19</text><rect x="1159.6" y="523" width="82.3" height="117" class="gy" style="fill:var(--vt);animation-delay:0.44s"/><path d="M1159.6 640V480.1h82.3V640" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="1200.8" y="670" text-anchor="middle" class="m" style="fill:var(--tx)">20</text><path d="M72 640H1262" stroke="var(--tx)" stroke-width="2.5"/>
+<text x="180" y="272" style="fill:var(--on);font-size:23px">10時から14時：氷をつくる</text>
+<path d="M760 396V378H1146V396" fill="none" stroke="var(--vt)" stroke-width="3"/><text x="766" y="356" style="font-size:23px">16時から19時：氷が冷やす</text>
+<text x="1306" y="670" text-anchor="end" style="font-size:18px">時</text>
+<path d="M766 706h34" stroke="var(--tx)" stroke-width="2.5" stroke-dasharray="3 6"/><text x="812" y="713" style="font-size:18px">これまで</text><rect x="920" y="697" width="34" height="18" style="fill:var(--vt)"/><text x="966" y="713" style="font-size:18px">氷を使った日（単位 kW）</text></svg>
+<div class="ab" style="left:1000px;top:176px;text-align:right;width:368px"><p class="v vt" style="font-size:104px">−64%</p><p style="font-size:20px">夕方4時間の電気</p></div>
+<div class="ft"><span>第3倉庫の1室で試した日、2026年9月</span><span>3 / 5</span></div></section>
+<!-- 4 比べる：左右の面で2つの案 -->
+<section class="p4"><div class="bl"><div class="ht"></div></div><div class="no">04 / 05</div><div class="cr"><span>はじめに</span><span>課題</span><span>効き目</span><b>比べる</b><span>お願い</span></div>
+<h2 class="ab v" style="left:68px;top:104px;font-size:128px"><span class="w" data-w="1010"><span class="vo">氷は、</span><span class="vt">電池より早い。</span></span></h2>
+<p class="ab on" style="left:72px;top:272px;font-size:27px;font-weight:700">氷でためる</p><p class="ab" style="left:726px;top:272px;font-size:27px;font-weight:700">電池でためる</p>
+<div class="row on" style="left:72px;width:530px;top:330px"><p>初期費用</p><b class="">1,800<small>万円</small></b></div><div class="row" style="left:726px;width:642px;top:330px"><p>初期費用</p><b>5,200<small>万円</small></b></div><div class="row on" style="left:72px;width:530px;top:454px"><p>1年に減る電気代</p><b class="">720<small>万円</small></b></div><div class="row" style="left:726px;width:642px;top:454px"><p>1年に減る電気代</p><b>900<small>万円</small></b></div><div class="row on" style="left:72px;width:530px;top:578px"><p>元が取れるまで</p><b class="vo">2.5<small>年</small></b></div><div class="row" style="left:726px;width:642px;top:578px"><p>元が取れるまで</p><b>5.8<small>年</small></b></div>
+<div class="ab bg" style="left:396px;top:636px">半分以下の年数</div>
+<div class="ft"><span>倉庫1棟あたりの見積もり。補助金は入れていない</span><span>4 / 5</span></div></section>
+<!-- 5 締め：面を右に替える -->
+<section class="p5"><div class="bl r"><div class="ht"></div></div><div class="no">05 / 05</div><div class="cr"><span>はじめに</span><span>課題</span><span>効き目</span><span>比べる</span><b>お願い</b></div>
+<svg class="ab ice" style="left:850px;top:112px;--ice:var(--on);--edge:var(--pn);--vt:var(--vo)" width="430" height="301" viewBox="0 0 600 420" aria-hidden="true"></svg>
+<ul class="ab" style="left:72px;top:118px;width:630px"><li><b>1月</b><div><strong>第3倉庫に、氷の槽を入れる</strong><span>工事は9日。荷物は動かさない</span></div></li><li><b>4月</b><div><strong>ひと夏、電気の量を測る</strong><span>夕方の電気が半分に減らなければ、広げない</span></div></li><li><b>10月</b><div><strong>ほかの倉庫会社へ貸し出す</strong><span>月額制。減った電気代の一部をいただく</span></div></li></ul>
+<div class="ab" style="left:72px;top:548px"><p style="font-size:20px" class="mu">今日決めてほしいこと</p><p class="v vt" style="font-size:78px;margin-top:4px"><span class="w" data-w="480">1,800<small style="font-size:42px">万円</small></span></p><p style="font-size:20px;margin-top:6px">第3倉庫1棟ぶんの設備と工事</p></div>
+<h2 class="ab v on" style="left:838px;top:438px;font-size:98px;line-height:1.14"><span class="w" data-w="430">まず1棟、</span><span class="w vo" data-w="440">凍らせる。</span></h2>
+<p class="ab s vo" style="left:846px;top:674px;font-size:40px">なつまでに、まにあわせよう！</p>
+<div class="ft"><span>会社も数字も架空の例</span><span>5 / 5</span></div></section>
+</main></div>
+<script>
+  // 網点の氷：3つの面に、大きさの違う点を並べる。稲妻の中は塗りつぶす
+  (function () {
+    var o = '', cx = 300, cy = 210, R = 205, q = R * .866, bolt = [[338,34],[196,232],[288,232],[250,388],[414,168],[316,168]];
+    function inside(p, x, y) { for (var c = false, i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }
+    var top = [[cx,cy-R],[cx+q,cy-R/2],[cx,cy],[cx-q,cy-R/2]], left = [[cx-q,cy-R/2],[cx,cy],[cx,cy+R],[cx-q,cy+R/2]], right = [[cx+q,cy-R/2],[cx,cy],[cx,cy+R],[cx+q,cy+R/2]];
+    for (var r = 0, y = 4; y < 420; y += 9.5, r++) for (var x = (r % 2) * 5.5; x < 600; x += 11) {
+      var f = inside(top, x, y) ? 4.7 : inside(left, x, y) ? 1.5 + 2.2 * (y - cy + R / 2) / (1.5 * R) : inside(right, x, y) ? 3.9 - 1.6 * (y - cy + R / 2) / (1.5 * R) : 0;
+      if (f > .3) o += '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="' + f.toFixed(2) + '"/>';
+    }
+    var g = '<g style="fill:var(--ice,var(--pn))">' + o + '</g><path d="M' + bolt.map(function (p) { return p.join(' '); }).join('L') + 'z" style="fill:var(--vt);stroke:var(--edge,var(--dk));stroke-width:12;paint-order:stroke;stroke-linejoin:round"/>';
+    document.querySelectorAll('.ice').forEach(function (s) { s.innerHTML = g; });
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

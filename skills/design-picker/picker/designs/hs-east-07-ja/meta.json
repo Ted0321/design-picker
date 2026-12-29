@@ -1,0 +1,33 @@
+{
+  "id": "hs-east-07-ja",
+  "name": "二十四色の帯",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "季節の色を選ぶと、画面が替わる",
+  "use": "季節の品ぞろえ、色で選ぶ品物、暦や催しの案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成り",
+      "tone": "#f5f0e4"
+    },
+    {
+      "id": "a",
+      "name": "藍",
+      "tone": "#17203a"
+    },
+    {
+      "id": "b",
+      "name": "若葉",
+      "tone": "#c9d3b4"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

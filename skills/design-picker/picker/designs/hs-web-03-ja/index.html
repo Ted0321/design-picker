@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- 構図と、重ねた色紙の考え方だけを受け継ぎ、題材、文章、絵、動きを作り直した日本語版。出典は SOURCE.md -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貝と角｜ボタン、量り売り。</title>
+<meta name="description" content="古いボタンを10グラムから量り売りする、架空の店のサイト">
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&amp;family=Bungee&amp;family=Zen+Kaku+Gothic+Antique:wght@500;700;900&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}body,h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}svg{display:block;overflow:visible}[hidden]{display:none!important}.nb{white-space:nowrap}.sp{display:none}
+:root{--bg:#EBDDBF;--dt:rgba(60,40,10,.15);--ink:#1B1712;--tt:#1B1712;--ts:#1B1712;--pa:#F8F1E0;--red:#C8382B;--mus:#EBAA06;--cob:#1F3FA8;--pur:#6B3FA0;--oli:#6B7A2A;--on:#F8F1E0;--pr:#1F3FA8;--ps:#EBAA06}
+[data-theme=a]{--bg:#201B45;--dt:rgba(255,240,210,.13);--ink:#120E2B;--tt:#FFF1D6;--ts:#0B0820;--pa:#FFF1D6;--red:#FF6448;--mus:#FFC93B;--cob:#0B7A75;--pur:#E886C4;--oli:#5A49C9;--on:#FFF7E6;--pr:#FFC93B;--ps:#D3362A} /* 夜店 */
+[data-theme=b]{--bg:#F6A3B9;--dt:rgba(120,10,50,.16);--ink:#2B0716;--tt:#2B0716;--ts:#2B0716;--pa:#FFF6EA;--red:#D41F36;--mus:#FFD94D;--cob:#0B6A58;--pur:#5638A8;--oli:#2F55C9;--on:#FFF6EA;--pr:#2F55C9;--ps:#FFD94D} /* 桃 */
+body{--u:calc(100vw/1440);background:radial-gradient(var(--dt) 1.1px,transparent 1.5px) 0 0/8px 8px var(--bg);color:var(--ink);font:500 18px/1.8 'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;word-break:auto-phrase;line-break:strict;overflow-x:clip}
+:focus-visible{outline:4px solid var(--mus);outline-offset:3px;box-shadow:0 0 0 9px var(--ink)}
+.s{font-family:'Kaisei Tokumin','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:800;line-height:1.18;letter-spacing:-.03em}.n{font-family:Bungee,'Zen Kaku Gothic Antique','Yu Gothic UI',sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+.card{background:var(--pa);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);color:var(--ink)}.a{position:absolute}
+.tag{display:inline-block;border:3px solid var(--ink);background:var(--pa);color:var(--ink);font-weight:900;font-size:17px;line-height:1.3;padding:8px 18px;text-decoration:none;transition:translate .15s,box-shadow .15s}.tag:hover{translate:-3px -3px;box-shadow:5px 5px 0 var(--ink)}
+/* 1枚目：1440の紙面に置いた位置を、画面の幅に合わせてそのまま伸び縮みさせる */
+.hero{position:relative;height:calc(810*var(--u));min-height:640px;overflow:clip}.hero .sh{position:absolute}
+.nav a{position:absolute;z-index:8;font-size:max(15px,calc(19*var(--u)));padding:calc(9*var(--u)) calc(20*var(--u))}
+.nav a:nth-child(1){left:calc(56*var(--u));top:calc(32*var(--u));rotate:-3deg}.nav a:nth-child(2){left:calc(186*var(--u));top:calc(48*var(--u));rotate:2deg;background:var(--mus)}.nav a:nth-child(3){left:calc(338*var(--u));top:calc(29*var(--u));rotate:-1.4deg;background:var(--pur);color:var(--on)}.nav a:nth-child(4){left:calc(474*var(--u));top:calc(46*var(--u));rotate:3deg}
+[data-theme=a] .nav a:nth-child(3){color:var(--ink)}
+.name{right:calc(56*var(--u));top:calc(34*var(--u));font-weight:900;font-size:max(15px,calc(19*var(--u)));color:var(--tt);z-index:8}
+.hero h1{position:absolute;z-index:6;left:calc(66*var(--u));top:calc(112*var(--u));rotate:-4deg;font-size:calc(176*var(--u));line-height:1.02;color:var(--tt);white-space:nowrap}.hero h1 span{display:block}.hero h1 .r{margin-left:calc(74*var(--u));color:var(--red);text-shadow:calc(7*var(--u)) calc(7*var(--u)) 0 var(--ts)}html:not(.wf) .hero h1{font-size:calc(158*var(--u))}
+.b1{left:calc(812*var(--u));top:calc(96*var(--u));width:calc(500*var(--u));height:calc(350*var(--u));rotate:5deg;background:var(--cob)}.b2{left:calc(654*var(--u));top:calc(424*var(--u));width:calc(300*var(--u));height:calc(300*var(--u));border-radius:50%;background:var(--mus)}.b3{left:calc(64*var(--u));top:calc(516*var(--u));width:calc(400*var(--u));height:calc(216*var(--u));rotate:-3deg;background:var(--oli)}.b4{left:calc(1156*var(--u));top:calc(440*var(--u));width:calc(262*var(--u));height:calc(262*var(--u));rotate:14deg;background:var(--red)}
+.disc{left:calc(888*var(--u));top:calc(98*var(--u));width:calc(382*var(--u));z-index:4;border-radius:50%}.disc svg{width:100%;height:auto;transition:rotate .7s cubic-bezier(.3,1.4,.5,1)}
+.c1{left:calc(106*var(--u));top:calc(552*var(--u));width:calc(366*var(--u));rotate:-4deg;z-index:7}.c2{left:calc(520*var(--u));top:calc(498*var(--u));width:calc(376*var(--u));rotate:3deg;z-index:7}.hero .card{padding:calc(18*var(--u)) calc(24*var(--u));font-size:max(14px,calc(19*var(--u)));line-height:1.6;box-shadow:calc(10*var(--u)) calc(10*var(--u)) 0 var(--ink)}.hero .card b{display:block;font-size:calc(38*var(--u));margin-bottom:calc(4*var(--u))}
+.pr{left:calc(978*var(--u));top:calc(562*var(--u));rotate:-6deg;z-index:7;white-space:nowrap}.pr .n{font-size:calc(132*var(--u));color:var(--pr);text-shadow:calc(6*var(--u)) calc(6*var(--u)) 0 var(--ps)}[class=en]{font:900 .84em/1 'Zen Kaku Gothic Antique','Yu Gothic UI',sans-serif}.pr p{font-weight:900;font-size:max(15px,calc(21*var(--u)));color:var(--tt);margin-top:calc(12*var(--u))}.pr p span{background:var(--pa);color:var(--ink);padding:3px 12px;border:3px solid var(--ink)}
+.wv{left:calc(66*var(--u));top:calc(474*var(--u));width:calc(360*var(--u));z-index:5}.dots{right:calc(24*var(--u));top:calc(322*var(--u));width:calc(116*var(--u));height:calc(88*var(--u));background:radial-gradient(circle,var(--tt) calc(5*var(--u)),transparent calc(5.6*var(--u))) 0 0/calc(33*var(--u)) calc(33*var(--u));z-index:3}
+.hr{left:calc(120*var(--u));top:calc(756*var(--u));font-weight:900;font-size:max(14px,calc(19*var(--u)));color:var(--tt);z-index:7}.mini{z-index:5}
+.sec{position:relative;padding:110px max(56px,calc((100vw - 1328px)/2)) 120px;overflow:clip}.sec h2{font-size:clamp(46px,6vw,92px)}.lead{max-width:30em;margin-top:18px}
+/* 量り台 */
+.wt{background:var(--cob);color:var(--on);border-block:4px solid var(--ink)}.wt::before{content:"";position:absolute;right:-90px;top:-70px;width:420px;height:420px;border-radius:50%;background:var(--red)}.wt h2{rotate:-2deg;transform-origin:0 50%;position:relative}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:56px;margin-top:44px;position:relative;align-items:start}
+.bins{display:grid;align-content:start;grid-template-columns:repeat(4,1fr);gap:18px}.bins button{background:var(--pa);color:var(--ink);border:3px solid var(--ink);padding:14px 8px 10px;text-align:center;transition:translate .12s,box-shadow .12s;font-weight:700;font-size:16px;line-height:1.4;box-shadow:5px 5px 0 var(--ink)}.bins button:nth-child(odd){rotate:-1.6deg}.bins button:nth-child(3n){rotate:1.8deg}.bins button:hover{translate:-3px -4px;box-shadow:9px 10px 0 var(--ink)}.bins button:active{translate:3px 3px;box-shadow:1px 1px 0 var(--ink)}.bins svg{width:74%;margin:0 auto 8px}.bins small{display:block;font-size:14px;font-weight:500}
+.scale{padding:22px 26px 24px;rotate:1.2deg;position:relative}.scale svg{width:100%;height:auto}.out{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--ink);padding-top:14px;margin-top:6px}.out .n{font-size:50px}.out .y{color:var(--red)}[data-theme=a] .out .y{color:#C22A17}.out small{font:900 20px 'Zen Kaku Gothic Antique','Yu Gothic UI',sans-serif;margin-left:3px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.act .tag:last-child{background:var(--mus);margin-left:auto}.act .tag:disabled{opacity:.45;cursor:default;translate:none;box-shadow:none}.msg{min-height:3.4em;margin-top:12px;font-weight:700;line-height:1.65;font-size:17px}
+/* 穴の数 */
+.how{color:var(--tt)}.how::after{content:"";position:absolute;left:-60px;bottom:60px;width:340px;height:200px;background:var(--mus);rotate:-8deg;z-index:-1}.how .tabs{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.how .tag[aria-selected=true]{background:var(--red);color:var(--on)}[data-theme=a] .how .tag[aria-selected=true]{color:var(--ink)}
+.pane{display:grid;grid-template-columns:1.15fr 1fr;margin-top:30px;rotate:-.7deg}.pane>div:first-child{border-right:3px solid var(--ink);background:var(--pur);overflow:hidden}.pane>div:first-child svg{width:100%;height:100%;min-height:380px}.pane .tx{padding:40px 44px}.pane h3{font-size:44px}.pane p{margin-top:14px}.pane dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:22px;border-top:3px solid var(--ink);padding-top:18px}.pane dt{font-weight:900}
+/* 教室 */
+.cls{background:var(--mus);border-block:4px solid var(--ink);color:var(--ink)}.cls::before{content:"";position:absolute;right:9%;top:60px;width:230px;height:230px;background:var(--oli);rotate:18deg}.tix{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px;position:relative}.tix li{padding:22px 22px 24px;display:flex;flex-direction:column}.tix li:nth-child(1){rotate:-2deg}.tix li:nth-child(2){rotate:1.4deg;translate:0 18px}.tix li:nth-child(3){rotate:-1deg}.tix li:nth-child(4){rotate:2.4deg;translate:0 14px}.tix .n{font-size:58px;color:var(--red)}[data-theme=a] .tix .n{color:#C22A17}.tix h3{font-size:28px;margin-top:12px}.tix p{font-size:16.5px;line-height:1.7;margin:8px 0 16px}.seat{display:flex;gap:7px;margin:auto 0 16px}.seat i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}.seat i.f{background:var(--ink)}.seat i.me{background:var(--red)}.tix .tag{width:100%;text-align:center;font-size:16px}.tix .tag[aria-pressed=true]{background:var(--red);color:var(--on)}[data-theme=a] .tix .tag[aria-pressed=true]{color:var(--ink)}
+/* 道順 */
+.way{color:var(--tt);display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.way dl{margin-top:24px;display:grid;grid-template-columns:6em 1fr;gap:10px 14px}.way dt{font-weight:900}.map{rotate:2deg;padding:0;overflow:hidden;background:var(--oli)}.map svg{width:100%;height:auto}.map text{font:900 21px 'Zen Kaku Gothic Antique','Yu Gothic UI',sans-serif;fill:var(--ink)}
+footer{background:var(--ink);color:#F8F1E0;padding:30px max(56px,calc((100vw - 1328px)/2));display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;font-size:16px}
+.drop{animation:drop .45s cubic-bezier(.3,1.3,.5,1) both}@keyframes drop{from{transform:translateY(-190px);opacity:0}}.ndl{transition:rotate .5s cubic-bezier(.3,1.5,.5,1);transform-origin:270px 330px}
+@media(max-width:1080px) and (min-width:761px){.bench{grid-template-columns:1fr}.tix{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.sp{display:inline}body{--u:calc(100vw/390);font-size:17px}.hero{height:calc(880*var(--u));min-height:0}
+.nav a{font-size:14.5px;padding:7px 10px}.nav a:nth-child(1){left:calc(12*var(--u));top:calc(54*var(--u))}.nav a:nth-child(2){left:calc(96*var(--u));top:calc(62*var(--u))}.nav a:nth-child(3){left:calc(196*var(--u));top:calc(52*var(--u))}.nav a:nth-child(4){left:calc(296*var(--u));top:calc(60*var(--u))}.name{left:calc(18*var(--u));right:auto;top:calc(14*var(--u));font-size:16px}
+.hero h1{left:calc(16*var(--u));top:calc(124*var(--u));font-size:calc(74*var(--u))}.hero h1 .r{margin-left:0;text-shadow:4px 4px 0 var(--ts)}html:not(.wf) .hero h1{font-size:calc(67*var(--u))}
+.b1{left:calc(126*var(--u));top:calc(300*var(--u));width:calc(280*var(--u));height:calc(196*var(--u))}.disc{left:calc(170*var(--u));top:calc(304*var(--u));width:calc(204*var(--u))}.b2{left:calc(-30*var(--u));top:calc(360*var(--u));width:calc(180*var(--u));height:calc(180*var(--u))}.b3{left:calc(-10*var(--u));top:calc(700*var(--u));width:calc(230*var(--u));height:calc(130*var(--u))}.b4{left:calc(280*var(--u));top:calc(600*var(--u));width:calc(150*var(--u));height:calc(150*var(--u))}
+.hero .card{font-size:15.5px;padding:12px 16px;box-shadow:6px 6px 0 var(--ink)}.hero .card b{font-size:24px}.c2{left:calc(20*var(--u));top:calc(484*var(--u));width:calc(236*var(--u))}.c1{left:calc(24*var(--u));top:calc(706*var(--u));width:calc(226*var(--u))}.pr{left:calc(112*var(--u));top:calc(614*var(--u))}.pr .n{font-size:calc(58*var(--u));text-shadow:3px 3px 0 var(--ps)}.pr p{font-size:14.5px;margin-top:4px}.pr p span{padding:1px 8px;border-width:2px}.wv{left:calc(16*var(--u));top:calc(318*var(--u));width:calc(120*var(--u))}.dots{right:calc(6*var(--u));top:calc(764*var(--u));width:calc(80*var(--u));height:calc(60*var(--u));background-size:20px 20px;background-image:radial-gradient(circle,var(--tt) 3px,transparent 3.5px)}.hr{left:auto;right:calc(14*var(--u));top:calc(848*var(--u));font-size:14px}.mini{display:none}
+.sec{padding:66px 18px 72px}.sec h2{font-size:12.4vw}.bench{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:28px}.bins{gap:10px}.bins button{font-size:14px;padding:10px 2px 8px;border-width:2.5px;box-shadow:3px 3px 0 var(--ink)}.bins small{font-size:12.5px}.scale{padding:14px 14px 18px}.out .n{font-size:36px}.out small{font-size:17px}.act{gap:9px}.act .tag{font-size:14px;padding:8px 8px}.wt::before{width:200px;height:200px}.pane{grid-template-columns:1fr}.pane>div:first-child{border-right:0;border-bottom:3px solid}.pane>div:first-child svg{min-height:0;height:auto}.pane .tx{padding:22px 20px 26px}.pane h3{font-size:32px}.how .tabs{gap:9px}.how .tabs .tag{font-size:15px;padding:8px 13px}.tix{grid-template-columns:1fr;gap:24px;margin-top:34px}.tix li:nth-child(n){translate:none}.cls::before{width:110px;height:110px;top:24px;right:-34px}.way{grid-template-columns:minmax(0,1fr);gap:34px}.way dl{grid-template-columns:5em 1fr}footer{padding:24px 18px 30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+// 見出しの書体が届いたら html に wf を付ける。付くまでは、少し小さく出して切れを防ぐ
+(() => { const c = () => { if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'Kaisei Tokumin' && f.status === 'loaded')) document.documentElement.classList.add('wf'); }; document.fonts.addEventListener('loadingdone', c); document.fonts.ready.then(c); addEventListener('load', c); })();
+</script>
+<main>
+<section class="hero" id="top">
+  <nav class="nav" aria-label="店の案内"><a class="tag" href="#hakari">量り台</a><a class="tag" href="#ana">えらび方</a><a class="tag" href="#kyo">夜の会</a><a class="tag" href="#michi">道順</a></nav>
+  <div class="a name">貝と角　ボタン店<span class="nb">（架空の店）</span></div>
+  <div class="sh b1"></div><div class="sh b2"></div><div class="sh b3"></div><div class="sh b4"></div>
+  <button class="a disc" id="disc" aria-label="大きなボタンを回して、別のボタンに替える"></button>
+  <h1 class="s"><span>ボタン、</span><span class="r">量り売り。</span></h1>
+  <svg class="a wv" viewBox="0 0 304 40" aria-hidden="true"><path d="M2 20q18.75-26 37.5 0t37.5 0 37.5 0 37.5 0 37.5 0 37.5 0 37.5 0 37.5 0" fill="none" stroke="var(--red)" stroke-width="6.5" stroke-linecap="round"/></svg>
+  <div class="a dots" aria-hidden="true"></div>
+  <div class="a card c2"><b class="s">今週のひと山</b>閉めた洋裁店から、貝ボタンが38キロ。色がそろうのは今だけ。</div>
+  <div class="a card c1"><b class="s">水曜は、夜の会</b>19時から、付け直しを手伝う。服を1枚だけどうぞ。</div>
+  <div class="a pr"><div class="n">120<span class="en">円</span></div><p><span>どれでも、10グラムの値段</span></p></div>
+  <div class="a hr">火曜から土曜　12時–19時</div>
+</section>
+
+<section class="sec wt" id="hakari">
+  <h2 class="s">ひとつかみ、<br class="sp">のせて。</h2>
+  <p class="lead" style="position:relative">箱を押すと、ひとつかみが皿にのります。混ぜても値段は同じ。</p>
+  <div class="bench">
+    <div class="bins" id="bins"></div>
+    <div class="card scale">
+      <svg id="pan" viewBox="0 0 540 430" role="img" aria-label="ボタンをのせる皿と、目盛りのある台"></svg>
+      <div class="out" role="status"><span class="n"><span id="gr">0</span><small>グラム</small></span><span class="n y"><span id="yen">0</span><small>円</small></span></div>
+      <div class="act"><button class="tag" id="undo">ひとつかみ戻す</button><button class="tag" id="clear">空にする</button><button class="tag" id="keep">取り置く</button></div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="ana">
+  <h2 class="s">穴の数で、<br class="sp">えらぶ。</h2>
+  <div class="tabs" role="tablist" aria-label="ボタンの種類"><button class="tag" role="tab" id="t0" aria-controls="pane">2つ穴</button><button class="tag" role="tab" id="t1" aria-controls="pane">4つ穴</button><button class="tag" role="tab" id="t2" aria-controls="pane">足つき</button></div>
+  <div class="card pane" id="pane" role="tabpanel"><div><svg id="cloth" viewBox="0 0 620 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><div class="tx"><h3 class="s" id="hn"></h3><p id="hp"></p><dl id="hd"></dl></div></div>
+</section>
+
+<section class="sec cls" id="kyo">
+  <h2 class="s">水曜の、<br class="sp">夜の会。</h2>
+  <p class="lead" style="font-weight:700">1回6人まで。針と糸はあります。500円、お茶つき。</p>
+  <ul class="tix" id="tix"></ul>
+</section>
+
+<section class="sec way" id="michi">
+  <div><h2 class="s">坂の途中、<br>階段を上がる。</h2><dl><dt>場所</dt><dd>かざみ坂商店街、豆腐屋の2階</dd><dt>あけている</dt><dd>火曜から土曜　12時から19時</dd><dt>持ち物</dt><dd>付けたい服か、残っているボタン1つ。同じ厚みの物をさがします</dd></dl></div>
+  <div class="card map"><svg viewBox="0 0 600 420" role="img" aria-label="坂道の地図。橋のたもとから坂を上がり、豆腐屋の2階"><path d="M-20 392C140 372 180 300 320 262S520 170 640 60" fill="none" stroke="var(--ink)" stroke-width="86"/><path d="M-20 392C140 372 180 300 320 262S520 170 640 60" fill="none" stroke="var(--bg)" stroke-width="78"/><path d="M-20 392C140 372 180 300 320 262S520 170 640 60" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="14 14"/><g stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"><path d="M40 210h110v90H40z" fill="var(--mus)"/><path d="M30 210l65-50 65 50z" fill="var(--red)"/><path d="M280 60h140v138H280z" fill="var(--pa)"/><path d="M280 128h140v70H280z" fill="var(--mus)"/><path d="M268 60h164l-20-36H288z" fill="var(--red)"/><path d="M302 78h40v34h-40zM358 78h40v34h-40z" fill="var(--cob)"/><path d="M430 196v-20h20v-20h20v-20" fill="none"/><path d="M430 290h130v90H430z" fill="var(--pur)"/><circle cx="220" cy="106" r="38" fill="var(--mus)"/></g><circle cx="209" cy="106" r="5" fill="var(--ink)"/><circle cx="231" cy="106" r="5" fill="var(--ink)"/><text x="58" y="262">パン屋</text><text x="318" y="172">豆腐屋</text><g><rect x="440" y="60" width="112" height="42" fill="var(--pa)" stroke="var(--ink)" stroke-width="3"/><text x="496" y="89" text-anchor="middle">ここ！</text></g><rect x="444" y="314" width="102" height="40" fill="var(--pa)" stroke="var(--ink)" stroke-width="3"/><text x="495" y="341" text-anchor="middle">八百屋</text></svg></div>
+</section>
+</main>
+<footer><span>貝と角　古いボタンの量り売り</span><span>店、値段、催しはすべて架空の例です</span></footer>
+<script>
+const $ = i => document.getElementById(i), f = v => +v.toFixed(1), SVG = (s, v = '-52 -52 104 104') => `<svg viewBox="${v}" aria-hidden="true">${s}</svg>`;
+// ボタンの種類：[名前, 素材, 地の色, 影の色, 穴の数（0は足つき）, 模様, 1つの重さg]。ここを替えると、箱と皿と値段が変わる
+const B = [['白い貝', '貝', '#F1EADB', '#B9AE9A', 4, 'shell', .9], ['黒い角', '角', '#2A2320', '#0E0B0A', 4, 'horn', 1.6], ['赤い樹脂', '樹脂', '#D5402F', '#8E1F14', 2, '', .8], ['まるい木', '木', '#C08A4E', '#7C5123', 2, 'wood', 1.1],
+  ['真ちゅう', '金属', '#DDB145', '#8F6A15', 0, 'metal', 3.2], ['青い樹脂', '樹脂', '#3C78D8', '#1E458C', 4, '', .9], ['べっこう', '樹脂', '#B4601C', '#6B2F08', 4, 'horn', 1.2], ['緑のガラス', '硝子', '#3F9A74', '#1C5B41', 0, 'metal', 2.4]];
+function button(b, r = 48, id = '') { // 円の中心は 0,0。穴、ふち、つやを重ねる
+  const [, , c, d, h, p] = b, k = r / 48; let o = `<circle cx="0" cy="${f(3.5 * k)}" r="${r}" fill="${d}"/><circle r="${r}" fill="${c}"/>`;
+  if (p === 'shell') o += [[-14, -20, 22, '#fff'], [16, 8, 20, '#F4CFD8'], [-10, 20, 18, '#CFE6E2']].map(([x, y, q, z]) => `<circle cx="${f(x * k)}" cy="${f(y * k)}" r="${f(q * k)}" fill="${z}" opacity=".55"/>`).join('');
+  if (p === 'horn') o += `<g fill="none" stroke="${c === '#2A2320' ? '#8A6A4C' : '#F2B04A'}" stroke-width="${f(5 * k)}" stroke-linecap="round" opacity=".6"><path d="M${f(-30 * k)} ${f(-20 * k)}Q0 ${f(-34 * k)} ${f(28 * k)} ${f(-22 * k)}M${f(-34 * k)} ${f(14 * k)}Q${f(-6 * k)} ${f(2 * k)} ${f(34 * k)} ${f(12 * k)}"/></g>`;
+  if (p === 'wood') o += `<g fill="none" stroke="${d}" stroke-width="${f(2 * k)}" opacity=".55"><ellipse cx="${f(-6 * k)}" rx="${f(12 * k)}" ry="${f(17 * k)}"/><ellipse cx="${f(-6 * k)}" rx="${f(22 * k)}" ry="${f(28 * k)}"/><path d="M${f(24 * k)} ${f(-34 * k)}Q${f(38 * k)} 0 ${f(24 * k)} ${f(34 * k)}"/></g>`;
+  o += `<circle r="${f(r * .97)}" fill="none" stroke="${d}" stroke-width="${f(2.5 * k)}"/><circle r="${f(r * .7)}" fill="none" stroke="${d}" stroke-width="${f(3.5 * k)}" opacity=".7"/><path d="M${f(-r * .8)} ${f(-r * .28)}A${f(r * .85)} ${f(r * .85)} 0 0 1 ${f(-r * .1)} ${f(-r * .84)}" fill="none" stroke="#fff" stroke-width="${f(5 * k)}" stroke-linecap="round" opacity=".72"/>`;
+  if (!h) o += `<path d="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const q = i * .6283 - 1.571, R = r * (i % 2 ? .24 : .54); return (i ? 'L' : 'M') + f(Math.cos(q) * R) + ' ' + f(Math.sin(q) * R); }).join('')}z" fill="${d}" opacity=".75"/>`;
+  return o + (h === 4 ? [[-1, -1], [1, -1], [-1, 1], [1, 1]] : h ? [[-1, 0], [1, 0]] : []).map(([x, y]) => `<circle cx="${f(x * r * .21)}" cy="${f(y * r * .21)}" r="${f(r * .115)}" fill="#17110D"/>`).join('');
+}
+// 1枚目の大きなボタン。押すと回って、次の種類に替わる
+const big = [1, 0, 2, 4, 6]; let bi = 0;
+const drawBig = () => { const b = B[big[bi]], t = b[4] === 4 ? '<path d="M-42 -42L42 42M42 -42L-42 42" stroke="#D5402F" stroke-width="13" stroke-linecap="round"/><path d="M-36 -38L46 44M36 -44L-46 38" stroke="#F0795F" stroke-width="3" stroke-linecap="round"/>' : ''; $('disc').innerHTML = `<svg viewBox="-206 -206 412 418" aria-hidden="true" style="rotate:${bi * 72}deg"><circle cx="9" cy="11" r="200" fill="var(--ink)"/>${button(b, 200)}<g>${t}</g></svg>`; };
+$('disc').onclick = () => { bi = (bi + 1) % big.length; const s = $('disc').firstChild; s.style.rotate = (parseFloat(s.style.rotate) + 200) + 'deg'; setTimeout(drawBig, 260); }; drawBig();
+document.querySelector('.hero').insertAdjacentHTML('beforeend', [[2, 772, 214, 62, -8], [5, 1290, 470, 74, 10], [3, 1330, 214, 58, 20], [0, 604, 688, 66, 12], [6, 492, 706, 50, 0]].map(([k, x, y, w, r]) => `<div class="a mini" style="left:calc(${x}*var(--u));top:calc(${y}*var(--u));width:calc(${w}*var(--u));rotate:${r}deg">${SVG(button(B[k]))}</div>`).join(''));
+
+// 量り台
+const hand = 8; let load = [];
+$('bins').innerHTML = B.map((b, i) => `<button data-i="${i}">${SVG(button(b))}${b[0]}<small>${b[1]}・約${Math.round(b[6] * hand)}g</small></button>`).join('');
+const rnd = s => { const x = Math.sin(s * 127.1 + 11.7) * 43758.5; return x - Math.floor(x); };
+function weigh(fresh) {
+  const g = Math.round(load.reduce((s, i) => s + B[i][6] * hand, 0)), yen = Math.round(g * 12), items = load.flatMap((i, h) => Array.from({ length: hand }, (_, j) => [i, h, j]));
+  // 下の段から、皿の幅に合わせて積む
+  const cols = 13, pile = items.map(([i, h, j], n) => { const row = Math.floor(n / cols), c = n % cols, w = 27 - Math.min(row, 9) * .9; return `<g transform="translate(${f(270 + (c - 6) * w + (row % 2 ? 9 : -4) + rnd(n) * 8 - 4)} ${f(152 - row * 17 - rnd(n + 50) * 6 - (1 - ((c - 6) / 6) ** 2) * -8)}) rotate(${Math.round(rnd(n + 9) * 360)})">` + `<g class="${fresh && h === load.length - 1 ? 'drop' : ''}" style="animation-delay:${j * 25}ms">${button(B[i], 17)}</g></g>`; }).join('');
+  const tick = Array.from({ length: 21 }, (_, i) => `<path d="M270 ${i % 5 ? 262 : 256}V274" transform="rotate(${i * 12 - 120} 270 330)" stroke="var(--ink)" stroke-width="${i % 5 ? 2.5 : 4.5}"/>`).join(''), num = [0, 50, 100, 150, 200].map((v, i) => { const q = (i * 60 - 120 - 90) / 57.3; return `<text x="${f(270 + Math.cos(q) * 43)}" y="${f(330 + Math.sin(q) * 43 + 5)}" text-anchor="middle" style="font:900 14px 'Zen Kaku Gothic Antique',sans-serif;fill:var(--ink)">${v}</text>`; }).join('');
+  $('pan').innerHTML = `<path d="M150 428L186 226H354L390 428z" fill="var(--red)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><path d="M254 186h32v44h-32z" fill="var(--mus)" stroke="var(--ink)" stroke-width="5"/><circle cx="270" cy="330" r="80" fill="var(--pa)" stroke="var(--ink)" stroke-width="5"/>${tick}${num}<g class="ndl" style="rotate:${Math.min(g, 205) * 1.2 - 120}deg"><path d="M264 344L270 268L276 344z" fill="var(--cob)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></g><circle cx="270" cy="330" r="8" fill="var(--ink)"/>${pile}<path d="M44 150H496Q470 196 400 196H140Q70 196 44 150z" fill="var(--mus)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`;
+  $('gr').textContent = g; $('yen').textContent = yen.toLocaleString(); for (const k of ['undo', 'clear', 'keep']) $(k).disabled = !load.length; return g;
+}
+const say = s => { $('msg').textContent = s; };
+$('bins').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (load.length >= 13) return say('皿がいっぱいです。取り置くか、少し戻してください。'); load.push(+b.dataset.i); weigh(1); say(`${B[b.dataset.i][0]}を8つ、のせました。`); };
+$('undo').onclick = () => { load.pop(); weigh(); say('最後のひとつかみを戻しました。'); }; $('clear').onclick = () => { load = []; weigh(); say('皿を空にしました。'); };
+$('keep').onclick = () => { const g = $('gr').textContent; say(`${g}グラムを、紙袋に入れて土曜まで取り置きます（見本なので、本当には届きません）。`); };
+load = [1, 0, 2, 5, 3, 0, 4]; weigh(); say('はじめに7回ぶん、のせてあります。');
+
+// 穴の数
+const H = [['細い布には、2つ穴', 'ブラウスやシャツに。糸の線が1本なので、向きをそろえると、きちんと見えます。', [['向く服', 'ブラウス、子ども服'], ['糸の通し方', '3回通して、根元を2巻き'], ['取れにくさ', 'ふだん着ならじゅうぶん']], 2],
+  ['よく動く所は、4つ穴', '上着のそで口や、ズボンに。糸が2本に分かれるので、片方が切れても落ちません。', [['向く服', '上着、作業着、ズボン'], ['糸の通し方', '十字か平行に、2回ずつ'], ['取れにくさ', 'いちばん強い']], 1],
+  ['厚い布には、足つき', 'コートや、編んだ上着に。裏の足が布の厚みを受けるので、表がへこみません。', [['向く服', 'コート、厚手の上着'], ['糸の通し方', '足に5回、裏に小さな力ボタン'], ['取れにくさ', '重いので、年に1度は見直す']], 4]];
+function tab(i, focus) { [0, 1, 2].forEach(k => { const t = $('t' + k); t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); if (focus) $('t' + i).focus(); $('pane').setAttribute('aria-labelledby', 't' + i);
+  const h = H[i], b = B[h[3]], th = b[4] === 4 ? '<path d="M-27 -27L27 27M27 -27L-27 27" />' : b[4] ? '<path d="M-27 0H27"/>' : ''; $('hn').textContent = h[0]; $('hp').textContent = h[1]; $('hd').innerHTML = h[2].map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('cloth').innerHTML = `<path d="M-10 -10H640V440H-10z" fill="var(--pur)"/><path d="M-10 120Q160 70 320 150T640 120V440H-10z" fill="var(--oli)" stroke="var(--ink)" stroke-width="5"/><path d="M-10 146Q160 96 320 176T640 146" fill="none" stroke="var(--pa)" stroke-width="5" stroke-dasharray="20 13"/><g transform="translate(300 236)"><circle cx="9" cy="12" r="130" fill="var(--ink)"/>${button(b, 130)}<g stroke="var(--mus)" stroke-width="11" stroke-linecap="round">${th}</g></g><path d="M330 262C420 330 470 250 520 300" fill="none" stroke="var(--mus)" stroke-width="7" stroke-linecap="round"/><path d="M508 310L586 396" stroke="var(--ink)" stroke-width="17" stroke-linecap="round"/><path d="M508 310L586 396" stroke="#E9EDF2" stroke-width="8" stroke-linecap="round"/><circle cx="514" cy="316" r="3" fill="var(--ink)"/><g transform="translate(88 336) rotate(-14) scale(.78)">${button(b, 52)}</g><g transform="translate(528 78) rotate(20) scale(.6)">${button(b, 52)}</g>`; }
+[0, 1, 2].forEach(i => { $('t' + i).onclick = () => tab(i); $('t' + i).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); tab((i + d + 3) % 3, 1); } }; }); tab(0);
+
+// 夜の会：席を1つ取る、返す
+const K = [['1/13', '取れかけを直す', 'まずは玉どめから。シャツ1枚で30分。', 4], ['1/20', '全部を付け替える', '古い上着を、別の顔にする夜。', 5], ['1/27', '穴をかがる', 'ほつれた穴のふちを、糸で直します。', 2], ['2/3', '余りで飾りを作る', 'ひとつかみのボタンを、首飾りに。', 6]], mine = new Set();
+const seats = () => { $('tix').innerHTML = K.map((k, i) => { const me = mine.has(i), full = k[3] >= 6; return `<li class="card"><div class="n">${k[0]}</div><h3 class="s">${k[1]}</h3><p>${k[2]}</p><div class="seat" role="img" aria-label="6席のうち${k[3] + me}席がうまっている">${Array.from({ length: 6 }, (_, j) => `<i class="${j < k[3] ? 'f' : me && j === k[3] ? 'me' : ''}"></i>`).join('')}</div><button class="tag" data-k="${i}" aria-pressed="${me}" ${full ? 'disabled style="opacity:.55;cursor:default"' : ''}>${full ? '満席です' : me ? '席を返す' : `残り${6 - k[3]}席、1つ取る`}</button></li>`; }).join(''); };
+$('tix').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.k; mine.has(i) ? mine.delete(i) : mine.add(i); seats(); $('tix').querySelector(`[data-k="${i}"]`).focus(); }; seats();
+</script>
+</body>
+</html>

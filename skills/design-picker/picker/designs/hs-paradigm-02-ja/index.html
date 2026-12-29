@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- 1つの大きなつまみに作り込みを集め、ほかを静かにするという考え方と、暗い端末と拡大図の並びを受け継ぎ、題材、文章、つまみの絵、動き、下の区画を作り直した日本語版。出典は SOURCE.md -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みずね｜温室の水やり</title>
+<meta name="description" content="架空の水やりアプリ「みずね」。大きなつまみ1つで、温室の水の時間を決める">
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;600;800&amp;family=Sora:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+@property --v{syntax:'<number>';inherits:true;initial-value:0}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}body,h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;overflow-x:clip;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--ac);outline-offset:4px}.sp{display:none}@media(max-width:760px){.pc{display:none}}
+/* k は端末の中の色。b0〜b3 は、つまみの金属の暗いほうから明るいほう */
+:root{--bg:#e3dfd6;--well:#d3cec3;--ink:#22211e;--sub:#5e5a52;--ac:#ff6426;--act:#c2410c;--tk:#8f897d;--k:#18191c;--kink:#f5f1ea;--ksub:#a8a49b;--kln:#3a3b40;--kwell:#101114;--ktk:#6d6c69;--b0:#0f1012;--b1:#26272b;--b2:#55575d;--b3:#b9bcc4;--num:#f5f1ea;--btn:#ff6426;--bti:#1a0b04;--band:#22211e;--bandi:#f5f1ea}
+[data-theme=a]{--bg:#0f3a30;--well:#0b2d25;--ink:#f4ecd6;--sub:#b7cbbb;--ac:#ffcf4d;--act:#ffcf4d;--tk:#5f8775;--k:#f3ead3;--kink:#17362c;--ksub:#5b6f61;--kln:#cfc6ab;--kwell:#e2d8bc;--ktk:#a99f83;--b0:#5e3f12;--b1:#a87a2c;--b2:#dcb45c;--b3:#fff0be;--num:#3a2506;--btn:#17362c;--bti:#ffe08a;--band:#ffcf4d;--bandi:#17362c}
+[data-theme=a] .phone{--ac:#c98a12}
+[data-theme=b]{--bg:#9fd0f0;--well:#86bde2;--ink:#0c2350;--sub:#28497f;--ac:#1c3fe0;--act:#1c3fe0;--tk:#5a92c0;--k:#ffffff;--kink:#0c2350;--ksub:#53688f;--kln:#d3dfef;--kwell:#e6eef8;--ktk:#a5b9d4;--b0:#93a5bd;--b1:#cbd6e4;--b2:#eef3f9;--b3:#ffffff;--num:#1c3fe0;--btn:#1c3fe0;--bti:#fff;--band:#1c3fe0;--bandi:#fff}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.85 'Murecho','Hiragino Sans','Yu Gothic UI',sans-serif}h1,h2{font-weight:800;line-height:1.24;letter-spacing:-.03em}.n{font-family:'Sora','Murecho','Yu Gothic UI',sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+/* ---- つまみ。--v（0〜60）だけで、弧、指針、溝が動く。大きさは置く場所の幅で決まる */
+.dial{position:relative;aspect-ratio:1;container-type:inline-size;border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.dial:active{cursor:grabbing}.dial.ease{transition:--v .5s cubic-bezier(.2,.8,.2,1)}
+.dial>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.dial line{stroke:var(--tick,var(--tk));stroke-linecap:round}.dial text{fill:var(--tcol,var(--sub));font:600 6.4px 'Sora','Yu Gothic UI',sans-serif;text-anchor:middle}.arc{fill:none;stroke:var(--ac);stroke-width:5.6;stroke-dasharray:var(--v) 200}
+.knob{position:absolute;inset:16.5%;border-radius:50%;background:radial-gradient(circle at 32% 24%,var(--b2),var(--b1) 52%,var(--b0));box-shadow:0 0 0 1.1cqw color-mix(in srgb,var(--b0) 80%,transparent),0 5cqw 8cqw rgba(0,0,0,.42),0 1.6cqw 2.4cqw rgba(0,0,0,.4),inset 0 .5cqw .3cqw color-mix(in srgb,var(--b3) 60%,transparent)}
+.knob i{position:absolute;border-radius:50%;display:block}.fin{inset:0;background:repeating-conic-gradient(var(--b0) 0 1.1deg,var(--b1) 1.6deg 2.6deg,var(--b2) 3deg 3.3deg,var(--b0) 4deg);transform:rotate(calc(var(--v)*4.5deg));-webkit-mask:radial-gradient(closest-side,transparent 71%,#000 71.6% 98.6%,transparent 99.4%);mask:radial-gradient(closest-side,transparent 71%,#000 71.6% 98.6%,transparent 99.4%)}
+.lit{inset:0;background:conic-gradient(from -52deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 40deg,rgba(0,0,0,.3) 120deg,rgba(0,0,0,.52) 185deg,rgba(0,0,0,.12) 250deg,rgba(255,255,255,.12) 310deg,rgba(255,255,255,.5));-webkit-mask:radial-gradient(closest-side,transparent 71%,#000 71.6% 98.6%,transparent 99.4%);mask:radial-gradient(closest-side,transparent 71%,#000 71.6% 98.6%,transparent 99.4%)}
+.cap{inset:14.6%;background:repeating-radial-gradient(circle,rgba(255,255,255,.045) 0 .28cqw,rgba(0,0,0,.05) .28cqw .56cqw),conic-gradient(from 18deg,var(--b1),var(--b2) 34deg,var(--b1) 78deg,var(--b0) 126deg,var(--b1) 172deg,var(--b2) 214deg,var(--b1) 256deg,var(--b0) 304deg,var(--b1));box-shadow:0 0 0 .5cqw var(--b0),inset 0 .5cqw .4cqw color-mix(in srgb,var(--b3) 70%,transparent),inset 0 -1.2cqw 2cqw rgba(0,0,0,.3),0 1cqw 2.4cqw rgba(0,0,0,.45);transition:transform .12s}.press .cap{transform:scale(.975)}
+[data-theme=a] .cap,[data-theme=b] .cap{background:repeating-radial-gradient(circle,rgba(255,255,255,.09) 0 .28cqw,rgba(0,0,0,.035) .28cqw .56cqw),conic-gradient(from 18deg,var(--b2),var(--b3) 34deg,var(--b2) 78deg,var(--b1) 126deg,var(--b2) 172deg,var(--b3) 214deg,var(--b2) 256deg,var(--b1) 304deg,var(--b2))}
+.ptr{inset:0;transform:rotate(calc(-135deg + var(--v)*4.5deg))}.ptr::before{content:"";position:absolute;left:50%;top:1.6%;width:4.6%;height:12.4%;margin-left:-2.3%;border-radius:9cqw;background:var(--ac);box-shadow:0 0 2.4cqw var(--ac),inset 0 .3cqw .2cqw rgba(255,255,255,.5)}
+.read{position:absolute;left:0;right:0;top:30%;text-align:center;color:var(--num);line-height:1;pointer-events:none}.read b{font-size:16.5cqw;letter-spacing:-.05em;font-weight:600}.read span{font:800 4.2cqw 'Murecho','Yu Gothic UI',sans-serif;margin-left:.6cqw}
+/* ---- 1画面目 */
+.hero{position:relative;height:100svh;min-height:700px;overflow:hidden}.brand{position:absolute;left:56px;top:28px;font-weight:800;font-size:24px;display:flex;align-items:center;gap:12px;z-index:3}.brand::before{content:"";width:22px;height:22px;border-radius:50% 50% 50% 0;rotate:135deg;background:var(--ac)}
+.copy{position:absolute;left:56px;top:clamp(88px,12.6svh,120px);z-index:2;pointer-events:none}h1{font-size:clamp(44px,min(5vw,9.2svh),84px)}html:not(.wf) h1{font-size:clamp(40px,min(4.4vw,8.4svh),72px)}
+#big{position:absolute;width:min(76vw,136svh);left:50%;top:100%;translate:-50% -54.5%}#big::before{content:"";position:absolute;inset:-3.4%;border-radius:50%;background:var(--well);box-shadow:inset 0 1.4cqw 3cqw rgba(0,0,0,.14)}
+.foot{position:absolute;left:56px;bottom:34px;z-index:2;width:128px;font-size:15.5px;line-height:1.55}.foot .n{display:block;font-size:44px;line-height:1.1;letter-spacing:-.03em}.foot small{font-size:15px;color:var(--ink);display:block;margin-top:10px}
+.phone{position:absolute;right:88px;top:50%;translate:0 -50%;width:348px;height:min(748px,calc(100svh - 44px));border-radius:54px;background:var(--k);color:var(--kink);box-shadow:0 0 0 9px #0b0b0c,0 0 0 11px #55565b,0 34px 70px rgba(0,0,0,.42);z-index:3;display:flex;flex-direction:column;overflow:hidden;padding:0 26px 22px;--tick:var(--ktk);--tcol:var(--ksub)}[data-theme=b] .phone{box-shadow:0 0 0 9px #0c2350,0 0 0 11px #5674ad,0 34px 70px rgba(12,35,80,.4)}
+.phone::before{content:"";position:absolute;top:12px;left:50%;width:100px;height:28px;margin-left:-50px;border-radius:20px;background:#000}.sb{display:flex;justify-content:space-between;padding:14px 4px 0;font-size:14px;font-weight:600;flex:none}.ttl{display:flex;justify-content:space-between;color:var(--ksub);font-size:15.5px;margin-top:clamp(12px,2.6svh,24px);line-height:1.5}.time{font-size:78px;letter-spacing:-.06em;line-height:1.1;display:flex;align-items:baseline;gap:8px;white-space:nowrap}.time small{font:800 17px 'Murecho','Yu Gothic UI',sans-serif;letter-spacing:0;color:var(--ac)}[data-theme=a] .time small{color:#8a5c05}:root:not([data-theme]) .time small{color:#ff8a56}
+#small{width:300px;margin:auto -2px}.go{background:var(--btn);color:var(--bti);border-radius:99px;font-weight:800;font-size:18px;text-align:center;padding:11px;flex:none;transition:filter .2s}.go:hover{filter:brightness(1.1)}
+.zones{display:flex;gap:10px;margin-top:18px;flex:none}.zones button{flex:1;border-top:4px solid var(--kln);padding-top:8px;color:var(--ksub);font-size:14px;line-height:1.45}.zones b{display:block;font-weight:800;font-size:16px;color:var(--kink)}.zones [aria-pressed=true]{border-color:var(--ac)}
+/* ---- 下の区画 */
+.w{max-width:1328px;margin:0 auto;padding:0 56px}section{padding:108px 0}h2{font-size:clamp(38px,4.4vw,66px)}.lead{max-width:33em;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}.three button{display:block;width:100%;align-self:start}.crop{display:block;aspect-ratio:1.1;border-radius:38px;background:var(--k);overflow:hidden;position:relative;--tick:var(--ktk);--tcol:var(--ksub);transition:translate .25s}.three button:hover .crop{translate:0 -6px}.crop .dial{position:absolute;pointer-events:none}.three b{font-size:27px;font-weight:800;display:block;margin-top:18px;line-height:1.4}
+.week{background:var(--band);color:var(--bandi)}.week :focus-visible{outline-color:var(--bandi)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin-top:48px}.days button{text-align:center;font-weight:800;line-height:1.4;padding:14px 4px 10px;border-radius:26px;position:relative}.days svg{width:100%;overflow:visible}.days circle{fill:none;stroke-width:10;stroke:color-mix(in srgb,var(--bandi) 20%,transparent)}.days .f{stroke:var(--wf,var(--ac));transform:rotate(-90deg);transform-origin:50px 50px}.days text{font:600 25px 'Sora','Yu Gothic UI',sans-serif;fill:var(--bandi);text-anchor:middle}.days [aria-pressed=true]{background:color-mix(in srgb,var(--bandi) 14%,transparent)}[data-theme=a] .week{--wf:#17362c}[data-theme=b] .week{--wf:#fff}
+.tell{display:flex;gap:50px;align-items:baseline;margin-top:34px;border-top:1px solid color-mix(in srgb,var(--bandi) 34%,transparent);padding-top:22px;min-height:112px}.tell .n{font-size:58px;line-height:1.15;white-space:nowrap;letter-spacing:-.04em}.tell .n small{font:800 20px 'Murecho','Yu Gothic UI',sans-serif;margin:0 12px 0 4px;letter-spacing:0}.tell p{max-width:32em}
+footer{padding:28px 0;font-size:16px}footer .w{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:1180px) and (min-width:761px){#big{left:34%}.foot{display:none}.phone{right:36px}}
+@media(max-width:760px){body{font-size:16.5px}.sp{display:inline}.hero{height:auto;min-height:0;display:flex;flex-direction:column}#big{display:none}.brand{z-index:4;position:absolute;left:22px;top:18px;font-size:19px;color:var(--kink)}.brand::before{width:17px;height:17px}.phone,[data-theme=b] .phone{position:static;translate:none;width:100%;height:100svh;min-height:680px;border-radius:0 0 40px 40px;box-shadow:none;padding:64px 22px 24px}.phone::before,.sb{display:none}.time{font-size:86px}#small{width:min(92vw,calc(100svh - 420px));margin:auto}.copy{order:2;position:static;padding:46px 18px 0}h1,html:not(.wf) h1{font-size:10.8vw}.foot{order:3;position:static;width:auto;padding:16px 18px 44px}
+.w{padding:0 18px}section{padding:64px 0}h2{font-size:9.6vw}.three{grid-template-columns:1fr;gap:34px}.days{grid-template-columns:repeat(4,1fr);gap:8px}.tell{display:block}.tell p{margin-top:8px;min-height:5.6em}footer .w{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dial.ease,.crop,.cap{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top"><div class="brand">みずね</div>
+<div class="copy"><h1>ひねった分だけ、<br>水が出る。</h1></div>
+<div class="dial" id="big"></div>
+<div class="foot"><span class="n" id="lit"></span>出る水の量<small>架空の<br class="pc">アプリの例です</small></div>
+<main class="phone" aria-label="水やりのアプリ"><div class="sb"><span>6:20</span><span>92%</span></div><div class="ttl"><span id="zn"></span><span id="st" role="status"></span></div><div class="time n"><span id="tm"></span><small id="tl"></small></div><div class="dial" id="small"></div><button class="go" type="button" id="go"></button><div class="zones" id="zones" role="group" aria-label="温室を選ぶ"></div></main>
+</header>
+<section><div class="w"><h2>覚えることは、<br class="sp">三つだけ。</h2><p class="lead">手袋のまま、ぬれた手のまま使えるように、大事な操作をつまみ1つに集めました。下のつまみは、さわると動きます。</p><div class="three" id="three"></div></div></section>
+<section class="week"><div class="w"><h2>一週間も、<br class="sp">輪で読む。</h2><div class="days" id="days"></div><div class="tell"><span class="n" id="dn"></span><p id="dt" role="status"></p></div></div></section>
+<footer><div class="w"><span>みずね（架空のアプリの例です。温室も数字も実在しません）</span><a href="#top">つまみへ戻る</a></div></footer>
+<script>
+// 見出しの書体が届いたら html に wf を付ける。付くまでは、幅の広い手元の書体でも切れない大きさで出す
+(() => { const c = () => { if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'Murecho' && f.status === 'loaded')) document.documentElement.classList.add('wf'); }; document.fonts.addEventListener('loadingdone', c); document.fonts.ready.then(c); addEventListener('load', c); })();
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], MAX = 60, LPM = 4;
+const pt = (r, v) => { const a = (-225 + v * 4.5) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(2), (r * Math.sin(a)).toFixed(2)]; };
+const ring = every => `<svg viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({ length: 61 }, (_, i) => { const m = i % 5 === 0, a = pt(m ? 88.5 : 90.6, i), b = pt(95.4, i); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-width="${m ? 1.5 : .8}"/>`; }).join('')}<path class="arc" pathLength="60" d="M${pt(93, 0)}A93 93 0 1 1 ${pt(93, 60)}"/>${Array.from({ length: 60 / every + 1 }, (_, i) => { const p = pt(78.6, i * every); return `<text x="${p[0]}" y="${+p[1] + 2.3}">${i * every}</text>`; }).join('')}</svg>`;
+const knob = '<div class="knob"><i class="fin"></i><i class="lit"></i><i class="cap"></i><i class="ptr"></i></div>';
+$('#big').innerHTML = ring(5) + knob + '<div class="read n"><b id="bn"></b><span>分</span></div>'; $('#small').innerHTML = ring(10) + knob;
+const Z = [['1番', 'いちご', 12], ['2番', 'きゅうり', 18], ['3番', 'トマト', 24]]; let z = 2, v = 24, run = false, done = false, last = 0; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dials = [$('#big'), $('#small')];
+function draw(ease) { dials.forEach(d => { d.classList.toggle('ease', !!ease); d.style.setProperty('--v', v); d.setAttribute('aria-valuenow', Math.ceil(v)); d.setAttribute('aria-valuetext', `${Math.ceil(v)}分`); }); const s = Math.round(v * 60), m = Math.floor(s / 60); $('#tm').textContent = `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; $('#bn').textContent = Math.ceil(v); $('#lit').textContent = Math.round(v * LPM) + 'L'; $('#tl').textContent = run ? 'のこり' : 'の水やり';
+  const g = run ? '水を止める' : done ? 'もう一度' : '水を出す'; if ($('#go').textContent !== g) $('#go').textContent = g; const t = run ? '60倍速の見本' : done ? '終わりました' : v ? '準備よし' : '0分です'; if ($('#st').textContent !== t) $('#st').textContent = t; }
+function zones() { $('#zn').textContent = `${Z[z][0]}の温室・${Z[z][1]}`; $('#zones').innerHTML = Z.map((x, i) => `<button type="button" aria-pressed="${i === z}"><b>${x[1]}</b>${x[2]}分</button>`).join(''); $$('#zones button').forEach((b, i) => b.onclick = () => { z = i; v = Z[i][2]; run = done = false; zones(); draw(true); $$('#zones button')[i].focus(); }); }
+const set = n => { n = Math.max(0, Math.min(MAX, Math.round(n))); if (n !== Math.round(v) || run) navigator.vibrate?.(4); v = n; Z[z][2] = n; done = false; const b = $$('#zones button')[z]; b.lastChild.data = n + '分'; };
+const toggle = () => { if (run) { run = false; v = Math.ceil(v); } else { if (done || v < .02) { v = Z[z][2] || 10; done = false; } run = true; last = performance.now(); requestAnimationFrame(loop); } draw(); };
+function loop(t) { if (!run) return; v = Math.max(0, v - (t - last) / 1000); last = t; if (v <= 0) { run = false; done = true; } draw(); if (run) requestAnimationFrame(loop); }
+$('#go').onclick = toggle;
+dials.forEach(d => { d.tabIndex = 0; d.setAttribute('role', 'slider'); d.setAttribute('aria-label', '水を出す時間。中央を押すと、始まるか止まる'); d.setAttribute('aria-valuemin', 0); d.setAttribute('aria-valuemax', MAX); let a0 = null, raw = 0, moved = 0; const ang = e => { const r = d.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  d.onpointerdown = e => { if (e.button) return; a0 = ang(e); raw = v; moved = 0; d.setPointerCapture(e.pointerId); d.classList.add('press'); };
+  d.onpointermove = e => { if (a0 == null) return; let q = ang(e), dd = q - a0; if (dd > 180) dd -= 360; if (dd < -180) dd += 360; a0 = q; moved += Math.abs(dd); if (moved < 1.5) return; if (run) run = false; raw = Math.max(0, Math.min(MAX, raw + dd / 4.5)); set(raw); draw(); };
+  d.onpointerup = e => { if (a0 == null) return; const r = d.getBoundingClientRect(), far = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / r.width; a0 = null; d.classList.remove('press'); if (moved < 1.5 && far < .29) toggle(); }; d.onpointercancel = () => { a0 = null; d.classList.remove('press'); };
+  d.onkeydown = e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key]; if (k) { e.preventDefault(); run = false; set(Math.ceil(v) + k); draw(true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); run = false; set(e.key === 'Home' ? 0 : MAX); draw(true); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }; });
+// ---- 拡大図3つ
+const C3 = [['回す', '1目もりで1分。右へ回すと増え、左へ回すと減ります。', 'width:190%;left:-14%;top:-16%', 20, [38, 12, 27]], ['押す', 'まん中を押すと水が出ます。もう一度押すと止まります。', 'width:150%;left:-25%;top:-32%', 34, [34]], ['離す', '手を離せば、あとは待つだけ。色の輪が短くなっていきます。', 'width:176%;left:-62%;top:-12%', 44, [0, 44]]];
+$('#three').innerHTML = C3.map(c => `<button type="button"><span class="crop"><span class="dial ease" style="${c[2]};--v:${c[3]};display:block">${ring(5)}${knob.replace(/div/g, 'span').replace('class="knob"', 'class="knob" style="display:block"')}</span></span><b>${c[0]}</b>${c[1]}</button>`).join('');
+$$('#three button').forEach((b, i) => { const d = b.querySelector('.dial'); let k = 0; b.onclick = () => { if (i === 1) { d.classList.add('press'); setTimeout(() => d.classList.remove('press'), 220); d.style.transition = calm ? 'none' : '--v .9s linear'; const n = +d.style.getPropertyValue('--v'); d.style.setProperty('--v', n > 30 ? 26 : 34); } else { const to = C3[i][4][k++ % C3[i][4].length]; d.style.transition = calm ? 'none' : i === 2 ? `--v ${to ? .6 : 2.4}s ${to ? 'ease' : 'linear'}` : ''; d.style.setProperty('--v', to); } }; });
+// ---- 一週間
+const D = [['月', 54, 'くもり。いつもの長さで、三つとも朝のうちに終わりました。'], ['火', 42, '朝から雨。温室の中もしめっていたので、きゅうりを12分へらしました。'], ['水', 54, '晴れ。いつもの長さに戻しました。'], ['木', 76, '昼に34度まで上がった日。トマトだけ、夕方にもう一度出しています。'], ['金', 60, '暑さが残り、いちごを6分のばしました。'], ['土', 48, '風のある日。葉が早く乾くので、短く切りあげました。'], ['日', 30, 'トマトの土を休ませる日。いちごときゅうりにだけ出しました。']];
+$('#days').innerHTML = D.map(d => { const c = 2 * Math.PI * 41; return `<button type="button" aria-label="${d[0]}曜日 ${d[1]}分"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><circle class="f" cx="50" cy="50" r="41" stroke-dasharray="${(c * d[1] / 80).toFixed(1)} 999"/><text x="50" y="59">${d[1]}</text></svg>${d[0]}</button>`; }).join('');
+const day = i => { $$('#days button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('#dn').innerHTML = `${D[i][1]}<small>分</small>${D[i][1] * LPM}<small>L</small>`; $('#dt').textContent = `${D[i][0]}曜日。${D[i][2]}`; }; $$('#days button').forEach((b, i) => b.onclick = () => day(i)); day(3);
+zones(); draw();
+})();
+</script>
+</body>
+</html>

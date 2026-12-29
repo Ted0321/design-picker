@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24人の買い物に、ついて歩いた（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+HarunoUmi:wght@700&family=Zen+Kurenaido&family=BIZ+UDPGothic&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Kaisei+HarunoUmi:wght@700&family=Zen+Kurenaido&family=BIZ+UDPGothic&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --bg:#F5EDDA; --ink:#2B2620; --sub:#665B4C; --g0:#E25A43; --g1:#23705A; --g2:#DB9A1D; --g3:#5B3F86; --eye:#F5EDDA; --dt:rgba(43,38,32,.09); --wash:#FBF6EA; --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#1B2342; --ink:#F6EFDC; --sub:#BCC3DE; --g0:#FF8A70; --g1:#6FD3B2; --g2:#FFCB52; --g3:#B9A0FF; --eye:#1B2342; --dt:rgba(246,239,220,.1); --wash:#27315A; } /* 夜の紺 */
+  :root[data-theme="b"] { --bg:#A9D3CC; --ink:#152F38; --sub:#2A4A52; --g0:#C93A3F; --g1:#0E5A6B; --g2:#F7F0B8; --g3:#4B2F78; --eye:#A9D3CC; --dt:rgba(21,47,56,.12); --wash:#C6E4DE; } /* 水色 */
+  .deck section { background: radial-gradient(var(--dt) 1.1px,transparent 1.5px) 0 0/24px 24px var(--bg); color: var(--ink); font: 400 19px/1.75 'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .t { font-family: 'Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 700 !important; line-height: 1.32; letter-spacing: -.01em; } h2.t { position: absolute; left: 64px; top: 44px; font-size: 54px; } .sb { position: absolute; left: 66px; top: 124px; font-size: 20px; color: var(--sub); }
+  .h, svg .h { font-family: 'Zen Kurenaido','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif; font-weight: 400; -webkit-text-stroke: .022em currentColor; } .h { font-size: 26px; line-height: 1.38; } svg .h { font-size: 25px; stroke: var(--ink); stroke-width: .5px; }
+  .ft { position: absolute; left: 64px; right: 64px; bottom: 26px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--sub); }
+  svg text { font: 400 19px 'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--ink); } svg .t { font: 700 23px 'Kaisei HarunoUmi','Hiragino Mincho ProN','Yu Mincho',serif; }
+  .ln { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .dash { stroke-dasharray: .1 8; stroke-width: 2.6; } .fi { fill: var(--wash); }
+  .g { transform-box: fill-box; transform-origin: center; } .active .g { animation: bloom .6s cubic-bezier(.2,1.3,.4,1) both; } @keyframes bloom { from { transform: scale(.2); opacity: 0; } }
+  .key { display: grid; grid-template-columns: 22px 1fr auto; gap: 5px 12px; align-items: center; line-height: 1.5; } .key i { width: 17px; height: 17px; border-radius: 50%; }
+  .p1 h1 { position: absolute; left: 60px; top: 46px; font-size: 68px; line-height: 1.26; }
+  .p4 .c { position: absolute; top: 566px; width: 300px; text-align: center; } .p4 .c h3 { font-size: 27px; } .p4 .c .h { margin-top: 6px; line-height: 1.36; font-size: 25px; } .p4 .c p { font-size: 18px; color: var(--sub); line-height: 1.5; }
+  .p5 .c { position: absolute; top: 452px; width: 270px; } .p5 .c h3 { font-size: 29px; } .p5 .c p { font-size: 18.5px; line-height: 1.65; margin-top: 8px; }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<!-- 1 表紙：点線の道に、24人を1人1つの粒で並べる -->
+<section class="active p1"><h1 class="t"><span data-w="330" style="display:block">24人の</span><span data-w="400" style="display:block">買い物に、</span><span data-w="450" style="display:block">ついて歩いた</span></h1>
+<p class="ab" style="left:64px;top:322px;width:360px;font-size:18.5px;line-height:1.75">スーパーの入口からレジまで、<br>だまって後ろを歩いた7日間。<br>どこで足が止まったかを、<br>1人1つの粒で記録した。</p>
+<svg class="ab" id="road" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="月曜から日曜まで、24人の買い物を1人1つの粒で並べた図。粒の大きさは買った数、とげは足が止まった回数、しっぽの長さは店にいた時間"></svg>
+<div class="ab key" style="left:64px;top:648px;width:300px;font-size:18px"><i style="background:var(--g0)"></i><span>仕事帰り</span><span>7人</span><i style="background:var(--g1)"></i><span>子ども連れ</span><span>7人</span><i style="background:var(--g3)"></i><span>年配の人</span><span>6人</span><i style="background:var(--g2)"></i><span>学生</span><span>4人</span></div>
+<p class="ab h" style="left:800px;top:412px;rotate:-2deg">木曜の夜。しょうゆの前で<br>4回も行ったり来たり</p>
+<p class="ab h" style="left:1112px;top:476px;rotate:2deg">学生は早い。<br>火曜の人は、たった7分</p>
+<div class="ft" style="left:480px"><span>架空のスーパー「ひよどり」の買い物調査、2026年11月（架空の例）</span><span>1 / 5</span></div></section>
+<!-- 2 1人の道のり -->
+<section class="p2"><h2 class="t" data-w="1080">22分の買い物で、7回立ち止まる</h2><p class="sb">木曜の夜6時12分から。仕事帰り、41歳。かごの中は11品</p>
+<svg class="ab" id="walk" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="店の見取り図に、1人の道のりを点線で描いた図。野菜で1回、惣菜で1回、調味料で4回、レジで1回止まった"></svg>
+<div class="ft"><span>本人の許しを得て、3メートル後ろを歩いた。つぶやきは後で確かめた（架空の例）</span><span>2 / 5</span></div></section>
+<!-- 3 立ち止まった回数を、粒の列で数える -->
+<section class="p3"><h2 class="t" data-w="1020">いちばん迷うのは、調味料の棚</h2><p class="sb">1粒が、足の止まった1回。24人で88回</p>
+<svg class="ab" id="beads" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="場所ごとの立ち止まった回数。入口2回、野菜26回、惣菜17回、調味料35回、レジ8回"></svg>
+<div class="ft"><span>10秒より長く止まったときを1回と数えた（架空の例）</span><span>3 / 5</span></div></section>
+<!-- 4 4つの花で比べる -->
+<section class="p4"><h2 class="t" data-w="1120">同じ店でも、迷う場所は人で違う</h2><p class="sb">花びら5枚が、店の5か所。長いほど、そこでよく止まる（1人あたりの平均）</p>
+<svg class="ab" id="petals" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="4つのグループの花の図。仕事帰りと子ども連れは調味料、学生は惣菜、年配の人は野菜の花びらがいちばん長い"></svg>
+<div class="c" style="left:46px"><h3 class="t">仕事帰り</h3><p class="h" style="color:var(--ink);font-size:27px">「うちのしょうゆ、<br>濃いのだっけ」</p></div><div class="c" style="left:384px"><h3 class="t">子ども連れ</h3><p class="h" style="color:var(--ink);font-size:27px">「前と袋が違うと<br>見つけられない」</p></div><div class="c" style="left:722px"><h3 class="t">学生</h3><p class="h" style="color:var(--ink);font-size:27px">「安くなる時間が<br>分かれば待つのに」</p></div><div class="c" style="left:1060px"><h3 class="t">年配の人</h3><p class="h" style="color:var(--ink);font-size:27px">「野菜の値札の字が<br>小さくてね」</p></div>
+<div class="ft"><span>仕事帰り7人、子ども連れ7人、学生4人、年配の人6人（架空の例）</span><span>4 / 5</span></div></section>
+<!-- 5 直す3か所 -->
+<section class="p5"><h2 class="t" data-w="1060">棚を3か所だけ、直してみたい</h2><p class="sb">大きな工事のいらない直しを、3つだけ選んだ</p>
+<svg class="ab" id="fix" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true"></svg>
+<div class="c" style="left:72px"><h3 class="t">1　調味料</h3><p>会社の順ではなく、<br>「煮る」「炒める」のように<br>使い道の順に並べる</p></div><div class="c" style="left:376px"><h3 class="t">2　惣菜</h3><p>値引きの始まる時刻を、<br>棚の前に大きく書く。<br>毎日同じ時刻にする</p></div><div class="c" style="left:680px"><h3 class="t">3　野菜</h3><p>値札の字を2倍にし、<br>1人分の値段も<br>となりに書く</p></div>
+<p class="ab h" style="left:76px;top:664px;font-size:28px;rotate:-1deg">3つ合わせて、1店で34万円。1月の棚替えに間に合う</p>
+<div class="ab" style="left:1026px;top:452px;width:350px"><h3 class="t" style="font-size:29px">2月に、もう一度歩く</h3><p style="font-size:18.5px;line-height:1.65;margin-top:8px">同じ24人にお願いして、<br>立ち止まる回数が<br>1人2回まで減ったら、<br>残りの11店にも広げる</p></div>
+<div class="ft"><span>費用と目標は、調査した店での見積もり（架空の例）</span><span>5 / 5</span></div></section>
+</main></div>
+<script>
+  // 24人の記録。[曜日, 人（0仕事帰り 1子ども連れ 2学生 3年配）, 買った数, [入口,野菜,惣菜,調味料,レジで止まった回数], 店にいた分]
+  var P = [[0,0,6,[0,1,1,1,0],14],[0,3,9,[0,2,0,1,1],31],[0,1,14,[0,1,1,2,0],24],[1,2,3,[0,0,1,0,0],7],[1,3,8,[1,2,0,1,1],34],[1,0,7,[0,0,1,1,0],12],[2,1,16,[0,1,0,3,0],27],[2,0,5,[0,0,1,1,0],9],[2,3,7,[0,2,0,1,1],28],
+    [3,0,11,[0,1,1,4,1],22],[3,2,4,[0,0,1,1,0],8],[3,1,18,[0,2,1,2,0],33],[4,0,8,[0,0,1,1,0],13],[4,0,12,[0,1,1,2,0],19],[4,2,5,[0,0,2,0,0],10],[4,1,13,[0,1,0,2,0],23],
+    [5,1,22,[1,2,1,3,0],41],[5,3,10,[0,2,0,1,2],36],[5,1,17,[0,1,1,2,0],30],[5,2,6,[0,1,1,1,0],12],[6,3,6,[0,2,0,1,1],29],[6,1,20,[0,2,1,3,0],38],[6,0,9,[0,1,1,1,0],16],[6,3,5,[0,1,0,0,1],25]];
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, n1 = function (v) { return v.toFixed(1); }, sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    // 粒：r 大きさ、sp とげの数、tl しっぽの長さ、c 色の番号、a しっぽの向き
+    function glyph(x, y, r, sp, tl, c, a, wait) {
+      var o = '', i, q, w = r > 30 ? 4 : 2.6; for (i = 0; i < sp; i++) { q = i / sp * 6.283 + a + 3.14 / Math.max(sp, 1); o += '<path d="M' + n1(Math.cos(q) * (r + 5)) + ' ' + n1(Math.sin(q) * (r + 5)) + 'L' + n1(Math.cos(q) * (r + (r > 30 ? 20 : 14))) + ' ' + n1(Math.sin(q) * (r + (r > 30 ? 20 : 14))) + '"/>'; }
+      var X = Math.cos(a), Y = Math.sin(a), e = r + tl, m = r + tl / 2; o = tl ? o + '<path d="M' + n1(X * r) + ' ' + n1(Y * r) + 'Q' + n1(X * m - Y * tl * .24) + ' ' + n1(Y * m + X * tl * .24) + ' ' + n1(X * e) + ' ' + n1(Y * e) + '"/>' : o;
+      return '<g transform="translate(' + n1(x) + ' ' + n1(y) + ')"><g class="g" style="animation-delay:' + (wait || 0) + 's"><g filter="url(#hand)" style="stroke:var(--g' + c + ');fill:none;stroke-width:' + w + ';stroke-linecap:round">' + o + '<circle r="' + r + '" style="fill:var(--g' + c + ');stroke:none"/><circle cx="1.5" cy="-1" r="' + n1(r * .72) + '" style="stroke:var(--eye);stroke-width:1;opacity:.45"/><circle r="' + n1(r * .36) + '" style="fill:var(--eye);stroke:none"/>' + (tl ? '<circle cx="' + n1(X * e) + '" cy="' + n1(Y * e) + '" r="' + (w + 1.4) + '" style="fill:var(--g' + c + ');stroke:none"/>' : '') + '</g></g></g>';
+    }
+    function T(x, y, s, cls, more) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || '') + '" ' + (more || '') + '>' + s + '</text>'; }
+    var mid = 'text-anchor="middle"';
+    // 1 道
+    var d = 'M500 128C744 56 1090 62 1303 168C1428 236 1320 350 1080 358C840 366 640 346 556 446C480 545 640 652 888 640C1080 632 1238 650 1376 716', road = $('road');
+    road.innerHTML = '<path d="' + d + '" class="ln dash"/>'; var pa = road.firstChild, L = pa.getTotalLength(), o = '', seen = {};
+    P.forEach(function (p, i) { var at = (i + .55) / (P.length + .1) * L, z = pa.getPointAtLength(at), w = pa.getPointAtLength(at + 2), tan = Math.atan2(w.y - z.y, w.x - z.x), side = i % 2 ? 1 : -1, r = 11 + p[2] * 1.15, a = tan + side * 1.57 + ((i * 37) % 10 - 5) * .05;
+      o += glyph(z.x, z.y, r, sum(p[3]), p[4] * 1.75, p[1], a, i * .035);
+      if (!seen[p[0]]) { seen[p[0]] = 1; var b = tan - side * 1.57, D = r + 40; o += T(n1(z.x + Math.cos(b) * D), n1(z.y + Math.sin(b) * D + 8), '月火水木金土日'[p[0]] + '曜', 't', mid); } });
+    o += T(64, 494, '粒の読みかた', 't') + '<path d="M64 507H420" class="ln"/>' + glyph(116, 578, 27, 5, 52, 1, -.5) + '<path d="M144 556L212 542M168 552L212 576M116 578L212 612" class="ln" style="stroke-width:1.2"/>' + T(220, 548, 'とげ＝止まった回数') + T(220, 582, 'しっぽ＝店にいた時間') + T(220, 617, '大きさ＝買った数');
+    road.insertAdjacentHTML('beforeend', o);
+    // 2 見取り図
+    var box = function (x, y, w, h, s) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="ln fi"/>' + T(x + w / 2, y + h / 2 + 8, s, 't', mid); }, st = [[318,470,'6:14','「小松菜、先週も余らせた」',-56,92,'start'],[560,276,'6:18','「値引き、何時からだっけ」',34,-26,'start'],[794,392,'6:22','「濃いの、薄いの、どっち」',36,-46,'start'],[862,508,'6:24','「いつものが見つからない」',84,-52,'start'],[800,606,'6:26','「あ、袋が変わったのか」',44,68,'start'],[728,508,'6:29','「家にまだあったかも」',-40,0,'end'],[1210,640,'6:33','「袋、忘れた」',0,58,'middle']];
+    $('walk').innerHTML = '<g filter="url(#hand)">' + box(200, 300, 170, 92, '野菜') + box(462, 184, 0, 0, '') + box(420, 330, 210, 62, '惣菜') + box(668, 430, 250, 36, '調味料') + box(668, 548, 250, 24, '') + box(1128, 540, 170, 46, 'レジ') + '<path d="M150 716V190H1310V716M150 716H176M262 716H1130M1256 716H1310" class="ln" style="stroke-width:3"/></g>' + T(219, 704, '入口', 't', mid) +
+      '<path d="M219 676C216 590 236 500 318 470C420 440 380 290 460 270C500 262 540 262 560 276C660 330 700 380 794 392C880 400 980 440 862 508C780 550 960 600 800 606C600 616 640 520 728 508C900 490 1010 470 1040 540C1070 640 1130 650 1210 640" class="ln dash" style="stroke:var(--g0);stroke-width:4;stroke-dasharray:.1 10"/>' +
+      st.map(function (s, i) { return glyph(s[0], s[1], 21, 9, 0, 0, i, .15 + i * .12) + '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="13.5" style="fill:var(--bg)"/><text x="' + s[0] + '" y="' + (s[1] + 7) + '" text-anchor="middle" style="font-size:19px">' + (i + 1) + '</text>' + T(s[0] + s[4], s[1] + s[5], s[3], 'h', 'text-anchor="' + s[6] + '" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px"'); }).join('');
+    // 3 粒の列
+    var N = ['入口', '野菜', '惣菜', '調味料', 'レジ'], tot = N.map(function (_, k) { return sum(P.map(function (p) { return p[3][k]; })); }), rank = [3, 1, 2, 4, 0]; o = '';
+    rank.forEach(function (k, row) { var y = 236 + row * 108, i = 0, step = 27.5; o += T(170, y + 11, N[k], 't', 'text-anchor="end" style="font-size:31px"') + '<path d="M204 ' + y + 'H' + (216 + tot[k] * step) + '" class="ln dash"/>';
+      [0, 1, 2, 3].forEach(function (g) { P.forEach(function (p) { if (p[1] === g) for (var j = 0; j < p[3][k]; j++) { o += glyph(222 + i * step, y + (i % 2 ? 11 : -11), 10.5, 6, 0, g, i, i * .015); i++; } }); });
+      o += T(238 + tot[k] * step, y + 17, tot[k], 't', 'style="font-size:' + (row ? 46 : 72) + 'px"'); });
+    o += '<g transform="translate(870 560)">' + ['仕事帰り', '子ども連れ', '学生', '年配の人'].map(function (s, g) { return '<circle cx="' + (g % 2) * 200 + '" cy="' + Math.floor(g / 2) * 40 + '" r="9" style="fill:var(--g' + g + ')"/>' + T((g % 2) * 200 + 20, Math.floor(g / 2) * 40 + 7, s); }).join('') + '</g>' + T(870, 672, '野菜で止まるのは、年配の人が多い', 'h') + T(870, 708, '学生は、惣菜の前で止まる', 'h');
+    $('beads').innerHTML = o;
+    // 4 花
+    var cnt = [0, 1, 2, 3].map(function (g) { return P.filter(function (p) { return p[1] === g; }); }); o = '';
+    cnt.forEach(function (ps, g) { var cx = 196 + g * 338, cy = 366, big = 0, av = N.map(function (_, k) { return sum(ps.map(function (p) { return p[3][k]; })) / ps.length; }); big = av.indexOf(Math.max.apply(0, av));
+      o += '<g transform="translate(' + cx + ' ' + cy + ')"><g class="g" style="animation-delay:' + g * .12 + 's"><g filter="url(#hand)"><circle r="128" class="ln" style="stroke-dasharray:.1 9;opacity:.55"/>' + av.map(function (v, k) { var l = 30 + v * 42, w = 19 + v * 18; return '<path transform="rotate(' + (k * 72) + ')" d="M0 -14C' + -w + ' ' + n1(-l * .45) + ' ' + -w + ' ' + n1(-l * .95) + ' 0 ' + n1(-l) + 'C' + w + ' ' + n1(-l * .95) + ' ' + w + ' ' + n1(-l * .45) + ' 0 -14z" style="fill:var(--g' + g + ');fill-opacity:' + (k === big ? 1 : .5) + ';stroke:var(--g' + g + ');stroke-width:2"/>'; }).join('') + '<circle r="13" style="fill:var(--ink)"/></g></g>' +
+        av.map(function (v, k) { var q = (k * 72 - 90) / 57.3; var R = k === big ? Math.max(150, 30 + v * 42 + 34) : 148; return T(n1(Math.cos(q) * R), n1(Math.sin(q) * R + 7), N[k] + (k === big ? ' ' + v.toFixed(1) : ''), k === big ? 't' : '', mid + (k === big ? '' : ' style="font-size:18px"')); }).join('') + '</g>'; });
+    $('petals').innerHTML = o;
+    // 5 3つの棚の絵と、2月の約束
+    var jar = function (x, y, h, c) { return '<path d="M' + x + ' ' + y + 'v' + -h + 'q0 -8 8 -10v-12h14v12q8 2 8 10v' + h + 'z" style="fill:var(--g' + c + ');stroke:var(--ink);stroke-width:2"/>'; };
+    $('fix').innerHTML = '<g filter="url(#hand)"><path d="M72 292H322M72 412H322M80 200V424M314 200V424" class="ln" style="stroke-width:3"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return jar(94 + i * 36, 291, 34 + (i * 13) % 20, i < 3 ? 0 : 3) + jar(94 + i * 36, 411, 34 + (i * 17) % 22, i < 2 ? 1 : 2); }).join('') +
+      '<circle cx="500" cy="306" r="104" class="ln fi" style="stroke-width:3"/><path d="M500 306V226M500 306L548 354" class="ln" style="stroke:var(--g0);stroke-width:8"/><path d="M500 306L500 210A96 96 0 0 0 432 238z" style="fill:var(--g2)"/><circle cx="500" cy="306" r="8" style="fill:var(--ink)"/>' + [0,1,2,3,4,5,6,7,8,9,10,11].map(function (i) { return '<path transform="rotate(' + i * 30 + ' 500 306)" d="M500 212v12" class="ln" style="stroke-width:3"/>'; }).join('') +
+      '<rect x="690" y="214" width="200" height="130" rx="8" class="ln fi" style="stroke-width:3"/><path d="M790 344V412M740 412H840" class="ln" style="stroke-width:3"/></g>' + T(790, 292, '98円', 't', mid + ' style="font-size:62px"') + T(790, 326, '1人分　33円', '', mid) +
+      '<path d="M976 200V700" class="ln dash"/>' + glyph(1096, 306, 40, 4, 60, 0, -.6, .2) + '<path d="M1180 306C1200 296 1220 316 1244 306M1232 296L1246 306L1232 317" class="ln" style="stroke-width:3"/>' + glyph(1312, 306, 40, 2, 34, 1, -.6, .5) + T(1096, 404, '今は 3.7回', 'h', mid) + T(1312, 404, '目標 2回', 'h', mid);
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "hs-ppt-08-ja",
+  "name": "ふくらむ数字",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "厚みのある巨大な数字が、画面を割って飛び出す",
+  "use": "年間実績、達成の報告、社員や会員へのお礼",
+  "themes": [
+    {
+      "id": "",
+      "name": "桃と水色と橙",
+      "tone": "#f4187f"
+    },
+    {
+      "id": "a",
+      "name": "夜の紫に黄緑",
+      "tone": "#2c0f66"
+    },
+    {
+      "id": "b",
+      "name": "たまご色に朱と空",
+      "tone": "#feefd1"
+    }
+  ],
+  "source": {
+    "name": "huashu-design 見本 ppt/08",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

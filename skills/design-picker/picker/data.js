@@ -655,6 +655,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "fs-creative-voltage-ja",
+  "folder": "fs-creative-voltage-ja",
+  "name": "電気の青",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "左右に割った面を、見出しがまたぐ",
+  "use": "新規事業の提案、採用の発表、企画の売り込み",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "電気の青",
+    "thumb": "thumb.webp",
+    "tone": "#15152b"
+   },
+   {
+    "id": "a",
+    "name": "橙と生成り",
+    "thumb": "thumb-a.webp",
+    "tone": "#fff5e4"
+   },
+   {
+    "id": "b",
+    "name": "黒と紅",
+    "thumb": "thumb-b.webp",
+    "tone": "#de0b38"
+   }
+  ],
+  "source": {
+   "name": "Creative Voltage（frontend-slides）",
+   "author": "Zara Zhang",
+   "url": "https://github.com/zarazhangrui/frontend-slides",
+   "license": "MIT（配布元の open-design 全体は Apache-2.0）"
+  }
+ },
+ {
   "id": "fs-notebook-tabs-ja",
   "folder": "fs-notebook-tabs-ja",
   "name": "見出し手帳",
@@ -1279,6 +1315,43 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-east-07-ja",
+  "folder": "hs-east-07-ja",
+  "name": "二十四色の帯",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "文字と余白",
+  "catch": "季節の色を選ぶと、画面が替わる",
+  "use": "季節の品ぞろえ、色で選ぶ品物、暦や催しの案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成り",
+    "thumb": "thumb.webp",
+    "tone": "#f5f0e4"
+   },
+   {
+    "id": "a",
+    "name": "藍",
+    "thumb": "thumb-a.webp",
+    "tone": "#17203a"
+   },
+   {
+    "id": "b",
+    "name": "若葉",
+    "thumb": "thumb-b.webp",
+    "tone": "#c9d3b4"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-east-11-ja",
   "folder": "hs-east-11-ja",
   "name": "ひと文字の印",
@@ -1387,6 +1460,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-info-03-ja",
+  "folder": "hs-info-03-ja",
+  "name": "断面の大図解",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "建物を縦に切り、中の仕組みを丸ごと見せる",
+  "use": "工場や店の仕組みの説明、設備の計画、施設の案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "焦げ茶に橙",
+    "thumb": "thumb.webp",
+    "tone": "#241911"
+   },
+   {
+    "id": "a",
+    "name": "若草の紙に朱",
+    "thumb": "thumb-a.webp",
+    "tone": "#e6ebdb"
+   },
+   {
+    "id": "b",
+    "name": "葡萄酒色に黄",
+    "thumb": "thumb-b.webp",
+    "tone": "#541028"
+   }
+  ],
+  "source": {
+   "name": "huashu-design 見本 info/03",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-info-04-ja",
   "folder": "hs-info-04-ja",
   "name": "極太のグラフ誌",
@@ -1449,6 +1558,42 @@ window.DESIGNS = [
     "name": "青ねず",
     "thumb": "thumb-b.webp",
     "tone": "#afc0c7"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-info-06-ja",
+  "folder": "hs-info-06-ja",
+  "name": "粒の道",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "1人1つの粒で、記録を並べる",
+  "use": "利用者調査の報告、聞き取りのまとめ、日々の記録",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成り",
+    "thumb": "thumb.webp",
+    "tone": "#f5edda"
+   },
+   {
+    "id": "a",
+    "name": "夜の紺",
+    "thumb": "thumb-a.webp",
+    "tone": "#1b2342"
+   },
+   {
+    "id": "b",
+    "name": "水色",
+    "thumb": "thumb-b.webp",
+    "tone": "#a9d3cc"
    }
   ],
   "source": {
@@ -1525,6 +1670,78 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-info-11-ja",
+  "folder": "hs-info-11-ja",
+  "name": "広さで見る内訳",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "金額をそのまま面の広さにする",
+  "use": "費用の内訳、時間の使い方、予算の組み替え",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "五色",
+    "thumb": "thumb.webp",
+    "tone": "#fbf8f1"
+   },
+   {
+    "id": "a",
+    "name": "夜の電飾",
+    "thumb": "thumb-a.webp",
+    "tone": "#11141d"
+   },
+   {
+    "id": "b",
+    "name": "からし",
+    "thumb": "thumb-b.webp",
+    "tone": "#f6c945"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-info-14-ja",
+  "folder": "hs-info-14-ja",
+  "name": "絵記号の案内板",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "太い線の記号を、色の札で格子に並べる",
+  "use": "手順書、機能の一覧、施設や売り場の案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "空色と若草と灰",
+    "thumb": "thumb.webp",
+    "tone": "#eef1f2"
+   },
+   {
+    "id": "a",
+    "name": "黒に工事の橙",
+    "thumb": "thumb-a.webp",
+    "tone": "#141619"
+   },
+   {
+    "id": "b",
+    "name": "桃と卵と葡萄",
+    "thumb": "thumb-b.webp",
+    "tone": "#fff3ea"
+   }
+  ],
+  "source": {
+   "name": "huashu-design 見本 info/14",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -1669,6 +1886,43 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "huashu-design 見本 info/20",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-paradigm-02-ja",
+  "folder": "hs-paradigm-02-ja",
+  "name": "ひとつの大つまみ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "大きなつまみ1つで全部決まる",
+  "use": "時間や量を決める道具、設備の操作",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "黒い金属と橙",
+    "thumb": "thumb.webp",
+    "tone": "#e3dfd6"
+   },
+   {
+    "id": "a",
+    "name": "真鍮と深緑",
+    "thumb": "thumb-a.webp",
+    "tone": "#0e352c"
+   },
+   {
+    "id": "b",
+    "name": "白磁と青",
+    "thumb": "thumb-b.webp",
+    "tone": "#9ecfef"
+   }
+  ],
+  "source": {
+   "name": "Signature Object",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -1852,6 +2106,42 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "huashu-design 見本 ppt/04",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-ppt-08-ja",
+  "folder": "hs-ppt-08-ja",
+  "name": "ふくらむ数字",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "厚みのある巨大な数字が、画面を割って飛び出す",
+  "use": "年間実績、達成の報告、社員や会員へのお礼",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "桃と水色と橙",
+    "thumb": "thumb.webp",
+    "tone": "#f4187f"
+   },
+   {
+    "id": "a",
+    "name": "夜の紫に黄緑",
+    "thumb": "thumb-a.webp",
+    "tone": "#2c0f66"
+   },
+   {
+    "id": "b",
+    "name": "たまご色に朱と空",
+    "thumb": "thumb-b.webp",
+    "tone": "#feefd1"
+   }
+  ],
+  "source": {
+   "name": "huashu-design 見本 ppt/08",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -2075,6 +2365,43 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-web-03-ja",
+  "folder": "hs-web-03-ja",
+  "name": "重ねた色紙",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "傾けた色紙に、品物を重ねる",
+  "use": "個人の店、品物の紹介、催しの案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "包み紙",
+    "thumb": "thumb.webp",
+    "tone": "#ebddbf"
+   },
+   {
+    "id": "a",
+    "name": "夜店",
+    "thumb": "thumb-a.webp",
+    "tone": "#201b45"
+   },
+   {
+    "id": "b",
+    "name": "桃",
+    "thumb": "thumb-b.webp",
+    "tone": "#f6a3b9"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-web-05-ja",
   "folder": "hs-web-05-ja",
   "name": "丸と四角の橋",
@@ -2217,6 +2544,80 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "Cinematic Sound Viz",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-web-09-ja",
+  "folder": "hs-web-09-ja",
+  "name": "横に歩く杉",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "送るとドット絵が横に歩く",
+  "use": "会社の紹介、工程の案内、催しの道順",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "昼と夜の六景",
+    "thumb": "thumb.webp",
+    "tone": "#14102a"
+   },
+   {
+    "id": "a",
+    "name": "夕焼け",
+    "thumb": "thumb-a.webp",
+    "tone": "#3a0d2e"
+   },
+   {
+    "id": "b",
+    "name": "四色の緑",
+    "thumb": "thumb-b.webp",
+    "tone": "#0f2f1c"
+   }
+  ],
+  "source": {
+   "name": "Pixel Side Scroller",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-web-10-ja",
+  "folder": "hs-web-10-ja",
+  "name": "組み変わる図形の壁",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "9枚の壁が丸や三角に変わる",
+  "use": "施設や部屋の案内、会社のサイト、予約",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "朱と桃と深緑",
+    "thumb": "thumb.webp",
+    "tone": "#f6efdf"
+   },
+   {
+    "id": "a",
+    "name": "紺と空色",
+    "thumb": "thumb-a.webp",
+    "tone": "#121a45"
+   },
+   {
+    "id": "b",
+    "name": "藤色と若草",
+    "thumb": "thumb-b.webp",
+    "tone": "#d3c1f7"
+   }
+  ],
+  "source": {
+   "name": "Bauhaus Geometric",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -3717,6 +4118,42 @@ window.DESIGNS = [
    "author": "OpenDesign（nexu-io）。原作 Houmahani Kane / Codrops",
    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-depth-gallery",
    "license": "MIT（専用のLICENSEあり）／Apache-2.0（リポジトリ全体）"
+  }
+ },
+ {
+  "id": "webgl-halftone-drift",
+  "folder": "webgl-halftone-drift-ja",
+  "name": "網点のうねり",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "印刷の点が集まり、数字にも球にもなる",
+  "use": "技術や新製品の発表、印刷・映像・計測の紹介",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "熾火の橙",
+    "thumb": "thumb.webp",
+    "tone": "#140a14"
+   },
+   {
+    "id": "a",
+    "name": "生成りに桃と青の2色刷り",
+    "thumb": "thumb-a.webp",
+    "tone": "#f4eee1"
+   },
+   {
+    "id": "b",
+    "name": "夜の紫と檸檬",
+    "thumb": "thumb-b.webp",
+    "tone": "#1b1151"
+   }
+  ],
+  "source": {
+   "name": "Halftone Drift",
+   "author": "OpenDesign（nexu-io）",
+   "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/webgl-halftone-drift",
+   "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）"
   }
  },
  {
