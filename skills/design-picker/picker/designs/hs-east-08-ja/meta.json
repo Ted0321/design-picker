@@ -1,0 +1,32 @@
+{
+  "id": "hs-east-08-ja",
+  "name": "一年の円盤",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "一年の仕事を、1枚の盤に重ねる",
+  "use": "年間計画、1日の流れ、工程の全体図、繁忙期の見直し",
+  "themes": [
+    {
+      "id": "",
+      "name": "墨と金",
+      "tone": "#14110e"
+    },
+    {
+      "id": "a",
+      "name": "生成りの紙",
+      "tone": "#efe4cb"
+    },
+    {
+      "id": "b",
+      "name": "朱塗り",
+      "tone": "#a62115"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

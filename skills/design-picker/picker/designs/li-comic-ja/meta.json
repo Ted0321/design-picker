@@ -1,0 +1,32 @@
+{
+  "id": "li-comic-ja",
+  "name": "四コマの手順",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "こま割りの漫画で、手順を見せる",
+  "use": "社内の研修、手順書、安全や決まりの案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りの紙",
+      "tone": "#fffdf6"
+    },
+    {
+      "id": "a",
+      "name": "夜の紺",
+      "tone": "#fffdf6"
+    },
+    {
+      "id": "b",
+      "name": "黄色",
+      "tone": "#fffdf6"
+    }
+  ],
+  "source": {
+    "name": "li-talk-skills の漫画の様式（comic）",
+    "author": "xiaoli1999",
+    "url": "https://github.com/xiaoli1999/li-talk-skills",
+    "license": "Apache-2.0",
+    "revision": "6f648eca4d86b188b1acac6abbddd999704e3434"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dio-abyssal-ja",
+  "name": "潜っていくサイト",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "送るほど深く潜り、計器の数字も動く",
+  "use": "調査や探検、海や地下の仕事、体験施設の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "青緑から真っ暗へ",
+      "tone": "#0e7784"
+    },
+    {
+      "id": "a",
+      "name": "夕焼けと赤紫の海",
+      "tone": "#ab3a6a"
+    },
+    {
+      "id": "b",
+      "name": "氷の海と赤い機体",
+      "tone": "#f9faf2"
+    }
+  ],
+  "source": {
+    "name": "Abyssal（Dioramas）",
+    "author": "Blendi（blendi-remade）",
+    "url": "https://github.com/blendi-remade/dioramas",
+    "license": "MIT",
+    "revision": "868539fb5b64a843071a2247d5d8bacb706a07b1"
+  }
+}

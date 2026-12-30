@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>とこなみ機工｜速さを、力に変える。</title>
+<meta name="description" content="架空の減速機「N16」の説明資料。回して断面を見る立体模型つき（切って見る模型 日本語版）">
+<!-- 原案: Visualize（Aaryan）の How a V6 Engine Works。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{flex:none;width:56px;height:56px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .pager span{white-space:nowrap}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font-size:14px;font-weight:700;white-space:nowrap}
+  /* 「拡大」：紙面を送りのボタンより上の枠に入れ、縦と横に動かして読む */
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoomed #view{position:absolute;left:0;top:var(--top,0);transform-origin:0 0;transform:scale(var(--s,1))}
+  .desk{display:none!important}
+}
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+:root{--bg:#e4e6e1;--ink:#17191b;--soft:#3d4246;--ac:#d8330d;--on:#fff;--line:rgba(23,25,27,.28);--card:#f6f7f4;--sun:#d8330d;--planet:#1c55b8;--ring:#4a5157;--arm:#b57900;--room:#e4e6e1;--pager:#17191b;--focus:#1c55b8}
+:root[data-theme=a]{--bg:#0f2a2c;--ink:#f3f0e2;--soft:#c9d6cf;--ac:#ffb04a;--on:#1c1403;--line:rgba(243,240,226,.3);--card:#183a3c;--sun:#ff8a5c;--planet:#7fd0e6;--ring:#b9c4be;--arm:#ffc765;--room:#0f2a2c;--pager:#f3f0e2;--focus:#ffc765}
+:root[data-theme=b]{--bg:#f3b21c;--ink:#1a1206;--soft:#3f2c08;--ac:#1a1206;--on:#ffd15a;--line:rgba(26,18,6,.38);--card:#ffd15a;--sun:#a81d10;--planet:#123f86;--ring:#33302a;--arm:#5b3a00;--room:#f3b21c;--pager:#1a1206;--focus:#123f86}
+#view{background:var(--bg);color:var(--ink);font-family:"BIZ UDGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+#gl{position:absolute;inset:0;width:1440px;height:810px;display:block;cursor:grab;touch-action:pan-y}#gl.hold{cursor:grabbing}
+#deck{pointer-events:none}#deck button,#deck input,#deck .card{pointer-events:auto}
+h1,h2{font-weight:700;letter-spacing:-.05em;white-space:nowrap;line-height:1.16}h1{font-size:114px}h2{font-size:72px}
+p{font-size:21px;line-height:1.7;color:var(--soft)}b{font-weight:700;color:var(--ink)}
+.n{font-family:"Chakra Petch","BIZ UDGothic",sans-serif;font-weight:600;letter-spacing:-.02em}
+.tag{font-size:19px;line-height:1.2;color:var(--ink);font-weight:700}
+.rule{height:2px;background:var(--ink)}
+/* 操作の札 */
+.ctl{display:grid;grid-template-columns:62px 250px;gap:12px 16px;align-items:center;font-size:19px;font-weight:700}
+.ctl input{appearance:none;-webkit-appearance:none;width:250px;height:34px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;margin:0;cursor:pointer}
+.ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:34px;border-radius:4px;background:var(--ac);border:0}
+.ctl input::-moz-range-thumb{width:20px;height:34px;border-radius:4px;background:var(--ac);border:0}
+/* 引き出し線の札 */
+#wire{position:absolute;inset:0;width:1440px;height:810px;pointer-events:none}#wire line{stroke:var(--ink);stroke-width:2}#wire circle{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+#view .part{position:absolute;width:304px;text-align:left;border:0;border-top:6px solid var(--k);background:var(--card);color:var(--ink);padding:14px 18px 15px;border-radius:0 0 6px 6px;transition:background .2s,color .2s}
+.part b{display:block;font-size:27px;line-height:1.3;letter-spacing:-.02em}.part span{display:block;margin-top:5px;font-size:18px;line-height:1.55;color:var(--soft)}
+.part[aria-pressed=true]{background:var(--k)!important}.part[aria-pressed=true] b,.part[aria-pressed=true] span{color:var(--bg)}
+/* 数字の帯 */
+.row{position:relative;height:148px;border-top:2px solid var(--line)}.row h3{position:absolute;left:0;top:20px;font-size:23px;font-weight:700;line-height:1.35}
+.row .big{position:absolute;left:0;top:50px;font-size:76px;line-height:1}.row .big small{font-size:23px;font-family:"BIZ UDGothic",sans-serif;letter-spacing:0;margin-left:8px}
+.bar{position:absolute;left:300px;height:34px;transform-origin:left}.bar+em{position:absolute;font-style:normal;font-size:20px;font-weight:700;line-height:34px}
+.cmp{display:grid;grid-template-columns:repeat(4,1fr);gap:0 34px}.cmp div{border-top:3px solid var(--ink);padding-top:16px}.cmp dt{font-size:20px;font-weight:700}.cmp dd{margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.cmp s{text-decoration:none;font-size:32px;color:var(--soft)}.cmp .now{font-size:62px;line-height:1;color:var(--ac)}.cmp small{font-size:20px;font-family:"BIZ UDGothic",sans-serif;margin-left:3px;font-weight:700}
+.step{position:relative;padding-top:20px}.step b{font-size:28px}.step p{font-size:20px;line-height:1.6;margin-top:6px}
+#view .go{border:0;border-radius:6px;background:var(--ac);color:var(--on);font-size:23px;font-weight:700;padding:20px 32px}
+.navs{right:52px;bottom:32px;font-weight:700;background:var(--bg);padding:6px;border-radius:8px}#view .navs button{border-radius:6px}
+#stop{position:absolute;right:262px;bottom:38px;z-index:20;height:46px;padding:0 18px;border:2px solid currentColor;border-radius:6px;background:var(--bg);color:var(--ink);font-size:18px;font-weight:700}
+@media (max-width:700px){#stop{display:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{overscroll-behavior-x:none}
+</style>
+</head>
+<body>
+<div id="scr"><div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<canvas id="gl" role="img" aria-label="減速機の立体模型。手前を切って、中の歯車が見えている"></canvas>
+<svg id="wire" viewBox="0 0 1440 810" aria-hidden="true"></svg>
+<div id="deck">
+<section>
+  <p class="abs tag" style="left:64px;top:48px" data-a>とこなみ機工　減速機 N16 のご説明</p>
+  <p class="abs tag" style="right:64px;top:48px" data-a>会社も製品も架空の例です</p>
+  <h1 class="abs" style="left:56px;top:104px" data-fit="760">速さを、<br>力に変える。</h1>
+  <p class="abs" style="left:64px;bottom:176px;width:400px" data-a>速く弱く回るモーターを、<br>遅く強い回転に変える機械です。<br>模型をつかんで、回してみてください。</p>
+  <div class="abs ctl card" style="left:64px;bottom:62px" data-a><label for="c-cut">切る</label><input id="c-cut" type="range" min="0" max="100" value="100" aria-label="手前を切る深さ"><label for="c-yaw">回す</label><input id="c-yaw" type="range" min="-100" max="100" value="0" aria-label="模型の向き"></div>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:46px" data-fit="900">中で働くのは、4つの部品。</h2>
+  <p class="abs" style="left:64px;top:146px" data-a>1段目をばらした姿です。札を押すと、その部品が光ります。</p>
+  <button type="button" class="part" data-part="sun" aria-pressed="false" style="--k:var(--sun);left:64px;top:560px"><b>太陽歯車</b><span>モーターとつながり、<br>まん中でいちばん速く回る。</span></button>
+  <button type="button" class="part" data-part="planet" aria-pressed="false" style="--k:var(--planet);left:399px;top:560px"><b>遊星歯車</b><span>3つで太陽を囲み、<br>自分も回り、周りも走る。</span></button>
+  <button type="button" class="part" data-part="ring" aria-pressed="false" style="--k:var(--ring);left:733px;top:560px"><b>内歯車</b><span>筒の内側に歯がある。<br>動かずに、遊星を転がす道。</span></button>
+  <button type="button" class="part" data-part="arm" aria-pressed="false" style="--k:var(--arm);left:1068px;top:560px"><b>腕</b><span>遊星の動きを受けとめ、<br>ゆっくりした回転を渡す。</span></button>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:46px" data-fit="1300">1段で4分の1。2段で16分の1。</h2>
+  <div class="abs" style="left:640px;top:180px;width:736px">
+    <div class="row" data-a style="--n:1"><h3>モーターの軸</h3><p class="big n" style="color:var(--ink)">1,600<small>回転</small></p><i class="bar" data-x style="top:42px;width:320px;background:var(--planet)"></i><em style="left:632px;top:42px">速さ 16</em><i class="bar" data-x style="top:88px;width:20px;background:var(--sun)"></i><em style="left:332px;top:88px">力 1</em></div>
+    <div class="row" data-a style="--n:2"><h3>1段目を出た軸</h3><p class="big n" style="color:var(--ink)">400<small>回転</small></p><i class="bar" data-x style="top:42px;width:80px;background:var(--planet)"></i><em style="left:392px;top:42px">速さ 4</em><i class="bar" data-x style="top:88px;width:77.6px;background:var(--sun)"></i><em style="left:390px;top:88px">力 3.9</em></div>
+    <div class="row" data-a style="--n:3"><h3>2段目を出た軸</h3><p class="big n" style="color:var(--ink)">100<small>回転</small></p><i class="bar" data-x style="top:42px;width:20px;background:var(--planet)"></i><em style="left:332px;top:42px">速さ 1</em><i class="bar" data-x style="top:88px;width:301px;background:var(--sun)"></i><em style="left:613px;top:88px">力 15.1</em></div>
+    <p style="border-top:2px solid var(--line);padding-top:12px;font-size:19px;line-height:1.55">回転は1分あたり。力は軸を回す強さで、モーターを1とした倍率。<br>1段ごとに3%が熱になるので、16倍に少し届きません。<br>模型が回る速さは、実際の40分の1です。</p>
+  </div>
+  <p class="abs" style="left:64px;top:640px;width:500px" data-a>歯の数は、まん中が18、外の筒が54。<br>（18＋54）÷18で、ちょうど4になります。</p>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:46px" data-fit="1100">同じ力で、長さは半分。</h2>
+  <p class="abs" style="left:64px;top:146px" data-a>モーターから軸の先まで。同じ縮尺で並べました。</p>
+  <svg class="abs" id="old" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="今の機械の長さは820ミリ、N16は410ミリ"></svg>
+  <dl class="abs cmp" style="left:64px;top:566px;width:1312px">
+    <div data-a style="--n:1"><dt>長さ</dt><dd class="n"><s>820 →</s><span class="now">410<small>mm</small></span></dd></div>
+    <div data-a style="--n:2"><dt>重さ</dt><dd class="n"><s>96 →</s><span class="now">52<small>kg</small></span></dd></div>
+    <div data-a style="--n:3"><dt>1m離れた所の音</dt><dd class="n"><s>78 →</s><span class="now">71<small>dB</small></span></dd></div>
+    <div data-a style="--n:4"><dt>油の交換（1年に）</dt><dd class="n"><s>2 →</s><span class="now">1<small>回</small></span></dd></div>
+  </dl>
+</section>
+<section>
+  <h2 class="abs" style="left:56px;top:72px;font-size:108px" data-fit="800">止めるのは、<br>4時間だけ。</h2>
+  <p class="abs" style="left:64px;top:344px;width:520px" data-a>土台の穴の位置は、今の機械と同じ。<br>昼休みをはさんで、その日のうちに動かせます。</p>
+  <div class="abs" style="left:64px;top:446px;width:680px;display:grid;grid-template-columns:170px 255px 255px" data-a>
+    <div class="step" style="border-top:12px solid var(--ring)"><b>外す</b><p><span class="n">1</span>時間<br>つり上げて<br>運び出す</p></div>
+    <div class="step" style="border-top:12px solid var(--planet)"><b>据える</b><p><span class="n">1.5</span>時間<br>軸の芯を合わせて<br>締める</p></div>
+    <div class="step" style="border-top:12px solid var(--sun)"><b>試す</b><p><span class="n">1.5</span>時間<br>荷をのせて、<br>音と熱を見る</p></div>
+  </div>
+  <button type="button" class="go abs" style="left:64px;top:690px" data-go="first" data-a>模型をもう一度見る</button>
+</section>
+</div>
+<button type="button" id="stop" data-stop>動きを止める</button>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button><button type="button" class="wide" data-stop>止める</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+/* ══ 立体を描く小さな道具（この見本のために書いたもの。外の部品は使っていない） ══
+   形：Geo.*　描く人：Solid(canvas)。WebGL2 が使えない時は、同じ形を計算で塗った静止画にする */
+var V = {
+  sub: function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }, dot: function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; },
+  cross: function (a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; },
+  norm: function (a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  hex: function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); }
+};
+var M4 = { // 縦に並べた4×4
+  id: function () { return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; },
+  mul: function (a, b) { var o = []; for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; },
+  all: function () { return [].slice.call(arguments).reduce(M4.mul); },
+  move: function (x, y, z) { var m = M4.id(); m[12] = x; m[13] = y; m[14] = z; return m; },
+  size: function (x, y, z) { var m = M4.id(); m[0] = x; m[5] = y === undefined ? x : y; m[10] = z === undefined ? x : z; return m; },
+  rx: function (a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; },
+  ry: function (a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; },
+  rz: function (a) { var c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; },
+  look: function (e, t) { var z = V.norm(V.sub(e, t)), x = V.norm(V.cross([0, 1, 0], z)), y = V.cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -V.dot(x, e), -V.dot(y, e), -V.dot(z, e), 1]; },
+  lens: function (fov, asp, n, f, ox, oy) { var k = 1 / Math.tan(fov / 2); return [k / asp, 0, 0, 0, 0, k, 0, 0, -(ox || 0), -(oy || 0), (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; },
+  flat: function (w, h, n, f) { return [1 / w, 0, 0, 0, 0, 1 / h, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]; },
+  at: function (m, p) { var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, (m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]) / w, w]; }
+};
+// 形は { v: [位置3, 向き3, 陰1]…, i: 三角の番号 }
+var Geo = {
+  join: function (list) { var v = [], idx = []; list.forEach(function (g) { var b = v.length / 7, k; for (k = 0; k < g.v.length; k++) v.push(g.v[k]); for (k = 0; k < g.i.length; k++) idx.push(g.i[k] + b); }); return { v: v, i: idx }; },
+  turn: function (g, m) { var v = g.v.slice(); for (var k = 0; k < v.length; k += 7) { var p = M4.at(m, [v[k], v[k + 1], v[k + 2]]), n = V.norm([m[0] * v[k + 3] + m[4] * v[k + 4] + m[8] * v[k + 5], m[1] * v[k + 3] + m[5] * v[k + 4] + m[9] * v[k + 5], m[2] * v[k + 3] + m[6] * v[k + 4] + m[10] * v[k + 5]]); v[k] = p[0]; v[k + 1] = p[1]; v[k + 2] = p[2]; v[k + 3] = n[0]; v[k + 4] = n[1]; v[k + 5] = n[2]; } return { v: v, i: g.i.slice() }; },
+  // 輪郭の束を帯でつなぐ。rows は同じ点数の閉じた輪。角が立つ所（crease度）では面を分ける
+  strip: function (rows, crease) {
+    var v = [], idx = [], n = rows[0].length, cos = Math.cos((crease || 32) * Math.PI / 180);
+    function face(r, c) { var a = rows[r][c], b = rows[r][(c + 1) % n], d = rows[r + 1][c], e = rows[r + 1][(c + 1) % n]; return V.cross(V.sub(e, a), V.sub(d, b)); }
+    var F = []; for (var r = 0; r < rows.length - 1; r++) { F[r] = []; for (var c = 0; c < n; c++) F[r][c] = V.norm(face(r, c)); }
+    for (r = 0; r < rows.length - 1; r++) for (c = 0; c < n; c++) {
+      var me = F[r][c], base = v.length / 7;
+      [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (q) {
+        var s = [0, 0, 0], rr = r + q[0], cc = (c + q[1]) % n, p = rows[rr][cc];
+        [[rr - 1, cc], [rr, cc], [rr - 1, (cc + n - 1) % n], [rr, (cc + n - 1) % n]].forEach(function (f) { var g = F[f[0]] && F[f[0]][f[1]]; if (g && V.dot(g, me) > cos) { s[0] += g[0]; s[1] += g[1]; s[2] += g[2]; } });
+        s = V.norm(s); v.push(p[0], p[1], p[2], s[0], s[1], s[2], 1);
+      });
+      idx.push(base, base + 1, base + 3, base, base + 3, base + 2);
+    }
+    return { v: v, i: idx };
+  },
+  ring: function (fn, n, z) { var o = []; for (var k = 0; k < n; k++) { var a = k / n * Math.PI * 2, r = fn(a, k); o.push([Math.cos(a) * r, Math.sin(a) * r, z]); } return o; },
+  // 厚みのある輪。外と内の輪郭は、角度→半径。z0 から z1 まで、角を b だけ落とす。閉じた形になる
+  disc: function (out, inn, n, z0, z1, b) {
+    b = b === undefined ? .03 : b; var f = typeof out === 'number' ? function () { return out; } : out, g = typeof inn === 'number' ? function () { return inn; } : inn;
+    function less(h, d) { return function (a, k) { return Math.max(1e-4, h(a, k) + d); }; } var i = Math.min(b, .02);
+    var rows = [Geo.ring(less(g, i), n, z0), Geo.ring(less(f, -b), n, z0), Geo.ring(f, n, z0 + b), Geo.ring(f, n, z1 - b), Geo.ring(less(f, -b), n, z1), Geo.ring(less(g, i), n, z1), Geo.ring(g, n, z1 - i), Geo.ring(g, n, z0 + i), Geo.ring(less(g, i), n, z0)];
+    return Geo.strip(rows);
+  },
+  // 回して作る形。[半径, 高さ] を下から並べる（y が軸）
+  lathe: function (pts, n) { return Geo.strip(pts.map(function (p) { var o = []; for (var k = 0; k < n; k++) { var a = -k / n * Math.PI * 2; o.push([Math.cos(a) * Math.max(p[0], 1e-4), p[1], Math.sin(a) * Math.max(p[0], 1e-4)]); } return o; }), 38); },
+  ball: function (r, n) { var p = []; for (var k = 0; k <= n / 2; k++) { var a = -Math.PI / 2 + k / (n / 2) * Math.PI; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return Geo.lathe(p, n); },
+  box: function (w, h, d, b) { // 角を落とした箱
+    b = b || .04; w /= 2; h /= 2; d /= 2; function L(x, y, z) { return [[x, y - b, z], [x - b, y, z], [-x + b, y, z], [-x, y - b, z], [-x, -y + b, z], [-x + b, -y, z], [x - b, -y, z], [x, -y + b, z]]; }
+    var c = [0, 0, 0, 0, 0, 0, 0, 0]; return Geo.strip([c.map(function () { return [0, 0, -d]; }), L(w - b, h - b, -d), L(w, h, -d + b), L(w, h, d - b), L(w - b, h - b, d), c.map(function () { return [0, 0, d]; })], 20);
+  },
+  // 曲がった管
+  pipe: function (pts, r, n) {
+    var rows = [], up = [0, 0, 1], R = typeof r === 'function' ? r : function () { return r; };
+    pts.forEach(function (p, k) { var t = V.norm(V.sub(pts[Math.min(k + 1, pts.length - 1)], pts[Math.max(k - 1, 0)])), x = V.norm(V.cross(up, t)); if (Math.abs(V.dot(up, t)) > .98) x = V.norm(V.cross([1, 0, 0], t)); var y = V.cross(t, x), q = R(k / (pts.length - 1)); up = V.cross(x, t).map(function (c) { return -c; }); up = y; function ring(rr) { var o = []; for (var j = 0; j < n; j++) { var a = j / n * Math.PI * 2; o.push([0, 1, 2].map(function (c) { return p[c] + (x[c] * Math.cos(a) + y[c] * Math.sin(a)) * rr; })); } return o; } if (!k) rows.push(ring(1e-4)); rows.push(ring(q)); if (k === pts.length - 1) rows.push(ring(1e-4)); });
+    return Geo.strip(rows, 50);
+  },
+  // 距離の式 f（中が負）から面を起こす。陰は、面のまわりのすき間の広さで付ける
+  carve: function (f, lo, hi, cell) {
+    var N = [0, 1, 2].map(function (k) { return Math.ceil((hi[k] - lo[k]) / cell) + 1; }), nx = N[0], ny = N[1], nz = N[2], S = new Float32Array(nx * ny * nz), id = new Int32Array(nx * ny * nz).fill(-1), v = [], idx = [], x, y, z, k;
+    function at(a, b, c) { return a + nx * (b + ny * c); }
+    for (z = 0; z < nz; z++) for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) S[at(x, y, z)] = f(lo[0] + x * cell, lo[1] + y * cell, lo[2] + z * cell);
+    var C = []; for (k = 0; k < 8; k++) C.push([k & 1, k >> 1 & 1, k >> 2]); var E = []; for (var a = 0; a < 8; a++) for (var b = a + 1; b < 8; b++) if ([1, 2, 4].indexOf(a ^ b) >= 0) E.push([a, b]);
+    for (z = 0; z < nz - 1; z++) for (y = 0; y < ny - 1; y++) for (x = 0; x < nx - 1; x++) {
+      var s = [], neg = 0; for (k = 0; k < 8; k++) { s[k] = S[at(x + C[k][0], y + C[k][1], z + C[k][2])]; if (s[k] < 0) neg++; } if (!neg || neg === 8) continue;
+      var p = [0, 0, 0], m = 0; E.forEach(function (e) { var u = s[e[0]], w = s[e[1]]; if ((u < 0) === (w < 0)) return; var t = u / (u - w); m++; for (var j = 0; j < 3; j++) p[j] += C[e[0]][j] + (C[e[1]][j] - C[e[0]][j]) * t; });
+      p = [lo[0] + (x + p[0] / m) * cell, lo[1] + (y + p[1] / m) * cell, lo[2] + (z + p[2] / m) * cell];
+      var h = cell * .7, n = V.norm([f(p[0] + h, p[1], p[2]) - f(p[0] - h, p[1], p[2]), f(p[0], p[1] + h, p[2]) - f(p[0], p[1] - h, p[2]), f(p[0], p[1], p[2] + h) - f(p[0], p[1], p[2] - h)]), ao = 0;
+      for (k = 1; k <= 4; k++) { var d = cell * 2.6 * k; ao += Math.max(0, Math.min(1, f(p[0] + n[0] * d, p[1] + n[1] * d, p[2] + n[2] * d) / d)) / 4; }
+      id[at(x, y, z)] = v.length / 7; v.push(p[0], p[1], p[2], n[0], n[1], n[2], .35 + .65 * ao);
+    }
+    function quad(a, b, c, d, flip) { if (a < 0 || b < 0 || c < 0 || d < 0) return; flip ? idx.push(a, c, b, a, d, c) : idx.push(a, b, c, a, c, d); }
+    for (z = 1; z < nz - 1; z++) for (y = 1; y < ny - 1; y++) for (x = 1; x < nx - 1; x++) {
+      var o = S[at(x, y, z)] < 0;
+      if (o !== S[at(x + 1, y, z)] < 0) quad(id[at(x, y - 1, z - 1)], id[at(x, y, z - 1)], id[at(x, y, z)], id[at(x, y - 1, z)], !o);
+      if (o !== S[at(x, y + 1, z)] < 0) quad(id[at(x - 1, y, z - 1)], id[at(x - 1, y, z)], id[at(x, y, z)], id[at(x, y, z - 1)], !o);
+      if (o !== S[at(x, y, z + 1)] < 0) quad(id[at(x - 1, y - 1, z)], id[at(x, y - 1, z)], id[at(x, y, z)], id[at(x - 1, y, z)], !o);
+    }
+    return { v: v, i: idx };
+  },
+  // 角の立った辺だけを線にする
+  edges: function (g, deg) {
+    var key = {}, n = 0, id = [], v = g.v, map = {}, out = [], cos = Math.cos((deg || 34) * Math.PI / 180), k;
+    for (k = 0; k < v.length; k += 7) { var s = Math.round(v[k] * 2e3) + ',' + Math.round(v[k + 1] * 2e3) + ',' + Math.round(v[k + 2] * 2e3); id.push(key[s] === undefined ? key[s] = n++ : key[s]); }
+    for (k = 0; k < g.i.length; k += 3) {
+      var t = [g.i[k], g.i[k + 1], g.i[k + 2]], P = t.map(function (q) { return [v[q * 7], v[q * 7 + 1], v[q * 7 + 2]]; }), f = V.cross(V.sub(P[1], P[0]), V.sub(P[2], P[0])); if (Math.hypot(f[0], f[1], f[2]) < 1e-9) continue; f = V.norm(f);
+      for (var j = 0; j < 3; j++) { var a = id[t[j]], b = id[t[(j + 1) % 3]]; if (a === b) continue; var e = a < b ? a + '_' + b : b + '_' + a; if (map[e]) { if (V.dot(map[e], f) < cos) out.push(P[j][0], P[j][1], P[j][2], P[(j + 1) % 3][0], P[(j + 1) % 3][1], P[(j + 1) % 3][2]); map[e] = 0; } else map[e] = f; }
+    }
+    return out;
+  }
+};
+/* o：light 光の向き、key/sky/bounce 光の色、shade 影の色、bg 地、floor 床の高さ、reach 影の範囲、fade 床が地に溶ける広さ
+   部品：{ g:形, c:色, m:動かす行列, gloss, bump:粘土の手あと, cut:切るか, line:線の色, glow:自分で光る量, lit:強める量, hide } */
+function Solid(cv, o) {
+  var gl = cv.getContext('webgl2', { antialias: true, stencil: true, alpha: !!o.clear, premultipliedAlpha: true }), me = { gl: gl, parts: [], o: o, view: M4.id() };
+  var L = V.norm(o.light), R = o.reach || 7, LV = M4.mul(M4.flat(R, R, 0, R * 6), M4.look([L[0] * R * 3, L[1] * R * 3, L[2] * R * 3], [0, 0, 0]));
+  me.add = function (p) { p.m = p.m || M4.id(); p.rgb = typeof p.c === 'string' ? V.hex(p.c) : p.c; if (p.line && !p.g.e) p.g.e = Geo.edges(p.g); if (gl) up(p.g); me.parts.push(p); return p; };
+  me.eye = function (c, asp) { // c：yaw, pitch, dist, at, fov, ox, oy（画面の中でのずらし）
+    var e = [c.at[0] + Math.sin(c.yaw) * Math.cos(c.pitch) * c.dist, c.at[1] + Math.sin(c.pitch) * c.dist, c.at[2] + Math.cos(c.yaw) * Math.cos(c.pitch) * c.dist];
+    me.from = e; me.view = M4.mul(M4.lens(c.fov || .5, asp, c.dist * .1, c.dist * 6, c.ox, c.oy), M4.look(e, c.at));
+  };
+  me.spot = function (p, m) { var q = m ? M4.at(m, p) : p, r = M4.at(me.view, q); return [r[0] * .5 + .5, .5 - r[1] * .5, r[3]]; }; // 画面の割合
+  if (!gl) { me.draw = soft; return me; }
+
+  var HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2DShadow;\n';
+  var VS = HEAD + 'layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in float a;uniform mat4 VP,M,LV;uniform float bias;out vec3 P,N,Q;out vec4 S;out float A;void main(){vec4 w=M*vec4(p,1.);P=w.xyz;Q=p;N=mat3(M)*n;A=a;S=LV*w;gl_Position=VP*w;gl_Position.z-=bias*gl_Position.w;}';
+  var FS = HEAD + `in vec3 P,N,Q;in vec4 S;in float A;out vec4 o;
+uniform vec3 c,L,eye,key,sky,bounce,bg,shade;uniform float gloss,bump,glow,lit,kind,soft,fade,fogN,fogF,alpha,floorY,seed;uniform vec4 cut;uniform sampler2DShadow T;
+float h1(ivec3 q){uint n=uint(q.x)*374761393u+uint(q.y)*668265263u+uint(q.z)*2147483647u;n=(n^(n>>13))*1274126177u;return float((n^(n>>16))&0xffffffu)/16777215.;}
+float vn(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);ivec3 I=ivec3(i);vec4 a=vec4(h1(I),h1(I+ivec3(1,0,0)),h1(I+ivec3(0,1,0)),h1(I+ivec3(1,1,0))),b=vec4(h1(I+ivec3(0,0,1)),h1(I+ivec3(1,0,1)),h1(I+ivec3(0,1,1)),h1(I+ivec3(1,1,1)));vec4 m=mix(a,b,f.z);vec2 q=mix(m.xy,m.zw,f.y);return mix(q.x,q.y,f.x);}
+float hand(vec3 p){float d=vn(p*5.)*.035+vn(p*13.)*.012+vn(p*46.)*.0028;vec3 g=p*2.3,i=floor(g);ivec3 I=ivec3(i);if(h1(I)>.35){vec3 k=(i+.3+.4*vec3(h1(I+7),h1(I+13),h1(I+29)))/2.3;float r=length((p-k)*vec3(1.,.72,1.));d+=sin(r*150.+vn(p*7.)*4.)*.0016*smoothstep(.2,.06,r);}return d;}
+float sun(vec3 n){vec3 s=S.xyz/S.w*.5+.5;if(s.x<0.||s.y<0.||s.x>1.||s.y>1.)return 1.;s.z-=.0016+.004*(1.-clamp(dot(n,L),0.,1.));float t=0.,r=soft/2048.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)t+=texture(T,s+vec3(vec2(x,y)*r,0.));return t/25.;}
+void main(){
+ if(dot(P,cut.xyz)>cut.w)discard;
+ if(kind>2.5){o=vec4(c*alpha,alpha);return;}                                      // 線
+ vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
+ if(kind>1.5){                                                                     // 切り口。斜めの線を入れる
+  n=cut.xyz;float w=fwidth(P.x+P.y),s=abs(fract((P.x+P.y)*4.2)-.5);vec3 k=mix(c,c*.72,smoothstep(.13+w*4.,.13,s));o=vec4(k*(.92+.12*lit),1.);return;}
+ vec3 v=normalize(eye-P);
+ if(glow>1.5){float q=pow(abs(dot(n,v)),1.5)*A*A;o=vec4(c*alpha*q,0.);return;}    // 灯りのすじ
+ if(bump>0.){vec3 q=Q+seed;float e=.006,z=hand(q);vec3 g=vec3(hand(q+vec3(e,0,0))-z,hand(q+vec3(0,e,0))-z,hand(q+vec3(0,0,e))-z)/e;n=normalize(n-bump*(g-dot(g,n)*n));}
+ float s=sun(n);
+ if(kind>.5){                                                                      // 床。光と影だけを受け、遠くは地に溶ける
+  float f=smoothstep(fade,fade*.35,length(P.xz));vec3 k=mix(shade,c,s);o=vec4(mix(bg,k,f),1.);if(alpha<1.)o=vec4(shade*(1.-s)*f*alpha,(1.-s)*f*alpha);return;}
+ float d=dot(n,L),wrap=clamp((d+.22)/1.22,0.,1.);vec3 h=normalize(L+v);
+ float p=mix(14.,150.,gloss),sp=pow(max(dot(n,h),0.),p)*mix(.1,.9,gloss)*step(0.,d),fr=pow(1.-max(dot(n,v),0.),4.);
+ vec3 amb=mix(bounce,sky,n.y*.5+.5)*A;
+ vec3 r=reflect(-v,n);float env=smoothstep(-.1,.75,r.y)*.6+smoothstep(.55,.62,abs(r.y))*.25;
+ vec3 k=c*(amb+key*wrap*mix(.0,1.,s)*mix(1.,A,.35))+key*sp*s+sky*(fr*.28+gloss*env*.34)*A;
+ k=mix(k,c*1.15,glow);k+=c*lit*.35;
+ k=mix(k,bg,smoothstep(fogN,fogF,length(eye-P)));
+ o=vec4(k*alpha,alpha);}`;
+  function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (d) { var s = gl.createShader(d[0]); gl.shaderSource(s, d[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }); gl.linkProgram(p); var u = {}; return { p: p, u: function (n) { return n in u ? u[n] : u[n] = gl.getUniformLocation(p, n); } }; }
+  var A = prog(VS, FS), D = prog(HEAD + 'layout(location=0) in vec3 p;uniform mat4 M,LV;uniform vec4 cut;out vec3 P;void main(){vec4 w=M*vec4(p,1.);P=w.xyz;gl_Position=LV*w;}', HEAD + 'in vec3 P;uniform vec4 cut;out vec4 o;void main(){if(dot(P,cut.xyz)>cut.w)discard;o=vec4(1.);}');
+  var tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 2048, 2048);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  function up(g) {
+    if (g.vao) return; g.n = g.i.length; g.vao = gl.createVertexArray(); gl.bindVertexArray(g.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.v), gl.STATIC_DRAW);
+    [[0, 3, 0], [1, 3, 12], [2, 1, 24]].forEach(function (a) { gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[1], gl.FLOAT, false, 28, a[2]); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(g.i), gl.STATIC_DRAW);
+    if (g.e) { g.ln = g.e.length / 3; g.lv = gl.createVertexArray(); gl.bindVertexArray(g.lv); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.e), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); } gl.bindVertexArray(null);
+  }
+  var NO = [0, 0, 0, 1], wide = { v: [], i: [0, 1, 2, 0, 2, 3] }, ground; up(ground = { v: [-1, 0, -1, 0, 1, 0, 1, -1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, -1, 0, 1, 0, 1], i: [0, 1, 2, 0, 2, 3] });
+  function f1(n, v) { gl.uniform1f(A.u(n), v); } function f3(n, v) { gl.uniform3fv(A.u(n), v); } function mt(p, n, v) { gl.uniformMatrix4fv(p.u(n), false, v); }
+  me.draw = function (w, h, cut) { // cut：[向き3, 位置]
+    var i, p, list = me.parts.filter(function (p) { return !p.hide; }), c4 = cut || NO; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.colorMask(true, true, true, true);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(D.p); mt(D, 'LV', LV);
+    list.forEach(function (p) { if (p.noShadow || p.alpha < 1) return; mt(D, 'M', p.m); gl.uniform4fv(D.u('cut'), p.cut ? c4 : NO); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); var b = o.bg; gl.clearColor(o.clear ? 0 : b[0], o.clear ? 0 : b[1], o.clear ? 0 : b[2], o.clear ? 0 : 1); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    gl.useProgram(A.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(A.u('T'), 0); mt(A, 'VP', me.view); mt(A, 'LV', LV); f3('L', L); f3('eye', me.from); f3('key', o.key); f3('sky', o.sky); f3('bounce', o.bounce); f3('bg', o.bg); f3('shade', o.shade); f1('soft', o.soft || 1.6); f1('fade', o.fade || 20); f1('fogN', o.fogN || 1e5); f1('fogF', o.fogF || 2e5); f1('alpha', 1); f1('bias', 0);
+    if (o.floor !== undefined) { f1('kind', 1); f1('bump', 0); f3('c', o.ground || o.bg); gl.uniform4fv(A.u('cut'), NO); mt(A, 'M', M4.mul(M4.move(0, o.floor, 0), M4.size(80))); if (o.clear) { f1('alpha', o.dark || .3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); } gl.bindVertexArray(ground.vao); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0); gl.disable(gl.BLEND); gl.depthMask(true); f1('alpha', 1); }
+    function set(p) { mt(A, 'M', p.m); f3('c', p.rgb); f1('gloss', p.gloss || 0); f1('bump', p.bump || 0); f1('glow', p.glow || 0); f1('lit', p.lit || 0); f1('seed', p.seed || 0); gl.uniform4fv(A.u('cut'), p.cut ? c4 : NO); }
+    list.forEach(function (p) { if (p.alpha < 1) return; f1('kind', 0); set(p); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); if (p.line) { f1('kind', 3); f1('bias', .0012); f3('c', p.lineRgb = p.lineRgb || V.hex(p.line)); gl.bindVertexArray(p.g.lv); gl.drawArrays(gl.LINES, 0, p.g.ln); f1('bias', 0); } });
+    // 切り口。表と裏の数を数え、中身のある所だけをふさぐ
+    if (cut) { var t = V.norm(Math.abs(cut[1]) > .9 ? [1, 0, 0] : V.cross([0, 1, 0], cut)), s = V.cross(cut, t), q = 60, face = [t[0] * q, t[1] * q, t[2] * q, 0, cut[0] * q, cut[1] * q, cut[2] * q, 0, s[0] * q, s[1] * q, s[2] * q, 0, cut[0] * cut[3], cut[1] * cut[3], cut[2] * cut[3], 1];
+      gl.enable(gl.STENCIL_TEST); list.forEach(function (p) { if (!p.cut) return; gl.colorMask(false, false, false, false); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); f1('kind', 3); set(p); gl.stencilFunc(gl.ALWAYS, 0, 255); gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.DECR_WRAP); gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.INCR_WRAP); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0);
+        gl.colorMask(true, true, true, true); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); f1('kind', 2); mt(A, 'M', face); f3('c', p.capRgb || p.rgb); gl.uniform4f(A.u('cut'), cut[0], cut[1], cut[2], cut[3] + .001); gl.stencilFunc(gl.NOTEQUAL, 0, 255); gl.stencilOp(gl.ZERO, gl.ZERO, gl.ZERO); gl.bindVertexArray(ground.vao); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0); }); gl.disable(gl.STENCIL_TEST); }
+    // 透けるもの
+    gl.enable(gl.BLEND); gl.depthMask(false); list.forEach(function (p) { if (!(p.alpha < 1)) return; gl.blendFunc(gl.ONE, p.add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA); f1('kind', 0); set(p); f1('alpha', p.alpha); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); }); f1('alpha', 1); gl.disable(gl.BLEND); gl.depthMask(true); gl.bindVertexArray(null);
+  };
+  return me;
+  // WebGL が使えない時：奥行きを比べながら、三角を1枚ずつ塗る
+  function soft(w, h, cut) {
+    w = Math.min(w, 960); h = Math.round(w * 9 / 16); if (o.ratio) h = Math.round(w / o.ratio); var x = cv.getContext('2d'); cv.width = w; cv.height = h; var img = x.createImageData(w, h), px = img.data, Z = new Float32Array(w * h).fill(1e9), sh = new Uint8Array(w * h), bg = o.bg, i;
+    function tri(a, b, c, put) { var x0 = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]))), x1 = Math.min(w - 1, Math.floor(Math.max(a[0], b[0], c[0]))), y0 = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]))), y1 = Math.min(h - 1, Math.floor(Math.max(a[1], b[1], c[1]))), D = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (!D) return; for (var y = y0; y <= y1; y++) for (var X = x0; X <= x1; X++) { var u = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (y - c[1])) / D, v = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (y - c[1])) / D, t = 1 - u - v; if (u < -.001 || v < -.001 || t < -.001) continue; put(y * w + X, u, v, t); } }
+    function scr(p) { var s = me.spot(p); return [s[0] * w, s[1] * h, s[2]]; }
+    me.parts.forEach(function (p) {
+      if (p.hide || p.alpha < 1) return; var g = p.g, n = g.v.length / 7, P = [], C = [], W = [], G = [];
+      for (var k = 0; k < n; k++) { var q = M4.at(p.m, [g.v[k * 7], g.v[k * 7 + 1], g.v[k * 7 + 2]]), N = V.norm([0, 1, 2].map(function (r) { return p.m[r] * g.v[k * 7 + 3] + p.m[4 + r] * g.v[k * 7 + 4] + p.m[8 + r] * g.v[k * 7 + 5]; })), d = Math.max(0, (V.dot(N, L) + .22) / 1.22), a = g.v[k * 7 + 6], up = N[1] * .5 + .5; W[k] = cut && p.cut ? V.dot(q, cut) - cut[3] : -1; P[k] = scr(q); C[k] = p.rgb.map(function (c, r) { return p.glow ? c : c * ((o.bounce[r] * (1 - up) + o.sky[r] * up) * a + o.key[r] * d * .92); }); if (o.floor !== undefined && !p.noShadow) { var t = (q[1] - o.floor) / L[1]; G[k] = scr([q[0] - L[0] * t, o.floor, q[2] - L[2] * t]); } }
+      for (k = 0; k < g.i.length; k += 3) { var a1 = g.i[k], b1 = g.i[k + 1], c1 = g.i[k + 2]; if (W[a1] > 0 && W[b1] > 0 && W[c1] > 0) continue;
+        if (G[a1]) tri(G[a1], G[b1], G[c1], function (q) { sh[q] = 1; });
+        tri(P[a1], P[b1], P[c1], function (q, u, v, t) { if (cut && p.cut && u * W[a1] + v * W[b1] + t * W[c1] > 0) return; var z = 1 / (u / P[a1][2] + v / P[b1][2] + t / P[c1][2]); if (z >= Z[q]) return; Z[q] = z; for (var r = 0; r < 3; r++) px[q * 4 + r] = 255 * Math.min(1, u * C[a1][r] + v * C[b1][r] + t * C[c1][r]); px[q * 4 + 3] = 255; }); }
+    });
+    for (i = 0; i < w * h; i++) if (Z[i] > 1e8) { var s = sh[i], f = s ? .55 : 0; if (o.clear) { px[i * 4 + 3] = s ? 60 : 0; continue; } for (var r = 0; r < 3; r++) px[i * 4 + r] = 255 * (bg[r] * (1 - f) + o.shade[r] * f); px[i * 4 + 3] = 255; }
+    x.putImageData(img, 0, 0);
+  }
+}
+
+/* 動かす、止める。「動きを減らす」設定では止めて始める。画面が隠れたら休む */
+function Loop(draw) {
+  var on = false, raf = 0, last = 0, t = 0, stops = [].slice.call(document.querySelectorAll('[data-stop]')), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function tick(now) { var e = Math.max(0, (now - last) / 1000), d = Math.min(.05, e); last = now; t += d; draw(t, d, e); raf = requestAnimationFrame(tick); }
+  function play(v) { on = v; cancelAnimationFrame(raf); stops.forEach(function (b) { b.textContent = !v ? '動かす' : b.classList.contains('wide') ? '止める' : '動きを止める'; b.setAttribute('aria-label', v ? '絵の動きを止める' : '絵を動かす'); }); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(t, 0); }
+  stops.forEach(function (b) { b.onclick = function () { play(!on); }; }); calm.addEventListener('change', function () { play(!calm.matches); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (on) play(true); });
+  return { play: play, start: function () { play(!calm.matches); }, still: function () { if (!on) draw(t, 0); }, none: function () { stops.forEach(function (b) { b.hidden = true; b.style.display = 'none'; }); draw(t, 0); }, get on() { return on; } };
+}
+
+</script>
+<script>
+/* 減速機の模型。長さの向きは x。歯の数は SUN と PLANET で決まり、外の筒の歯と減速の比はそこから出る */
+(function () {
+  var LOOKS = { // 地、床の光る所、影、箱、箱の切り口、太陽、遊星、内歯車、腕、鉄、モーター、線
+    base: { bg: '#e4e6e1', ground: '#eceeea', shade: '#a9aeac', body: '#f4f5f1', cap: '#ff7a52', sun: '#e8431a', planet: '#2667d6', ring: '#7d868c', arm: '#f0ab1f', steel: '#b9c0c4', motor: '#3a4248', line: '#23282c', key: [.72, .7, .66], sky: [.62, .65, .68], bounce: [.36, .36, .35] },
+    a: { bg: '#0f2a2c', ground: '#143537', shade: '#07181a', body: '#2f6a66', cap: '#ffb04a', sun: '#ff7a48', planet: '#57bcd8', ring: '#8fa39b', arm: '#f3b13f', steel: '#d3c8a6', motor: '#d8cda9', line: '#061415', key: [.95, .86, .7], sky: [.42, .52, .52], bounce: [.2, .26, .25] },
+    b: { bg: '#f3b21c', ground: '#f7bc2e', shade: '#b87c06', body: '#fff8e6', cap: '#1a1206', sun: '#d32c17', planet: '#1d55b5', ring: '#5a554b', arm: '#ff8b1f', steel: '#cfc8b8', motor: '#29251e', line: '#1a1206', key: [.75, .7, .6], sky: [.6, .58, .52], bounce: [.45, .36, .2] } };
+  var K = LOOKS[document.documentElement.dataset.theme] || LOOKS.base, cv = document.getElementById('gl'), view = document.getElementById('view'), wire = document.getElementById('wire'), PI = Math.PI;
+  var S = Solid(cv, { light: [-.5, .95, .75], key: K.key, sky: K.sky, bounce: K.bounce, bg: V.hex(K.bg), ground: V.hex(K.ground), shade: V.hex(K.shade), floor: -4.35, fade: 24, reach: 11, soft: 2.4 });
+
+  // ---- 歯車 ----
+  var SUN = 18, PLANET = 18, RING = SUN + 2 * PLANET, MOD = .1, RATIO = 1 + RING / SUN, ORBIT = (SUN + PLANET) * MOD / 2;
+  function teeth(z, sign) { // 5点で1つの歯。sign -1 は内向きの歯
+    var U = [-.5, -.37, -.14, .14, .37], pr = z * MOD / 2; return { n: z * 5, f: function (a, k) { var u = Math.abs(U[k % 5]); return pr + sign * (u < .2 ? MOD * .95 : -MOD * 1.15); }, a: function (k) { return (Math.floor(k / 5) + U[k % 5]) / z * PI * 2; } };
+  }
+  function gear(z, sign, other, z0, z1) { // 角度を歯の形に合わせてずらした輪
+    var t = teeth(z, sign), saved = Geo.ring; Geo.ring = function (fn, n, h) { var o = []; for (var k = 0; k < n; k++) { var a = t.a(k), r = fn(a, k); o.push([Math.cos(a) * r, Math.sin(a) * r, h]); } return o; };
+    try { return sign > 0 ? Geo.disc(t.f, other, t.n, z0, z1, .035) : Geo.disc(other, t.f, t.n, z0, z1, .02); } finally { Geo.ring = saved; }
+  }
+  var X = M4.ry(PI / 2), parts = [];
+  function put(g, c, o) { o = o || {}; o.g = g; o.c = c; o.line = o.line === undefined ? K.line : o.line; parts.push(S.add(o)); return o; }
+  function bolts(n, r, z0, z1, size) { var l = []; for (var k = 0; k < n; k++) { var a = (k + .5) / n * PI * 2; l.push(Geo.turn(Geo.disc(size, 1e-3, 6, z0, z1, .03), M4.move(Math.cos(a) * r, Math.sin(a) * r, 0))); } return Geo.join(l); }
+  // off：ばらした時に、軸にそって動く量
+  // 箱（切る）
+  put(Geo.disc(3.3, 2.86, 96, -2.2, 3.5, .05), K.body, { cut: 1, capRgb: V.hex(K.cap), off: 0, box: 1 });
+  put(Geo.disc(3.62, 2.86, 96, -2.45, -2.2, .05), K.body, { cut: 1, capRgb: V.hex(K.cap), box: 1 });
+  put(Geo.disc(3.62, 1.32, 96, 3.5, 3.85, .05), K.body, { cut: 1, capRgb: V.hex(K.cap), box: 1 });
+  put(Geo.disc(1.72, 1.32, 72, 3.85, 4.7, .06), K.body, { cut: 1, capRgb: V.hex(K.cap), box: 1 });
+  put(Geo.disc(3.62, .5, 96, -2.75, -2.45, .05), K.motor, { cut: 1, box: 1 });
+  put(bolts(12, 3.44, 3.83, 4.02, .13), K.steel, { box: 1, cut: 1 }); 
+  // モーター（ひれのある筒）
+  put(Geo.disc(function (a, k) { return k % 4 < 2 ? 2.85 : 2.5; }, 2.1, 192, -6.6, -2.75, .03), K.motor, { cut: 1, box: 1 });
+  put(Geo.disc(2.75, .01, 72, -7.25, -6.6, .22), K.motor, { cut: 1, box: 1 });
+  put(Geo.disc(1.98, 1.2, 48, -6.1, -3.2, .05), K.arm, { cut: 1, box: 1 }); // 巻き線
+  put(Geo.turn(Geo.box(1.7, 1.05, 2, .1), M4.move(0, 3.1, -4.6)), K.motor, { box: 1, up: 1, cut: 1 });
+  put(Geo.join([[-2.05, -1.7], [2.05, -1.7], [-2.05, 2.7], [2.05, 2.7]].map(function (p) { return Geo.turn(Geo.box(1.5, 1.5, 1.1, .08), M4.move(p[0], -3.6, p[1])); })), K.body, { box: 1, up: 1, cut: 1, capRgb: V.hex(K.cap) });
+  // 内歯車（切る）
+  var r1 = put(gear(RING, -1, 2.84, -1.75, -.3), K.ring, { cut: 1, part: 'ring', off: 5.1 }), r2 = put(gear(RING, -1, 2.84, .75, 2.55), K.ring, { cut: 1, part: 'ring2' });
+  // 1段目
+  var rotor = put(Geo.disc(1.1, .3, 48, -6, -3.3, .05), K.steel, { spin: 1, box: 1 }), shaft = put(Geo.disc(.34, .01, 40, -6.5, -.35, .05), K.steel, { spin: 1, off: 0, part: 'sun' }), sun = put(gear(SUN, 1, .34, -1.65, -.4), K.sun, { spin: 1, part: 'sun' });
+  var p1 = [0, 1, 2].map(function (k) { return put(gear(PLANET, 1, .3, -1.65, -.4), K.planet, { planet: k, stage: 1, part: 'planet', off: 2.5 }); });
+  function arm(z0, z1) { return Geo.disc(function (a) { var c = Math.cos(1.5 * a); return 1.0 + 1.35 * Math.pow(Math.abs(c), 1.6); }, .01, 144, z0, z1, .05); }
+  function pins(z0, z1) { return Geo.join([0, 1, 2].map(function (k) { var a = k * PI * 2 / 3; return Geo.turn(Geo.disc(.27, .01, 28, z0, z1, .04), M4.move(Math.cos(a) * ORBIT, Math.sin(a) * ORBIT, 0)); })); }
+  var a1 = put(arm(-.22, .12), K.arm, { spin: 2, part: 'arm', off: 7.6 }), n1 = put(pins(-1.78, -.2), K.steel, { spin: 2, part: 'arm', off: 7.6 });
+  // 2段目
+  var s2 = put(gear(SUN, 1, .01, .1, 2.45), K.arm, { spin: 2, part: 'arm', off: 7.6 }), p2 = [0, 1, 2].map(function (k) { return put(gear(PLANET, 1, .3, .85, 2.45), K.planet, { planet: k, stage: 2, part: 'planet2' }); });
+  var a2 = put(arm(2.62, 3), K.arm, { spin: 3, part: 'arm2' }), n2 = put(pins(.72, 2.64), K.steel, { spin: 3, part: 'arm2' });
+  // 出る軸と玉軸受
+  put(Geo.disc(function (a) { a = Math.atan2(Math.sin(a), Math.cos(a)); return Math.abs(a) < .24 ? .7 : .86; }, .01, 120, 4.9, 7.2, .05), K.steel, { spin: 3 }); put(Geo.disc(.86, .01, 60, 3, 4.9, .04), K.steel, { spin: 3 });
+  put(Geo.join([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { var a = k / 9 * PI * 2; return Geo.turn(Geo.ball(.17, 16), M4.move(Math.cos(a) * 1.09, Math.sin(a) * 1.09, 4.2)); })), K.steel, { spin: 2.5, line: null });
+
+  // ---- 動き。モーターは40分の1の速さで回して見せる ----
+  var turn = .35;
+  function pose(ex, asm) {
+    var w1 = turn, w2 = turn / RATIO, w3 = w2 / RATIO;
+    parts.forEach(function (p) {
+      var a = 0; if (p.spin === 1) a = w1; else if (p.spin === 2) a = w2; else if (p.spin === 2.5) a = w3 * .4; else if (p.spin === 3) a = w3;
+      var m = M4.move(0, 0, (p.off || 0) * ex);
+      if (p.planet !== undefined) { var s = p.stage === 1 ? w1 : w2, c = (p.stage === 1 ? w2 : w3) + p.planet * PI * 2 / 3, r = c + PI + (SUN * (c - s) - PI) / PLANET; m = M4.all(m, M4.move(Math.cos(c) * ORBIT, Math.sin(c) * ORBIT, 0), M4.rz(r)); }
+      else if (p.part === 'ring' || p.part === 'ring2') { m = M4.mul(m, M4.rz(PI / RING * ((PLANET + SUN) % 2 ? 0 : 1) + ringAt)); }
+      else m = M4.mul(m, M4.rz(a));
+      p.m = p.up ? M4.mul(X, M4.id()) : M4.mul(X, m);
+    });
+  }
+  // 内歯車の歯の位置は、1つ目の遊星とかみ合う向きに合わせる（動いても変わらない）
+  var ringAt = (function () { var c = 0, r = c + PI + (SUN * c - PI) / PLANET, x = (RING * c - PLANET * (c - r) + PI) / RING; return x - PI / RING; })();
+
+  // ---- ページごとの見え方 ----
+  var CUTN = V.norm([0, .42, 1]);
+  var SHOTS = [
+    { yaw: .62, pitch: .3, dist: 31, at: [-.2, -.35, 0], ox: .43, oy: -.14, cut: 0, ex: 0 },
+    { yaw: .5, pitch: .2, dist: 26, at: [2.5, 0, 0], ox: .02, oy: .13, cut: 9, ex: 1 },
+    { yaw: .8, pitch: .3, dist: 35, at: [-.2, -.2, 0], ox: -.58, oy: .06, cut: 0, ex: 0 },
+    { yaw: 0, pitch: .04, dist: 58, at: [0, -.5, 0], ox: .5, oy: .1, cut: 0, ex: 0 },
+    { yaw: .8, pitch: .24, dist: 28, at: [.6, -.2, 0], ox: .52, oy: .1, cut: 0, ex: 0 }];
+  var turn0 = turn, rest = turn, cur = null, from = null, to = 0, k = 1, hold = 0, dyaw = 0, dpitch = 0, cutBy = 100, picked = '';
+  function mix() { var a = from || SHOTS[to], b = SHOTS[to], e = k * k * (3 - 2 * k), o = {}; ['yaw', 'pitch', 'dist', 'ox', 'oy', 'cut', 'ex'].forEach(function (n) { o[n] = a[n] + (b[n] - a[n]) * e; }); o.at = b.at.map(function (v, i) { return a.at[i] + (v - a.at[i]) * e; }); o.fov = .5; return o; }
+  function frame(t, dt, real) { // real は本当にたった秒。遅いパソコンでも、切りかわりは同じ長さで終わる
+    if (k < 1) k = dt ? Math.min(1, k + Math.min(.3, real || dt) / .9) : 1;
+    if (to === 1) turn = turn0 + (rest - turn0) * k * k * (3 - 2 * k); else turn += dt * PI * 2 * 1600 / 60 / 40; // ばらした時は、遊星の1つが真下に来る所で止める
+    var c = cur = mix(), ex = c.ex; pose(ex); c.yaw += dyaw; c.pitch = Math.max(.02, Math.min(1.2, c.pitch + dpitch));
+    parts.forEach(function (p) { p.hide = ex > .02 && !p.off && p !== sun && p !== shaft; if (ex > .02 && p.box) p.hide = ex > .5; var want = picked && to === 1 && p.part === picked ? 1 : 0; p.lit = want; });
+    S.eye(c, 16 / 9); var px = Math.max(.5, Math.min(1.6, view.getBoundingClientRect().width / 1440 * Math.min(devicePixelRatio || 1, 2)));
+    var d = c.cut + (100 - cutBy) / 100 * 4; S.draw(Math.round(1440 * px), Math.round(810 * px), d < 4.4 ? [CUTN[0], CUTN[1], CUTN[2], d] : null);
+    wires(ex > .6 && to === 1);
+  }
+  function at(p) { var q = S.spot(p); return [q[0] * 1440, q[1] * 810]; }
+  function wires(on) {
+    if (!on) { if (wire.innerHTML) wire.innerHTML = ''; return; }
+    var h = ''; [['sun', [-1, -.8, .55], 216], ['planet', [1.5, -2.4, .7], 551], ['ring', [4.1, -2.6, 1.14], 885], ['arm', [9.1, -.82, .55], 1220]].forEach(function (w) { var a = at(w[1]); h += '<line x1="' + w[2] + '" y1="560" x2="' + a[0].toFixed(1) + '" y2="' + a[1].toFixed(1) + '"/><circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="6"/>'; }); wire.innerHTML = h;
+  }
+  // 4枚目：今の機械を、模型と同じ縮尺の線画で並べる
+  function old() {
+    S.eye(Object.assign({ fov: .5 }, SHOTS[3]), 16 / 9); var a = at([-7.25, 0, 0]), b = at([7.2, 0, 0]), f = at([0, -4.35, 0])[1], u = (b[0] - a[0]) / 410, L = 820 * u, x = 64, y = f, s = 'fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"', g = '';
+    function R(px, w, h, up) { g += '<rect x="' + (x + px * u) + '" y="' + (y - (up + h) * u) + '" width="' + w * u + '" height="' + h * u + '" rx="3" ' + s + '/>'; }
+    R(30, 40, 30, 0); R(240, 40, 30, 0); R(0, 300, 170, 30); for (var i = 1; i < 11; i++) g += '<path d="M' + (x + 20 * u) + ' ' + (y - (30 + i * 15.4) * u) + 'h' + 250 * u + '" stroke="var(--line)" stroke-width="2"/>'; R(300, 60, 40, 95); R(350, 30, 110, 60); R(380, 310, 210, 20); R(400, 60, 20, 0); R(610, 60, 20, 0); R(690, 20, 110, 70); R(710, 110, 44, 103);
+    function dim(x0, x1, yy, tx, ac) { var c = ac ? 'var(--ac)' : 'var(--ink)'; g += '<path d="M' + x0 + ' ' + (yy - 9) + 'v18M' + x1 + ' ' + (yy - 9) + 'v18M' + x0 + ' ' + yy + 'H' + x1 + '" stroke="' + c + '" stroke-width="2.5" fill="none"/><text x="' + (x0 + x1) / 2 + '" y="' + (yy + 34) + '" text-anchor="middle" font-size="22" font-weight="700" fill="' + c + '">' + tx + '</text>'; }
+    dim(x, x + L, f + 28, '今の機械　820mm'); dim(a[0], b[0], f + 28, 'N16　410mm', 1); document.getElementById('old').innerHTML = g;
+  }
+  old();
+  var loop = Loop(frame); if (S.gl) { frame(0, 0); loop.start(); } else loop.none();
+  function again() { S.gl ? loop.still() : frame(0, 0); }
+  document.addEventListener('page', function (e) { var was = cur; from = was && { yaw: was.yaw, pitch: was.pitch, dist: was.dist, at: was.at, ox: was.ox, oy: was.oy, cut: was.cut, ex: was.ex }; to = e.detail; turn0 = turn; rest = RATIO * (-PI / 2 + Math.ceil((turn / RATIO + PI / 2) / (PI * 2 / 3)) * PI * 2 / 3); k = loop.on && from ? 0 : 1; dyaw = dpitch = 0; cutBy = 100; picked = ''; sync(); again(); });
+  document.addEventListener('fit', again);
+  // 操作：つまみ、つかんで回す、部品の札
+  var ci = document.getElementById('c-cut'), yi = document.getElementById('c-yaw');
+  function sync() { ci.value = cutBy; yi.value = Math.round(dyaw / 1.6 * 100); document.querySelectorAll('.part').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.part === picked); }); }
+  ci.oninput = function () { cutBy = +ci.value; again(); }; yi.oninput = function () { dyaw = yi.value / 100 * 1.6; again(); };
+  document.querySelectorAll('.part').forEach(function (b) { b.onclick = function () { picked = picked === b.dataset.part ? '' : b.dataset.part; sync(); again(); }; });
+  ['keydown', 'touchstart', 'touchend'].forEach(function (n) { document.querySelector('.ctl').addEventListener(n, function (e) { if (n !== 'keydown' || /Arrow|Page|Home|End/.test(e.key)) e.stopPropagation(); }, { passive: true }); });
+  cv.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' || !S.gl) return; hold = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.classList.add('hold'); });
+  cv.addEventListener('pointermove', function (e) { if (!hold) return; dyaw -= (e.clientX - hold[0]) * .006; dyaw = Math.max(-1.6, Math.min(1.6, dyaw)); dpitch += (e.clientY - hold[1]) * .005; dpitch = Math.max(-.4, Math.min(.9, dpitch)); hold = [e.clientX, e.clientY]; sync(); again(); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { hold = 0; cv.classList.remove('hold'); }); });
+})();
+</script>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  // スマホの「拡大」では2.8倍にし、#scr の中を縦と横に動かして読む
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false;
+  function fit() {
+    if (zoomed && innerWidth > 700) return setZoom(false);
+    var s = Math.min(innerWidth / W, innerHeight / H) * (zoomed ? 2.8 : 1); view.style.setProperty('--s', s);
+    view.style.setProperty('--top', Math.max(0, (scr.clientHeight - H * s) / 2) + 'px');
+    document.dispatchEvent(new CustomEvent('fit'));
+  }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; scr.scrollLeft = scr.scrollTop = 0; fit();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    scr.scrollLeft = scr.scrollTop = 0;
+    var h = slides[i].querySelector('h1,h2');
+    if (!first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ目。' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { if (zoomed) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>そのメール、えさつき。（架空の例）</title>
+<!-- 原案: li-talk-skills の漫画の様式 / xiaoli1999, Apache-2.0. 絵、せりふ、コードは描き直した（変更あり）。 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Shippori+Antique+B1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Shippori+Antique+B1&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --page:#F1EBDB; --ink:#17130F; --cel:#FFFDF6; --acc:#1F63C6; --hot:#D63A25; --skin:#FFE9D2; --onp:#17130F; --ona:#FFFDF6; --tone:rgba(23,19,15,.34); --stage: var(--page); }
+  :root[data-theme="a"] { --page:#1E2A5A; --acc:#F2A900; --ona:#17130F; --hot:#D3341F; --onp:#FFF6DC; --tone:rgba(23,19,15,.34); } /* 夜の紺 */
+  :root[data-theme="b"] { --page:#FFC928; --acc:#00907F; --hot:#D42A4C; --onp:#17130F; } /* 黄色 */
+  .deck section { background: var(--page); color: var(--ink); font: 400 21px/1.6 'Shippori Antique B1','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .deck section > svg { position: absolute; left: 0; top: 0; }
+  .dd { font-family: 'Darumadrop One','Hiragino Maru Gothic ProN','Yu Gothic UI',Meiryo,sans-serif; font-weight: 400; }
+  .ti { position: absolute; left: 60px; top: 30px; font-size: 56px; line-height: 1.25; color: var(--onp); -webkit-text-stroke: 1.8px var(--onp); letter-spacing: -.01em; }
+  .sub { position: absolute; left: 64px; top: 106px; font-size: 21px; color: var(--onp); }
+  .ft { position: absolute; left: 60px; right: 60px; bottom: 17px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--onp); }
+  .deck .ib { background: var(--ink); color: var(--cel); padding: 3px 16px 5px; font-size: 24px; line-height: 1.5; }
+  .deck .cap { position: absolute; background: var(--cel); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 4px 18px 6px; font-size: 27px; line-height: 1.4; -webkit-text-stroke: .7px var(--ink); white-space: nowrap; } .cap b { display: inline-block; font: 400 27px/1.3 'Darumadrop One','Yu Gothic UI',sans-serif; background: var(--ink); color: var(--cel); -webkit-text-stroke: 0; padding: 0 11px; margin: 0 12px 0 -10px; }
+  .tx { position: absolute; font-size: 22px; line-height: 1.55; text-align: center; white-space: nowrap; } .tx em, .no em { font-style: normal; color: var(--hot); }
+  .no { position: absolute; font-size: 21px; line-height: 1.55; } .no b { font-weight: 400; -webkit-text-stroke: .7px currentColor; font-size: 22.5px; }
+  svg text { font-family: 'Darumadrop One','Hiragino Maru Gothic ProN','Yu Gothic UI',Meiryo,sans-serif; } svg text.a { font-family: 'Shippori Antique B1','Yu Gothic UI',Meiryo,sans-serif; }
+  .l { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; } .w { fill: var(--cel); } .k { fill: var(--ink); stroke: none; } .c { fill: var(--acc); } .h { fill: var(--hot); } .s { fill: var(--skin); } .d { fill: url(#dot); stroke: none; } .thin { stroke-width: 3; }
+  .se { paint-order: stroke; stroke: var(--cel); stroke-width: 14px; stroke-linejoin: round; }
+  .pop { transform-box: fill-box; transform-origin: center; } .active .pop { animation: pop .42s cubic-bezier(.2,1.7,.4,1) both; } @keyframes pop { from { transform: scale(.3) rotate(-8deg); opacity: 0; } }
+  .sway { transform-box: fill-box; transform-origin: 50% 0; } .active .sway { animation: sway 3.4s ease-in-out infinite alternate; } @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  .cover { position: absolute; left: 96px; top: 176px; font-size: 158px; line-height: 1.04; letter-spacing: -.03em; } .cover span { display: block; }
+  .ctl { background: var(--cel); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); border-radius: 0; } .ctl button:hover:not(:disabled) { background: rgba(0,0,0,.12); } .ctl button:focus-visible { outline-color: var(--ink); }
+  html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */
+</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dot" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.5" fill="var(--tone)"/></pattern><filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<!-- 1 とびら -->
+<section class="active"><svg id="g1" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="釣り針にぶら下がった封筒の魚が、にやりと笑っている。その下で新人の社員が驚いている"></svg>
+<p class="ab ib" style="left:100px;top:104px">第1話　社内の安全研修</p>
+<h1 class="dd cover"><span data-w="585">そのメール、</span><span data-w="469" style="color:var(--hot)">えさつき。</span></h1>
+<p class="ab" style="left:102px;top:534px;font-size:25px;line-height:1.6">だますメールの見分けかたと、<br>変だと思ったときの4つの動き</p>
+<p class="ab" style="left:92px;top:677px;font-size:24px;white-space:nowrap">登場人物　入社3日目の、まめ田。えさをぶら下げた、つりメール。</p>
+<div class="ft"><span>ことぶき文具　情報システム課（架空の例）</span><span>1 / 5</span></div></section>
+<!-- 2 手口 -->
+<section><h2 class="ti" data-w="652">だます手口は、いつも3つ</h2><p class="sub">顔は違っても、同じ魚。あわてさせて、考える時間をうばう</p>
+<svg id="g2" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="3つのこま。急がせる魚、社長のふりをする魚、贈り物で誘う魚"></svg>
+<p class="cap" style="left:48px;top:158px"><b>1</b>急がせる</p><p class="cap" style="left:500px;top:158px"><b>2</b>えらい人のふり</p><p class="cap" style="left:952px;top:158px"><b>3</b>ごほうび</p>
+<p class="no" style="left:88px;top:612px"><b>「止めないと、使えなくなります」</b><br>期限が、その日のうちに来る。<br><em>本物は、何日も前に知らせる</em></p><p class="no" style="left:540px;top:612px"><b>「会議中だ。だまって振り込め」</b><br>電話をさせないように言う。<br><em>本物は、確かめても怒らない</em></p><p class="no" style="left:992px;top:612px"><b>「おめでとう。受け取りはここ」</b><br>申し込んだ覚えがない。<br><em>本物は、先に暗証番号を聞かない</em></p>
+<div class="ft"><span>会社も数字も架空の例です</span><span>2 / 5</span></div></section>
+<!-- 3 四コマ -->
+<section><h2 class="ti" data-w="731">変だと思ったら、この四コマ</h2><p class="sub">左から順に、1分で終わる</p>
+<svg id="g3" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="4こまの漫画。手を止める、送り主を虫めがねで見る、電話で確かめる、つかまえて知らせる"></svg>
+<p class="cap" style="left:46px;top:158px"><b>1</b>止まる</p><p class="cap" style="left:386px;top:158px"><b>2</b>見る</p><p class="cap" style="left:726px;top:158px"><b>3</b>電話する</p><p class="cap" style="left:1066px;top:158px"><b>4</b>知らせる</p>
+<p class="tx" style="left:76px;top:637px;width:268px">まず、<em>手をはなす</em>。<br>押すのは後でいい</p><p class="tx" style="left:416px;top:637px;width:268px">＠の後ろを読む。<br><em>mが、rとnだった</em></p><p class="tx" style="left:756px;top:637px;width:268px">返信はしない。<br><em>いつもの番号</em>にかける</p><p class="tx" style="left:1096px;top:637px;width:268px">消さずに、そのまま<br><em>情報システム課</em>へ</p>
+<div class="ft"><span>送り主の例は、説明のために作ったもの（架空の例）</span><span>3 / 5</span></div></section>
+<!-- 4 数字とグラフ -->
+<section><h2 class="ti" data-w="866">3回の練習で、34人が3人になった</h2><p class="sub">練習用のつりメールを120人に送り、押した人を数えた</p>
+<svg id="g4" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="押した人の数。1回目34人、2回目15人、3回目3人"></svg>
+<p class="tx" style="left:984px;top:216px;width:368px;font-size:25px;line-height:1.5">知らせてくれた人は、<br>9人から<em>97人</em>に増えた！</p>
+<div class="ft"><span>対象は全社員120人。3回とも別の文面（架空の例）</span><span>4 / 5</span></div></section>
+<!-- 5 最後のこま -->
+<section><h2 class="ti" data-w="845">押してしまったら、すぐ知らせる</h2>
+<svg id="g5" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="だまっていて青ざめるこまと、すぐ電話をして笑顔になるこま"></svg>
+<p class="cap" style="left:46px;top:128px;color:var(--hot);-webkit-text-stroke-color:var(--hot)">だまっておく</p><p class="cap" style="left:560px;top:128px">すぐ電話する</p>
+<p class="tx" style="left:96px;top:202px;width:220px">言ったら、<br>怒られるかな</p><p class="tx" style="left:1040px;top:212px;width:290px;font-size:24px">「押しました」の<br>ひとことを、<em>すぐに</em></p>
+<div class="no" style="left:92px;top:626px;color:var(--ink)"><b>1</b>　線をぬく。無線も切る<br><b>2</b>　電源は、切らずに待つ<br><b>3</b>　内線 <b class="dd" style="font-size:38px;line-height:1;color:var(--hot)">7110</b> にかける</div>
+<p class="no" style="left:560px;top:634px;font-size:25px;line-height:1.6">怒らないと、約束します。<br>早く知らせた人を、ほめる会社でいます。</p>
+<div class="ft"><span>会社も番号も架空の例です</span><span>5 / 5</span></div></section>
+</main></div>
+<script>
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, uid = 0, R = function (i) { var x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    // こま：点の並び、中の絵。はみ出す絵は over に入れる
+    function koma(pts, inside, over) { var id = 'k' + (++uid), sh = pts.map(function (p) { return [p[0] + 11, p[1] + 11]; }), d = 'M' + pts.join('L') + 'Z';
+      return '<path d="M' + sh.join('L') + 'Z" fill="var(--ink)" opacity=".9"/><path d="' + d + '" class="w"/><clipPath id="' + id + '"><path d="' + d + '"/></clipPath><g clip-path="url(#' + id + ')">' + inside + '</g><path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="miter"/>' + (over || ''); }
+    var box = function (x, y, w, h, inside, over) { return koma([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], inside, over); };
+    // 集中線
+    function rays(x, y, r, far, n, cls) { var o = '', i; for (i = 0; i < n; i++) { var a = (i + R(i) * .7) / n * 6.2832, w = .008 + R(i + 50) * .022, r0 = r * (1 + R(i + 9) * .35); o += 'M' + (x + Math.cos(a) * r0 * 1.15).toFixed(1) + ' ' + (y + Math.sin(a) * r0 * .85).toFixed(1) + 'L' + (x + Math.cos(a - w) * far).toFixed(1) + ' ' + (y + Math.sin(a - w) * far).toFixed(1) + 'L' + (x + Math.cos(a + w) * far).toFixed(1) + ' ' + (y + Math.sin(a + w) * far).toFixed(1) + 'Z'; } return '<path d="' + o + '" class="' + (cls || 'k') + '"/>'; }
+    function at(x, y, s, body, r) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ') rotate(' + (r || 0) + ')">' + body + '</g>'; }
+    function se(x, y, s, size, rot, c) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ')"><text class="se pop" text-anchor="middle" font-size="' + size + '" fill="var(--' + (c || 'ink') + ')">' + s + '</text></g>'; }
+    // つりメール：封筒の折り目が、怒った眉になる
+    function fish(m) { var sad = m === 'sad', o = '';
+      o += '<path d="M112 -14C140 -40 160 -66 194 -72C184 -34 184 -2 200 44C164 38 136 24 112 22Z" class="l c"/><path d="M142 -28L176 -50M144 2H178M142 20L178 28" class="l thin"/>';
+      o += '<path d="M-30 -84C-14 -124 30 -138 62 -128C52 -112 52 -98 58 -84Z" class="l c"/>';
+      o += '<path d="M-124 -82C-60 -88 70 -88 122 -80C128 -30 128 30 121 82C60 89 -70 88 -123 83C-129 30 -129 -30 -124 -82Z" class="l w"/><path d="M121 -20C126 20 126 50 121 82C60 89 -70 88 -123 83L-124 62C-40 74 60 66 121 -20Z" class="d"/>';
+      if (sad) o += '<path d="M-122 -80L0 -20L120 -78" class="l"/><circle cx="-46" cy="4" r="20" class="l w thin"/><circle cx="46" cy="4" r="20" class="l w thin"/><circle cx="-44" cy="9" r="8" class="k"/><circle cx="48" cy="9" r="8" class="k"/><path d="M-34 56Q0 34 34 56" class="l"/><path d="M-60 26C-76 50 -70 66 -58 66C-46 66 -46 48 -60 26ZM64 26C48 50 54 66 66 66C78 66 78 48 64 26Z" class="l c thin"/>';
+      else { o += '<clipPath id="e' + (++uid) + '"><path d="M-124 -82L0 14L122 -80V90H-124Z"/></clipPath><g clip-path="url(#e' + uid + ')"><circle cx="-54" cy="-12" r="29" class="l w"/><circle cx="54" cy="-12" r="29" class="l w"/><circle cx="-45" cy="-3" r="9" class="k"/><circle cx="45" cy="-3" r="9" class="k"/></g><path d="M-122 -80L0 14L120 -78" class="l" style="stroke-width:7"/>';
+        o += '<path d="M-66 34Q0 54 66 34Q58 76 0 78Q-58 76 -66 34Z" class="l" style="fill:var(--ink)"/><path d="M-60 37L-46 56L-34 43L-20 60L-7 46L7 60L20 46L34 58L46 42L60 37Q0 54 -60 37Z" class="w"/>'; }
+      if (m === 'boss') o += '<path d="M-74 -78C-70 -120 -70 -150 -66 -172C-30 -182 26 -182 58 -172C60 -140 62 -110 66 -78Z" class="l" style="fill:var(--ink)"/><path d="M-71 -106C-30 -98 26 -98 64 -106L66 -84C20 -76 -30 -76 -73 -84Z" class="h"/><path d="M-116 -76C-60 -92 50 -92 110 -76" class="l" style="stroke-width:13"/><path d="M0 32C-14 20 -40 22 -52 38C-32 34 -14 42 0 40C14 42 32 34 52 38C40 22 14 20 0 32Z" class="k"/><path d="M-16 84L16 84L10 104L26 160L0 184L-26 160L-10 104Z" class="l h"/>';
+      if (m === 'gift') o += '<g transform="translate(-4 128)"><rect x="-72" y="-34" width="144" height="92" class="l c"/><rect x="-82" y="-52" width="164" height="32" class="l w"/><path d="M-14 -52V58M14 -52V58" class="l"/><path d="M0 -52C-54 -106 -84 -60 0 -52C84 -60 54 -106 0 -52Z" class="l h"/></g>';
+      if (m === 'hurry') o += '<path d="M-150 -96C-168 -70 -162 -54 -150 -54C-138 -54 -136 -72 -150 -96ZM-176 -40C-192 -18 -186 -4 -176 -4C-164 -4 -162 -20 -176 -40Z" class="l c thin"/><g transform="translate(-94 96)"><circle r="46" class="l w"/><path d="M0 0V-30M0 0L20 12" class="l" style="stroke:var(--hot);stroke-width:7"/><path d="M-36 -36L-52 -48M36 -36L52 -48M-14 -50H14" class="l"/></g>';
+      return o; }
+    var hook = function (len) { return '<path d="M0 ' + -len + 'V-96" class="l" style="stroke-width:3"/><path d="M0 -112V-40C0 -4 -48 -4 -46 -40L-58 -26M-46 -40L-34 -28" class="l" style="stroke-width:11"/><path d="M0 -112V-40C0 -4 -48 -4 -46 -40" class="l" style="stroke-width:4;stroke:var(--cel)"/><circle cx="0" cy="-114" r="9" class="l w"/>'; };
+    // まめ田：m 表情、p 手の形
+    function mame(m, p) { var o = '', ey = { shock: '<circle cx="-26" cy="4" r="17" class="l w thin"/><circle cx="26" cy="4" r="17" class="l w thin"/><circle cx="-26" cy="4" r="4" class="k"/><circle cx="26" cy="4" r="4" class="k"/><path d="M-13 42C-14 30 14 30 13 42C14 60 -14 60 -13 42Z" class="l" style="fill:var(--hot)"/>', calm: '<ellipse cx="-25" cy="8" rx="6" ry="9" class="k"/><ellipse cx="25" cy="8" rx="6" ry="9" class="k"/><path d="M-9 36Q0 42 9 36" class="l"/>', doubt: '<path d="M-40 0H-12M12 0H40" class="l"/><path d="M-32 2A8 9 0 0 0 -16 2ZM18 2A8 9 0 0 0 34 2Z" class="k"/><path d="M-10 40Q0 33 12 39" class="l"/><path d="M12 -17L38 -23" class="l"/>', happy: '<path d="M-37 9Q-26 -8 -14 9M14 9Q26 -8 37 9" class="l"/><path d="M-17 27H17Q15 52 0 52Q-15 52 -17 27Z" class="l" style="fill:var(--hot)"/>', gloom: '<path d="M-36 6H-16M16 6H36" class="l"/><path d="M-14 44Q0 32 14 44" class="l"/><path d="M-44 -38V-6M-30 -42V-14M-16 -44V-18M16 -44V-18M30 -42V-14M44 -38V-6" class="l" style="stroke-width:2.6"/>' }[m];
+      o += '<circle cx="0" cy="-86" r="25" class="l" style="fill:var(--ink)"/><path d="M-70 14C-82 -58 -46 -88 0 -88C46 -88 82 -58 70 14C72 40 62 54 50 58H-50C-62 54 -72 40 -70 14Z" class="l" style="fill:var(--ink)"/>';
+      o += '<path d="M-17 56H17V88H-17Z" class="l s"/><path d="M-94 230C-96 130 -80 92 -30 84L0 112L30 84C80 92 96 130 94 230Z" class="l c"/><path d="M-30 84L0 112L-20 134L-44 90ZM30 84L0 112L20 134L44 90Z" class="l w"/><path d="M0 114V150" class="l"/><rect x="-22" y="150" width="44" height="54" rx="4" class="l w"/><path d="M-10 190H10M-10 180H10" class="l thin"/><circle cx="0" cy="166" r="6" class="k"/>';
+      o += '<path d="M-58 2C-60 42 -34 68 0 68C34 68 60 42 58 2C56 -30 30 -44 0 -44C-30 -44 -56 -30 -58 2Z" class="l s"/><path d="M-62 4C-60 -34 -40 -60 -4 -60C-10 -42 -34 -22 -62 4ZM62 4C60 -34 40 -60 -8 -60C4 -40 32 -22 62 4Z" class="k"/><path d="M-50 26L-42 20M-44 30L-36 24M50 26L42 20M44 30L36 24" class="l" style="stroke:var(--hot);stroke-width:3"/>' + ey;
+      if (p === 'stop') o += '<path d="M-86 150C-120 132 -132 100 -128 66" class="l" style="stroke-width:38"/><path d="M-86 150C-120 132 -132 100 -128 66" class="l" style="stroke-width:29;stroke:var(--acc)"/><path d="M-152 52C-160 14 -156 -6 -148 -6C-142 -6 -140 2 -138 16L-136 -16C-135 -28 -122 -28 -121 -16L-119 14L-114 -10C-110 -20 -99 -18 -101 -6L-104 26C-94 20 -86 28 -92 36C-100 50 -104 64 -112 70C-128 78 -146 72 -152 52Z" class="l s"/>';
+      if (p === 'phone') o += '<path d="M84 158C124 134 122 84 92 52" class="l" style="stroke-width:38"/><path d="M84 158C124 134 122 84 92 52" class="l" style="stroke-width:29;stroke:var(--acc)"/><path d="M62 -34C82 -40 92 -22 90 6C92 36 84 56 62 52L60 34C70 30 72 -10 62 -16Z" class="l" style="fill:var(--ink)"/><path d="M76 16C94 8 108 16 104 30C108 42 96 54 80 48C70 42 68 24 76 16Z" class="l s"/>';
+      if (p === 'up') o += '<path d="M84 140C122 116 134 60 128 6" class="l" style="stroke-width:38"/><path d="M84 140C122 116 134 60 128 6" class="l" style="stroke-width:29;stroke:var(--acc)"/><circle cx="128" cy="-14" r="24" class="l s"/>';
+      if (p === 'cheeks') o += '<path d="M-90 180C-116 140 -100 90 -66 58" class="l" style="stroke-width:38"/><path d="M-90 180C-116 140 -100 90 -66 58" class="l" style="stroke-width:29;stroke:var(--acc)"/><path d="M90 180C116 140 100 90 66 58" class="l" style="stroke-width:38"/><path d="M90 180C116 140 100 90 66 58" class="l" style="stroke-width:29;stroke:var(--acc)"/><path d="M-82 60C-88 36 -72 14 -56 18C-46 22 -50 48 -58 62C-66 72 -78 72 -82 60ZM82 60C88 36 72 14 56 18C46 22 50 48 58 62C66 72 78 72 82 60Z" class="l s"/>';
+      return o; }
+    var drop = function (x, y, s) { return at(x, y, s, '<path d="M0 -24C-18 4 -14 20 0 20C14 20 18 4 0 -24Z" class="l c thin"/>'); };
+    var star = function (x, y, s) { return at(x, y, s, '<path d="M0 -30Q4 -4 28 0Q4 4 0 30Q-4 4 -28 0Q-4 -4 0 -30Z" class="l w thin"/>'); };
+    // 吹き出し：中心、半径、しっぽの先
+    function say(x, y, rx, ry, tx, ty) { var a = Math.atan2((ty - y) / ry, (tx - x) / rx), p = function (b) { return (x + Math.cos(b) * rx).toFixed(1) + ' ' + (y + Math.sin(b) * ry).toFixed(1); }; return '<path d="M' + p(a + .2) + 'A' + rx + ' ' + ry + ' 0 1 1 ' + p(a - .2) + 'Q' + ((x + tx * 2) / 3) + ' ' + ((y + ty * 2) / 3) + ' ' + tx + ' ' + ty + 'Q' + ((x + tx) / 2) + ' ' + ((y + ty) / 2) + ' ' + p(a + .2) + 'Z" class="l w"/>'; }
+    var pen = function (s) { return '<g filter="url(#pen)">' + s + '</g>'; };
+
+    // 1 とびら
+    $('g1').innerHTML = pen(koma([[60, 56], [960, 56], [800, 632], [60, 632]], '<path d="M560 632L960 200V632Z" class="d"/>') + koma([[1000, 56], [1380, 56], [1380, 632], [840, 632]], '<path d="M840 56H1380V632H840Z" fill="var(--acc)"/>' + rays(1130, 320, 235, 900, 150, 'w'), '<g class="sway">' + at(1136, 262, 1.36, hook(200) + fish('evil') + '<path d="M-46 -40C-48 -4 0 -4 0 -40V-112" class="l" style="stroke-width:11"/><path d="M-46 -40C-48 -4 0 -4 0 -40V-112" class="l" style="stroke-width:4;stroke:var(--cel)"/>') + '</g>') + box(60, 662, 1320, 80, '')) + pen(at(1246, 552, .86, mame('shock', 'cheeks'))) + drop(1150, 500, 1) + drop(1348, 486, .8) + '<path d="M1140 746H1380" stroke="var(--ink)" stroke-width="7"/>' + se(926, 590, 'ニヤリ', 82, -9, 'hot');
+
+    // 2 手口
+    var P2 = [[[60, 178], [488, 178], [460, 580], [60, 580]], [[524, 178], [940, 178], [912, 580], [496, 580]], [[976, 178], [1380, 178], [1380, 580], [948, 580]]];
+    $('g2').innerHTML = pen(koma(P2[0], rays(270, 400, 150, 620, 70)) + koma(P2[1], '<path d="M470 178H960V580H470Z" class="d"/><path d="M500 580L700 230L860 230L940 580Z" class="w" opacity=".9"/>') + koma(P2[2], '<path d="M930 178H1400V600H930Z" fill="var(--acc)" opacity=".22"/>' + rays(1170, 390, 170, 620, 40, 'w')) + box(60, 600, 392, 134, '') + box(512, 600, 392, 134, '') + box(964, 600, 416, 134, '')) + pen(at(262, 408, 1.02, fish('hurry')) + at(716, 398, .92, fish('boss')) + at(1160, 360, .98, fish('gift')) + star(1010, 300, 1) + star(1340, 430, 1.1) + star(1022, 520, .7)) + se(322, 278, 'いますぐ！', 66, -6, 'hot') + se(840, 540, 'エヘン', 62, -8) + se(1244, 252, 'キラッ', 60, 6, 'hot');
+
+    // 3 四コマ
+    var f = [0, 1, 2, 3].map(function (i) { return 60 + i * 340; });
+    $('g3').innerHTML = pen(box(f[0], 178, 300, 432, rays(230, 400, 128, 480, 56)) + box(f[1], 178, 300, 432, '<path d="M400 178H700V610H400Z" class="d"/>') + box(f[2], 178, 300, 432, '<path d="M740 420H1040V610H740Z" class="d"/><path d="M740 420H1040" class="l"/>') + box(f[3], 178, 300, 432, '<path d="M1080 178H1380V610H1080Z" fill="var(--acc)" opacity=".22"/>' + rays(1230, 380, 150, 480, 40, 'w')) + f.map(function (x) { return box(x, 622, 300, 104, ''); }).join('')) +
+      pen('<g clip-path="url(#p3a)">' + at(256, 398, .98, mame('doubt', 'stop')) + '</g>' +
+        '<rect x="424" y="286" width="212" height="150" rx="6" class="l w"/><path d="M440 312H560M440 336H600M440 412H540" class="l thin"/><path d="M440 360H620V392H440Z" fill="var(--acc)" opacity=".25"/>' + '<path d="M610 474L668 552" class="l" style="stroke-width:30"/><path d="M612 477L666 549" class="l" style="stroke-width:19;stroke:var(--acc)"/><circle cx="552" cy="404" r="96" class="l" style="fill:var(--cel);stroke-width:14"/>' +
+        '<g clip-path="url(#p3c)">' + at(870, 424, .92, mame('calm', 'phone')) + '</g>' + say(830, 264, 78, 40, 850, 326) +
+        '<g clip-path="url(#p3d)">' + at(1172, 424, .82, mame('happy', 'up')) + '</g><path d="M1274 384L1262 610" class="l" style="stroke-width:12"/><path d="M1212 290C1212 240 1372 240 1372 290C1372 352 1340 396 1294 396C1246 396 1212 352 1212 290Z" class="l w"/>' + at(1292, 316, .42, fish('sad'), 8) + '<path d="M1216 300L1300 394M1236 262L1346 372M1270 252L1364 330M1368 300L1284 394M1348 262L1240 372M1314 252L1220 330" class="l" style="stroke-width:2.4"/>') +
+      '<defs><clipPath id="p3a"><path d="M64 182H356V606H64Z"/></clipPath><clipPath id="p3c"><path d="M744 182H1036V606H744Z"/></clipPath><clipPath id="p3d"><path d="M1084 182H1376V606H1084Z"/></clipPath></defs>' +
+      '<text class="a" x="552" y="394" text-anchor="middle" font-size="30" fill="var(--ink)">@exa<tspan fill="var(--hot)">rn</tspan>ple</text><text class="a" x="552" y="436" text-anchor="middle" font-size="22" fill="var(--ink)">？</text><text class="a" x="830" y="272" text-anchor="middle" font-size="21" fill="var(--ink)">送りました？</text>' + se(298, 264, 'ピタッ', 58, 8, 'hot') + se(456, 266, 'ジーッ', 50, -6) + se(974, 268, 'プルル', 50, 8) + se(1146, 584, 'つかまえた', 46, -5, 'hot');
+
+    // 4 棒の高さは、押した人の数に比例（1人 9px）。魚も小さくなる
+    var B = [[34, 100, .98, 'evil'], [15, 388, .66, 'evil'], [3, 676, .42, 'sad']], base = 700;
+    $('g4').innerHTML = pen(box(60, 160, 880, 578, '<path d="M60 ' + base + 'H940" class="l"/>') + box(980, 160, 400, 578, '<path d="M980 440H1380V738H980Z" class="d"/>') + B.map(function (b, i) { var h = b[0] * 9; return '<g style="transform-box:fill-box;transform-origin:50% 100%"><rect x="' + b[1] + '" y="' + (base - h) + '" width="224" height="' + h + '" class="l" style="fill:var(--' + (i === 2 ? 'hot' : 'acc') + ')"/>' + (h > 60 ? '<path d="M' + (b[1] + 150) + ' ' + base + 'V' + (base - h) + 'H' + (b[1] + 224) + 'V' + base + 'Z" class="d"/>' : '') + '</g>' + at(b[1] + 108, base - h - 86 * b[2], b[2], fish(b[3]), i === 1 ? -4 : 0); }).join('') + '<g clip-path="url(#p4)">' + at(1168, 500, 1.02, mame('happy', 'up')) + '</g>' + say(1168, 252, 178, 60, 1130, 372) + star(1040, 420, 1) + star(1332, 420, .8)) +
+      '<defs><clipPath id="p4"><path d="M984 164H1376V734H984Z"/></clipPath></defs>' + '<text x="142" y="588" font-size="112" fill="var(--ona)">34</text><text class="a" x="276" y="588" font-size="28" fill="var(--ona)">人</text><text x="440" y="682" font-size="84" fill="var(--ona)">15</text><text class="a" x="548" y="682" font-size="26" fill="var(--ona)">人</text><text x="746" y="566" font-size="96" fill="var(--hot)">3</text><text class="a" x="796" y="566" font-size="28" fill="var(--hot)">人</text>' + ['1回目　4月', '2回目　7月', '3回目　10月'].map(function (s, i) { return '<text class="a" x="' + (B[i][1] + 112) + '" y="729" text-anchor="middle" font-size="22" fill="var(--ink)">' + s + '</text>'; }).join('') + se(838, 470, 'ションボリ', 40, -6);
+
+    // 5 だまる／すぐ電話
+    $('g5').innerHTML = pen(koma([[60, 148], [540, 148], [488, 600], [60, 600]], '<path d="M60 148H560V600H60Z" class="d"/>') + koma([[578, 148], [1380, 148], [1380, 600], [526, 600]], '<path d="M526 148H1380V600H526Z" fill="var(--acc)" opacity=".2"/>' + rays(830, 400, 190, 980, 80, 'w')) + box(60, 622, 428, 126, '') + box(526, 622, 854, 126, '')) +
+      pen('<g clip-path="url(#p5a)">' + at(330, 436, 1.12, mame('gloom', 'cheeks')) + '</g>' + say(206, 238, 128, 52, 290, 318) + '<g clip-path="url(#p5b)">' + at(810, 400, 1.22, mame('happy', 'phone')) + '</g>' + say(1186, 250, 168, 66, 960, 380) + star(640, 300, 1.2) + star(1010, 520, 1) + '<g class="pop">' + at(1262, 668, 1, '<circle r="82" class="l" style="fill:var(--hot);stroke-width:7"/><circle r="70" fill="none" stroke="var(--cel)" stroke-width="3"/>') + '</g>') + drop(446, 400, 1.1) + '<defs><clipPath id="p5a"><path d="M64 152H536L484 596H64Z"/></clipPath><clipPath id="p5b"><path d="M582 152H1376V596H530Z"/></clipPath></defs><text class="a" x="1262" y="704" text-anchor="middle" font-size="96" fill="var(--cel)" stroke="var(--cel)" stroke-width="3">完</text>' + se(1130, 468, 'ホッ', 104, -8, 'hot') + se(150, 560, 'ドヨーン', 56, -5);
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

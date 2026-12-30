@@ -1,0 +1,32 @@
+{
+  "id": "hs-info-08-ja",
+  "name": "主役の地図",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "地図いちめんに、量と道を重ねる",
+  "use": "拠点や物流の報告、災害対応のまとめ、出店の検討",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の地形",
+      "tone": "#272c2d"
+    },
+    {
+      "id": "a",
+      "name": "白い冬の地図",
+      "tone": "#f3f3ee"
+    },
+    {
+      "id": "b",
+      "name": "からし色の古地図",
+      "tone": "#edba4c"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花火は冬に咲く｜とどろき花火店の年間計画（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Aoboshi+One&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Aoboshi+One&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --bg:#14110E; --bg2:#2C251D; --ink:#EFE8D6; --sub:#CBC3AF; --gold:#DDAE40; --goldt:#DDAE40; --red:#CC3A22; --onred:#FFF6E4; --ongold:#14110E; --core:#EFE8D6; --coreink:#14110E; --mark:#F0694F; --title: var(--gold); --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#EFE4CB; --bg2:#DFCFAC; --ink:#1D2440; --sub:#474B60; --gold:#C98A12; --goldt:#855400; --red:#C2331F; --onred:#FFF6E4; --ongold:#1D1405; --core:#1D2440; --coreink:#EFE4CB; --mark:#B22A18; --title:#A86C00; } /* 生成りの紙 */
+  :root[data-theme="b"] { --bg:#A62115; --bg2:#88170D; --ink:#FFF0D2; --sub:#FFE0C4; --gold:#FFCB4F; --goldt:#FFCB4F; --red:#1C1310; --onred:#FFF0D2; --ongold:#2B0E08; --core:#FFF0D2; --coreink:#5A130B; --mark:#FFD773; } /* 朱塗り */
+  .deck section { background: var(--bg); color: var(--ink); font: 500 19px/1.75 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .t, svg .t { font-family: 'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 800 !important; } .n { font-family: 'Aoboshi One','Shippori Mincho B1','Yu Mincho',serif; font-weight: 400; }
+  .deck h1, .deck h2 { white-space: nowrap; } h2.t { font-size: 58px; line-height: 1.36; letter-spacing: .01em; }
+  .k { font-weight: 700; font-size: 18px; letter-spacing: .14em; color: var(--mark); } 
+  .deck svg { overflow: visible; } .deck svg.m { position: absolute; left: 0; top: 0; overflow: hidden; } svg text { font: 700 18px 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--ink); }
+  .l { fill: none; stroke: var(--ink); } .lead { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+  .ft { position: absolute; left: 60px; bottom: 26px; font-size: 16px; line-height: 1.4; color: var(--sub); }
+  .tb { position: absolute; right: 60px; top: 48px; width: 250px; border-top: 2.5px solid var(--ink); } .tb li { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); font-size: 18px; line-height: 1.5; } .tb i { font: 400 23px/1.3 'Aoboshi One','Shippori Mincho B1','Yu Mincho',serif; color: var(--goldt); }
+  .no { position: absolute; font-size: 18px; line-height: 1.6; color: var(--sub); } .no h3 { font-size: 22px; color: var(--ink); line-height: 1.4; }
+  .p1 h1 { position: absolute; left: 50px; top: 44px; writing-mode: vertical-rl; font-size: 86px; line-height: 1.1; letter-spacing: .02em; color: var(--title); }
+  .p1 .v { position: absolute; left: 158px; top: 50px; writing-mode: vertical-rl; font-size: 20px; line-height: 1.75; letter-spacing: .24em; white-space: nowrap; }
+  .big { font-size: 84px; line-height: 1; color: var(--goldt); } .big small { font: 800 30px/1 'Shippori Mincho B1','Yu Mincho',serif; margin-left: 4px; }
+  .st li { display: grid; grid-template-columns: 58px 1fr; gap: 0 18px; padding: 17px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); } .st i { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--ongold); display: grid; place-items: center; font: 800 25px/1 'Shippori Mincho B1','Yu Mincho',serif; } .st h3 { font-size: 26px; line-height: 1.4; } .st p { font-size: 18px; line-height: 1.6; color: var(--sub); }
+  .active .spin { animation: sp 1.5s cubic-bezier(.2,.8,.2,1) both; transform-box: view-box; } @keyframes sp { from { rotate: -26deg; opacity: 0; } }
+  .active .bl { animation: bl .7s cubic-bezier(.2,1.2,.4,1) both; transform-box: fill-box; transform-origin: center; } @keyframes bl { from { scale: .1; opacity: 0; } }
+  .ctl { left: auto; right: 24px; transform: none; bottom: 18px; } @media (max-width: 700px) { .ctl { right: auto; left: 50%; transform: translateX(-50%); } }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：一年を1枚の盤にする。10月が真上、右まわり -->
+<section class="active p1"><svg class="m" id="d1" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="10月から始まる一年の盤。玉づくりは10月から5月、注文は1月と2月、届け出は4月から6月、打ち上げは7月から9月。中央は花火玉の断面"></svg>
+<h1 class="t">花火は冬に咲く</h1><p class="v t">とどろき花火店　年間計画<br>二〇二七年十月はじまり</p>
+<div class="no" style="left:1172px;top:580px;width:240px"><p class="k">盤の読みかた</p><p>外から、月、仕事の期間、<br>打ち上げの数。中央は<br>花火玉を切った断面。</p></div>
+<ul class="tb"><li>打ち上げ<i>年87回</i></li><li>つくる玉<i>12,400個</i></li><li>職人<i>18人</i></li></ul>
+<div class="no" style="left:1172px;top:252px"><h3 class="t">十月に始める</h3>星づくりは、空気の<br>かわいた時期がいい。</div>
+<div class="no" style="left:1172px;top:404px"><h3 class="t">二月で締める</h3>注文は冬のうちに受け、<br>玉の数を決めてしまう。</div>
+<div class="no" style="left:158px;top:436px;width:190px"><h3 class="t">八月は34回</h3>月の半分が現場。<br>玉はつくらない。</div>
+<div class="ft">会社も数字も架空の例です</div></section>
+<!-- 2 課題：月ごとの残業を、くさびの長さで見せる -->
+<section class="p2"><svg class="m" id="d2" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="1人あたりの月の残業時間。10月から順に10、6、6、6、6、8、10、12、20、70、84、56時間。7月から9月で合計294時間のうち210時間"></svg>
+<p class="ab k" style="left:60px;top:56px">いまの困りごと</p>
+<h2 class="ab t" style="left:58px;top:92px"><span data-w="470" style="display:block">残業の七割が、</span><span data-w="470" style="display:block">夏の三か月に</span><span data-w="300" style="display:block">集まる</span></h2>
+<p class="ab" style="left:60px;top:352px;width:400px">現場が続く夏に、足りない玉を<br>夜につくり足している。<br>去年は6月の終わりに、まだ<br>1,900個が残っていた。</p>
+<div class="ab" style="left:60px;top:548px"><p class="n big" style="color:var(--mark)">210<small>時間</small></p><p style="margin-top:12px">7月から9月の残業（1人あたり）<br>一年の合計は294時間</p></div>
+<div class="ft">とどろき花火店の勤務記録、前の年度（架空の例）</div></section>
+<!-- 3 数字：打ち上げの日の24時間 -->
+<section class="p3"><svg class="m" id="d3" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="打ち上げの日の24時間の盤。朝5時に設営を始め、夜9時に片づけを終える。本番は19時30分から20時15分"></svg>
+<p class="ab k" style="left:846px;top:56px">打ち上げの日の24時間</p>
+<h2 class="ab t" style="left:844px;top:92px"><span data-w="420" style="display:block">45分の本番に、</span><span data-w="420" style="display:block">16時間かける</span></h2>
+<ul class="ab" style="left:846px;top:290px;width:534px;display:grid;grid-template-columns:auto auto auto;justify-content:space-between"><li><p class="n big" style="font-size:72px">8<small>人</small></p><p>現場に出る人</p></li><li><p class="n big" style="font-size:72px">640<small>発</small></p><p>45分で上げる玉</p></li><li><p class="n big" style="font-size:72px">3<small>回</small></p><p>火入れ前の点検</p></li></ul>
+<p class="ab" style="left:846px;top:462px;width:540px;border-top:1px solid color-mix(in srgb,var(--ink) 38%,transparent);padding-top:18px">8月は、この1日が34回ある。夜9時に片づけたあと、<br>工場へ戻って玉をつくるのは、もう続けられない。</p>
+<svg class="ab" id="tl" style="left:846px;top:590px" width="540" height="130" viewBox="0 0 540 130" aria-hidden="true"></svg>
+<div class="ft">中くらいの現場（架空の例）</div></section>
+<!-- 4 比較：今の年と、次の年 -->
+<section class="p4"><svg class="m" id="d4" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="今の年と次の年の盤を並べた図。今は玉づくりが10月から8月まで続き、打ち上げと重なる。次の年は10月から5月で終わり、打ち上げと重ならない"></svg>
+<h2 class="ab t" style="left:58px;top:40px" data-w="1010">玉づくりを、春までに終わらせる</h2><p class="ab" style="left:62px;top:124px;color:var(--sub)">始まりはそのまま、終わりを3か月早める。夏は、打ち上げだけにする</p>
+<div class="ab" style="left:608px;top:330px;width:224px;text-align:center"><p class="k" style="letter-spacing:.06em">8月の残業</p><p class="n" style="font-size:38px;line-height:1.3;color:var(--sub)">84時間</p><svg width="40" height="42" viewBox="0 0 40 42" style="display:block;margin:4px auto"><path d="M20 2V38M6 25L20 39L34 25" fill="none" stroke="var(--gold)" stroke-width="3"/></svg><p class="n" style="font-size:62px;line-height:1.1;color:var(--goldt)">42<span style="font-size:28px">時間</span></p></div>
+<div class="ft" style="left:0;right:0;text-align:center">次の年の数字は見込み（架空の例）</div></section>
+<!-- 5 締め：決めたいこと3つ -->
+<section class="p5"><svg class="m" id="d5" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true"></svg>
+<p class="ab k" style="left:60px;top:56px">今日、決めたいこと</p>
+<h2 class="ab t" style="left:58px;top:92px;font-size:66px"><span data-w="400" style="display:block">十月に、</span><span data-w="470" style="display:block">最初の一玉を</span></h2>
+<ul class="ab st" style="left:60px;top:312px;width:440px"><li><i>一</i><h3 class="t">乾燥室を、もう1つ</h3><p>9月に完成。480万円。雨でも止まらない</p></li><li><i>二</i><h3 class="t">冬の働き手を4人</h3><p>10月から5月。地元の農家に声をかける</p></li><li><i>三</i><h3 class="t">注文の締めを、2月に</h3><p>1か月早める。早い注文は5％引きにする</p></li></ul>
+<div class="ft">とどろき花火店（架空の例）</div></section>
+</main></div>
+<script>
+  // 盤の図。角度は真上が0度、右まわり。d1〜d5 をここで描く
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, f = function (v) { return v.toFixed(1); };
+    var P = function (r, a) { a = (a - 90) / 57.29578; return [f(r * Math.cos(a)), f(r * Math.sin(a))]; };
+    var C = function (r, s, w) { return '<circle r="' + r + '" class="l" style="stroke-width:' + (w || 1.2) + ';' + (s || '') + '"/>'; };
+    var arc = function (r0, r1, a, b, s) { var big = b - a > 180 ? 1 : 0; return '<path d="M' + P(r1, a) + 'A' + r1 + ' ' + r1 + ' 0 ' + big + ' 1 ' + P(r1, b) + 'L' + P(r0, b) + 'A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + P(r0, a) + 'Z" style="fill:var(--' + s + ')"/>'; };
+    // 盤の上の字：下半分では、逆さにならないように回す
+    var on = function (r, a, s, st) { var q = P(r, a), z = a % 360, t = z > 90 && z < 270 ? a + 180 : a; return '<text transform="translate(' + q + ') rotate(' + t + ')" text-anchor="middle" dominant-baseline="central" style="' + (st || '') + '">' + s + '</text>'; };
+    var n = 0, along = function (r, a, b, s, st) { var z = (a + b) / 2 % 360, dn = z > 90 && z < 270, i = 'w' + n++, k = dn ? r + 6.5 : r - 6.5; return '<path id="' + i + '" fill="none" d="M' + P(k, dn ? b : a) + 'A' + k + ' ' + k + ' 0 ' + (b - a > 180 ? 1 : 0) + ' ' + (dn ? 0 : 1) + ' ' + P(k, dn ? a : b) + '"/><text style="letter-spacing:.12em;' + (st || '') + '"><textPath href="#' + i + '" startOffset="50%" text-anchor="middle">' + s + '</textPath></text>'; };
+    var tick = function (N, r, big) { for (var o = '', i = 0; i < N; i++) o += '<path d="M' + P(r, i * 360 / N) + 'L' + P(r - (i % big ? 7 : 15), i * 360 / N) + '" class="l"/>'; return o; };
+    var day = function (m, d) { return ((m + 2) % 12 + (d - 1) / 30) * 30; }; // 月日 → 角度（10月1日が0度）
+    var M = ['十月', '十一月', '十二月', '一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月'], SHOW = [3, 1, 2, 1, 0, 1, 2, 4, 6, 21, 34, 12];
+    var months = function (r0, r1, sz) { return M.map(function (m, i) { var hot = i > 8; return arc(r0, r1, i * 30, i * 30 + 30, hot ? 'red' : i % 2 ? 'bg' : 'bg2') + on((r0 + r1) / 2, i * 30 + 15, m, 'font:800 ' + sz + "px 'Shippori Mincho B1','Yu Mincho',serif;fill:var(--" + (hot ? 'onred' : 'ink') + ')'); }).join('') + C(r0) + C(r1); };
+    // 花火：k本の火の筋。先へ行くほど粒が大きい
+    var burst = function (R, k, c, c2) { for (var o = '', i = 0; i < k; i++) for (var j = 1; j < 5; j++) { var q = P(R * (.28 + j * .18), i * 360 / k + (j % 2) * 180 / k * .0); o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + f(R * (.022 + j * .017)) + '" style="fill:var(--' + (j > 3 ? c : c2) + ')"/>'; } return o + '<circle r="' + f(R * .14) + '" style="fill:var(--' + c + ')"/>'; };
+    // 花火玉の断面：皮、親星、中の星、割り薬
+    var shell = function (R) { var o = '<circle r="' + R + '" style="fill:var(--core)"/>', L = [[.86, 34, .058, 'coreink'], [.7, 28, .056, 'red'], [.545, 22, .052, 'gold']]; o += '<circle r="' + f(R * .945) + '" fill="none" style="stroke:var(--coreink);stroke-width:' + f(R * .02) + '"/>';
+      L.forEach(function (l) { for (var i = 0; i < l[1]; i++) { var q = P(R * l[0], (i + .5) * 360 / l[1]); o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + f(R * l[2]) + '" style="fill:var(--' + l[3] + ')"/>'; } });
+      for (var i = 0; i < 48; i++) { var a = i * 137.5, q = P(R * .062 * Math.sqrt(i), a); o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + f(R * .02) + '" style="fill:var(--coreink)"/>'; } return o; };
+    var G = function (x, y, s, c) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="' + (c || '') + '" style="transform-origin:0 0">' + s + '</g></g>'; };
+    var dot = function (x, y, s) { return '<circle cx="' + x + '" cy="' + y + '" r="16" style="fill:var(--gold)"/><text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" style="fill:var(--ongold)">' + s + '</text>'; };
+    // 1 一年の盤
+    var X = 726, Y = 405, o = C(378, '', 2) + tick(120, 378, 10) + months(312, 358, 22) + C(228) + C(148, '', 2);
+    o += arc(268, 304, 0, 240, 'core') + along(286, 0, 240, '玉をつくる　十月から五月', 'fill:var(--coreink)') + arc(268, 304, 270, 359.4, 'red') + along(286, 270, 360, '打ち上げ', 'fill:var(--onred)');
+    o += arc(234, 262, day(1, 1), day(2, 30), 'gold') + along(248, day(1, 1), day(2, 30), '注文', 'fill:var(--ongold)') + arc(234, 262, day(4, 1) + .6, day(6, 30), 'bg2') + along(248, day(4, 1), day(6, 30), '届け出', '');
+    SHOW.forEach(function (v, i) { var q = P(188, i * 30 + 15), a = i * 30; o += '<path d="M' + P(148, a) + 'L' + P(228, a) + '" class="l" style="opacity:.6"/>'; o += v ? '<g transform="translate(' + q + ')"><g class="bl" style="animation-delay:' + (.3 + i * .06) + 's">' + burst(7 + Math.sqrt(v) * 5.3, v > 10 ? 16 : v > 3 ? 12 : 8, i > 8 ? 'mark' : 'gold', 'ink') + '</g></g>' : '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" class="l"/>'; });
+    var to = function (a, r, x, y, s) { var q = P(r, a); return '<path class="lead" d="M' + f(X + +q[0]) + ' ' + f(Y + +q[1]) + 'L' + x + ' ' + y + '"/>' + dot(x, y, s); };
+    $('d1').innerHTML = G(X, Y, o, 'spin') + G(X, Y, shell(136)) + to(48, 378, 1144, 268, 1) + to(96, 378, 1144, 420, 2) + to(302, 378, 176, 410, 3);
+    // 2 残業のくさび
+    var OT = [10, 6, 6, 6, 6, 8, 10, 12, 20, 70, 84, 56], K = 3.05, B = 104; o = '';
+    [20, 40, 60, 80].forEach(function (h) { o += C(B + h * K, 'opacity:.45;stroke-dasharray:2 6'); });
+    OT.forEach(function (h, i) { var hot = i > 8; o += '<g class="bl" style="animation-delay:' + i * .05 + 's;transform-box:view-box;transform-origin:0 0">' + arc(B, B + h * K, i * 30 + 1.2, i * 30 + 28.8, hot ? 'red' : 'core') + '</g>' + (hot ? on(B + h * K - 40, i * 30 + 15, h, "font:400 50px 'Aoboshi One','Yu Mincho',serif;fill:var(--onred)") + on(B + h * K - 76, i * 30 + 15, M[i], 'fill:var(--onred)') : on(B + h * K + 47, i * 30 + 15, h, "font:400 25px 'Aoboshi One','Yu Mincho',serif;fill:var(--goldt)") + on(B + h * K + 18, i * 30 + 15, M[i], 'fill:var(--sub)')); });
+    [40, 60, 80].forEach(function (h) { var q = P(B + h * K, 120); o += '<g transform="translate(' + q + ')"><rect x="-19" y="-13" width="38" height="26" style="fill:var(--bg)"/><text text-anchor="middle" dominant-baseline="central" style="fill:var(--sub)">' + h + '</text></g>'; });
+    o += C(B, '', 2) + '<g>' + shell(92) + '</g>';
+    $('d2').innerHTML = G(1010, 424, o) + '<text x="1312" y="772" text-anchor="middle" style="fill:var(--sub)">目もりは時間</text>';
+    // 3 一日の盤
+    var H = function (h) { return h * 15; }, ring = [[5, 12, '設営', 300, 'core', 'coreink'], [8, 13, '筒をすえる', 262, 'gold', 'ongold'], [13, 16, '配線', 262, 'core', 'coreink'], [16, 18.5, '点検', 300, 'gold', 'ongold'], [17, 21, '見張り', 224, 'core', 'coreink'], [20.25, 21, '', 300, 'core', 'coreink']]; o = C(372, '', 2) + tick(96, 372, 4);
+    for (var h = 0; h < 24; h++) o += arc(322, 354, H(h), H(h + 1), h % 2 ? 'bg' : 'bg2'); for (h = 0; h < 24; h += 3) o += '<path d="M' + P(150, H(h)) + 'L' + P(322, H(h)) + '" class="l" style="opacity:.28"/>'; for (h = 0; h < 24; h++) o += on(338, H(h), h, "font:400 19px 'Aoboshi One','Yu Mincho',serif"); o += C(322) + C(354) + C(150, '', 2);
+    ring.forEach(function (r) { o += arc(r[3] - 16, r[3] + 16, H(r[0]) + .4, H(r[1]) - .4, r[4]) + (r[2] ? along(r[3], H(r[0]), H(r[2] === '見張り' ? 19.3 : r[1]), r[2], 'fill:var(--' + r[5] + ')') : ''); });
+    o += arc(158, 316, H(19.5), H(20.25), 'red'); var c = P(196, H(5)); 
+    $('d3').innerHTML = G(424, 405, o, 'spin') + G(424, 405, shell(138)) + '<path class="lead" d="M' + f(424 + +P(316, H(19.87))[0]) + ' ' + f(405 + +P(316, H(19.87))[1]) + 'L96 66"/><text x="60" y="54" style="fill:var(--mark);font-size:20px">19:30　本番</text>';
+    var S = [[0, '5:00', '集まる'], [180, '13:00', '配線'], [300, '18:30', '火入れ前'], [404, '19:30', '本番'], [512, '21:00', '終わり']]; $('tl').innerHTML = '<path class="l" style="stroke-width:2" d="M24 58H524"/>' + S.map(function (s, i) { var x = 24 + s[0] * .975, r = i === 3; return '<circle cx="' + x + '" cy="58" r="' + (r ? 13 : 7) + '" style="fill:var(--' + (r ? 'mark' : 'ink') + ')"/><text x="' + x + '" y="28" text-anchor="middle" style="fill:var(--' + (r ? 'mark' : 'ink') + ')">' + s[1] + '</text><text x="' + x + '" y="100" text-anchor="middle" style="fill:var(--sub)">' + s[2] + '</text>'; }).join('');
+    // 4 今の年と次の年
+    var yr = function (a, b, last, nw) { var o = C(262, '', 2) + tick(120, 262, 10) + months(210, 246, 18); o += arc(172, 202, a, b, 'core') + along(187, nw ? 0 : 0, nw ? 240 : 230, '玉づくり', 'fill:var(--coreink)') + arc(134, 164, 270.5, 359.5, 'red') + along(149, 270, 360, '打ち上げ', 'fill:var(--' + 'onred' + ')'); if (!nw) o += '<path d="M' + P(208, 270) + 'A208 208 0 0 1 ' + P(208, 329) + 'L' + P(128, 329) + 'A128 128 0 0 0 ' + P(128, 270) + 'Z" fill="none" style="stroke:var(--mark);stroke-width:3;stroke-dasharray:7 6"/>'; return o + shell(112); };
+    $('d4').innerHTML = G(330, 460, yr(0, 329, 0, 0)) + G(1110, 460, yr(0, 240, 0, 1), 'spin') + '<text x="68" y="222" class="t" style="font:800 32px \'Shippori Mincho B1\',\'Yu Mincho\',serif">今の年</text><text x="1384" y="222" text-anchor="end" style="font:800 32px \'Shippori Mincho B1\',\'Yu Mincho\',serif;fill:var(--goldt)">次の年</text><text x="330" y="756" text-anchor="middle" style="fill:var(--mark)">7月と8月が、打ち上げと重なる</text><text x="1110" y="756" text-anchor="middle" style="fill:var(--goldt)">10月から5月。重なりはなくなる</text>';
+    // 5 大きな一発
+    o = ''; [[470, 40, 9.5, 'gold'], [385, 40, 8, 'gold'], [310, 32, 9, 'red'], [235, 32, 7, 'red'], [165, 20, 7.5, 'core'], [108, 20, 5.5, 'core']].forEach(function (l, w) { for (var i = 0; i < l[1]; i++) { var a = (i + (w >> 1) * .5) * 360 / l[1], len = w % 2 ? 30 : 44; for (var j = 0; j < 4; j++) { var q = P(l[0] - j * (w > 3 ? 12 : 18), a); o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + f(l[2] * (1 - j * .2)) + '" style="fill:var(--' + l[3] + ');opacity:' + (1 - j * .2) + '"/>'; } } });
+    $('d5').innerHTML = '<g transform="translate(1034 405)"><g class="bl" style="animation-duration:1.4s;transform-box:view-box;transform-origin:0 0">' + C(500, 'opacity:.4') + C(275, 'opacity:.4') + C(136, 'opacity:.4') + o + '<circle r="60" style="fill:var(--core)"/><text text-anchor="middle" dominant-baseline="central" style="font:800 44px \'Shippori Mincho B1\',\'Yu Mincho\',serif;fill:var(--coreink)">一玉</text></g></g>';
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

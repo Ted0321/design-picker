@@ -14,12 +14,19 @@ This project is not affiliated with or endorsed by the authors below, or by any 
 
 | Source | Designs | Copyright | License, as stated by the source | Revision used |
 |---|---:|---|---|---|
-| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 54 | Copyright (c) 2026 alchaincyf (花叔 · 花生)<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0）<br>MIT | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f`<br>`ba83cc2e3b65` |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 59 | Copyright (c) 2026 alchaincyf (花叔 · 花生)<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0）<br>MIT | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f`<br>`ba83cc2e3b65` |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | 30 | Copyright (c) 2026 Aster Atelier template contributors<br>Copyright 2026 Open Design contributors<br>Copyright (c) 2026 Zara Zhang<br>Three.js r160: Copyright 2010-2023 Three.js Authors (MIT). | MIT（専用のLICENSEあり）／Apache-2.0（リポジトリ全体）<br>MIT（個別表示）／Apache-2.0（リポジトリ全体）<br>MIT（配布元の open-design 全体は Apache-2.0） | `43b970b4769f` |
 | [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates) | 28 | Copyright (c) 2026 Zara Zhang | MIT | `e5e204fb1f3b` |
 | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) | 4 | Copyright (c) 2026 lewis <sudolewis@gmail.com><br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
+| [gskinnerTeam/flutter_vignettes](https://github.com/gskinnerTeam/flutter_vignettes) | 2 | Copyright (c) 2019 gskinner.com, inc. | MIT | `055406a71912` |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | 2 | Copyright (c) 2025 Zara Zhang<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
+| [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) | 1 | Copyright (c) 2026 Aaryan | MIT | `7acb74bc8aa8` |
+| [Akxan/ppt-agent-skill](https://github.com/Akxan/ppt-agent-skill) | 1 | Copyright (c) 2025 sunbigfly | MIT | `e2f97f46a2f9` |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 1 | Copyright (c) 2026 Hallmark contributors | MIT | `04977e15f3df` |
+| [blendi-remade/dioramas](https://github.com/blendi-remade/dioramas) | 1 | Copyright (c) 2026 Blendi | MIT | `868539fb5b64` |
+| [fournarin/claymation](https://github.com/fournarin/claymation) | 1 | Copyright (c) 2026 Narinthon Yangngam | MIT | `2d72aa3e1794` |
 | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | 1 | Copyright (c) 2025 nicobailon (visual-explainer)<br>Copyright 2026 Open Design contributors | MIT（配布元の open-design 全体は Apache-2.0） | via [nexu-io/open-design](https://github.com/nexu-io/open-design) `43b970b4769f` |
+| [xiaoli1999/li-talk-skills](https://github.com/xiaoli1999/li-talk-skills) | 1 | Copyright 2026 xiaoli1999 | Apache-2.0 | `6f648eca4d86` |
 
 ## Included or adapted parts
 
@@ -231,6 +238,33 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 名前、人、場所、数字、日付、値段はすべて架空です。画面の中にもそう書いています。
 
+### 縦書きの読書机 (`hs-app-12-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/app/12-editorial-reader.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/app/12-editorial-reader.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作。
+
+#### 変えた点
+
+- スマホを2台並べた見本から、PCの幅いっぱいの、1枚の読書画面に作り替えた。
+- 本文を縦書きにした。元の茶館の記事はすべて外し、架空の聞き取り3話を書き下ろした。
+- 元の、文に引く黄色い線、黒い小窓、書きとめの札、静かな生成りの色を受け継いだ。書きとめは、文のとなりの余白へ線でつないだ。
+- 縦と横の切り替え、字の大きさ、読んだ所の目盛り、抜き書きの一覧と絞りこみ、写す操作を足し、全部動くようにした。
+- 昇降機、夜の道、保健室の図を新しく描いた。
+- 配色を2つ足した（夜の机、青磁の机）。
+- スマホの幅の並べ方、キーボードでの操作、読み上げ用の名前を足した。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応を足した。
+
+#### 架空の例について
+
+話した人、会社、話の中身はすべて架空です。画面の中にもそう書いています。
+
 ### 布張りの社史 (`hs-east-01-ja`)
 
 - License files: `LICENSE`
@@ -334,6 +368,32 @@ Web fonts are loaded from Google Fonts. No font files are included.
 #### 架空の例について
 
 店、品物、値段はすべて架空です。節気の日はおよその日付で、年によって1日ほどずれます。画面の中にもそう書いています。
+
+### 一年の円盤 (`hs-east-08-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/east/08-sugiura-info-mandala.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/east/08-sugiura-info-mandala.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作。
+
+#### 変えた点
+
+- 1枚の見本から、5枚の日本語の資料に広げた。文章と数字はすべて差し替えた。
+- 題材を、天文台の夜の催しから、架空の花火店の年間計画に替えた。星図の中央は花火玉の断面、月の満ち欠けは打ち上げの回数の花火に描きかえた。
+- 元の構図（中央の盤、縦の題字、右上の表、番号の引き出し線）と、墨、生成り、金、朱の色を受け継いだ。盤は計算で描き直した。
+- 残業のくさび、24時間の盤、2つの盤の比較、大きな花火を新しく描いた。
+- 配色を2つ足した（生成りの紙、朱塗り）。
+- ページ送りを共通の短いコードに置き換えた。矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応を足した。
+
+#### 架空の例について
+
+花火店、仕事の時期、数字はすべて架空です。画面の中にもそう書いています。
 
 ### ひと文字の印 (`hs-east-11-ja`)
 
@@ -554,6 +614,33 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 受付センター「みずのわ」、数字、期間はすべて架空です。画面の中にもそう書いています。
 
+### 主役の地図 (`hs-info-08-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/info/08-cartographic-lead.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/info/08-cartographic-lead.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作。
+
+#### 変えた点
+
+- 1枚の見本から、5枚の日本語の資料に広げた。文章と数字はすべて差し替えた。
+- 元は実在の都市の位置と台風の題材だった。架空の土地と、架空の運送会社の大雪の報告に替えた。
+- 元の地図は経緯線だけで、海岸線は空いていた。山の陰、等高線、海岸、海の深さの線を計算で描く地形を自作した。地図のデータは使っていない。
+- 元の構図（黒い地図、面積の円、点線の通り道、左上の題字）と、水色と朱の色分けを受け継いだ。
+- 峠の断面、時刻ごとの小さな地図、2つの道の比較を足した。
+- 配色を2つ足した（白い冬の地図、からし色の古地図）。
+- ページ送りを共通の短いコードに置き換えた。矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応を足した。
+
+#### 架空の例について
+
+土地、会社、拠点、数字はすべて架空です。画面の中にもそう書いています。
+
 ### 値動きの紙面 (`hs-info-09-ja`)
 
 - License files: `LICENSE`
@@ -749,6 +836,33 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 店、会社、催し、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
 
+### 押せる棚 (`hs-paradigm-01-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本 `assets/style-specimens/paradigm/01-world-as-interface.html`
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design/blob/ba83cc2e3b6554b353edda6bc1cf2254a1c697f7/assets/style-specimens/paradigm/01-world-as-interface.html
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT License（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作。
+
+#### 変えた点
+
+- スマホを2台並べた見本から、PCの幅いっぱいの、1枚の棚の画面に作り替えた。
+- 元の棚の写真（生成画像）は使わず、植物9種、鉢、じょうろ、土、棚、窓の光をすべて自作のSVGで描いた。
+- 元の、棚がそのまま画面になる考え方、物のとなりの水の管、暗い名札、近づくと出る小窓を受け継いだ。
+- 水をやると葉が起き上がり、水の管が増える動き、道具の補充、棚の切り替え、当番の交代、記録を足し、全部動くようにした。
+- 題材を、家のベランダから、架空の会社の植木当番に替えた。
+- 配色を2つ足した（夜のあかり、桃色の壁）。
+- スマホの幅の並べ方、キーボードでの操作、読み上げ用の名前を足した。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応を足した。
+
+#### 架空の例について
+
+会社、当番の人、植木の名前はすべて架空です。画面の中にもそう書いています。
+
 ### ひとつの大つまみ (`hs-paradigm-02-ja`)
 
 - License files: `LICENSE`
@@ -873,6 +987,32 @@ Web fonts are loaded from Google Fonts. No font files are included.
 #### 架空の例について
 
 店、会社、催し、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
+
+### ずらし積み (`hs-ppt-03-ja`)
+
+- License files: `LICENSE`
+- 元の名前：huashu-design の様式見本（リポジトリの中の場所：assets/style-specimens/ppt/03-mono-brand-type-hero.html）
+- 作者：花叔（alchaincyf）
+- URL：https://github.com/alchaincyf/huashu-design
+- 取得した版：ba83cc2e3b6554b353edda6bc1cf2254a1c697f7
+- 許諾：MIT（Copyright (c) 2026 alchaincyf (花叔 · 花生)）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVGとCSS。
+
+#### 変えた点
+
+- 1枚の見本から、5枚の日本語の資料に広げた。文と数字はすべて差し替えた。
+- 題材を、レコード店から、架空の工具の貸し出し会社の提案に替えた。
+- 実在のサービスの色に見えないように、緑の色みをずらした。
+- マスの図、棒グラフ、4つの時刻の帯を新しく作った。
+- 配色を2つ足した（桃、夜の橙）。
+- ページ送りは、矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、店、町、人、番号、数字はすべて架空です。画面の中にもそう書いています。
 
 ### にじむ色の宣言 (`hs-ppt-04-ja`)
 
@@ -3127,6 +3267,58 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 店、サービス、商品、人名、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
 
+## gskinnerTeam/flutter_vignettes
+
+### 奥行きの町 (`gsk-parallax-town-ja`)
+
+- License files: `LICENSE`
+- 元の名前：flutter_vignettes の parallax_travel_cards_hero（リポジトリの中の場所：vignettes/parallax_travel_cards_hero）
+- 作者：gskinner
+- URL：https://github.com/gskinnerTeam/flutter_vignettes
+- 取得した版：055406a71912d7a7d89420359988963e0b39ed98
+- 許諾：MIT（Copyright (c) 2019 gskinner.com, inc.）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVGとCSS。
+
+#### 変えた点
+
+- アプリの部品を、HTML、CSS、JavaScript で新しく書き直した。元のコード、画像、書体は使っていない。
+- 奥行きの重ね方、札から町が立ち上がる見せ方、流れる雲と落ちる葉を受け継いだ。
+- 実在の3都市を、架空の3つの町に替え、絵をすべて自作の SVG で描いた。
+- 見学先の追加と並べ替え、歩く時間の計算、1日の流れ、費用の計算と申し込みを足した。
+- 配色を2つ足した（月の夜、朝の港）。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、店、町、人、番号、数字はすべて架空です。画面の中にもそう書いています。
+
+### ひらく券 (`gsk-ticket-fold-ja`)
+
+- License files: `LICENSE`
+- 元の名前：flutter_vignettes の ticket_fold（リポジトリの中の場所：vignettes/ticket_fold）
+- 作者：gskinner
+- URL：https://github.com/gskinnerTeam/flutter_vignettes
+- 取得した版：055406a71912d7a7d89420359988963e0b39ed98
+- 許諾：MIT（Copyright (c) 2019 gskinner.com, inc.）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVGとCSS。
+
+#### 変えた点
+
+- アプリの部品を、HTML、CSS、JavaScript で新しく書き直した。元のコード、画像、書体、印は使っていない。
+- 折り方の考え方（たたむと白、ひらくと濃い頭、中の面、縞の順）を受け継いだ。
+- 題材を、飛行機の搭乗券から、架空の展示場の搬入の入場券に替えた。世界地図は、会場の間取りの線に替えた。
+- つまみで手でひらく区画、受付の表、予約の申し込みを足し、端末の券とつないだ。
+- 配色を2つ足した（夜の搬入口、芥子と深緑）。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、店、町、人、番号、数字はすべて架空です。画面の中にもそう書いています。
+
 ## zarazhangrui/frontend-slides
 
 ### 電気の青 (`fs-creative-voltage-ja`)
@@ -3182,6 +3374,143 @@ Web fonts are loaded from Google Fonts. No font files are included.
 
 名前、人、場所、数字、日付、値段はすべて架空です。画面の中にもそう書いています。
 
+## Aaryan1524/Visualize
+
+### 切って見る模型 (`vz-v6-engine-ja`)
+
+- License files: `LICENSE`
+- 元の名前：How a V6 Engine Works（Visualize）
+- 作者：Aaryan
+- 置き場所：https://github.com/Aaryan1524/Visualize
+- 元の場所（版を固定）：https://github.com/Aaryan1524/Visualize/blob/7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b/gallery/lessons/v6-engine.html
+- 版：`7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b`
+- 許諾：MIT（Copyright (c) 2026 Aaryan）。全文は `LICENSE`
+
+#### 変えた点
+- V6エンジンの教材を、架空の減速機の説明資料（表紙、部品、数字、比較、締め）に替えた。
+- 模型を切る、回す、部品を選ぶという見せ方の考え方を受け継いだ。エンジンの模型は使わず、歯車の模型を一から作った。
+- 断面の斜線、引き出し線の札、同じ縮尺での比較、時間割を足した。
+- 文章、配色（3種類）、書体、スマホの組み方は、すべて作り直した。
+- 動きを止めるボタン、動きを減らす設定、立体が使えない時の静止画を入れた。
+
+#### 立体の出どころ
+立体を描くプログラム（`Solid`）、陰影の計算、模型は、この見本のために書いた自作。元のプログラム、シェーダー、模型、絵は写していない。外の部品も入れていない。
+
+#### 素材
+- 書体：BIZ UDGothic（400／700）、数字は Chakra Petch（500／600）。Google Fonts から読み込み、ファイルは同梱していない。外から読むのはこれだけ。
+- 写真と画像ファイルは使っていない。絵はすべて計算とコードで描いた。
+- 会社、製品、人、数字、日付、値段はすべて架空。画面の中にもそう書いている。
+
+## Akxan/ppt-agent-skill
+
+### 虹色の縞 (`pa-retro-70s-ja`)
+
+- License files: `LICENSE`
+- 元の名前：ppt-agent-skill の retro_70s（リポジトリの中の場所：ppt-output/style-gallery/retro_70s.html）
+- 作者：sunbigfly
+- URL：https://github.com/Akxan/ppt-agent-skill
+- 取得した版：e2f97f46a2f92633d3f9b95a1a61b0a668c704b3
+- 許諾：MIT（Copyright (c) 2025 sunbigfly）。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVGとCSS。
+
+#### 変えた点
+
+- 1枚の見本から、5枚の日本語の資料に広げた。文と数字はすべて差し替えた。
+- 題材を、レコードとコーヒーの店から、架空のボウリング場の再開の企画に替えた。レコードの絵は、球とピンに替えた。
+- 縁だけだった縞を、紙面を曲がる太い道に育て、グラフと背景にも使った。
+- 日本語の丸い太字は、明朝の書体に丸い縁を足して作った。
+- 配色を2つ足した（青緑の夜、夕焼けと紫）。
+- ページ送りは、矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、店、町、人、番号、数字はすべて架空です。画面の中にもそう書いています。
+
+## Nutlope/hallmark
+
+### 点で写した橋 (`hm-vantage-ja`)
+
+- License files: `LICENSE`
+- 元の名前：Vantage（Hallmark）
+- 作者：Hallmark contributors（Nutlope）
+- 置き場所：https://github.com/Nutlope/hallmark
+- 元の場所（版を固定）：https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/site/themes/vantage
+- 版：`04977e15f3dfd6ee4b74c887dac3eb52665d6c92`
+- 許諾：MIT（Copyright (c) 2026 Hallmark contributors）。全文は `LICENSE`
+
+#### 変えた点
+- 計測の見せ方の題材を、架空の橋の点検会社に替え、点の景色（谷、川、木、橋）を一から作った。
+- 点の景色の上に測った数を置く構図の考え方を受け継いだ。
+- 種類ごとの切りかえ、断面、2つの年の比較、費用の計算、点で描いた社名を足した。
+- 文章、配色（3種類）、書体、スマホの組み方は、すべて作り直した。
+- 動きを止めるボタン、動きを減らす設定、立体が使えない時の静止画を入れた。
+
+#### 立体の出どころ
+点を描くプログラム、点の色の計算、橋と谷の形は、この見本のために書いた自作。元のプログラム、シェーダー、絵は写していない。外の部品も入れていない。
+
+#### 素材
+- 書体：Geologica（300／400／500）と Sawarabi Gothic。Google Fonts から読み込み、ファイルは同梱していない。外から読むのはこれだけ。
+- 写真と画像ファイルは使っていない。絵はすべて計算とコードで描いた。
+- 会社、製品、人、数字、日付、値段はすべて架空。画面の中にもそう書いている。
+
+## blendi-remade/dioramas
+
+### 潜っていくサイト (`dio-abyssal-ja`)
+
+- License files: `LICENSE`
+- 元の名前：Abyssal（Dioramas）
+- 作者：Blendi（blendi-remade）
+- 置き場所：https://github.com/blendi-remade/dioramas
+- 元の場所（版を固定）：https://github.com/blendi-remade/dioramas/tree/868539fb5b64a843071a2247d5d8bacb706a07b1/examples/abyssal
+- 版：`868539fb5b64a843071a2247d5d8bacb706a07b1`
+- 許諾：MIT（Copyright (c) 2026 Blendi）。全文は `LICENSE`
+
+#### 変えた点
+- 深海の動く場面を、架空の深海調査会社のサイトに替え、費用、予定、仮の押さえ、浮上のボタンを足した。
+- 下へ送ると潜っていく流れと、計器が一緒に動く考え方を受け継いだ。
+- 元の潜水艇の模型は CC BY 4.0 の別の作品なので使っていない。機体、船、魚、くらげ、めんだこ、海底は一から作った。
+- 文章、配色（3種類）、書体、スマホの組み方は、すべて作り直した。
+- 動きを止めるボタン、動きを減らす設定、立体が使えない時の静止画を入れた。
+
+#### 立体の出どころ
+立体を描くプログラム（`Solid`）、陰影の計算、模型は、この見本のために書いた自作。元のプログラム、シェーダー、模型、絵は写していない。外の部品も入れていない。
+
+#### 素材
+- 書体：見出し Kaisei HarunoUmi（700）、本文 Zen Kaku Gothic Antique（500／700）、数字 Saira（500／600）。Google Fonts から読み込み、ファイルは同梱していない。外から読むのはこれだけ。
+- 写真と画像ファイルは使っていない。絵はすべて計算とコードで描いた。
+- 会社、製品、人、数字、日付、値段はすべて架空。画面の中にもそう書いている。
+
+## fournarin/claymation
+
+### ねんどの作業台 (`clay-letters-ja`)
+
+- License files: `LICENSE`
+- 元の名前：clay-letters（Claymation）
+- 作者：Narinthon Yangngam（fournarin）
+- 置き場所：https://github.com/fournarin/claymation
+- 元の場所（版を固定）：https://github.com/fournarin/claymation/blob/2d72aa3e17947acc6191364746fe877ed7275f57/skills/claymation/assets/scenes/clay-letters.js
+- 版：`2d72aa3e17947acc6191364746fe877ed7275f57`
+- 許諾：MIT（Copyright (c) 2026 Narinthon Yangngam）。全文は `LICENSE`
+
+#### 変えた点
+- 1画面の動く場面を、架空の台所用品メーカーの社内公募の資料5枚に替えた。
+- 粘土の文字と道具を机に並べる構図の考え方を受け継いだ。
+- 日本語の文字をその場で粘土にする仕組みを自作した。
+- 粘土の棒グラフ、紙の山、5日間の手順、押すとへこむ動きを足した。へこみは、キーボードでも動く。
+- 文章、配色（3種類）、書体、スマホの組み方は、すべて作り直した。
+- 動きを止めるボタン、動きを減らす設定、立体が使えない時の静止画を入れた。
+
+#### 立体の出どころ
+立体を描くプログラム（`Solid`）、陰影の計算、模型は、この見本のために書いた自作。元のプログラム、シェーダー、模型、絵は写していない。外の部品も入れていない。
+
+#### 素材
+- 書体：見出し Darumadrop One（漢字は入っていないので、漢字だけ M PLUS Rounded 1c の 800 になる）、本文 M PLUS Rounded 1c（500／800）。Google Fonts から読み込み、ファイルは同梱していない。外から読むのはこれだけ。
+- 写真と画像ファイルは使っていない。絵はすべて計算とコードで描いた。
+- 会社、製品、人、数字、日付、値段はすべて架空。画面の中にもそう書いている。
+
 ## nicobailon/visual-explainer
 
 ### 月夜の列車 (`ve-midnight-editorial-ja`)
@@ -3213,3 +3542,33 @@ Web fonts are loaded from Google Fonts. No font files are included.
 #### 架空の例について
 
 店、会社、催し、場所、数字、料金はすべて架空です。画面の中にもそう書いています。
+
+## xiaoli1999/li-talk-skills
+
+### 四コマの手順 (`li-comic-ja`)
+
+- License files: `LICENSE`
+- 元の名前：li-talk-skills の漫画の様式（comic）（リポジトリの中の場所：skills/li-talk-skills/template/scenes/comic.css と samples/comic.js）
+- 作者：xiaoli1999
+- URL：https://github.com/xiaoli1999/li-talk-skills
+- 取得した版：6f648eca4d86b188b1acac6abbddd999704e3434
+- 許諾：Apache-2.0（Copyright 2026 xiaoli1999（NOTICE の行））。同じ許諾がリポジトリ全体にかかり、このデザインだけの別の表記は見当たらない。
+- 写し：同梱の `LICENSE`。元の `NOTICE` の全文も、同じファイルの終わりと `NOTICE` に、そのまま入れた。
+- 表示：基于 li-talk-skills（https://github.com/xiaoli1999/li-talk-skills），作者 xiaoli1999 ／ Based on li-talk-skills by xiaoli1999。この見本の `index.html` は、元から変更してある。
+- 元が同梱する GSAP、rough.js、書体は使っていない。
+- 書体：Google Fonts から読み込み、ファイルは同梱していない。書体の許諾は、Google Fonts の各書体のページにある。
+- 写真・外部の画像：使っていない。絵と図はすべて自作のSVGとCSS。
+
+#### 変えた点
+
+- 漫画の様式（こま割り、網点、集中線、擬音、名札付きの四コマ）だけを受け継ぎ、コードはすべて新しく書いた。元の動きの仕組み、部品、書体、人物の絵は使っていない。
+- 題材を、お茶のいれ方から、架空の会社の「だますメール」の研修に替えた。
+- 人物、魚の封筒、小物、せりふは、すべて自作。
+- 数字のページを足した。棒の上の魚が、人数に合わせて小さくなる。
+- 配色を2つ足した（夜の紺、黄色）。
+- ページ送りは、矢印キー、スペース、Home、End、スワイプ、操作ボタンで動く。スマホには「拡大」ボタンがある。
+- 書体を待たずに表示する読み込み方と、動きを減らす設定への対応、読み上げ文を足した。
+
+#### 架空の例について
+
+会社、店、町、人、番号、数字はすべて架空です。画面の中にもそう書いています。

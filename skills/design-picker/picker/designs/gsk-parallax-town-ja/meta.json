@@ -1,0 +1,33 @@
+{
+  "id": "gsk-parallax-town-ja",
+  "name": "奥行きの町",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "情景で引き込む",
+  "catch": "絵の町が、奥行きをもって動く",
+  "use": "視察や出張の行程づくり、地域の案内、催しの予約",
+  "themes": [
+    {
+      "id": "",
+      "name": "夕方",
+      "tone": "#f8d6b1"
+    },
+    {
+      "id": "a",
+      "name": "月の夜",
+      "tone": "#192751"
+    },
+    {
+      "id": "b",
+      "name": "朝の港",
+      "tone": "#a8dbd7"
+    }
+  ],
+  "source": {
+    "name": "flutter_vignettes の parallax_travel_cards_hero",
+    "author": "gskinner",
+    "url": "https://github.com/gskinnerTeam/flutter_vignettes",
+    "license": "MIT",
+    "revision": "055406a71912d7a7d89420359988963e0b39ed98"
+  }
+}

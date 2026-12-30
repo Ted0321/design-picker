@@ -1,0 +1,33 @@
+{
+  "id": "gsk-ticket-fold-ja",
+  "name": "ひらく券",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "三つ折りの券が、紙のようにひらく",
+  "use": "予約と入場、受け取りの券、来客や車の受付",
+  "themes": [
+    {
+      "id": "",
+      "name": "空色と紺",
+      "tone": "#a9cce6"
+    },
+    {
+      "id": "a",
+      "name": "夜の搬入口",
+      "tone": "#16191e"
+    },
+    {
+      "id": "b",
+      "name": "芥子と深緑",
+      "tone": "#f5b62e"
+    }
+  ],
+  "source": {
+    "name": "flutter_vignettes の ticket_fold",
+    "author": "gskinner",
+    "url": "https://github.com/gskinnerTeam/flutter_vignettes",
+    "license": "MIT",
+    "revision": "055406a71912d7a7d89420359988963e0b39ed98"
+  }
+}

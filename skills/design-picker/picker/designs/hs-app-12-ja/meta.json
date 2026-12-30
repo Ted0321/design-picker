@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-12-ja",
+  "name": "縦書きの読書机",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "文字と余白",
+  "catch": "縦に読み、線を引き、余白に書く",
+  "use": "聞き取りや原稿を読む道具、社内の記録、学びの画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りの机",
+      "tone": "#fcf9f1"
+    },
+    {
+      "id": "a",
+      "name": "夜の机",
+      "tone": "#1b2328"
+    },
+    {
+      "id": "b",
+      "name": "青磁の机",
+      "tone": "#eaf3ed"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

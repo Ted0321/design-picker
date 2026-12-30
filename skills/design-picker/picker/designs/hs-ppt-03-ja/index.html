@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>買わず、借りる（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Archivo:wght@800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Archivo:wght@800;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; }
+  .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --brand:#25DB62; --ink:#050706; --pale:#fff; --fade:rgba(5,7,6,.2); --stage: var(--brand); }
+  :root[data-theme="a"] { --brand:#FF8DC4; --ink:#14040D; --pale:#fff; --fade:rgba(20,4,13,.2); } /* 桃 */
+  :root[data-theme="b"] { --brand:#120E0B; --ink:#FF6B1A; --pale:#120E0B; --fade:rgba(255,107,26,.3); } /* 夜の橙。地と字を入れ替える */
+  .deck section { background: var(--brand); color: var(--ink); font: 700 21px/1.6 'Noto Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; overflow: hidden; }
+  .deck .inv { background: var(--ink); color: var(--brand); }
+  .n { font-family: Archivo,'Arial Black','Noto Sans JP',sans-serif; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.055em; line-height: 1; }
+  /* data-audit-skip：字の枠は行の高さより大きいので、機械のはみ出し点検では外す。字の形は紙面に収まっている */
+  /* 主役：ずらして積む巨大な文字。2段目は1段目の1文字の7割だけ右へ */
+  .hero { position: absolute; left: 44px; top: 6px; font-weight: 900 !important; font-size: 322px; line-height: .895; letter-spacing: -.07em; }
+  .hero span { display: block; } .hero .r2 { margin-left: .7em; }
+  .active .hero .r1 { animation: inL .7s cubic-bezier(.16,1,.3,1) both; } .active .hero .r2 { animation: inR .7s .08s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes inL { from { transform: translateX(-60%); } } @keyframes inR { from { transform: translateX(60%); } }
+  .tag { position: absolute; right: 52px; top: 42px; text-align: right; font-size: 18px; letter-spacing: .08em; line-height: 1.6; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--brand); }
+  .active .band { animation: up .6s .1s cubic-bezier(.16,1,.3,1) both; } @keyframes up { from { transform: translateY(100%); } }
+  .big { font-weight: 900; font-size: 44px; line-height: 1.28; letter-spacing: -.01em; } .big em { font-style: normal; color: var(--brand); } .band .big { color: var(--pale); } [data-theme="b"] .band .big em { color: var(--pale); }
+  .cells { display: grid; grid-template-columns: repeat(73,1fr); gap: 4px; } .cells i { height: 15px; background: var(--fade); } .cells i.on { background: var(--ink); }
+  .bar { position: absolute; bottom: 0; background: var(--ink); color: var(--brand); transform-origin: 50% 100%; } .bar .n { display: block; padding: 14px 0 0 12px; font-size: 74px; } .active .bar { animation: growY .7s cubic-bezier(.16,1,.3,1) both; }
+  .bar.buy { background: transparent; color: var(--ink); border: 10px solid var(--ink); border-bottom: 0; }
+  .st { position: absolute; top: 0; bottom: 0; width: 360px; padding: 26px 0 0 28px; border-left: 3px solid var(--brand); } .st:first-child { border: 0; } .st .n { font-size: 118px; letter-spacing: -.07em; } .st h3 { font-weight: 900; font-size: 36px; line-height: 1.3; margin-top: 12px; color: var(--pale); }   .st p:not(.n) { font-size: 20px; margin-top: 6px; line-height: 1.6; }
+  @media (min-width: 701px) { .ctl { left: auto; right: 20px; bottom: 12px; transform: none; } }
+  .ctl { background: var(--ink); color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+  html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */
+</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙 -->
+<section class="active"><h1 class="hero" data-audit-skip><span class="r1" data-w="909">買わず</span><span class="r2" data-w="909">借りる</span></h1>
+<p class="tag">かりもの屋<br>工具の貸し出しのご提案<br>2027年度</p>
+<div class="band" style="height:200px"><p class="n ab" data-audit-skip style="left:48px;top:16px;font-size:182px" data-w="423">3960</p><p class="big ab" style="left:526px;top:42px">台の工具が、<br><em>現場から現場へ。</em></p><p class="ab" style="right:52px;top:66px;text-align:right;font-size:18px;color:var(--pale)">登録 148社<br>会社も数字も架空の例です</p></div></section>
+<!-- 2 課題 -->
+<section class="inv"><h2 class="hero" data-audit-skip style="font-size:300px;top:0"><span class="r1" data-w="935"><b class="n" style="font-size:1.17em;line-height:.76">270</b>日</span><span class="r2" style="margin-left:.42em" data-w="566">眠る</span></h2>
+<p class="big ab" style="left:930px;top:374px;color:var(--pale)">買った工具は、<br>1年のうち270日、<br>倉庫の棚にある。</p>
+<div class="ab" style="left:0;right:0;bottom:0;height:216px;background:var(--brand);color:var(--ink);padding:30px 52px"><div class="cells" id="cells" role="img" aria-label="365日のうち、使った日は95日、棚で眠っていた日は270日"></div><p style="margin-top:14px;font-size:20px">濃いマスが、使った日　<b class="n" style="font-size:28px;letter-spacing:-.02em">95</b>日　　<span style="font-size:18px">社有の電動工具412台の、1台あたりの平均（架空の例）</span></p></div>
+</section>
+<!-- 3 数字とグラフ -->
+<section><h2 class="ab" data-audit-skip style="left:44px;top:22px;font-weight:900;font-size:138px;line-height:1.04;letter-spacing:-.06em"><span style="display:block" data-w="786">最初の年が、</span><span style="display:block;margin-left:.7em" data-w="527">軽くなる</span></h2>
+<div class="ab" style="left:0;top:0;width:980px;height:810px" role="img" aria-label="1現場あたりの費用。買うと1年目980万円、2年目と3年目は430万円ずつ。借りると毎年368万円">
+<div class="bar buy" style="left:52px;width:176px;height:490px"><span class="n">980</span></div><div class="bar" style="left:228px;width:120px;height:184px;animation-delay:.1s"><span class="n" style="font-size:56px;padding-left:9px">368</span></div>
+<div class="bar buy" style="left:372px;width:176px;height:215px;animation-delay:.15s"><span class="n">430</span></div><div class="bar" style="left:548px;width:120px;height:184px;animation-delay:.2s"><span class="n" style="font-size:56px;padding-left:9px">368</span></div>
+<div class="bar buy" style="left:692px;width:176px;height:215px;animation-delay:.25s"><span class="n">430</span></div><div class="bar" style="left:868px;width:120px;height:184px;animation-delay:.3s"><span class="n" style="font-size:56px;padding-left:9px">368</span></div></div>
+<p class="ab" style="left:78px;bottom:24px;font-size:22px">1年目　買う</p><p class="ab" style="left:241px;bottom:24px;font-size:22px;color:var(--brand)">借りる</p><p class="ab" style="left:398px;bottom:24px;font-size:22px">2年目</p><p class="ab" style="left:718px;bottom:24px;font-size:22px">3年目</p>
+<div class="ab" style="left:1020px;right:0;top:0;bottom:0;background:var(--ink);color:var(--brand);padding:44px 0 0 40px"><p class="big" style="color:var(--pale);font-size:36px">3年の合計で</p><p style="font-weight:900;font-size:228px;line-height:1.1;letter-spacing:-.08em;margin-left:-8px" data-w="355"><b class="n">4</b>割</p><p style="font-weight:900;font-size:150px;line-height:1.05;letter-spacing:-.06em;margin-left:-6px" data-w="287">安い</p>
+<p style="margin-top:36px;font-size:22px;color:var(--pale)"><span style="display:inline-block;width:86px">買う</span><b class="n" style="font-size:42px;letter-spacing:-.03em">1,840</b> 万円<br><span style="display:inline-block;width:86px">借りる</span><b class="n" style="font-size:42px;letter-spacing:-.03em">1,104</b> 万円</p><p style="margin-top:18px;font-size:17px;font-weight:500;color:var(--pale);line-height:1.7">1現場あたり。修理と保管の費用を<br>ふくむ。単位は万円（架空の例）</p></div></section>
+<!-- 4 進め方 -->
+<section><h2 class="hero" data-audit-skip style="font-size:254px;top:4px"><span class="r1" data-w="719">朝には</span><span class="r2" data-w="479">届く</span></h2>
+<p class="big ab" style="left:828px;top:290px">夕方5時までに頼めば、<br>翌朝7時、現場の門の前。</p><p class="tag">土曜も届く<br>雨の日も届く</p>
+<div class="band" style="height:310px"><div class="st" style="left:0;padding-left:50px"><p class="n">17:00</p><h3>頼む</h3><p>工具の名前と台数を<br>電話か画面で</p></div><div class="st" style="left:360px"><p class="n">20:00</p><h3>積む</h3><p>点検を済ませ、<br>現場ごとに箱へ</p></div><div class="st" style="left:720px"><p class="n">7:00</p><h3>届く</h3><p>門の前で受け取り、<br>その場で使える</p></div><div class="st" style="left:1080px"><p class="n">16:00</p><h3>返す</h3><p>汚れたままでよい。<br>掃除はこちらで</p></div></div></section>
+<!-- 5 締め -->
+<section class="inv"><h2 class="hero" data-audit-skip><span class="r1" data-w="887">まず、</span><span class="r2" data-w="909">一現場</span></h2><p class="tag">お願いしたいこと</p>
+<div class="ab" style="left:0;right:0;bottom:0;height:200px;background:var(--brand);color:var(--ink)"><p class="n ab" data-audit-skip style="left:48px;top:16px;font-size:182px" data-w="258">4/1</p><p class="big ab" style="left:390px;top:42px">に始めて、3か月。<br>工具は60台から。</p><p class="ab" style="right:52px;top:50px;text-align:right;font-size:20px">合わなければ、7月に全部お返しください<br>試しの費用　1か月30万円<br><span style="font-size:17px">会社も数字も架空の例です</span></p></div></section>
+</main></div>
+<script>
+  // 365日のマス。使った95日を、週のかたまりが見えるように散らす
+  (function () { var o = '', used = 0, x = 7; var days = []; for (var i = 0; i < 365; i++) { x = (x * 73 + 41) % 997; days.push([i % 7 > 4 ? 2000 + x : ((Math.sin(i / 19) + 1) * 500 + x * .55), i]); }
+    var on = {}; days.slice().sort(function (a, b) { return a[0] - b[0]; }).slice(0, 95).forEach(function (d) { on[d[1]] = 1; }); for (i = 0; i < 365; i++) o += on[Math.floor(i % 73) * 5 + Math.floor(i / 73)] ? '<i class="on"></i>' : '<i></i>'; document.getElementById('cells').innerHTML = o; })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

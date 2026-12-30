@@ -291,6 +291,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "clay-letters-ja",
+  "folder": "clay-letters-ja",
+  "name": "ねんどの作業台",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "題字も棒グラフも、指あとの残る粘土",
+  "use": "社内公募、体験会、試作や研修の案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "木の机の昼",
+    "thumb": "thumb.webp",
+    "tone": "#d9a674"
+   },
+   {
+    "id": "a",
+    "name": "夜ふかしの紫",
+    "thumb": "thumb-a.webp",
+    "tone": "#393073"
+   },
+   {
+    "id": "b",
+    "name": "赤い机と白い粘土",
+    "thumb": "thumb-b.webp",
+    "tone": "#e9644d"
+   }
+  ],
+  "source": {
+   "name": "clay-letters（Claymation）",
+   "author": "Narinthon Yangngam（fournarin）",
+   "url": "https://github.com/fournarin/claymation",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "cobalt-grid-ja",
   "folder": "cobalt-grid-ja",
   "name": "コバルト",
@@ -507,6 +543,43 @@ window.DESIGNS = [
    "author": "OpenDesign（nexu-io）",
    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/digital-eguide",
    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）"
+  }
+ },
+ {
+  "id": "dio-abyssal-ja",
+  "folder": "dio-abyssal-ja",
+  "name": "潜っていくサイト",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "情景で引き込む",
+  "catch": "送るほど深く潜り、計器の数字も動く",
+  "use": "調査や探検、海や地下の仕事、体験施設の案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "青緑から真っ暗へ",
+    "thumb": "thumb.webp",
+    "tone": "#0e7784"
+   },
+   {
+    "id": "a",
+    "name": "夕焼けと赤紫の海",
+    "thumb": "thumb-a.webp",
+    "tone": "#ab3a6a"
+   },
+   {
+    "id": "b",
+    "name": "氷の海と赤い機体",
+    "thumb": "thumb-b.webp",
+    "tone": "#f9faf2"
+   }
+  ],
+  "source": {
+   "name": "Abyssal（Dioramas）",
+   "author": "Blendi（blendi-remade）",
+   "url": "https://github.com/blendi-remade/dioramas",
+   "license": "MIT"
   }
  },
  {
@@ -799,6 +872,117 @@ window.DESIGNS = [
    "author": "OpenDesign（nexu-io）",
    "url": "https://github.com/nexu-io/open-design",
    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）"
+  }
+ },
+ {
+  "id": "gsk-parallax-town-ja",
+  "folder": "gsk-parallax-town-ja",
+  "name": "奥行きの町",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "情景で引き込む",
+  "catch": "絵の町が、奥行きをもって動く",
+  "use": "視察や出張の行程づくり、地域の案内、催しの予約",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夕方",
+    "thumb": "thumb.webp",
+    "tone": "#f8d6b1"
+   },
+   {
+    "id": "a",
+    "name": "月の夜",
+    "thumb": "thumb-a.webp",
+    "tone": "#192751"
+   },
+   {
+    "id": "b",
+    "name": "朝の港",
+    "thumb": "thumb-b.webp",
+    "tone": "#a8dbd7"
+   }
+  ],
+  "source": {
+   "name": "flutter_vignettes の parallax_travel_cards_hero",
+   "author": "gskinner",
+   "url": "https://github.com/gskinnerTeam/flutter_vignettes",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "gsk-ticket-fold-ja",
+  "folder": "gsk-ticket-fold-ja",
+  "name": "ひらく券",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "スマホの画面",
+  "catch": "三つ折りの券が、紙のようにひらく",
+  "use": "予約と入場、受け取りの券、来客や車の受付",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "空色と紺",
+    "thumb": "thumb.webp",
+    "tone": "#a9cce6"
+   },
+   {
+    "id": "a",
+    "name": "夜の搬入口",
+    "thumb": "thumb-a.webp",
+    "tone": "#16191e"
+   },
+   {
+    "id": "b",
+    "name": "芥子と深緑",
+    "thumb": "thumb-b.webp",
+    "tone": "#f5b62e"
+   }
+  ],
+  "source": {
+   "name": "flutter_vignettes の ticket_fold",
+   "author": "gskinner",
+   "url": "https://github.com/gskinnerTeam/flutter_vignettes",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hm-vantage-ja",
+  "folder": "hm-vantage-ja",
+  "name": "点で写した橋",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "点の集まりの橋を回し、切り、去年と比べる",
+  "use": "測量や点検、建設、不動産、設備の会社のサイト",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夜の計測と黄色",
+    "thumb": "thumb.webp",
+    "tone": "#070a12"
+   },
+   {
+    "id": "a",
+    "name": "図面の紙と朱",
+    "thumb": "thumb-a.webp",
+    "tone": "#f2eee4"
+   },
+   {
+    "id": "b",
+    "name": "ぶどう色と薄荷",
+    "thumb": "thumb-b.webp",
+    "tone": "#34101f"
+   }
+  ],
+  "source": {
+   "name": "Vantage（Hallmark）",
+   "author": "Hallmark contributors（Nutlope）",
+   "url": "https://github.com/Nutlope/hallmark",
+   "license": "MIT"
   }
  },
  {
@@ -1206,6 +1390,43 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-app-12-ja",
+  "folder": "hs-app-12-ja",
+  "name": "縦書きの読書机",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "文字と余白",
+  "catch": "縦に読み、線を引き、余白に書く",
+  "use": "聞き取りや原稿を読む道具、社内の記録、学びの画面",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成りの机",
+    "thumb": "thumb.webp",
+    "tone": "#fcf9f1"
+   },
+   {
+    "id": "a",
+    "name": "夜の机",
+    "thumb": "thumb-a.webp",
+    "tone": "#1b2328"
+   },
+   {
+    "id": "b",
+    "name": "青磁の机",
+    "thumb": "thumb-b.webp",
+    "tone": "#eaf3ed"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-east-01-ja",
   "folder": "hs-east-01-ja",
   "name": "布張りの社史",
@@ -1342,6 +1563,42 @@ window.DESIGNS = [
     "name": "若葉",
     "thumb": "thumb-b.webp",
     "tone": "#c9d3b4"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-east-08-ja",
+  "folder": "hs-east-08-ja",
+  "name": "一年の円盤",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "一年の仕事を、1枚の盤に重ねる",
+  "use": "年間計画、1日の流れ、工程の全体図、繁忙期の見直し",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "墨と金",
+    "thumb": "thumb.webp",
+    "tone": "#14110e"
+   },
+   {
+    "id": "a",
+    "name": "生成りの紙",
+    "thumb": "thumb-a.webp",
+    "tone": "#efe4cb"
+   },
+   {
+    "id": "b",
+    "name": "朱塗り",
+    "thumb": "thumb-b.webp",
+    "tone": "#a62115"
    }
   ],
   "source": {
@@ -1640,6 +1897,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-info-08-ja",
+  "folder": "hs-info-08-ja",
+  "name": "主役の地図",
+  "kind": "html",
+  "taste": "図とデータで語る",
+  "catch": "地図いちめんに、量と道を重ねる",
+  "use": "拠点や物流の報告、災害対応のまとめ、出店の検討",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夜の地形",
+    "thumb": "thumb.webp",
+    "tone": "#272c2d"
+   },
+   {
+    "id": "a",
+    "name": "白い冬の地図",
+    "thumb": "thumb-a.webp",
+    "tone": "#f3f3ee"
+   },
+   {
+    "id": "b",
+    "name": "からし色の古地図",
+    "thumb": "thumb-b.webp",
+    "tone": "#edba4c"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-info-09-ja",
   "folder": "hs-info-09-ja",
   "name": "値動きの紙面",
@@ -1892,6 +2185,43 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-paradigm-01-ja",
+  "folder": "hs-paradigm-01-ja",
+  "name": "押せる棚",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "絵や物が主役",
+  "catch": "棚の絵を押すと、そのまま世話ができる",
+  "use": "備品や植木の世話、在庫の見回り、当番の画面",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "窓ぎわの朝",
+    "thumb": "thumb.webp",
+    "tone": "#8da992"
+   },
+   {
+    "id": "a",
+    "name": "夜のあかり",
+    "thumb": "thumb-a.webp",
+    "tone": "#2c3152"
+   },
+   {
+    "id": "b",
+    "name": "桃色の壁",
+    "thumb": "thumb-b.webp",
+    "tone": "#ec9a84"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-paradigm-02-ja",
   "folder": "hs-paradigm-02-ja",
   "name": "ひとつの大つまみ",
@@ -2070,6 +2400,42 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "huashu-design 見本 ppt/01",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-ppt-03-ja",
+  "folder": "hs-ppt-03-ja",
+  "name": "ずらし積み",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "色ひとつと、巨大な文字を2段",
+  "use": "新しいサービスの提案、方針の発表、短い社内プレゼン",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "緑",
+    "thumb": "thumb.webp",
+    "tone": "#25db62"
+   },
+   {
+    "id": "a",
+    "name": "桃",
+    "thumb": "thumb-a.webp",
+    "tone": "#ff8dc4"
+   },
+   {
+    "id": "b",
+    "name": "夜の橙",
+    "thumb": "thumb-b.webp",
+    "tone": "#120e0b"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -2954,6 +3320,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "li-comic-ja",
+  "folder": "li-comic-ja",
+  "name": "四コマの手順",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "こま割りの漫画で、手順を見せる",
+  "use": "社内の研修、手順書、安全や決まりの案内",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成りの紙",
+    "thumb": "thumb.webp",
+    "tone": "#fffdf6"
+   },
+   {
+    "id": "a",
+    "name": "夜の紺",
+    "thumb": "thumb-a.webp",
+    "tone": "#fffdf6"
+   },
+   {
+    "id": "b",
+    "name": "黄色",
+    "thumb": "thumb-b.webp",
+    "tone": "#fffdf6"
+   }
+  ],
+  "source": {
+   "name": "li-talk-skills の漫画の様式（comic）",
+   "author": "xiaoli1999",
+   "url": "https://github.com/xiaoli1999/li-talk-skills",
+   "license": "Apache-2.0"
+  }
+ },
+ {
   "id": "library-dashboard-ja",
   "folder": "library-dashboard-ja",
   "name": "クリーン分析",
@@ -3244,6 +3646,42 @@ window.DESIGNS = [
    "author": "OpenDesign（nexu-io）",
    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/orbit-general",
    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）"
+  }
+ },
+ {
+  "id": "pa-retro-70s-ja",
+  "folder": "pa-retro-70s-ja",
+  "name": "虹色の縞",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "太い縞と、丸くふくらんだ字",
+  "use": "店や施設の企画、催しの案内、商品の提案",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成りと茶",
+    "thumb": "thumb.webp",
+    "tone": "#f6e8cb"
+   },
+   {
+    "id": "a",
+    "name": "青緑の夜",
+    "thumb": "thumb-a.webp",
+    "tone": "#17474a"
+   },
+   {
+    "id": "b",
+    "name": "夕焼けと紫",
+    "thumb": "thumb-b.webp",
+    "tone": "#f39a3d"
+   }
+  ],
+  "source": {
+   "name": "ppt-agent-skill の retro_70s",
+   "author": "sunbigfly",
+   "url": "https://github.com/Akxan/ppt-agent-skill",
+   "license": "MIT"
   }
  },
  {
@@ -3896,6 +4334,42 @@ window.DESIGNS = [
    "name": "Vellum",
    "author": "Zara Zhang（beautiful-html-templates）",
    "url": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/vellum",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "vz-v6-engine-ja",
+  "folder": "vz-v6-engine-ja",
+  "name": "切って見る模型",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "つまみで模型を切ると、中の歯車が見える",
+  "use": "機械や設備の説明、部品のしくみ、入れかえの提案",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "工場の白灰",
+    "thumb": "thumb.webp",
+    "tone": "#e6e8e4"
+   },
+   {
+    "id": "a",
+    "name": "深緑と真鍮",
+    "thumb": "thumb-a.webp",
+    "tone": "#102d2f"
+   },
+   {
+    "id": "b",
+    "name": "からし色と黒",
+    "thumb": "thumb-b.webp",
+    "tone": "#f3b21c"
+   }
+  ],
+  "source": {
+   "name": "How a V6 Engine Works（Visualize）",
+   "author": "Aaryan",
+   "url": "https://github.com/Aaryan1524/Visualize",
    "license": "MIT"
   }
  },

@@ -1,0 +1,32 @@
+{
+  "id": "pa-retro-70s-ja",
+  "name": "虹色の縞",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "太い縞と、丸くふくらんだ字",
+  "use": "店や施設の企画、催しの案内、商品の提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと茶",
+      "tone": "#f6e8cb"
+    },
+    {
+      "id": "a",
+      "name": "青緑の夜",
+      "tone": "#17474a"
+    },
+    {
+      "id": "b",
+      "name": "夕焼けと紫",
+      "tone": "#f39a3d"
+    }
+  ],
+  "source": {
+    "name": "ppt-agent-skill の retro_70s",
+    "author": "sunbigfly",
+    "url": "https://github.com/Akxan/ppt-agent-skill",
+    "license": "MIT",
+    "revision": "e2f97f46a2f92633d3f9b95a1a61b0a668c704b3"
+  }
+}

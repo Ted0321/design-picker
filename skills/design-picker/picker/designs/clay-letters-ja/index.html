@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まるみ舎｜企画書の前に、こねる。</title>
+<meta name="description" content="架空の台所用品メーカーの、社内公募「こねる5日間」の案内資料（ねんどの作業台 日本語版）">
+<!-- 原案: Claymation（Narinthon Yangngam）の clay-letters。日本語版の変更点は SOURCE.md -->
+<script>/* 配色の切り替え: ?theme=a / ?theme=b */(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='a'||t==='b')document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ══ 共通の土台（紙面 1440×810 の拡大縮小・ページ送り） ══ */
+:root{--W:1440px;--H:810px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit;font-size:inherit}ul,ol{list-style:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--room,#0b0b0b)}
+#view{position:fixed;left:50%;top:50%;width:var(--W);height:var(--H);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s,1));font-feature-settings:"palt" 1;line-break:strict;font-synthesis:none}
+#view[data-mode=toggle] #deck{position:absolute;inset:0}
+#view[data-mode=toggle] #deck>section:not(.active){display:none!important}
+#view[data-mode=track] #deck{display:flex;width:var(--W);height:var(--H);overflow:visible;transform:translateX(calc(var(--i,0) * -1 * var(--W)));transition:transform var(--move,.7s) cubic-bezier(.77,0,.175,1)}
+#view[data-mode=track] #deck>section{flex:0 0 var(--W);width:var(--W);height:var(--H)}
+#deck>section{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#view button{font:inherit;cursor:pointer}
+#view button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.nb{white-space:nowrap}
+/* 開いたページの中身が順に出る。data-a の数字は順番 */
+@keyframes in-up{from{opacity:0;transform:translateY(var(--rise,24px))}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.active [data-a]{animation:in-up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.08s + .08s)}
+svg [data-y]{transform-box:fill-box}
+.active [data-y]{transform-origin:bottom;animation:grow-y .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.active [data-x]{transform-origin:left;animation:grow-x .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*.06s + .2s)}
+.navs{position:absolute;right:40px;bottom:26px;z-index:20;display:flex;align-items:center;gap:8px;font-size:18px;font-variant-numeric:tabular-nums}
+#view .navs button{width:46px;height:46px;padding:0;background:none;border:2px solid currentColor;color:inherit;font-size:20px;line-height:1}
+.navs span{min-width:64px;text-align:center}
+.pager{display:none}
+@media (max-width:700px){
+  .pager{position:fixed;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));z-index:200;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--pager,#fff);font:600 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .pager button{flex:none;width:56px;height:56px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+  .pager button:disabled{opacity:.3}
+  .pager span{white-space:nowrap}
+  .pager .wide{width:auto;min-width:60px;padding:0 14px;border-radius:28px;font-size:14px;font-weight:700;white-space:nowrap}
+  /* 「拡大」：紙面を送りのボタンより上の枠に入れ、縦と横に動かして読む */
+  .zoomed #scr{position:fixed;left:0;right:0;top:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 70px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoomed #view{position:absolute;left:0;top:var(--top,0);transform-origin:0 0;transform:scale(var(--s,1))}
+  .desk{display:none!important}
+}
+@media (max-width:374px){
+  .pager{gap:7px}.pager button{width:46px;height:46px}.pager .wide{min-width:50px;padding:0 9px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ══ このデザインの見た目 ══ */
+:root{--bg:#f3d9bd;--ink:#43230f;--soft:#5a3417;--ac:#c23b22;--on:#fff6e8;--chip:#fff3e0;--room:#e3b98d;--pager:#43230f;--focus:#1f5f9a}
+:root[data-theme=a]{--bg:#2a2357;--ink:#fff3d9;--soft:#e4dcff;--ac:#ffd24a;--on:#2a2357;--chip:#3b3275;--room:#2a2357;--pager:#fff3d9;--focus:#ffd24a}
+:root[data-theme=b]{--bg:#e8604a;--ink:#2c0a06;--soft:#380f09;--ac:#2c0a06;--on:#ffe9d6;--chip:#ffd9c4;--room:#d9523c;--pager:#2c0a06;--focus:#fff}
+#view{background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;font-weight:500}
+#gl{position:absolute;inset:0;width:1440px;height:810px;display:block}
+h1,h2{font-family:"Darumadrop One","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;font-weight:800;white-space:nowrap;line-height:1.18;letter-spacing:-.02em}
+h1{font-size:92px}h1 .sr{white-space:nowrap}h2{font-size:80px}
+p{font-size:22px;line-height:1.7;color:var(--soft)}b{font-weight:800;color:var(--ink)}
+.tag{font-size:19px;line-height:1.2;font-weight:800;color:var(--ink)}
+.lab{position:absolute;text-align:center;transform:translateX(-50%);white-space:nowrap}
+.lab b{display:block;font-size:26px;line-height:1.35}.lab span{display:block;font-size:19px;line-height:1.5;color:var(--soft)}
+.lab .d{display:inline-block;background:var(--ink);color:var(--bg);font-size:19px;font-weight:800;line-height:1;padding:8px 14px;border-radius:20px;margin-bottom:8px}
+.lab .big{font-family:"Darumadrop One","M PLUS Rounded 1c",sans-serif;font-size:64px;line-height:1.1;font-weight:400}
+.note{display:inline-block;background:var(--chip);border-radius:16px;padding:16px 24px}
+#view .go{border:0;border-radius:40px;background:var(--ac);color:var(--on);font-size:24px;font-weight:800;padding:20px 34px}
+.knead{position:absolute;padding:0;border:0;border-radius:26px;background:none;cursor:pointer}#view .knead:focus-visible{outline:5px solid var(--focus);outline-offset:4px}
+.navs{right:44px;bottom:28px;font-weight:800;background:var(--chip);padding:6px;border-radius:40px}#view .navs button{border-radius:50%}
+#stop{position:absolute;right:262px;bottom:34px;z-index:20;height:46px;padding:0 20px;border:2px solid currentColor;border-radius:40px;background:var(--chip);color:var(--ink);font-size:18px;font-weight:800}
+@media (max-width:700px){#stop{display:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{overscroll-behavior-x:none}
+</style>
+</head>
+<body>
+<div id="scr"><div id="view" data-mode="toggle" data-w="1440" data-h="810">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="deck">
+<section data-word="こねる">
+  <p class="abs tag" style="left:64px;top:46px" data-a>まるみ舎　社内公募「こねる5日間」</p>
+  <p class="abs tag" style="right:64px;top:46px" data-a>会社も催しも架空の例です</p>
+  <h1 class="abs" style="left:60px;top:92px" data-fit="900">企画書の前に、<span class="sr">こねる。</span></h1>
+  <p class="abs note" style="left:64px;bottom:40px" data-a>台所の道具を、まず粘土でつくる5日間。<br>文字を押すと、へこみます。</p>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:52px" data-fit="1300">資料は1,260枚。試作は、3個。</h2>
+  <p class="abs" style="left:64px;top:160px" data-a>去年の企画会議48回で、できあがったものの数。</p>
+  <div class="lab" data-spot="-2.1,0,1.5" data-dy="16"><b>会議に出した資料</b><span>粘土の板1枚で、60枚ぶん</span></div>
+  <div class="lab" data-spot="2.15,0,1.5" data-dy="16"><b>手でさわれた試作</b><span>計量カップ、小鉢、鍋のふた</span></div>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:52px" data-fit="900">5個つくると、<br>半分の月日で<br>売り出せた。</h2>
+  <p class="abs" style="left:64px;top:356px;width:380px" data-a>企画が決まってから<br>売り出すまでの月数。<br>この3年に出した21品を、<br>試作の数で分けました。</p>
+  <div class="lab" data-spot="0.2,0,.75" data-dy="14"><b>0〜1個</b><span>8品の平均</span></div>
+  <div class="lab" data-spot="2,0,.75" data-dy="14"><b>2〜4個</b><span>7品の平均</span></div>
+  <div class="lab" data-spot="3.8,0,.75" data-dy="14"><b>5個以上</b><span>6品の平均</span></div>
+</section>
+<section>
+  <h2 class="abs" style="left:60px;top:52px" data-fit="1300">月曜にちぎって、金曜に見せる。</h2>
+  <p class="abs" style="left:64px;top:160px" data-a>1日にすることは、ひとつだけ。うまく作らなくてかまいません。</p>
+  <div class="lab" data-spot="-3.6,0,.9" data-dy="10"><i class="d" style="font-style:normal">月</i><b>ちぎる</b><span>困りごとを1つ選ぶ</span></div>
+  <div class="lab" data-spot="-1.8,0,.9" data-dy="10"><i class="d" style="font-style:normal">火</i><b>のばす</b><span>形を10通り出す</span></div>
+  <div class="lab" data-spot="0,0,.9" data-dy="10"><i class="d" style="font-style:normal">水</i><b>組む</b><span>1つを実物大に</span></div>
+  <div class="lab" data-spot="1.8,0,.9" data-dy="10"><i class="d" style="font-style:normal">木</i><b>つぶす</b><span>使ってもらい、直す</span></div>
+  <div class="lab" data-spot="3.6,0,.9" data-dy="10"><i class="d" style="font-style:normal">金</i><b>見せる</b><span>食堂の机に並べる</span></div>
+</section>
+<section data-word="さあ！">
+  <h2 class="abs" style="left:60px;top:52px" data-fit="900">つくる人、24人。</h2>
+  <p class="abs" style="left:64px;top:164px;font-size:24px" data-a><b>2027年4月12日（月）から16日（金）まで</b><br>毎日14時から16時、1階の工作室。<br>部署も経験も問いません。</p>
+  <button type="button" class="go abs" style="left:64px;bottom:44px" data-go="first" data-a>はじめから見る</button>
+</section>
+</div>
+<button type="button" id="stop" data-stop>動きを止める</button>
+<div class="navs desk"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button></div></div></div>
+<nav class="pager" aria-label="ページ送り"><button type="button" data-go="-1" aria-label="前のページ">←</button><span data-count>1 / 5</span><button type="button" data-go="1" aria-label="次のページ">→</button><button type="button" id="zoom" class="wide" aria-label="紙面を拡大する">拡大</button><button type="button" class="wide" data-stop>止める</button></nav>
+<p id="say" class="sr" role="status"></p>
+<script>
+/* ══ 立体を描く小さな道具（この見本のために書いたもの。外の部品は使っていない） ══
+   形：Geo.*　描く人：Solid(canvas)。WebGL2 が使えない時は、同じ形を計算で塗った静止画にする */
+var V = {
+  sub: function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }, dot: function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; },
+  cross: function (a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; },
+  norm: function (a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  hex: function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); }
+};
+var M4 = { // 縦に並べた4×4
+  id: function () { return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; },
+  mul: function (a, b) { var o = []; for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; },
+  all: function () { return [].slice.call(arguments).reduce(M4.mul); },
+  move: function (x, y, z) { var m = M4.id(); m[12] = x; m[13] = y; m[14] = z; return m; },
+  size: function (x, y, z) { var m = M4.id(); m[0] = x; m[5] = y === undefined ? x : y; m[10] = z === undefined ? x : z; return m; },
+  rx: function (a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; },
+  ry: function (a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; },
+  rz: function (a) { var c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; },
+  look: function (e, t) { var z = V.norm(V.sub(e, t)), x = V.norm(V.cross([0, 1, 0], z)), y = V.cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -V.dot(x, e), -V.dot(y, e), -V.dot(z, e), 1]; },
+  lens: function (fov, asp, n, f, ox, oy) { var k = 1 / Math.tan(fov / 2); return [k / asp, 0, 0, 0, 0, k, 0, 0, -(ox || 0), -(oy || 0), (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; },
+  flat: function (w, h, n, f) { return [1 / w, 0, 0, 0, 0, 1 / h, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]; },
+  at: function (m, p) { var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, (m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]) / w, w]; }
+};
+// 形は { v: [位置3, 向き3, 陰1]…, i: 三角の番号 }
+var Geo = {
+  join: function (list) { var v = [], idx = []; list.forEach(function (g) { var b = v.length / 7, k; for (k = 0; k < g.v.length; k++) v.push(g.v[k]); for (k = 0; k < g.i.length; k++) idx.push(g.i[k] + b); }); return { v: v, i: idx }; },
+  turn: function (g, m) { var v = g.v.slice(); for (var k = 0; k < v.length; k += 7) { var p = M4.at(m, [v[k], v[k + 1], v[k + 2]]), n = V.norm([m[0] * v[k + 3] + m[4] * v[k + 4] + m[8] * v[k + 5], m[1] * v[k + 3] + m[5] * v[k + 4] + m[9] * v[k + 5], m[2] * v[k + 3] + m[6] * v[k + 4] + m[10] * v[k + 5]]); v[k] = p[0]; v[k + 1] = p[1]; v[k + 2] = p[2]; v[k + 3] = n[0]; v[k + 4] = n[1]; v[k + 5] = n[2]; } return { v: v, i: g.i.slice() }; },
+  // 輪郭の束を帯でつなぐ。rows は同じ点数の閉じた輪。角が立つ所（crease度）では面を分ける
+  strip: function (rows, crease) {
+    var v = [], idx = [], n = rows[0].length, cos = Math.cos((crease || 32) * Math.PI / 180);
+    function face(r, c) { var a = rows[r][c], b = rows[r][(c + 1) % n], d = rows[r + 1][c], e = rows[r + 1][(c + 1) % n]; return V.cross(V.sub(e, a), V.sub(d, b)); }
+    var F = []; for (var r = 0; r < rows.length - 1; r++) { F[r] = []; for (var c = 0; c < n; c++) F[r][c] = V.norm(face(r, c)); }
+    for (r = 0; r < rows.length - 1; r++) for (c = 0; c < n; c++) {
+      var me = F[r][c], base = v.length / 7;
+      [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (q) {
+        var s = [0, 0, 0], rr = r + q[0], cc = (c + q[1]) % n, p = rows[rr][cc];
+        [[rr - 1, cc], [rr, cc], [rr - 1, (cc + n - 1) % n], [rr, (cc + n - 1) % n]].forEach(function (f) { var g = F[f[0]] && F[f[0]][f[1]]; if (g && V.dot(g, me) > cos) { s[0] += g[0]; s[1] += g[1]; s[2] += g[2]; } });
+        s = V.norm(s); v.push(p[0], p[1], p[2], s[0], s[1], s[2], 1);
+      });
+      idx.push(base, base + 1, base + 3, base, base + 3, base + 2);
+    }
+    return { v: v, i: idx };
+  },
+  ring: function (fn, n, z) { var o = []; for (var k = 0; k < n; k++) { var a = k / n * Math.PI * 2, r = fn(a, k); o.push([Math.cos(a) * r, Math.sin(a) * r, z]); } return o; },
+  // 厚みのある輪。外と内の輪郭は、角度→半径。z0 から z1 まで、角を b だけ落とす。閉じた形になる
+  disc: function (out, inn, n, z0, z1, b) {
+    b = b === undefined ? .03 : b; var f = typeof out === 'number' ? function () { return out; } : out, g = typeof inn === 'number' ? function () { return inn; } : inn;
+    function less(h, d) { return function (a, k) { return Math.max(1e-4, h(a, k) + d); }; } var i = Math.min(b, .02);
+    var rows = [Geo.ring(less(g, i), n, z0), Geo.ring(less(f, -b), n, z0), Geo.ring(f, n, z0 + b), Geo.ring(f, n, z1 - b), Geo.ring(less(f, -b), n, z1), Geo.ring(less(g, i), n, z1), Geo.ring(g, n, z1 - i), Geo.ring(g, n, z0 + i), Geo.ring(less(g, i), n, z0)];
+    return Geo.strip(rows);
+  },
+  // 回して作る形。[半径, 高さ] を下から並べる（y が軸）
+  lathe: function (pts, n) { return Geo.strip(pts.map(function (p) { var o = []; for (var k = 0; k < n; k++) { var a = -k / n * Math.PI * 2; o.push([Math.cos(a) * Math.max(p[0], 1e-4), p[1], Math.sin(a) * Math.max(p[0], 1e-4)]); } return o; }), 38); },
+  ball: function (r, n) { var p = []; for (var k = 0; k <= n / 2; k++) { var a = -Math.PI / 2 + k / (n / 2) * Math.PI; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return Geo.lathe(p, n); },
+  box: function (w, h, d, b) { // 角を落とした箱
+    b = b || .04; w /= 2; h /= 2; d /= 2; function L(x, y, z) { return [[x, y - b, z], [x - b, y, z], [-x + b, y, z], [-x, y - b, z], [-x, -y + b, z], [-x + b, -y, z], [x - b, -y, z], [x, -y + b, z]]; }
+    var c = [0, 0, 0, 0, 0, 0, 0, 0]; return Geo.strip([c.map(function () { return [0, 0, -d]; }), L(w - b, h - b, -d), L(w, h, -d + b), L(w, h, d - b), L(w - b, h - b, d), c.map(function () { return [0, 0, d]; })], 20);
+  },
+  // 曲がった管
+  pipe: function (pts, r, n) {
+    var rows = [], up = [0, 0, 1], R = typeof r === 'function' ? r : function () { return r; };
+    pts.forEach(function (p, k) { var t = V.norm(V.sub(pts[Math.min(k + 1, pts.length - 1)], pts[Math.max(k - 1, 0)])), x = V.norm(V.cross(up, t)); if (Math.abs(V.dot(up, t)) > .98) x = V.norm(V.cross([1, 0, 0], t)); var y = V.cross(t, x), q = R(k / (pts.length - 1)); up = V.cross(x, t).map(function (c) { return -c; }); up = y; function ring(rr) { var o = []; for (var j = 0; j < n; j++) { var a = j / n * Math.PI * 2; o.push([0, 1, 2].map(function (c) { return p[c] + (x[c] * Math.cos(a) + y[c] * Math.sin(a)) * rr; })); } return o; } if (!k) rows.push(ring(1e-4)); rows.push(ring(q)); if (k === pts.length - 1) rows.push(ring(1e-4)); });
+    return Geo.strip(rows, 50);
+  },
+  // 距離の式 f（中が負）から面を起こす。陰は、面のまわりのすき間の広さで付ける
+  carve: function (f, lo, hi, cell) {
+    var N = [0, 1, 2].map(function (k) { return Math.ceil((hi[k] - lo[k]) / cell) + 1; }), nx = N[0], ny = N[1], nz = N[2], S = new Float32Array(nx * ny * nz), id = new Int32Array(nx * ny * nz).fill(-1), v = [], idx = [], x, y, z, k;
+    function at(a, b, c) { return a + nx * (b + ny * c); }
+    for (z = 0; z < nz; z++) for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) S[at(x, y, z)] = f(lo[0] + x * cell, lo[1] + y * cell, lo[2] + z * cell);
+    var C = []; for (k = 0; k < 8; k++) C.push([k & 1, k >> 1 & 1, k >> 2]); var E = []; for (var a = 0; a < 8; a++) for (var b = a + 1; b < 8; b++) if ([1, 2, 4].indexOf(a ^ b) >= 0) E.push([a, b]);
+    for (z = 0; z < nz - 1; z++) for (y = 0; y < ny - 1; y++) for (x = 0; x < nx - 1; x++) {
+      var s = [], neg = 0; for (k = 0; k < 8; k++) { s[k] = S[at(x + C[k][0], y + C[k][1], z + C[k][2])]; if (s[k] < 0) neg++; } if (!neg || neg === 8) continue;
+      var p = [0, 0, 0], m = 0; E.forEach(function (e) { var u = s[e[0]], w = s[e[1]]; if ((u < 0) === (w < 0)) return; var t = u / (u - w); m++; for (var j = 0; j < 3; j++) p[j] += C[e[0]][j] + (C[e[1]][j] - C[e[0]][j]) * t; });
+      p = [lo[0] + (x + p[0] / m) * cell, lo[1] + (y + p[1] / m) * cell, lo[2] + (z + p[2] / m) * cell];
+      var h = cell * .7, n = V.norm([f(p[0] + h, p[1], p[2]) - f(p[0] - h, p[1], p[2]), f(p[0], p[1] + h, p[2]) - f(p[0], p[1] - h, p[2]), f(p[0], p[1], p[2] + h) - f(p[0], p[1], p[2] - h)]), ao = 0;
+      for (k = 1; k <= 4; k++) { var d = cell * 2.6 * k; ao += Math.max(0, Math.min(1, f(p[0] + n[0] * d, p[1] + n[1] * d, p[2] + n[2] * d) / d)) / 4; }
+      id[at(x, y, z)] = v.length / 7; v.push(p[0], p[1], p[2], n[0], n[1], n[2], .35 + .65 * ao);
+    }
+    function quad(a, b, c, d, flip) { if (a < 0 || b < 0 || c < 0 || d < 0) return; flip ? idx.push(a, c, b, a, d, c) : idx.push(a, b, c, a, c, d); }
+    for (z = 1; z < nz - 1; z++) for (y = 1; y < ny - 1; y++) for (x = 1; x < nx - 1; x++) {
+      var o = S[at(x, y, z)] < 0;
+      if (o !== S[at(x + 1, y, z)] < 0) quad(id[at(x, y - 1, z - 1)], id[at(x, y, z - 1)], id[at(x, y, z)], id[at(x, y - 1, z)], !o);
+      if (o !== S[at(x, y + 1, z)] < 0) quad(id[at(x - 1, y, z - 1)], id[at(x - 1, y, z)], id[at(x, y, z)], id[at(x, y, z - 1)], !o);
+      if (o !== S[at(x, y, z + 1)] < 0) quad(id[at(x - 1, y - 1, z)], id[at(x, y - 1, z)], id[at(x, y, z)], id[at(x - 1, y, z)], !o);
+    }
+    return { v: v, i: idx };
+  },
+  // 角の立った辺だけを線にする
+  edges: function (g, deg) {
+    var key = {}, n = 0, id = [], v = g.v, map = {}, out = [], cos = Math.cos((deg || 34) * Math.PI / 180), k;
+    for (k = 0; k < v.length; k += 7) { var s = Math.round(v[k] * 2e3) + ',' + Math.round(v[k + 1] * 2e3) + ',' + Math.round(v[k + 2] * 2e3); id.push(key[s] === undefined ? key[s] = n++ : key[s]); }
+    for (k = 0; k < g.i.length; k += 3) {
+      var t = [g.i[k], g.i[k + 1], g.i[k + 2]], P = t.map(function (q) { return [v[q * 7], v[q * 7 + 1], v[q * 7 + 2]]; }), f = V.cross(V.sub(P[1], P[0]), V.sub(P[2], P[0])); if (Math.hypot(f[0], f[1], f[2]) < 1e-9) continue; f = V.norm(f);
+      for (var j = 0; j < 3; j++) { var a = id[t[j]], b = id[t[(j + 1) % 3]]; if (a === b) continue; var e = a < b ? a + '_' + b : b + '_' + a; if (map[e]) { if (V.dot(map[e], f) < cos) out.push(P[j][0], P[j][1], P[j][2], P[(j + 1) % 3][0], P[(j + 1) % 3][1], P[(j + 1) % 3][2]); map[e] = 0; } else map[e] = f; }
+    }
+    return out;
+  }
+};
+/* o：light 光の向き、key/sky/bounce 光の色、shade 影の色、bg 地、floor 床の高さ、reach 影の範囲、fade 床が地に溶ける広さ
+   部品：{ g:形, c:色, m:動かす行列, gloss, bump:粘土の手あと, cut:切るか, line:線の色, glow:自分で光る量, lit:強める量, hide } */
+function Solid(cv, o) {
+  var gl = cv.getContext('webgl2', { antialias: true, stencil: true, alpha: !!o.clear, premultipliedAlpha: true }), me = { gl: gl, parts: [], o: o, view: M4.id() };
+  var L = V.norm(o.light), R = o.reach || 7, LV = M4.mul(M4.flat(R, R, 0, R * 6), M4.look([L[0] * R * 3, L[1] * R * 3, L[2] * R * 3], [0, 0, 0]));
+  me.add = function (p) { p.m = p.m || M4.id(); p.rgb = typeof p.c === 'string' ? V.hex(p.c) : p.c; if (p.line && !p.g.e) p.g.e = Geo.edges(p.g); if (gl) up(p.g); me.parts.push(p); return p; };
+  me.eye = function (c, asp) { // c：yaw, pitch, dist, at, fov, ox, oy（画面の中でのずらし）
+    var e = [c.at[0] + Math.sin(c.yaw) * Math.cos(c.pitch) * c.dist, c.at[1] + Math.sin(c.pitch) * c.dist, c.at[2] + Math.cos(c.yaw) * Math.cos(c.pitch) * c.dist];
+    me.from = e; me.view = M4.mul(M4.lens(c.fov || .5, asp, c.dist * .1, c.dist * 6, c.ox, c.oy), M4.look(e, c.at));
+  };
+  me.spot = function (p, m) { var q = m ? M4.at(m, p) : p, r = M4.at(me.view, q); return [r[0] * .5 + .5, .5 - r[1] * .5, r[3]]; }; // 画面の割合
+  if (!gl) { me.draw = soft; return me; }
+
+  var HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2DShadow;\n';
+  var VS = HEAD + 'layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in float a;uniform mat4 VP,M,LV;uniform float bias;out vec3 P,N,Q;out vec4 S;out float A;void main(){vec4 w=M*vec4(p,1.);P=w.xyz;Q=p;N=mat3(M)*n;A=a;S=LV*w;gl_Position=VP*w;gl_Position.z-=bias*gl_Position.w;}';
+  var FS = HEAD + `in vec3 P,N,Q;in vec4 S;in float A;out vec4 o;
+uniform vec3 c,L,eye,key,sky,bounce,bg,shade;uniform float gloss,bump,glow,lit,kind,soft,fade,fogN,fogF,alpha,floorY,seed;uniform vec4 cut;uniform sampler2DShadow T;
+float h1(ivec3 q){uint n=uint(q.x)*374761393u+uint(q.y)*668265263u+uint(q.z)*2147483647u;n=(n^(n>>13))*1274126177u;return float((n^(n>>16))&0xffffffu)/16777215.;}
+float vn(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);ivec3 I=ivec3(i);vec4 a=vec4(h1(I),h1(I+ivec3(1,0,0)),h1(I+ivec3(0,1,0)),h1(I+ivec3(1,1,0))),b=vec4(h1(I+ivec3(0,0,1)),h1(I+ivec3(1,0,1)),h1(I+ivec3(0,1,1)),h1(I+ivec3(1,1,1)));vec4 m=mix(a,b,f.z);vec2 q=mix(m.xy,m.zw,f.y);return mix(q.x,q.y,f.x);}
+float hand(vec3 p){float d=vn(p*5.)*.035+vn(p*13.)*.012+vn(p*46.)*.0028;vec3 g=p*2.3,i=floor(g);ivec3 I=ivec3(i);if(h1(I)>.35){vec3 k=(i+.3+.4*vec3(h1(I+7),h1(I+13),h1(I+29)))/2.3;float r=length((p-k)*vec3(1.,.72,1.));d+=sin(r*150.+vn(p*7.)*4.)*.0016*smoothstep(.2,.06,r);}return d;}
+float sun(vec3 n){vec3 s=S.xyz/S.w*.5+.5;if(s.x<0.||s.y<0.||s.x>1.||s.y>1.)return 1.;s.z-=.0016+.004*(1.-clamp(dot(n,L),0.,1.));float t=0.,r=soft/2048.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)t+=texture(T,s+vec3(vec2(x,y)*r,0.));return t/25.;}
+void main(){
+ if(dot(P,cut.xyz)>cut.w)discard;
+ if(kind>2.5){o=vec4(c*alpha,alpha);return;}                                      // 線
+ vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
+ if(kind>1.5){                                                                     // 切り口。斜めの線を入れる
+  n=cut.xyz;float w=fwidth(P.x+P.y),s=abs(fract((P.x+P.y)*4.2)-.5);vec3 k=mix(c,c*.72,smoothstep(.13+w*4.,.13,s));o=vec4(k*(.92+.12*lit),1.);return;}
+ vec3 v=normalize(eye-P);
+ if(glow>1.5){float q=pow(abs(dot(n,v)),1.5)*A*A;o=vec4(c*alpha*q,0.);return;}    // 灯りのすじ
+ if(bump>0.){vec3 q=Q+seed;float e=.006,z=hand(q);vec3 g=vec3(hand(q+vec3(e,0,0))-z,hand(q+vec3(0,e,0))-z,hand(q+vec3(0,0,e))-z)/e;n=normalize(n-bump*(g-dot(g,n)*n));}
+ float s=sun(n);
+ if(kind>.5){                                                                      // 床。光と影だけを受け、遠くは地に溶ける
+  float f=smoothstep(fade,fade*.35,length(P.xz));vec3 k=mix(shade,c,s);o=vec4(mix(bg,k,f),1.);if(alpha<1.)o=vec4(shade*(1.-s)*f*alpha,(1.-s)*f*alpha);return;}
+ float d=dot(n,L),wrap=clamp((d+.22)/1.22,0.,1.);vec3 h=normalize(L+v);
+ float p=mix(14.,150.,gloss),sp=pow(max(dot(n,h),0.),p)*mix(.1,.9,gloss)*step(0.,d),fr=pow(1.-max(dot(n,v),0.),4.);
+ vec3 amb=mix(bounce,sky,n.y*.5+.5)*A;
+ vec3 r=reflect(-v,n);float env=smoothstep(-.1,.75,r.y)*.6+smoothstep(.55,.62,abs(r.y))*.25;
+ vec3 k=c*(amb+key*wrap*mix(.0,1.,s)*mix(1.,A,.35))+key*sp*s+sky*(fr*.28+gloss*env*.34)*A;
+ k=mix(k,c*1.15,glow);k+=c*lit*.35;
+ k=mix(k,bg,smoothstep(fogN,fogF,length(eye-P)));
+ o=vec4(k*alpha,alpha);}`;
+  function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (d) { var s = gl.createShader(d[0]); gl.shaderSource(s, d[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }); gl.linkProgram(p); var u = {}; return { p: p, u: function (n) { return n in u ? u[n] : u[n] = gl.getUniformLocation(p, n); } }; }
+  var A = prog(VS, FS), D = prog(HEAD + 'layout(location=0) in vec3 p;uniform mat4 M,LV;uniform vec4 cut;out vec3 P;void main(){vec4 w=M*vec4(p,1.);P=w.xyz;gl_Position=LV*w;}', HEAD + 'in vec3 P;uniform vec4 cut;out vec4 o;void main(){if(dot(P,cut.xyz)>cut.w)discard;o=vec4(1.);}');
+  var tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 2048, 2048);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  function up(g) {
+    if (g.vao) return; g.n = g.i.length; g.vao = gl.createVertexArray(); gl.bindVertexArray(g.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.v), gl.STATIC_DRAW);
+    [[0, 3, 0], [1, 3, 12], [2, 1, 24]].forEach(function (a) { gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[1], gl.FLOAT, false, 28, a[2]); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(g.i), gl.STATIC_DRAW);
+    if (g.e) { g.ln = g.e.length / 3; g.lv = gl.createVertexArray(); gl.bindVertexArray(g.lv); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.e), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); } gl.bindVertexArray(null);
+  }
+  var NO = [0, 0, 0, 1], wide = { v: [], i: [0, 1, 2, 0, 2, 3] }, ground; up(ground = { v: [-1, 0, -1, 0, 1, 0, 1, -1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, -1, 0, 1, 0, 1], i: [0, 1, 2, 0, 2, 3] });
+  function f1(n, v) { gl.uniform1f(A.u(n), v); } function f3(n, v) { gl.uniform3fv(A.u(n), v); } function mt(p, n, v) { gl.uniformMatrix4fv(p.u(n), false, v); }
+  me.draw = function (w, h, cut) { // cut：[向き3, 位置]
+    var i, p, list = me.parts.filter(function (p) { return !p.hide; }), c4 = cut || NO; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.colorMask(true, true, true, true);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(D.p); mt(D, 'LV', LV);
+    list.forEach(function (p) { if (p.noShadow || p.alpha < 1) return; mt(D, 'M', p.m); gl.uniform4fv(D.u('cut'), p.cut ? c4 : NO); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); var b = o.bg; gl.clearColor(o.clear ? 0 : b[0], o.clear ? 0 : b[1], o.clear ? 0 : b[2], o.clear ? 0 : 1); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    gl.useProgram(A.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(A.u('T'), 0); mt(A, 'VP', me.view); mt(A, 'LV', LV); f3('L', L); f3('eye', me.from); f3('key', o.key); f3('sky', o.sky); f3('bounce', o.bounce); f3('bg', o.bg); f3('shade', o.shade); f1('soft', o.soft || 1.6); f1('fade', o.fade || 20); f1('fogN', o.fogN || 1e5); f1('fogF', o.fogF || 2e5); f1('alpha', 1); f1('bias', 0);
+    if (o.floor !== undefined) { f1('kind', 1); f1('bump', 0); f3('c', o.ground || o.bg); gl.uniform4fv(A.u('cut'), NO); mt(A, 'M', M4.mul(M4.move(0, o.floor, 0), M4.size(80))); if (o.clear) { f1('alpha', o.dark || .3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); } gl.bindVertexArray(ground.vao); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0); gl.disable(gl.BLEND); gl.depthMask(true); f1('alpha', 1); }
+    function set(p) { mt(A, 'M', p.m); f3('c', p.rgb); f1('gloss', p.gloss || 0); f1('bump', p.bump || 0); f1('glow', p.glow || 0); f1('lit', p.lit || 0); f1('seed', p.seed || 0); gl.uniform4fv(A.u('cut'), p.cut ? c4 : NO); }
+    list.forEach(function (p) { if (p.alpha < 1) return; f1('kind', 0); set(p); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); if (p.line) { f1('kind', 3); f1('bias', .0012); f3('c', p.lineRgb = p.lineRgb || V.hex(p.line)); gl.bindVertexArray(p.g.lv); gl.drawArrays(gl.LINES, 0, p.g.ln); f1('bias', 0); } });
+    // 切り口。表と裏の数を数え、中身のある所だけをふさぐ
+    if (cut) { var t = V.norm(Math.abs(cut[1]) > .9 ? [1, 0, 0] : V.cross([0, 1, 0], cut)), s = V.cross(cut, t), q = 60, face = [t[0] * q, t[1] * q, t[2] * q, 0, cut[0] * q, cut[1] * q, cut[2] * q, 0, s[0] * q, s[1] * q, s[2] * q, 0, cut[0] * cut[3], cut[1] * cut[3], cut[2] * cut[3], 1];
+      gl.enable(gl.STENCIL_TEST); list.forEach(function (p) { if (!p.cut) return; gl.colorMask(false, false, false, false); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); f1('kind', 3); set(p); gl.stencilFunc(gl.ALWAYS, 0, 255); gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.DECR_WRAP); gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.INCR_WRAP); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0);
+        gl.colorMask(true, true, true, true); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); f1('kind', 2); mt(A, 'M', face); f3('c', p.capRgb || p.rgb); gl.uniform4f(A.u('cut'), cut[0], cut[1], cut[2], cut[3] + .001); gl.stencilFunc(gl.NOTEQUAL, 0, 255); gl.stencilOp(gl.ZERO, gl.ZERO, gl.ZERO); gl.bindVertexArray(ground.vao); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0); }); gl.disable(gl.STENCIL_TEST); }
+    // 透けるもの
+    gl.enable(gl.BLEND); gl.depthMask(false); list.forEach(function (p) { if (!(p.alpha < 1)) return; gl.blendFunc(gl.ONE, p.add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA); f1('kind', 0); set(p); f1('alpha', p.alpha); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); }); f1('alpha', 1); gl.disable(gl.BLEND); gl.depthMask(true); gl.bindVertexArray(null);
+  };
+  return me;
+  // WebGL が使えない時：奥行きを比べながら、三角を1枚ずつ塗る
+  function soft(w, h, cut) {
+    w = Math.min(w, 960); h = Math.round(w * 9 / 16); if (o.ratio) h = Math.round(w / o.ratio); var x = cv.getContext('2d'); cv.width = w; cv.height = h; var img = x.createImageData(w, h), px = img.data, Z = new Float32Array(w * h).fill(1e9), sh = new Uint8Array(w * h), bg = o.bg, i;
+    function tri(a, b, c, put) { var x0 = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]))), x1 = Math.min(w - 1, Math.floor(Math.max(a[0], b[0], c[0]))), y0 = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]))), y1 = Math.min(h - 1, Math.floor(Math.max(a[1], b[1], c[1]))), D = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (!D) return; for (var y = y0; y <= y1; y++) for (var X = x0; X <= x1; X++) { var u = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (y - c[1])) / D, v = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (y - c[1])) / D, t = 1 - u - v; if (u < -.001 || v < -.001 || t < -.001) continue; put(y * w + X, u, v, t); } }
+    function scr(p) { var s = me.spot(p); return [s[0] * w, s[1] * h, s[2]]; }
+    me.parts.forEach(function (p) {
+      if (p.hide || p.alpha < 1) return; var g = p.g, n = g.v.length / 7, P = [], C = [], W = [], G = [];
+      for (var k = 0; k < n; k++) { var q = M4.at(p.m, [g.v[k * 7], g.v[k * 7 + 1], g.v[k * 7 + 2]]), N = V.norm([0, 1, 2].map(function (r) { return p.m[r] * g.v[k * 7 + 3] + p.m[4 + r] * g.v[k * 7 + 4] + p.m[8 + r] * g.v[k * 7 + 5]; })), d = Math.max(0, (V.dot(N, L) + .22) / 1.22), a = g.v[k * 7 + 6], up = N[1] * .5 + .5; W[k] = cut && p.cut ? V.dot(q, cut) - cut[3] : -1; P[k] = scr(q); C[k] = p.rgb.map(function (c, r) { return p.glow ? c : c * ((o.bounce[r] * (1 - up) + o.sky[r] * up) * a + o.key[r] * d * .92); }); if (o.floor !== undefined && !p.noShadow) { var t = (q[1] - o.floor) / L[1]; G[k] = scr([q[0] - L[0] * t, o.floor, q[2] - L[2] * t]); } }
+      for (k = 0; k < g.i.length; k += 3) { var a1 = g.i[k], b1 = g.i[k + 1], c1 = g.i[k + 2]; if (W[a1] > 0 && W[b1] > 0 && W[c1] > 0) continue;
+        if (G[a1]) tri(G[a1], G[b1], G[c1], function (q) { sh[q] = 1; });
+        tri(P[a1], P[b1], P[c1], function (q, u, v, t) { if (cut && p.cut && u * W[a1] + v * W[b1] + t * W[c1] > 0) return; var z = 1 / (u / P[a1][2] + v / P[b1][2] + t / P[c1][2]); if (z >= Z[q]) return; Z[q] = z; for (var r = 0; r < 3; r++) px[q * 4 + r] = 255 * Math.min(1, u * C[a1][r] + v * C[b1][r] + t * C[c1][r]); px[q * 4 + 3] = 255; }); }
+    });
+    for (i = 0; i < w * h; i++) if (Z[i] > 1e8) { var s = sh[i], f = s ? .55 : 0; if (o.clear) { px[i * 4 + 3] = s ? 60 : 0; continue; } for (var r = 0; r < 3; r++) px[i * 4 + r] = 255 * (bg[r] * (1 - f) + o.shade[r] * f); px[i * 4 + 3] = 255; }
+    x.putImageData(img, 0, 0);
+  }
+}
+
+/* 動かす、止める。「動きを減らす」設定では止めて始める。画面が隠れたら休む */
+function Loop(draw) {
+  var on = false, raf = 0, last = 0, t = 0, stops = [].slice.call(document.querySelectorAll('[data-stop]')), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function tick(now) { var e = Math.max(0, (now - last) / 1000), d = Math.min(.05, e); last = now; t += d; draw(t, d, e); raf = requestAnimationFrame(tick); }
+  function play(v) { on = v; cancelAnimationFrame(raf); stops.forEach(function (b) { b.textContent = !v ? '動かす' : b.classList.contains('wide') ? '止める' : '動きを止める'; b.setAttribute('aria-label', v ? '絵の動きを止める' : '絵を動かす'); }); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(t, 0); }
+  stops.forEach(function (b) { b.onclick = function () { play(!on); }; }); calm.addEventListener('change', function () { play(!calm.matches); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (on) play(true); });
+  return { play: play, start: function () { play(!calm.matches); }, still: function () { if (!on) draw(t, 0); }, none: function () { stops.forEach(function (b) { b.hidden = true; b.style.display = 'none'; }); draw(t, 0); }, get on() { return on; } };
+}
+
+</script>
+<script>
+/* 粘土の作業台。文字は <section data-word="…"> の言葉から、その場で粘土にする（どんな字でもよい。3字までが見やすい） */
+(function () {
+  var LOOKS = { // clay は文字と道具に順に使う色
+    base: { bg: '#f3d9bd', ground: '#d9a673', shade: '#8a5a34', clay: ['#d9452f', '#f0a22b', '#5f9e45', '#3f8fce', '#a565c4', '#ef8296'], wood: '#e0ae70', wood2: '#a8663a', paper: '#fbf0de', key: [.92, .84, .72], sky: [.5, .5, .52], bounce: [.42, .33, .25] },
+    a: { bg: '#2a2357', ground: '#3a3176', shade: '#150f33', clay: ['#ff7d6b', '#ffc93f', '#58d3a2', '#6fb6ff', '#d38cff', '#ff9cc4'], wood: '#e9b987', wood2: '#b57a5a', paper: '#fff1d8', key: [.98, .88, .76], sky: [.44, .42, .66], bounce: [.27, .22, .42] },
+    b: { bg: '#e8604a', ground: '#ea6750', shade: '#8f2718', clay: ['#fff0df', '#ffe3c7', '#fff0df', '#ffd9b8', '#fff0df', '#ffe3c7'], wood: '#ffcf9e', wood2: '#7a2417', paper: '#fff6ea', key: [.86, .78, .68], sky: [.5, .42, .4], bounce: [.52, .24, .18] } };
+  var K = LOOKS[document.documentElement.dataset.theme] || LOOKS.base, C = K.clay, cv = document.getElementById('gl'), view = document.getElementById('view'), sec = [].slice.call(document.querySelectorAll('#deck > section'));
+  var S = Solid(cv, { light: [-.62, .92, .7], key: K.key, sky: K.sky, bounce: K.bounce, bg: V.hex(K.bg), ground: V.hex(K.ground), shade: V.hex(K.shade), floor: 0, fade: 15, reach: 6.4, soft: 4.2 });
+  var CAM = { yaw: 0, pitch: .3, dist: 13, at: [0, 1.05, 0], fov: .42, ox: 0, oy: 0 }; S.eye(CAM, 16 / 9);
+
+  // ---- 形の式（距離。中が負） ----
+  function len(a, b, c) { return Math.sqrt(a * a + b * b + (c || 0) * (c || 0)); }
+  function melt(a, b, k) { var h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }
+  function rod(a, b, r) { var d = V.sub(b, a), n = V.dot(d, d); return function (x, y, z) { var p = [x - a[0], y - a[1], z - a[2]], t = Math.max(0, Math.min(1, V.dot(p, d) / n)); return len(p[0] - d[0] * t, p[1] - d[1] * t, p[2] - d[2] * t) - r; }; }
+  function can(r, h, e, y0) { y0 = y0 || 0; return function (x, y, z) { var a = len(x, z) - r + e, b = Math.abs(y - y0 - h / 2) - h / 2 + e; return Math.min(Math.max(a, b), 0) + len(Math.max(a, 0), Math.max(b, 0)) - e; }; } // 角の丸い円柱
+  function slab(w, h, d, e) { return function (x, y, z) { var a = Math.abs(x) - w + e, b = Math.abs(y - h / 2) - h / 2 + e, c = Math.abs(z) - d + e; return Math.min(Math.max(a, b, c), 0) + len(Math.max(a, 0), Math.max(b, 0), Math.max(c, 0)) - e; }; }
+  function h3(x, y, z) { var n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967295; }
+  function noise(x, y, z) { var i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = x - i, v = y - j, w = z - k; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w); function l(a, b, t) { return a + (b - a) * t; } return l(l(l(h3(i, j, k), h3(i + 1, j, k), u), l(h3(i, j + 1, k), h3(i + 1, j + 1, k), u), v), l(l(h3(i, j, k + 1), h3(i + 1, j, k + 1), u), l(h3(i, j + 1, k + 1), h3(i + 1, j + 1, k + 1), u), v), w) - .5; }
+  // 手でこねた、ゆるいゆがみを足して面にする
+  function make(f, lo, hi, cell, wob, seed) { wob = wob === undefined ? .05 : wob; seed = seed || 1; return Geo.carve(function (x, y, z) { var d = f(x, y, z); return d > .3 || d < -.3 ? d : d + noise(x * 2.6 + seed * 7, y * 2.6, z * 2.6) * wob + noise(x * 7 + seed, y * 7, z * 7) * wob * .3; }, lo, hi, cell); }
+
+  // ---- 文字を粘土にする：字を小さく描き、ふちまでの距離を測って、丸くふくらませる ----
+  var FACE = '"Darumadrop One","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+  function field(ch) {
+    var N = 150, c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d', { willReadFrequently: true }); x.font = '100px ' + FACE; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(ch, 75, 112); var A = x.getImageData(0, 0, N, N).data, INF = 1e9, x0 = N, x1 = 0, y0 = N, y1 = 0;
+    function dist(inside) { // 縦と横に1回ずつ、いちばん近い点までの距離を求める
+      var g = new Float64Array(N * N), out = new Float32Array(N * N), i, j, q; for (i = 0; i < N * N; i++) { var a = A[i * 4 + 3] / 255; g[i] = inside ? (a > .5 ? 0 : INF) : (a > .5 ? INF : 0); }
+      for (i = 0; i < N; i++) { for (j = 1; j < N; j++) g[j * N + i] = Math.min(g[j * N + i], g[(j - 1) * N + i] + 1); for (j = N - 2; j >= 0; j--) g[j * N + i] = Math.min(g[j * N + i], g[(j + 1) * N + i] + 1); }
+      for (j = 0; j < N; j++) for (i = 0; i < N; i++) { var m = INF; for (q = Math.max(0, i - 40); q < Math.min(N, i + 41); q++) { var v = g[j * N + q]; if (v < 60) m = Math.min(m, v * v + (q - i) * (q - i)); } out[j * N + i] = Math.sqrt(Math.min(m, 1600)); } return out;
+    }
+    var a = dist(true), b = dist(false), d = new Float32Array(N * N); for (var i = 0; i < N * N; i++) { d[i] = (a[i] - b[i]) / 100; if (b[i] > 0) { var X = i % N, Y = i / N | 0; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } }
+    return { x0: x0 / 100, x1: x1 / 100, y0: y0 / 100, y1: y1 / 100, at: function (u, v) { u = Math.max(0, Math.min(N - 1.01, u * 100)); v = Math.max(0, Math.min(N - 1.01, v * 100)); var i = u | 0, j = v | 0, s = u - i, t = v - j, k = j * N + i; return (d[k] * (1 - s) + d[k + 1] * s) * (1 - t) + (d[k + N] * (1 - s) + d[k + N + 1] * s) * t; } };
+  }
+  function letter(ch, size, seed, fat) { // 足もとの真ん中が原点
+    var F = field(ch), R = .1, g = fat === undefined ? .022 : fat, w = (F.x1 - F.x0) / 2 + g, h = F.y1 - F.y0 + g * 2, cx = (F.x0 + F.x1) / 2;
+    var m = make(function (x, y, z) { var d = F.at(x + cx, F.y1 + g - y) - g, q = d + R; return (q > 0 ? Math.sqrt(q * q + z * z) : Math.abs(z)) - R; }, [-w - .07, -.05, -.16], [w + .07, h + .05, .16], .0165, .022, seed);
+    return { g: Geo.turn(m, M4.size(size)), w: w * 2 * size, h: h * size };
+  }
+
+  // ---- 置く ----
+  var pages = [[], [], [], [], []], words = [];
+  function put(i, g, c, x, y, z, o) { o = o || {}; var p = S.add({ g: g, c: c, bump: o.bump === undefined ? .8 : o.bump, gloss: .12, seed: pages[i].length * 3.7 + i, hide: true }); p.x = x; p.y = y; p.z = z; p.ry = o.ry || 0; p.rz = o.rz || 0; p.k = o.k || 1; p.n = pages[i].length; p.hop = o.hop; p.dent = 0; pages[i].push(p); return p; }
+  function word(i) { // 文字を並べ直す。書体が後から届いた時にも使う
+    var t = sec[i].dataset.word; if (!t) return; words.filter(function (p) { return p.page === i; }).forEach(function (p) { S.parts.splice(S.parts.indexOf(p), 1); pages[i].splice(pages[i].indexOf(p), 1); }); words = words.filter(function (p) { return p.page !== i; });
+    var size = i ? 2.45 : 2.75, L = Array.from(t).map(function (ch, k) { return letter(ch, size, k + 1 + i * 5); }), gap = .24, W = L.reduce(function (s, l) { return s + l.w + gap; }, -gap), k = Math.min(1, (i ? 5.4 : 6.6) / W), x = (i ? 1.25 : -.1) - W * k / 2;
+    L.forEach(function (l, n) { var p = put(i, l.g, C[(n + (i ? 3 : 0)) % C.length], x + l.w * k / 2, 0, i ? -.1 : -.35, { hop: 1, k: k, ry: (n % 2 ? -.06 : .08) }); p.page = i; p.half = l.w * k / 2; p.top = l.h * k; p.ch = Array.from(t)[n]; p.n = n; words.push(p); x += (l.w + gap) * k; });
+  }
+  // のし棒、道具立て、型ぬきした板、かけら
+  var pinG = make(rod([-1, 0, 0], [1, 0, 0], .2), [-1.3, -.3, -.3], [1.3, .3, .3], .045, .03, 3), gripG = Geo.join([-1, 1].map(function (s) { var r = rod([s * 1.12, 0, 0], [s * 1.5, 0, 0], .085); return make(function (x, y, z) { return melt(r(x, y, z), len(x - s * 1.56, y, z) - .12, .08); }, [s * 1.35 - .42, -.2, -.2], [s * 1.35 + .42, .2, .2], .035, .015, 4); }));
+  function pin(i, x, z, ry) { put(i, pinG, K.wood, x, .2, z, { ry: ry }); put(i, gripG, K.wood2, x, .2, z, { ry: ry }); }
+  function star(r) { return function (x, z) { var a = Math.atan2(x, -z), l = len(x, z), s = Math.PI / 5, q = Math.abs(((a % (2 * s)) + 2 * s) % (2 * s) - s); return l * Math.cos(q * .55 - .1) - r * (1 - .42 * (1 - q / s)); }; }
+  var hole = star(.36), sheetB = slab(.72, .1, .5, .045);
+  var sheetG = make(function (x, y, z) { return Math.max(sheetB(x, y, z), -hole(x, z)); }, [-.85, -.05, -.63], [.85, .2, .63], .026, .03, 5), starG = make(function (x, y, z) { var d = hole(x, -y + .36) + .1, q = d > 0 ? len(d, z) : Math.abs(z); return q - .12; }, [-.55, -.1, -.2], [.55, .9, .2], .028, .02, 6);
+  var crumb = make(function (x, y, z) { return len(x, (y - .06) * 1.6, z * 1.15) - .1; }, [-.16, -.05, -.16], [.16, .18, .16], .026, .03, 7);
+  var potO = can(.36, .82, .08), potI = can(.27, .9, .06, .16), potG = make(function (x, y, z) { return Math.max(potO(x, y, z), -potI(x, y, z)); }, [-.45, -.05, -.45], [.45, .92, .45], .035, .03, 8);
+  var toolG = [[.14, .1, 1.35], [-.14, -.02, 1.2], [.02, -.13, 1.5]].map(function (t, k) { var r = rod([t[0] * .3, .3, t[1] * .3], [t[0], t[2], t[1]], .045); return make(function (x, y, z) { return melt(r(x, y, z), len((x - t[0]) * 1.2, (y - t[2] - .06) * .6, (z - t[1]) * 1.6) - .085, .05); }, [-.34, .2, -.34], [.34, 1.75, .34], .035, .015, 9 + k); });
+  function pot(i, x, z) { put(i, potG, C[3], x, 0, z); toolG.forEach(function (g, k) { put(i, g, k % 2 ? K.wood2 : K.wood, x, 0, z); }); }
+  function mug(r, h) { var o = can(r, h, .07), n = can(r - .1, h, .05, .13); return make(function (x, y, z) { var b = Math.max(o(x, y, z), -n(x, y, z)), a = len(x - r - .02, y - h * .52), t = len(a - h * .24, z) - .062; return melt(b, len(x, z) < r - .08 ? 9 : t, .06); }, [-r - .1, -.06, -r - .1], [r + h * .24 + .2, h + .1, r + .1], .034, .03, 12); }
+  var mugG = mug(.42, .82), sheetsG = [0, 1, 2].map(function (k) { return make(slab(.95, .098, .68, .042), [-1.08, -.06, -.82], [1.08, .16, .82], .04, .035, 20 + k); });
+  // 1枚目
+  word(0); pin(0, -2.25, 1.15, .13); put(0, sheetG, C[5], 1.55, 0, 1.75, { ry: -.12 }); put(0, starG, C[1], 2.95, 0, 1.25, { ry: -.4 }); pot(0, 3.55, -1.5); put(0, mugG, C[4], -4.05, 0, -1.2, { ry: .5 }); [[-4.15, 1.5, 0], [-.35, 2.0, 1], [.35, 1.5, 3], [3.5, 2.05, 4], [-.05, 2.45, 2]].forEach(function (q) { put(0, crumb, C[q[2]], q[0], 0, q[1], { ry: q[0] }); });
+  // 2枚目：板21枚（1枚＝60枚、21×60＝1,260）と、小さな3つ
+  for (var n = 0; n < 21; n++) put(1, sheetsG[n % 3], n % 7 === 6 ? C[0] : K.paper, -2.1 + Math.sin(n * 2.4) * .07, n * .091, .15 + Math.cos(n * 1.7) * .05, { ry: Math.sin(n * 1.9) * .11 });
+  put(1, make(function (x, y, z) { return Math.max(len(x, y - .42, z) - .42, .05 - y, y - .44, -(len(x, y - .44, z) - .33)); }, [-.5, -.04, -.5], [.5, .52, .5], .03, .02, 31), C[2], 2.15, 0, .2, { k: 1.15 });
+  put(1, mug(.3, .62), C[1], .95, 0, .45, { ry: -.5 }); put(1, make(function (x, y, z) { var a = Math.max(len(x, (y + .24) * 1.05, z) - .62, .1 - y), b = len(x, y - .44, z) - .1, c = len(len(x, z) - .53, y - .1) - .065; return melt(melt(a, c, .05), b, .06); }, [-.65, -.04, -.65], [.65, .62, .65], .032, .02, 32), C[3], 3.35, 0, .4);
+  // 3枚目：棒の高さは「月数×0.18」。数字も粘土
+  function bars() { pages[2].slice().forEach(function (p) { S.parts.splice(S.parts.indexOf(p), 1); }); pages[2] = []; [[14, .2, 3], [11, 2, 1], [7, 3.8, 0]].forEach(function (b, i) { var h = b[0] * .18; put(2, make(can(.62, h, .12), [-.74, -.06, -.74], [.74, h + .08, .74], .055, .06, 40 + i), C[b[2]], b[1], 0, 0, { grow: 1 }); var L = Array.from(String(b[0])).map(function (c, k) { return letter(c, 1.02, 50 + k + i * 3, .03); }), W = L.reduce(function (s, l) { return s + l.w + .07; }, -.07), x = b[1] - W / 2; L.forEach(function (l) { put(2, l.g, document.documentElement.dataset.theme === 'b' ? K.wood2 : K.paper, x + l.w / 2, h - .02, 0, { hop: 0 }); x += l.w + .07; }); }); }
+  bars();
+  // 4枚目：5日ぶんの形
+  put(3, make(function (x, y, z) { return len(x, (y - .42) * 1.05, z) - .44; }, [-.55, -.06, -.55], [.55, .95, .55], .038, .09, 61), C[0], -3.6, 0, 0); put(3, crumb, C[0], -3.0, 0, .55, { k: 1.4 }); put(3, crumb, C[0], -4.1, 0, .5);
+  [-.32, 0, .32].forEach(function (z, k) { put(3, make(rod([-.55, .11, 0], [.55, .11, 0], .1), [-.75, -.04, -.2], [.75, .3, .2], .034, .05, 62 + k), C[1], -1.8, 0, z, { ry: .16 - k * .1 }); });
+  put(3, mugG, C[2], -.08, 0, 0, { ry: -.35 }); put(3, make(function (x, y, z) { var a = Math.atan2(z, x), r = .62 + .07 * Math.sin(a * 5) + .04 * Math.sin(a * 3 + 1); return melt(Math.max(len(x, z) - r, Math.abs(y - .1) - .06) - .05, len(len(x + .1, z) - .3, y - .19) - .06, .08); }, [-.85, -.06, -.85], [.85, .38, .85], .036, .05, 66), C[3], 1.8, 0, .05);
+  put(3, make(can(.62, .3, .08), [-.72, -.05, -.72], [.72, .4, .72], .045, .04, 67), K.wood, 3.6, 0, 0); put(3, mugG, C[4], 3.54, .29, 0, { ry: -.35 }); 
+  pages[3].forEach(function (p) { var c = Math.round(p.x / 1.8) * 1.8; p.x = c + (p.x - c) * 1.4; p.y *= 1.4; p.z = p.z * 1.4 - .25; p.k *= p.n === 7 ? 1.12 : p.x > 3 && p.y < .1 ? 1.2 : 1.4; });
+  // 5枚目
+  word(4); pin(4, -2.75, 1.2, .16); put(4, starG, C[1], 3.7, 0, 1.2, { ry: -.35, k: 1.1 }); put(4, mugG, C[2], -3.2, 0, -.9, { ry: 2.6 }); [[-1.4, 1.5, 0], [.9, 1.7, 5], [2.3, 1.55, 3]].forEach(function (q) { put(4, crumb, C[q[2]], q[0], 0, q[1], { k: 1.2 }); });
+
+  // ---- 動き ----
+  var now = 0, born = -9e3, time = 0;
+  function bounce(q) { return q <= 0 ? 0 : q >= 1 ? 1 : 1 - Math.pow(1 - q, 3) * Math.cos(q * 9) ; }
+  function frame(t, dt) {
+    time = t; pages.forEach(function (l, i) { l.forEach(function (p) {
+      p.hide = i !== now; if (p.hide) return; var q = loop && loop.on ? ((performance.now() - born) / 1000 - p.n * .035) / .7 : 1, s = bounce(q), y = p.y, sx = 1, sy = 1, lean = 0; if (i === 1 && p.n < 21 && q < 1) { y += (1 - Math.max(0, q)) * .5; s = q > 0 ? 1 : 0; }
+      if (p.hop && q >= 1) { var u = ((t - p.n * .22) % 5.2) / .75; if (u > 0 && u < 1) { var a = Math.sin(u * Math.PI); y += a * .42; lean = Math.sin(u * Math.PI * 2) * .05; sy = 1 + a * .06; sx = 1 - a * .04; } else if (u >= 1 && u < 1.35) { a = Math.sin((u - 1) / .35 * Math.PI); sy = 1 - a * .09; sx = 1 + a * .06; } }
+      if (p.dent > .001) { p.dent *= loop && loop.on ? Math.pow(.02, dt) : 1; sy *= 1 - p.dent * .45; sx *= 1 + p.dent * .22; }
+      p.m = M4.all(M4.move(p.x, y, p.z), M4.ry(p.ry), M4.rz(p.rz + lean), M4.size(p.k * s * sx || 1e-3, p.k * s * sy || 1e-3, p.k * s * sx || 1e-3)); }); });
+    S.eye(CAM, 16 / 9); var px = Math.max(.5, Math.min(1.6, view.getBoundingClientRect().width / 1440 * Math.min(devicePixelRatio || 1, 2))); S.draw(Math.round(1440 * px), Math.round(810 * px));
+  }
+  var loop, L2 = Loop(frame); loop = L2; if (S.gl) { frame(0, 0); loop.start(); } else loop.none();
+  function again() { S.gl ? loop.still() : frame(0, 0); }
+  document.addEventListener('page', function (e) { now = e.detail; born = performance.now(); again(); }); document.addEventListener('fit', again);
+  // 札は、立体の足もとに合わせて置く
+  document.querySelectorAll('[data-spot]').forEach(function (e) { var s = S.spot(e.dataset.spot.split(',').map(Number)); e.style.left = s[0] * 1440 + 'px'; e.style.top = s[1] * 810 + (+e.dataset.dy || 0) + 'px'; });
+  // 文字を押すと、へこむ。文字ごとに透明なボタンを重ねるので、マウス、指、Tab と Enter と Space のどれでも押せる
+  var kneads = [];
+  function seat() { words.forEach(function (p) {
+    var key = p.page + '-' + p.n, b = kneads[key]; if (!b) { b = kneads[key] = document.createElement('button'); b.type = 'button'; b.className = 'knead'; b.setAttribute('aria-label', '粘土の文字「' + p.ch + '」をへこませる'); sec[p.page].appendChild(b); }
+    var a = S.spot([p.x - p.half, 0, p.z]), c = S.spot([p.x + p.half, p.top, p.z]); b.style.left = a[0] * 1440 + 'px'; b.style.top = c[1] * 810 + 'px'; b.style.width = (c[0] - a[0]) * 1440 + 'px'; b.style.height = (a[1] - c[1]) * 810 + 'px';
+    b.onclick = function () { var back = p.dent > .5 && !loop.on; p.dent = back ? 0 : 1; document.getElementById('say').textContent = '「' + p.ch + '」が' + (back ? '戻りました' : loop.on ? 'へこんで、戻ります' : 'へこみました。もう一度押すと戻ります'); again(); };
+  }); }
+  seat();
+  // 書体は後から届くので、届いたら粘土をこね直す
+  var kept = '', CHARS = sec.map(function (s) { return s.dataset.word || ''; }).join('') + '0123456789'; function redo() { if (!document.fonts.check('100px "Darumadrop One"', CHARS) || kept) return; kept = 1; word(0); word(4); bars(); seat(); again(); }
+  function ask() { document.fonts.load('100px "Darumadrop One"', CHARS).then(function (f) { if (f.length) redo(); }, function () {}); }
+  document.fonts.addEventListener('loadingdone', ask); if (document.readyState === 'complete') ask(); else addEventListener('load', ask);
+})();
+</script>
+<script>
+(function () {
+  var view = document.getElementById('view'), slides = [].slice.call(document.querySelectorAll('#deck > section'));
+  var total = slides.length, cur = -1, first = true, W = +view.dataset.w, H = +view.dataset.h;
+  // 固定の紙面を、画面に収まる大きさへ縮小・拡大する
+  // スマホの「拡大」では2.8倍にし、#scr の中を縦と横に動かして読む
+  var scr = document.getElementById('scr'), zoom = document.getElementById('zoom'), say = document.getElementById('say'), zoomed = false;
+  function fit() {
+    if (zoomed && innerWidth > 700) return setZoom(false);
+    var s = Math.min(innerWidth / W, innerHeight / H) * (zoomed ? 2.8 : 1); view.style.setProperty('--s', s);
+    view.style.setProperty('--top', Math.max(0, (scr.clientHeight - H * s) / 2) + 'px');
+    document.dispatchEvent(new CustomEvent('fit'));
+  }
+  function setZoom(on) {
+    zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する');
+    say.textContent = on ? '拡大しました。縦と横に動かして読めます' : '全体の表示に戻しました'; scr.scrollLeft = scr.scrollTop = 0; fit();
+  }
+  zoom.onclick = function () { setZoom(!zoomed); };
+  addEventListener('resize', fit); fit();
+  // data-fit（幅）と data-fith（高さ）: 代わりの書体で字が広がったときだけ、その大きさまで縮める
+  function fitText() { document.querySelectorAll('.active [data-fit],.active [data-fith]').forEach(function (e) { var z = e.dataset.size || (e.dataset.size = getComputedStyle(e).fontSize); e.style.fontSize = z; var k = Math.min(1, (+e.dataset.fit || 1e9) / e.offsetWidth, (+e.dataset.fith || 1e9) / e.offsetHeight); if (k < 1) e.style.fontSize = Math.floor(parseFloat(z) * k * 10) / 10 + 'px'; }); }
+  document.fonts.addEventListener('loadingdone', fitText);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // go(i): i枚目を開く。番号は URL の #/N と同期する
+  function go(i, quiet) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.inert = k !== i; });
+    view.style.setProperty('--i', i);
+    view.style.setProperty('--p', (i + 1) / total);
+    document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = e.dataset.count === 'pad' ? pad(i + 1) + ' / ' + pad(total) : (i + 1) + ' / ' + total; });
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.disabled = b.dataset.go === '-1' ? i === 0 : b.dataset.go === '1' ? i === total - 1 : false; });
+    document.querySelectorAll('[data-dots] button').forEach(function (b, k) { b.classList.toggle('is-active', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    fitText();
+    scr.scrollLeft = scr.scrollTop = 0;
+    var h = slides[i].querySelector('h1,h2');
+    if (!first) say.textContent = total + 'ページ中' + (i + 1) + 'ページ目。' + (slides[i].getAttribute('aria-label') || (h ? h.textContent : ''));
+    first = false;
+    document.dispatchEvent(new CustomEvent('page', { detail: i }));
+    if (!quiet) try { history.replaceState(null, '', '#/' + (i + 1)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-dots]').forEach(function (d) {
+    slides.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nav-dot'; b.setAttribute('aria-label', (k + 1) + 'ページ目'); b.onclick = function () { go(k); }; d.appendChild(b); });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var g = b.dataset.go; go(g === 'first' ? 0 : cur + (+g));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+    if (k === ' ' && onBtn) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(total - 1);
+  });
+  var x0 = 0;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { if (zoomed) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+  function fromHash() { var m = location.hash.match(/^#\/(\d+)$/); return m ? m[1] - 1 : 0; }
+  addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

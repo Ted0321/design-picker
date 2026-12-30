@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大雪の24時間、荷は峠の東で止まった（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+Antique:wght@500;700&family=B612:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+Antique:wght@500;700&family=B612:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,table) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --bg:#0C0E10; --sea:#07090B; --land:#15191B; --hi:#3B4242; --cont:#5B6866; --coast:#A9BDBB; --ink:#F5F2EA; --sub:#C2C5BE; --cool:#55D3DB; --coolt:#A4ECEF; --hot:#FF5B2E; --hott:#FF9B7C; --panel:rgba(12,14,16,.86); --onhot:#1A0803; --stage: var(--bg); }
+  :root[data-theme="a"] { --bg:#E9EDEA; --sea:#BFD6DC; --land:#F2F1E9; --hi:#FFFFFF; --cont:#A9B3A9; --coast:#22384A; --ink:#13232F; --sub:#3C4D58; --cool:#1C6F8C; --coolt:#0F5570; --hot:#E2371B; --hott:#B32108; --panel:rgba(246,246,240,.9); --onhot:#FFF5EE; } /* 白い冬の地図 */
+  :root[data-theme="b"] { --bg:#E7A92B; --sea:#D08E12; --land:#EDB33C; --hi:#FBD679; --cont:#B77A0C; --coast:#3B1E08; --ink:#25130A; --sub:#48290F; --cool:#1B3A5C; --coolt:#14304F; --hot:#B81E12; --hott:#8E130A; --panel:rgba(248,205,104,.92); --onhot:#FFF0D8; } /* からし色の古地図 */
+  .deck section { background: var(--bg); color: var(--ink); font: 500 18.5px/1.7 'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; }
+  .t, svg .t { font-family: 'Shippori Antique B1','Hiragino Sans','Yu Gothic UI',sans-serif; font-weight: 400; } h1.t, h2.t { white-space: nowrap; line-height: 1.3; letter-spacing: .01em; -webkit-text-stroke: .022em currentColor; } h1.t { font-size: 62px; } h2.t { font-size: 52px; }
+  .n, svg .n { font-family: 'B612','Zen Kaku Gothic Antique',sans-serif; font-variant-numeric: tabular-nums; }
+  .k { font-size: 17px; font-weight: 700; letter-spacing: .06em; color: var(--hott); } canvas, svg.m { position: absolute; left: 0; top: 0; }
+  .deck svg { overflow: visible; } .deck svg.m { overflow: hidden; } svg text { font: 700 18px 'Zen Kaku Gothic Antique','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; fill: var(--ink); } svg .halo { paint-order: stroke; stroke: var(--land); stroke-width: 5px; stroke-linejoin: round; }
+  .grid { stroke: var(--ink); stroke-width: 1; opacity: .13; } .rt { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .snow { stroke-dasharray: .1 9; stroke-width: 3.4; }
+  .ft { position: absolute; left: 56px; bottom: 24px; font-size: 16px; line-height: 1.4; color: var(--sub); } .pn { background: var(--panel); }
+  .big { font-size: 60px; line-height: 1.1; letter-spacing: -.02em; } .big small { font: 700 21px/1 'Zen Kaku Gothic Antique',sans-serif; letter-spacing: 0; margin-left: 5px; }
+  .cmp { border-collapse: collapse; width: 100%; } .cmp th, .cmp td { text-align: right; padding: 13px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent); font-size: 18.5px; } .cmp th:first-child, .cmp td:first-child { text-align: left; color: var(--sub); font-weight: 500; } .cmp thead th { border: 0; font-size: 21px; font-weight: 700; } .cmp td { font-weight: 700; } .cmp .n { font-size: 25px; font-weight: 400; letter-spacing: -.03em; }
+  .st li { display: grid; grid-template-columns: 44px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent); } .st i { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--hot); color: var(--onhot); display: grid; place-items: center; font: 700 20px/1 'B612',sans-serif; } .st h3 { font-size: 27px; line-height: 1.4; } .st p { font-size: 18px; line-height: 1.6; color: var(--sub); }
+  .active .pop { animation: pop .8s cubic-bezier(.2,1.1,.4,1) both; transform-box: fill-box; transform-origin: center; } @keyframes pop { from { scale: 0; } }
+  .ctl { left: auto; right: 24px; transform: none; } @media (max-width: 700px) { .ctl { right: auto; left: 50%; transform: translateX(-50%); } }
+</style>
+<style>html, body { overscroll-behavior-x: none; } /* 右へのスワイプで、ブラウザが前のページへ戻らないように */</style>
+</head>
+<body>
+<div class="scr"><main class="deck">
+<!-- 1 表紙：地図がそのまま主役。円の面積が、止まった荷の数 -->
+<section class="active p1"><canvas data-v="0,0,1"></canvas><svg class="m" id="m1" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="架空の土地の地図。12の拠点で止まった荷の数を円の大きさで示す。峠の東の5拠点で6,960個、西の7拠点で1,640個"></svg>
+<div class="ab" style="left:56px;top:44px"><p class="k">みさき運送　大雪の報告　2027年1月18日</p><h1 class="t" style="margin-top:6px"><span data-w="450" style="display:block">大雪の24時間、</span><span data-w="640" style="display:block">荷は峠の東で止まった</span></h1><p style="margin-top:14px;width:470px">12の拠点で止まった荷は8,600個。<br>そのうち6,960個が、東の5拠点に集まった。</p></div>
+<div class="ft">土地も会社も数字も、すべて架空の例です</div></section>
+<!-- 2 課題：峠を大きく。下に道の断面 -->
+<section class="p2"><canvas data-v="545,170,2.4"></canvas><svg class="m" id="m2" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="峠の拡大図と、道の高さの断面。峠のてっぺんで31台のトラックが止まった"></svg>
+<div class="ab" style="left:56px;top:44px"><p class="k">なぜ止まったか</p><h2 class="t" style="margin-top:4px"><span data-w="380" style="display:block">東へ行く便は、</span><span data-w="370" style="display:block">ぜんぶ峠を通る</span></h2></div>
+<ul class="ab pn" style="left:1092px;top:44px;width:292px;padding:22px 26px 24px;display:grid;gap:16px"><li><p>道が閉じていた時間</p><p class="n big" style="color:var(--hott)">14<small>時間</small></p></li><li><p>峠に積もった雪</p><p class="n big">82<small>センチ</small></p></li><li><p>動けなくなった車</p><p class="n big">31<small>台</small></p></li></ul></section>
+<!-- 3 数字とグラフ：時刻ごとの小さな地図と、折れ線 -->
+<section class="p3"><div class="ab" style="left:56px;top:44px"><p class="k">荷がたまる速さ</p><h2 class="t" style="margin-top:4px"><span data-w="430" style="display:block">はじめの8時間で、</span><span data-w="330" style="display:block">8割が止まった</span></h2></div>
+<svg class="m" id="m3" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="止まった荷の累計の折れ線。18時0個、22時2,900個、2時6,900個、6時8,000個、10時8,450個、14時8,600個、18時8,600個"></svg><div id="mini"></div>
+<div class="ft">18時から翌日の18時まで。止まった荷の累計（架空の例）</div></section>
+<!-- 4 比較：峠と海まわり -->
+<section class="p4"><canvas data-v="190,60,1"></canvas><svg class="m" id="m4" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="しらはから、ひのでまでの2つの道。峠の道は78キロ、海まわりは132キロ"></svg>
+<div class="ab" style="left:56px;top:44px"><p class="k">もう1本の道</p><h2 class="t" style="margin-top:4px"><span data-w="380" style="display:block">海まわりなら、</span><span data-w="430" style="display:block">55分おくれで届く</span></h2></div>
+<div class="ab pn" style="left:944px;top:44px;width:440px;padding:20px 28px 22px"><table class="cmp"><thead><tr><th>しらは → ひので</th><th>峠</th><th style="color:var(--hott)">海まわり</th></tr></thead><tbody><tr><td>距離</td><td><span class="n">78</span>km</td><td><span class="n">132</span>km</td></tr><tr><td>かかる時間</td><td><span class="n">95</span>分</td><td><span class="n">150</span>分</td></tr><tr><td>1便の費用</td><td><span class="n">8,200</span>円</td><td><span class="n">12,600</span>円</td></tr><tr><td>冬に閉じた回数</td><td><span class="n">9</span>回</td><td><span class="n">1</span>回</td></tr></tbody></table></div>
+<div class="ft">閉じた回数は、この5年の冬の合計（架空の例）</div></section>
+<!-- 5 締め：次の雪までに決める3つ -->
+<section class="p5"><canvas data-v="130,90,1.25"></canvas><svg class="m" id="m5" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true"></svg>
+<div class="ab pn" style="left:0;top:0;width:600px;height:810px;padding:44px 48px 0 56px"><p class="k">次の雪までに、決めること</p><h2 class="t" style="margin-top:4px;font-size:58px"><span data-w="240" style="display:block">雪の前に、</span><span data-w="300" style="display:block">荷を動かす</span></h2>
+<ul class="st" style="margin-top:34px"><li><i>1</i><h3 class="t">前の日の15時に決める</h3><p>予報が40センチを超えたら、東へ行く便を<br>すべて海まわりに替える</p></li><li><i>2</i><h3 class="t">東に、2,000個分の棚を置く</h3><p>よく出る品を、ひのでに先に運んでおく</p></li><li><i>3</i><h3 class="t">峠の手前に、待つ場所を</h3><p>40台が止まれる空き地を、12月から3月まで借りる</p></li></ul></div>
+<div class="ft">3つ合わせて、ひと冬620万円の見込み（架空の例）</div></section>
+</main></div>
+<script>
+  // 架空の地形を計算で作り、陰と等高線を canvas に描く。その上に SVG で円と道を置く。座標は表紙の紙面（1440×810）と同じ
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, f = function (v) { return v.toFixed(1); }, css = getComputedStyle(document.documentElement);
+    var rnd = function (x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+    var RN = new Float32Array(65536); for (var i = 0; i < 65536; i++) RN[i] = rnd(i & 255, i >> 8) * 6.28318; var GX = RN.map(Math.cos), GY = RN.map(Math.sin);
+    var noise = function (x, y) { var a = Math.floor(x), b = Math.floor(y), p = x - a, r = y - b, u = p, v = r, i; u = u * u * u * (u * (u * 6 - 15) + 10); v = v * v * v * (v * (v * 6 - 15) + 10); i = (a & 255) | (b & 255) << 8; var A = GX[i] * p + GY[i] * r; i = (a + 1 & 255) | (b & 255) << 8; var B = GX[i] * (p - 1) + GY[i] * r; i = (a & 255) | (b + 1 & 255) << 8; var C = GX[i] * p + GY[i] * (r - 1); i = (a + 1 & 255) | (b + 1 & 255) << 8; var D = GX[i] * (p - 1) + GY[i] * (r - 1); return .5 + .75 * (A + (B - A) * u + (C - A) * v + (A - B - C + D) * u * v); };
+    var ga = function (d, w) { return Math.exp(-d * d / (w * w)); };
+    // 高さ。0 が海面。中央に南北の山なみ、(800,372) に低い峠
+    function hgt(x, y) {
+      var wx = x + 60 * (noise(x / 190 + 9, y / 190) - .5), wy = y + 60 * (noise(x / 190, y / 190 + 40) - .5), n = 0, a = .5, s = 1 / 170, r = 0;
+      for (var o = 0; o < 5; o++) { var q = noise((wx * .8 - wy * .6) * s + o * 17, (wx * .6 + wy * .8) * s + o * 31); n += a * (q - .5); r += a * (1 - Math.abs(q * 2 - 1)); a *= .48; s *= 2.03; q = wx * .8 - wy * .6; wy = wx * .6 + wy * .8; wx = q; }
+      var ridge = 800 + 46 * Math.sin(y / 118) + (y - 372) * -.16, d = x - ridge, m = ga(d, d < 0 ? 128 : 112) * (.92 - .5 * ga(y - 372, 58)) * (y > 500 ? Math.max(.12, 1 - (y - 500) / 170) : 1);
+      var coast = 640 + 62 * Math.sin(x / 150 + .6) - 120 * ga(x - 470, 95) + 96 * ga(x - 800, 80) - 74 * ga(x - 1130, 88) + 30 * Math.sin(x / 47), sea = (coast - y) / 210; sea = sea > .2 ? .2 + (sea - .2) * .1 : sea;
+      var east = (1420 + 26 * Math.sin(y / 60) - x) / 160; if (east < sea) sea = east;
+      var isl = Math.max(ga(x - 300, 46) * ga(y - 748, 26), ga(x - 1010, 30) * ga(y - 744, 20)) * .5;
+      return sea + isl + m * (.45 + r * .62) + n * .3 * (.55 + m);
+    }
+    var hex = function (k) { var c = css.getPropertyValue('--' + k).trim(); return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); };
+    var sea = hex('sea'), land = hex('land'), hi = hex('hi'), cont = hex('cont'), coast = hex('coast'), dark = land[0] < 90;
+    function relief(cv, X0, Y0, k, w, h) {
+      cv.width = w; cv.height = h; cv.style.width = w + 'px'; cv.style.height = h + 'px'; var g = cv.getContext('2d'), im = g.createImageData(w, h), W = w + 1, H = new Float32Array(W * (h + 1)), p = im.data, st = 2;
+      // 1つおきに計算して、間は平均で埋める
+      for (var y = 0; y <= h; y += st) for (var x = 0; x <= w; x += st) H[y * W + x] = hgt(X0 + x / k, Y0 + y / k);
+      for (y = 0; y <= h; y += st) for (x = 1; x < w; x += st) H[y * W + x] = (H[y * W + x - 1] + H[y * W + x + 1]) / 2; for (y = 1; y < h; y += st) for (x = 0; x <= w; x++) H[y * W + x] = (H[(y - 1) * W + x] + H[(y + 1) * W + x]) / 2;
+      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+        var i = y * W + x, v = H[i], x1 = x + 2 < W ? H[i + 2] : v, y1 = y + 2 <= h ? H[i + 2 * W] : v, dx = (x1 - v) * k / 2, dy = (y1 - v) * k / 2, gr = Math.sqrt(dx * dx + dy * dy) / k + 1e-5, c, j = (y * w + x) * 4;
+        if (v < 0) { c = sea.slice(); var z = -v * 9, fz = Math.abs(z - Math.round(z)) / (gr * 9), l = z < 3.4 && z > .5 ? Math.max(0, 1 - fz) * (.42 - z * .1) : 0; for (var q = 0; q < 3; q++) c[q] += (coast[q] - c[q]) * l; }
+        else { var t = Math.min(1, v / 1.05), sh = (dx * .8 + dy * .62) * 62; sh = Math.max(-1, Math.min(1, sh)); c = [0, 0, 0]; for (q = 0; q < 3; q++) { c[q] = land[q] + (hi[q] - land[q]) * t; c[q] += sh > 0 ? (dark ? 78 : 26) * sh * (.25 + t) : (dark ? 26 : 92) * sh * (.3 + t); }
+          z = v * 14; fz = Math.abs(z - Math.round(z)) / (gr * 14); l = Math.max(0, 1.1 - fz) * (Math.round(z) % 5 ? .34 : .75); if (gr * 14 > .42) l *= .42 / (gr * 14); for (q = 0; q < 3; q++) c[q] += (cont[q] - c[q]) * Math.min(1, l); }
+        l = Math.max(0, 1.5 - Math.abs(v) / gr); if (l > 0) for (q = 0; q < 3; q++) c[q] += (coast[q] - c[q]) * Math.min(1, l);
+        p[j] = c[0]; p[j + 1] = c[1]; p[j + 2] = c[2]; p[j + 3] = 255;
+      }
+      g.putImageData(im, 0, 0);
+    }
+    document.querySelectorAll('canvas[data-v]').forEach(function (c) { var v = c.dataset.v.split(',').map(Number); relief(c, v[0], v[1], v[2], 1440, 810); });
+    // 拠点。[名前, x, y, 止まった荷, 字の x, y, 揃え]
+    var D = [['ひので', 1046, 352, 2480, 16, 88, 'middle'], ['つきみ野', 1176, 218, 1960, 0, -84, 'middle'], ['星の里', 1244, 436, 1240, 58, 0, 'start'], ['かもめ', 1068, 534, 820, 50, 8, 'start'], ['東の浜', 1322, 300, 460, -4, 48, 'middle'], ['しらは', 520, 402, 420, 0, -56, 'middle'], ['三つ橋', 372, 388, 310, -32, 4, 'end'], ['くぬぎ', 634, 306, 280, 30, 4, 'start'], ['川なか', 296, 470, 220, -30, 4, 'end'], ['みどり台', 604, 500, 180, 28, 4, 'start'], ['なぎさ', 384, 560, 140, -26, 4, 'end'], ['岬', 196, 548, 90, 0, 38, 'middle']];
+    var ROAD = [[520, 402], [580, 384], [634, 396], [690, 370], [738, 384], [776, 362], [812, 376], [856, 352], [902, 372], [960, 348], [1046, 352]], SEA = [[520, 402], [560, 452], [604, 500], [668, 520], [716, 560], [742, 612], [798, 640], [856, 610], [900, 566], [968, 540], [1068, 534], [1084, 470], [1072, 410], [1046, 352]];
+    var curve = function (a, T) { var q = a.map(T), d = 'M' + q[0]; for (var i = 0; i < q.length - 1; i++) { var p0 = q[Math.max(0, i - 1)], p1 = q[i], p2 = q[i + 1], p3 = q[Math.min(q.length - 1, i + 2)]; d += 'C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(f).join(' '); } return d; };
+    var id = function (p) { return p; }, V = function (x, y, k) { return function (p) { return [(p[0] - x) * k, (p[1] - y) * k]; }; }, num = function (v) { return v.toLocaleString('en-US'); };
+    var T = function (x, y, s, st, c, a) { return '<text x="' + f(x) + '" y="' + f(y) + '" class="' + (c || '') + '" text-anchor="' + (a || 'start') + '" style="' + (st || '') + '">' + s + '</text>'; };
+    var grid = function (X, Y, k) { var o = ''; for (var x = 0; x <= 1440; x += 120) { var u = (x - X) * k; if (u > 0 && u < 1440) o += '<path class="grid" d="M' + f(u) + ' 0V810"/>'; } for (var y = 0; y <= 810; y += 120) { u = (y - Y) * k; if (u > 0 && u < 810) o += '<path class="grid" d="M0 ' + f(u) + 'H1440"/>'; } return o; };
+    var spot = function (d, i, R, lab, P) { var hot = i < 5, p = (P || id)([d[1], d[2]]), r = Math.sqrt(d[3]) * R, c = hot ? 'hot' : 'cool'; return '<circle class="pop" style="animation-delay:' + f(i * .05) + 's;fill:var(--' + c + ');fill-opacity:' + (hot ? .66 : .46) + ';stroke:var(--' + c + ');stroke-width:2" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(r) + '"/><circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="3.5" style="fill:var(--ink)"/>' + (lab ? T(p[0] + d[4], p[1] + d[5], d[0], 'font-size:20px', 'halo', d[6]) + T(p[0] + d[4], p[1] + d[5] + 22, num(d[3]), 'font-weight:400;font-size:18px;fill:var(--' + c + 't)', 'n halo', d[6]) : ''); };
+    var cross = function (p, r) { return '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><circle r="' + r + '" style="fill:var(--hot)"/><path d="M' + -r * .42 + ' ' + -r * .42 + 'L' + r * .42 + ' ' + r * .42 + 'M' + r * .42 + ' ' + -r * .42 + 'L' + -r * .42 + ' ' + r * .42 + '" style="stroke:var(--onhot);stroke-width:' + r * .22 + ';stroke-linecap:round"/></g>'; };
+    // 1 全体
+    var wind = [[640, -10, ''], [742, 118, '18:00'], [858, 246, '22:00'], [962, 420, '2:00'], [1096, 660, '6:00'], [1190, 830, '']], o = grid(0, 0, 1) + '<path class="rt" d="' + curve(ROAD, id) + '"/><path class="rt snow" d="' + curve(wind, id) + '"/>';
+    o += D.map(function (d, i) { return spot(d, i, 1.26, 1); }).join('') + wind.slice(1, 5).map(function (w) { var lf = w[1] === 420; return '<circle cx="' + w[0] + '" cy="' + w[1] + '" r="6" style="fill:var(--bg);stroke:var(--ink);stroke-width:2.5"/>' + T(w[0] + (lf ? -14 : 16), w[1] + 8, w[2], 'font-weight:400;font-size:17px', 'n halo', lf ? 'end' : 'start'); }).join('') + cross([800, 372], 17) + T(800, 424, '峠が閉じる', 'font-size:19px', 'halo', 'middle') + T(782, 92, '雪雲の通り道', 'font-size:17px', 'halo');
+    [2000, 1000, 200].forEach(function (v) { var r = Math.sqrt(v) * 1.26; o += '<circle cx="1306" cy="' + f(156 - r) + '" r="' + f(r) + '" fill="none" style="stroke:var(--sub);stroke-width:1.4"/>' + T(1306, 156 - 2 * r + (v > 200 ? 17 : 22), num(v), 'font-weight:400;font-size:' + (v > 200 ? 15 : 13) + 'px;fill:var(--sub)', 'n', 'middle'); }); o += T(1306, 184, '円の広さ＝荷の数', 'font-size:16px;fill:var(--sub);font-weight:500', '', 'middle'); $('m1').innerHTML = o;
+    // 2 峠と断面
+    var P2 = V(545, 170, 2.4); o = grid(545, 170, 2.4) + '<path class="rt" style="stroke-width:7" id="rd2" d="' + curve(ROAD, P2) + '"/>'; $('m2').innerHTML = o; var rd = $('rd2'), L = rd.getTotalLength(), at = function (x) { var a = 0, b = L; for (var i = 0; i < 30; i++) { var m = (a + b) / 2; rd.getPointAtLength(m).x < x ? a = m : b = m; } return a; }, s0 = at(P2([800, 0])[0]);
+    for (i = 0; i < 31; i++) { var e = s0 - 12 - i * 15, z = rd.getPointAtLength(e), z2 = rd.getPointAtLength(e + 2); o += '<rect x="-5.500" y="-7" width="11" height="14" rx="2" style="fill:var(--hot);stroke:var(--bg);stroke-width:1.5" transform="translate(' + f(z.x) + ' ' + f(z.y) + ') rotate(' + f(Math.atan2(z2.y - z.y, z2.x - z.x) * 57.3) + ')"/>'; }
+    var pp = P2([800, 372]); pp = rd.getPointAtLength(s0); o += cross([pp.x, pp.y], 26) + T(pp.x + 6, pp.y - 46, '峠　20時に閉じた', 'font-size:23px', 'halo', 'middle') + T(236, 446, '31台が、ここで朝を待った', 'font-size:21px', 'halo');
+    // 道ぞいの高さ（表紙の地図と同じ計算）
+    var q = [], N = 160, km = 78, el = function (h) { return Math.max(0, h) * 640 / top; }, top = 0; for (i = 0; i <= N; i++) { var c = i / N * (ROAD.length - 1), a = Math.min(ROAD.length - 2, Math.floor(c)), u = c - a, X = ROAD[a][0] + (ROAD[a + 1][0] - ROAD[a][0]) * u, Y = ROAD[a][1] + (ROAD[a + 1][1] - ROAD[a][1]) * u, s = 0; for (var g1 = -3; g1 < 4; g1++) s += hgt(X + g1 * 5, Y) / 7; q.push([X, s]); if (s > top) top = s; }
+    var lo = Math.min.apply(0, q.map(function (p) { return el(p[1]); })) * .8, bx = 130, bw = 1180, by = 752, bh = 118, gx = function (X) { return bx + (X - 520) / 526 * bw; }; o += '<rect x="0" y="578" width="1440" height="232" style="fill:var(--panel)"/><path d="M' + bx + ' ' + by + q.map(function (p) { return 'L' + f(gx(p[0])) + ' ' + f(by - (el(p[1]) - lo) / (640 - lo) * bh); }).join('') + 'L' + (bx + bw) + ' ' + by + 'Z" style="fill:var(--cool);fill-opacity:.35;stroke:var(--cool);stroke-width:2.5"/>'; var pk = q.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+    o += '<path d="M' + f(gx(pk[0])) + ' ' + (by - bh) + 'V' + (by - bh - 12) + '" style="stroke:var(--hot);stroke-width:3"/>' + T(gx(pk[0]) + 18, by - bh - 4, 'いちばん高い所 640m', 'font-size:19px;fill:var(--hott)') + T(bx, by + 30, 'しらは', 'font-size:19px') + T(bx + bw, by + 30, 'ひので　78km', 'font-size:19px', '', 'end') + T(56, 612, '道の断面', 'font-size:19px') + T(720, by + 30, '高さは見やすく伸ばしてある（架空の例）', 'font-size:16px;font-weight:500;fill:var(--sub)', '', 'middle'); $('m2').innerHTML = o;
+    // 3 折れ線と小さな地図
+    var S = [['18', 0], ['22', 2900], ['2', 6900], ['6', 8000], ['10', 8450], ['14', 8600], ['18', 8600]], lx = function (i) { return 118 + i * 63; }, ly = function (v) { return 694 - v / 8600 * 356; }; o = '';
+    [0, 4000, 8000].forEach(function (v) { o += '<path class="grid" style="opacity:.3" d="M104 ' + f(ly(v)) + 'H504"/>' + T(94, ly(v) + 6, num(v), 'font-weight:400;font-size:15px;fill:var(--sub)', 'n', 'end'); });
+    var ln = S.map(function (s, i) { return lx(i) + ' ' + f(ly(s[1])); }).join('L'); o += '<path d="M' + ln + 'L' + lx(6) + ' ' + ly(0) + 'L' + lx(0) + ' ' + ly(0) + 'Z" style="fill:var(--hot);opacity:.2"/><path d="M' + ln + '" fill="none" style="stroke:var(--hot);stroke-width:5;stroke-linejoin:round"/><path d="M' + lx(2) + ' ' + f(ly(6900)) + 'V694" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:3 6"/>';
+    S.forEach(function (s, i) { o += '<circle cx="' + lx(i) + '" cy="' + f(ly(s[1])) + '" r="' + (i === 2 ? 11 : 6) + '" style="fill:var(--' + (i === 2 ? 'hot' : 'ink') + ')"/>' + T(lx(i), 724, s[0] + '時', 'font-size:17px;font-weight:500', '', 'middle'); }); o += T(lx(2) + 20, ly(6900) + 40, '6,900個', 'font-size:28px;font-weight:700', 'n') + T(lx(2) + 20, ly(6900) + 70, '全体の80％', 'font-size:18px'); $('m3').innerHTML = o;
+    var one = document.createElement('canvas'), mk = 404 / 1210, box = $('mini'); relief(one, 180, 100, mk, 404, 208);
+    $('mini').innerHTML = [1, 2, 3, 4, 5, 6].map(function (j, i) { return '<div class="ab" style="left:' + (562 + (i % 2) * 418) + 'px;top:' + (44 + (i >> 1) * 244) + 'px"><canvas width="404" height="208" style="position:static;display:block"></canvas><svg class="ab" style="left:0;top:0;overflow:hidden" width="404" height="208" viewBox="0 0 404 208">' + D.map(function (d, k) { var e = d.slice(); e[3] = d[3] * S[j][1] / 8600; return spot(e, k, .62, 0, V(180, 100, mk)); }).join('') + '</svg><p style="display:flex;justify-content:space-between;line-height:1.5;margin-top:2px"><b>' + (j > 1 ? '翌日の' : '') + S[j][0] + '時</b><span class="n">' + num(S[j][1]) + '</span></p></div>'; }).join('');
+    box.querySelectorAll('canvas').forEach(function (c) { c.getContext('2d').drawImage(one, 0, 0); });
+    // 4 2つの道
+    var P4 = V(190, 60, 1), end = function (P, i, s, dy) { var p = P([D[i][1], D[i][2]]); return '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="13" style="fill:var(--bg);stroke:var(--ink);stroke-width:5"/>' + T(p[0], p[1] + dy, s, 'font-size:25px', 'halo', 'middle'); }, c4 = P4([800, 372]);
+    $('m4').innerHTML = grid(190, 60, 1) + '<path class="rt" style="stroke-width:5;stroke-dasharray:3 11" d="' + curve(ROAD, P4) + '"/><path class="rt" style="stroke:var(--bg);stroke-width:14" d="' + curve(SEA, P4) + '"/><path class="rt" style="stroke:var(--hot);stroke-width:8" d="' + curve(SEA, P4) + '"/>' + cross(c4, 20) + end(P4, 5, 'しらは', -28) + end(P4, 0, 'ひので', -28) + T(c4[0], c4[1] - 34, '峠　78km', 'font-size:21px', 'halo', 'middle') + (function () { var p = P4([798, 640]); return T(p[0], p[1] + 42, '海まわり　132km', 'font-size:23px;fill:var(--hott)', 'halo', 'middle'); })();
+    // 5 3つの場所
+    var P5 = V(130, 90, 1.25), pin = function (x, y, n, s, dx, an) { var p = P5([x, y]); return '<circle class="pop" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="52" style="fill:var(--hot);fill-opacity:.28"/><circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="25" style="fill:var(--hot)"/>' + T(p[0], p[1] + 9, n, 'font-size:25px;fill:var(--onhot)', 'n', 'middle') + T(p[0] + dx, p[1] + (dx ? 9 : 78), s, 'font-size:23px', 'halo', an); };
+    $('m5').innerHTML = grid(130, 90, 1.25) + '<path class="rt" style="stroke-dasharray:3 11;stroke-width:5" d="' + curve(ROAD, P5) + '"/><path class="rt" style="stroke:var(--hot);stroke-width:7" d="' + curve(SEA, P5) + '"/>' + pin(798, 640, 1, '海まわりへ', 0, 'middle') + pin(1046, 352, 2, 'ひのでの棚', 44, 'start') + pin(690, 370, 3, '待つ場所', 0, 'middle');
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

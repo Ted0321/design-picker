@@ -1,0 +1,33 @@
+{
+  "id": "hm-vantage-ja",
+  "name": "点で写した橋",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "点の集まりの橋を回し、切り、去年と比べる",
+  "use": "測量や点検、建設、不動産、設備の会社のサイト",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の計測と黄色",
+      "tone": "#070a12"
+    },
+    {
+      "id": "a",
+      "name": "図面の紙と朱",
+      "tone": "#f2eee4"
+    },
+    {
+      "id": "b",
+      "name": "ぶどう色と薄荷",
+      "tone": "#34101f"
+    }
+  ],
+  "source": {
+    "name": "Vantage（Hallmark）",
+    "author": "Hallmark contributors（Nutlope）",
+    "url": "https://github.com/Nutlope/hallmark",
+    "license": "MIT",
+    "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+  }
+}

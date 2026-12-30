@@ -1,0 +1,32 @@
+{
+  "id": "clay-letters-ja",
+  "name": "ねんどの作業台",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "題字も棒グラフも、指あとの残る粘土",
+  "use": "社内公募、体験会、試作や研修の案内",
+  "themes": [
+    {
+      "id": "",
+      "name": "木の机の昼",
+      "tone": "#d9a674"
+    },
+    {
+      "id": "a",
+      "name": "夜ふかしの紫",
+      "tone": "#393073"
+    },
+    {
+      "id": "b",
+      "name": "赤い机と白い粘土",
+      "tone": "#e9644d"
+    }
+  ],
+  "source": {
+    "name": "clay-letters（Claymation）",
+    "author": "Narinthon Yangngam（fournarin）",
+    "url": "https://github.com/fournarin/claymation",
+    "license": "MIT",
+    "revision": "2d72aa3e17947acc6191364746fe877ed7275f57"
+  }
+}

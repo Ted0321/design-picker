@@ -1,0 +1,32 @@
+{
+  "id": "vz-v6-engine-ja",
+  "name": "切って見る模型",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "つまみで模型を切ると、中の歯車が見える",
+  "use": "機械や設備の説明、部品のしくみ、入れかえの提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "工場の白灰",
+      "tone": "#e6e8e4"
+    },
+    {
+      "id": "a",
+      "name": "深緑と真鍮",
+      "tone": "#102d2f"
+    },
+    {
+      "id": "b",
+      "name": "からし色と黒",
+      "tone": "#f3b21c"
+    }
+  ],
+  "source": {
+    "name": "How a V6 Engine Works（Visualize）",
+    "author": "Aaryan",
+    "url": "https://github.com/Aaryan1524/Visualize",
+    "license": "MIT",
+    "revision": "7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-01-ja",
+  "name": "押せる棚",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "絵や物が主役",
+  "catch": "棚の絵を押すと、そのまま世話ができる",
+  "use": "備品や植木の世話、在庫の見回り、当番の画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "窓ぎわの朝",
+      "tone": "#8da992"
+    },
+    {
+      "id": "a",
+      "name": "夜のあかり",
+      "tone": "#2c3152"
+    },
+    {
+      "id": "b",
+      "name": "桃色の壁",
+      "tone": "#ec9a84"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}
