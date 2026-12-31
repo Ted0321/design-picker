@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (2026-12-31)
+
+- 13 new designs: 7 slide decks and reports, 6 web pages and app screens
+
+日本語
+
+- 見本を13種追加（資料7、Web UI 6）
+
 ## 1.1.0 (2026-12-29)
 
 - 12 new designs: 7 slide decks and reports, 5 web pages and app screens
