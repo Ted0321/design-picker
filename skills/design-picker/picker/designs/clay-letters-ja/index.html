@@ -223,7 +223,7 @@ var Geo = {
 /* o：light 光の向き、key/sky/bounce 光の色、shade 影の色、bg 地、floor 床の高さ、reach 影の範囲、fade 床が地に溶ける広さ
    部品：{ g:形, c:色, m:動かす行列, gloss, bump:粘土の手あと, cut:切るか, line:線の色, glow:自分で光る量, lit:強める量, hide } */
 function Solid(cv, o) {
-  var gl = cv.getContext('webgl2', { antialias: true, stencil: true, alpha: !!o.clear, premultipliedAlpha: true }), me = { gl: gl, parts: [], o: o, view: M4.id() };
+  var pen = Pen(cv, { antialias: true, stencil: true, alpha: !!o.clear, premultipliedAlpha: true }), gl = pen.gl, SZ = pen.slow ? 1024 : 2048, me = { gl: gl, pen: pen, parts: [], o: o, view: M4.id() };
   var L = V.norm(o.light), R = o.reach || 7, LV = M4.mul(M4.flat(R, R, 0, R * 6), M4.look([L[0] * R * 3, L[1] * R * 3, L[2] * R * 3], [0, 0, 0]));
   me.add = function (p) { p.m = p.m || M4.id(); p.rgb = typeof p.c === 'string' ? V.hex(p.c) : p.c; if (p.line && !p.g.e) p.g.e = Geo.edges(p.g); if (gl) up(p.g); me.parts.push(p); return p; };
   me.eye = function (c, asp) { // c：yaw, pitch, dist, at, fov, ox, oy（画面の中でのずらし）
@@ -233,14 +233,14 @@ function Solid(cv, o) {
   me.spot = function (p, m) { var q = m ? M4.at(m, p) : p, r = M4.at(me.view, q); return [r[0] * .5 + .5, .5 - r[1] * .5, r[3]]; }; // 画面の割合
   if (!gl) { me.draw = soft; return me; }
 
-  var HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2DShadow;\n';
+  var HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2DShadow;\n#define STEP ' + (pen.slow ? '2\n#define TAPS 9.' : '1\n#define TAPS 25.') + '\n';
   var VS = HEAD + 'layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in float a;uniform mat4 VP,M,LV;uniform float bias;out vec3 P,N,Q;out vec4 S;out float A;void main(){vec4 w=M*vec4(p,1.);P=w.xyz;Q=p;N=mat3(M)*n;A=a;S=LV*w;gl_Position=VP*w;gl_Position.z-=bias*gl_Position.w;}';
   var FS = HEAD + `in vec3 P,N,Q;in vec4 S;in float A;out vec4 o;
 uniform vec3 c,L,eye,key,sky,bounce,bg,shade;uniform float gloss,bump,glow,lit,kind,soft,fade,fogN,fogF,alpha,floorY,seed;uniform vec4 cut;uniform sampler2DShadow T;
 float h1(ivec3 q){uint n=uint(q.x)*374761393u+uint(q.y)*668265263u+uint(q.z)*2147483647u;n=(n^(n>>13))*1274126177u;return float((n^(n>>16))&0xffffffu)/16777215.;}
 float vn(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);ivec3 I=ivec3(i);vec4 a=vec4(h1(I),h1(I+ivec3(1,0,0)),h1(I+ivec3(0,1,0)),h1(I+ivec3(1,1,0))),b=vec4(h1(I+ivec3(0,0,1)),h1(I+ivec3(1,0,1)),h1(I+ivec3(0,1,1)),h1(I+ivec3(1,1,1)));vec4 m=mix(a,b,f.z);vec2 q=mix(m.xy,m.zw,f.y);return mix(q.x,q.y,f.x);}
 float hand(vec3 p){float d=vn(p*5.)*.035+vn(p*13.)*.012+vn(p*46.)*.0028;vec3 g=p*2.3,i=floor(g);ivec3 I=ivec3(i);if(h1(I)>.35){vec3 k=(i+.3+.4*vec3(h1(I+7),h1(I+13),h1(I+29)))/2.3;float r=length((p-k)*vec3(1.,.72,1.));d+=sin(r*150.+vn(p*7.)*4.)*.0016*smoothstep(.2,.06,r);}return d;}
-float sun(vec3 n){vec3 s=S.xyz/S.w*.5+.5;if(s.x<0.||s.y<0.||s.x>1.||s.y>1.)return 1.;s.z-=.0016+.004*(1.-clamp(dot(n,L),0.,1.));float t=0.,r=soft/2048.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)t+=texture(T,s+vec3(vec2(x,y)*r,0.));return t/25.;}
+float sun(vec3 n){vec3 s=S.xyz/S.w*.5+.5;if(s.x<0.||s.y<0.||s.x>1.||s.y>1.)return 1.;s.z-=.0016+.004*(1.-clamp(dot(n,L),0.,1.));float t=0.,r=soft/2048.;for(int y=-2;y<=2;y+=STEP)for(int x=-2;x<=2;x+=STEP)t+=texture(T,s+vec3(vec2(x,y)*r,0.));return t/TAPS;}
 void main(){
  if(dot(P,cut.xyz)>cut.w)discard;
  if(kind>2.5){o=vec4(c*alpha,alpha);return;}                                      // 線
@@ -263,7 +263,7 @@ void main(){
  o=vec4(k*alpha,alpha);}`;
   function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (d) { var s = gl.createShader(d[0]); gl.shaderSource(s, d[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }); gl.linkProgram(p); var u = {}; return { p: p, u: function (n) { return n in u ? u[n] : u[n] = gl.getUniformLocation(p, n); } }; }
   var A = prog(VS, FS), D = prog(HEAD + 'layout(location=0) in vec3 p;uniform mat4 M,LV;uniform vec4 cut;out vec3 P;void main(){vec4 w=M*vec4(p,1.);P=w.xyz;gl_Position=LV*w;}', HEAD + 'in vec3 P;uniform vec4 cut;out vec4 o;void main(){if(dot(P,cut.xyz)>cut.w)discard;o=vec4(1.);}');
-  var tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 2048, 2048);
+  var tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ);
   [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   function up(g) {
@@ -274,9 +274,9 @@ void main(){
   var NO = [0, 0, 0, 1], wide = { v: [], i: [0, 1, 2, 0, 2, 3] }, ground; up(ground = { v: [-1, 0, -1, 0, 1, 0, 1, -1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, -1, 0, 1, 0, 1], i: [0, 1, 2, 0, 2, 3] });
   function f1(n, v) { gl.uniform1f(A.u(n), v); } function f3(n, v) { gl.uniform3fv(A.u(n), v); } function mt(p, n, v) { gl.uniformMatrix4fv(p.u(n), false, v); }
   me.draw = function (w, h, cut) { // cut：[向き3, 位置]
-    var i, p, list = me.parts.filter(function (p) { return !p.hide; }), c4 = cut || NO; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    var i, p, list = me.parts.filter(function (p) { return !p.hide; }), c4 = cut || NO; cv.style.visibility = ''; w = Math.round(w * pen.size); h = Math.round(h * pen.size); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.colorMask(true, true, true, true);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(D.p); mt(D, 'LV', LV);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(D.p); mt(D, 'LV', LV);
     list.forEach(function (p) { if (p.noShadow || p.alpha < 1) return; mt(D, 'M', p.m); gl.uniform4fv(D.u('cut'), p.cut ? c4 : NO); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, gl.UNSIGNED_INT, 0); });
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); var b = o.bg; gl.clearColor(o.clear ? 0 : b[0], o.clear ? 0 : b[1], o.clear ? 0 : b[2], o.clear ? 0 : 1); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     gl.useProgram(A.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(A.u('T'), 0); mt(A, 'VP', me.view); mt(A, 'LV', LV); f3('L', L); f3('eye', me.from); f3('key', o.key); f3('sky', o.sky); f3('bounce', o.bounce); f3('bg', o.bg); f3('shade', o.shade); f1('soft', o.soft || 1.6); f1('fade', o.fade || 20); f1('fogN', o.fogN || 1e5); f1('fogF', o.fogF || 2e5); f1('alpha', 1); f1('bias', 0);
@@ -293,7 +293,7 @@ void main(){
   return me;
   // WebGL が使えない時：奥行きを比べながら、三角を1枚ずつ塗る
   function soft(w, h, cut) {
-    w = Math.min(w, 960); h = Math.round(w * 9 / 16); if (o.ratio) h = Math.round(w / o.ratio); var x = cv.getContext('2d'); cv.width = w; cv.height = h; var img = x.createImageData(w, h), px = img.data, Z = new Float32Array(w * h).fill(1e9), sh = new Uint8Array(w * h), bg = o.bg, i;
+    cv.style.visibility = ''; w = Math.min(w, 960); h = Math.round(w * 9 / 16); if (o.ratio) h = Math.round(w / o.ratio); var x = cv.getContext('2d'); cv.width = w; cv.height = h; var img = x.createImageData(w, h), px = img.data, Z = new Float32Array(w * h).fill(1e9), sh = new Uint8Array(w * h), bg = o.bg, i;
     function tri(a, b, c, put) { var x0 = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]))), x1 = Math.min(w - 1, Math.floor(Math.max(a[0], b[0], c[0]))), y0 = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]))), y1 = Math.min(h - 1, Math.floor(Math.max(a[1], b[1], c[1]))), D = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (!D) return; for (var y = y0; y <= y1; y++) for (var X = x0; X <= x1; X++) { var u = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (y - c[1])) / D, v = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (y - c[1])) / D, t = 1 - u - v; if (u < -.001 || v < -.001 || t < -.001) continue; put(y * w + X, u, v, t); } }
     function scr(p) { var s = me.spot(p); return [s[0] * w, s[1] * h, s[2]]; }
     me.parts.forEach(function (p) {
@@ -308,20 +308,47 @@ void main(){
   }
 }
 
+/* GPU のないパソコンや仮想の画面では、立体を CPU で描くので重い。Pen がそれを見分け（slow）、Ready は文字とページ送りが使えるようになってから立体を作り、
+   Loop は動かさずに1枚ずつ描く（「動かす」を押せば動く）。GPU があるのに遅い時は、Loop が絵を小さくし、それでも遅ければ止める */
+function Pen(cv, a) {
+  if (cv.pen) return cv.pen; a.failIfMajorPerformanceCaveat = true; var gl = cv.getContext('webgl2', a), slow = !gl, x, i;
+  if (gl) { x = gl.getExtension('WEBGL_debug_renderer_info'); slow = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }
+  else { a.failIfMajorPerformanceCaveat = false; a.preserveDrawingBuffer = true; gl = cv.getContext('webgl2', a); }
+  if (slow) cv.style.visibility = 'hidden'; // 描く前の面は黒いので、1枚目を描くまで隠す
+  return cv.pen = { gl: gl, slow: slow, size: 1 };
+}
+function Ready(pen, make) {
+  if (!pen.slow) return make(); var done = false;
+  function go() { if (done) return; done = true; setTimeout(function () { make(); var s = [].slice.call(document.querySelectorAll('#deck > section')); if (s.length) document.dispatchEvent(new CustomEvent('page', { detail: Math.max(0, s.findIndex(function (e) { return e.classList.contains('active'); })) })); }, 60); }
+  if (document.readyState === 'complete') go(); else { addEventListener('load', go); document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1500); }); }
+}
 /* 動かす、止める。「動きを減らす」設定では止めて始める。画面が隠れたら休む */
-function Loop(draw) {
-  var on = false, raf = 0, last = 0, t = 0, stops = [].slice.call(document.querySelectorAll('[data-stop]')), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  function tick(now) { var e = Math.max(0, (now - last) / 1000), d = Math.min(.05, e); last = now; t += d; draw(t, d, e); raf = requestAnimationFrame(tick); }
-  function play(v) { on = v; cancelAnimationFrame(raf); stops.forEach(function (b) { b.textContent = !v ? '動かす' : b.classList.contains('wide') ? '止める' : '動きを止める'; b.setAttribute('aria-label', v ? '絵の動きを止める' : '絵を動かす'); }); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(t, 0); }
-  stops.forEach(function (b) { b.onclick = function () { play(!on); }; }); calm.addEventListener('change', function () { play(!calm.matches); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (on) play(true); });
-  return { play: play, start: function () { play(!calm.matches); }, still: function () { if (!on) draw(t, 0); }, none: function () { stops.forEach(function (b) { b.hidden = true; b.style.display = 'none'; }); draw(t, 0); }, get on() { return on; } };
+function Loop(draw, pen) {
+  var key = null, busy = false, again = false, rest = 0, late = 0, asked = false, on = false, raf = 0, last = 0, t = 0, stops = [].slice.call(document.querySelectorAll('[data-stop]')), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function tick(now) {
+    if (pen.slow && drawing()) return next();
+    var e = Math.max(0, (now - last) / 1000), d = Math.min(.05, e); last = now; t += d; draw(t, d, e); if (pen.slow) mark();
+    late = e > .15 ? late + 1 : 0; if (late > 7 && !asked && !pen.slow) { late = 0; if (pen.size > .6) pen.size = .6; else { pen.slow = true; return play(false); } } // 1秒に7コマも描けない時
+    next();
+  }
+  function next() { if (pen.slow) rest = setTimeout(function () { tick(performance.now()); }, 250); else raf = requestAnimationFrame(tick); } // 重い時は、間を空けてページ送りをふさがない
+  function halt() { cancelAnimationFrame(raf); clearTimeout(rest); }
+  function mark() { var g = pen.gl; if (!g) return; if (key) g.deleteSync(key); key = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); }
+  function drawing() { var g = pen.gl; if (!key || g.clientWaitSync(key, 0, 0) !== g.TIMEOUT_EXPIRED) return false; return true; }
+  function once() { // 重い時：文字が画面に出るのを待ってから1枚描き、描き終わるまで次を描かない
+    if (busy) { again = true; return; } busy = true;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { again = false; if (!on) { draw(t, 0); mark(); } (function look() { if (drawing()) return setTimeout(look, 30); busy = false; if (again && !on) once(); })(); }, 60); }); });
+  }
+  function play(v) { on = v; if (pen.slow) pen.size = v ? .5 : 1; halt(); stops.forEach(function (b) { b.textContent = !v ? '動かす' : b.classList.contains('wide') ? '止める' : '動きを止める'; b.setAttribute('aria-label', v ? '絵の動きを止める' : '絵を動かす'); }); if (v) { last = performance.now(); next(); } else pen.slow ? once() : draw(t, 0); }
+  stops.forEach(function (b) { b.onclick = function () { asked = true; play(!on); }; }); calm.addEventListener('change', function () { play(!calm.matches && !pen.slow); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) halt(); else if (on) play(true); });
+  return { play: play, start: function () { play(!calm.matches && !pen.slow); }, still: function () { if (!on) pen.slow ? once() : draw(t, 0); }, none: function () { stops.forEach(function (b) { b.hidden = true; b.style.display = 'none'; }); pen.slow ? once() : draw(t, 0); }, get on() { return on; } };
 }
 
 </script>
 <script>
 /* 粘土の作業台。文字は <section data-word="…"> の言葉から、その場で粘土にする（どんな字でもよい。3字までが見やすい） */
-(function () {
+Ready(Pen(document.getElementById('gl'), { antialias: true, stencil: true, alpha: false, premultipliedAlpha: true }), function () {
   var LOOKS = { // clay は文字と道具に順に使う色
     base: { bg: '#f3d9bd', ground: '#d9a673', shade: '#8a5a34', clay: ['#d9452f', '#f0a22b', '#5f9e45', '#3f8fce', '#a565c4', '#ef8296'], wood: '#e0ae70', wood2: '#a8663a', paper: '#fbf0de', key: [.92, .84, .72], sky: [.5, .5, .52], bounce: [.42, .33, .25] },
     a: { bg: '#2a2357', ground: '#3a3176', shade: '#150f33', clay: ['#ff7d6b', '#ffc93f', '#58d3a2', '#6fb6ff', '#d38cff', '#ff9cc4'], wood: '#e9b987', wood2: '#b57a5a', paper: '#fff1d8', key: [.98, .88, .76], sky: [.44, .42, .66], bounce: [.27, .22, .42] },
@@ -408,8 +435,8 @@ function Loop(draw) {
       p.m = M4.all(M4.move(p.x, y, p.z), M4.ry(p.ry), M4.rz(p.rz + lean), M4.size(p.k * s * sx || 1e-3, p.k * s * sy || 1e-3, p.k * s * sx || 1e-3)); }); });
     S.eye(CAM, 16 / 9); var px = Math.max(.5, Math.min(1.6, view.getBoundingClientRect().width / 1440 * Math.min(devicePixelRatio || 1, 2))); S.draw(Math.round(1440 * px), Math.round(810 * px));
   }
-  var loop, L2 = Loop(frame); loop = L2; if (S.gl) { frame(0, 0); loop.start(); } else loop.none();
-  function again() { S.gl ? loop.still() : frame(0, 0); }
+  var loop, L2 = Loop(frame, S.pen); loop = L2; if (S.gl) { if (!S.pen.slow) frame(0, 0); loop.start(); } else loop.none();
+  function again() { loop.still(); }
   document.addEventListener('page', function (e) { now = e.detail; born = performance.now(); again(); }); document.addEventListener('fit', again);
   // 札は、立体の足もとに合わせて置く
   document.querySelectorAll('[data-spot]').forEach(function (e) { var s = S.spot(e.dataset.spot.split(',').map(Number)); e.style.left = s[0] * 1440 + 'px'; e.style.top = s[1] * 810 + (+e.dataset.dy || 0) + 'px'; });
@@ -425,7 +452,7 @@ function Loop(draw) {
   var kept = '', CHARS = sec.map(function (s) { return s.dataset.word || ''; }).join('') + '0123456789'; function redo() { if (!document.fonts.check('100px "Darumadrop One"', CHARS) || kept) return; kept = 1; word(0); word(4); bars(); seat(); again(); }
   function ask() { document.fonts.load('100px "Darumadrop One"', CHARS).then(function (f) { if (f.length) redo(); }, function () {}); }
   document.fonts.addEventListener('loadingdone', ask); if (document.readyState === 'complete') ask(); else addEventListener('load', ask);
-})();
+});
 </script>
 <script>
 (function () {

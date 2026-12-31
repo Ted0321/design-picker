@@ -146,25 +146,52 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:40px
 </main>
 <footer class="foot"><div class="w"><canvas id="c-word" aria-hidden="true"></canvas><div class="row"><span>つぶら計測　橋とトンネルの点検</span><span>会社、橋、数字はすべて架空の例です。点は計算で作っています</span></div></div></footer>
 <script>
+/* GPU のないパソコンや仮想の画面では、立体を CPU で描くので重い。Pen がそれを見分け（slow）、Ready は文字とページ送りが使えるようになってから立体を作り、
+   Loop は動かさずに1枚ずつ描く（「動かす」を押せば動く）。GPU があるのに遅い時は、Loop が絵を小さくし、それでも遅ければ止める */
+function Pen(cv, a) {
+  if (cv.pen) return cv.pen; a.failIfMajorPerformanceCaveat = true; var gl = cv.getContext('webgl2', a), slow = !gl, x, i;
+  if (gl) { x = gl.getExtension('WEBGL_debug_renderer_info'); slow = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }
+  else { a.failIfMajorPerformanceCaveat = false; a.preserveDrawingBuffer = true; gl = cv.getContext('webgl2', a); }
+  if (slow) cv.style.visibility = 'hidden'; // 描く前の面は黒いので、1枚目を描くまで隠す
+  return cv.pen = { gl: gl, slow: slow, size: 1 };
+}
+function Ready(pen, make) {
+  if (!pen.slow) return make(); var done = false;
+  function go() { if (done) return; done = true; setTimeout(function () { make(); var s = [].slice.call(document.querySelectorAll('#deck > section')); if (s.length) document.dispatchEvent(new CustomEvent('page', { detail: Math.max(0, s.findIndex(function (e) { return e.classList.contains('active'); })) })); }, 60); }
+  if (document.readyState === 'complete') go(); else { addEventListener('load', go); document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1500); }); }
+}
 /* 動かす、止める。「動きを減らす」設定では止めて始める。画面が隠れたら休む */
-function Loop(draw) {
-  var on = false, raf = 0, last = 0, t = 0, stops = [].slice.call(document.querySelectorAll('[data-stop]')), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  function tick(now) { var e = Math.max(0, (now - last) / 1000), d = Math.min(.05, e); last = now; t += d; draw(t, d, e); raf = requestAnimationFrame(tick); }
-  function play(v) { on = v; cancelAnimationFrame(raf); stops.forEach(function (b) { b.textContent = !v ? '動かす' : b.classList.contains('wide') ? '止める' : '動きを止める'; b.setAttribute('aria-label', v ? '絵の動きを止める' : '絵を動かす'); }); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(t, 0); }
-  stops.forEach(function (b) { b.onclick = function () { play(!on); }; }); calm.addEventListener('change', function () { play(!calm.matches); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (on) play(true); });
-  return { play: play, start: function () { play(!calm.matches); }, still: function () { if (!on) draw(t, 0); }, none: function () { stops.forEach(function (b) { b.hidden = true; b.style.display = 'none'; }); draw(t, 0); }, get on() { return on; } };
+function Loop(draw, pen) {
+  var key = null, busy = false, again = false, rest = 0, late = 0, asked = false, on = false, raf = 0, last = 0, t = 0, stops = [].slice.call(document.querySelectorAll('[data-stop]')), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function tick(now) {
+    if (pen.slow && drawing()) return next();
+    var e = Math.max(0, (now - last) / 1000), d = Math.min(.05, e); last = now; t += d; draw(t, d, e); if (pen.slow) mark();
+    late = e > .15 ? late + 1 : 0; if (late > 7 && !asked && !pen.slow) { late = 0; if (pen.size > .6) pen.size = .6; else { pen.slow = true; return play(false); } } // 1秒に7コマも描けない時
+    next();
+  }
+  function next() { if (pen.slow) rest = setTimeout(function () { tick(performance.now()); }, 250); else raf = requestAnimationFrame(tick); } // 重い時は、間を空けてページ送りをふさがない
+  function halt() { cancelAnimationFrame(raf); clearTimeout(rest); }
+  function mark() { var g = pen.gl; if (!g) return; if (key) g.deleteSync(key); key = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); }
+  function drawing() { var g = pen.gl; if (!key || g.clientWaitSync(key, 0, 0) !== g.TIMEOUT_EXPIRED) return false; return true; }
+  function once() { // 重い時：文字が画面に出るのを待ってから1枚描き、描き終わるまで次を描かない
+    if (busy) { again = true; return; } busy = true;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { again = false; if (!on) { draw(t, 0); mark(); } (function look() { if (drawing()) return setTimeout(look, 30); busy = false; if (again && !on) once(); })(); }, 60); }); });
+  }
+  function play(v) { on = v; if (pen.slow) pen.size = v ? .5 : 1; halt(); stops.forEach(function (b) { b.textContent = !v ? '動かす' : b.classList.contains('wide') ? '止める' : '動きを止める'; b.setAttribute('aria-label', v ? '絵の動きを止める' : '絵を動かす'); }); if (v) { last = performance.now(); next(); } else pen.slow ? once() : draw(t, 0); }
+  stops.forEach(function (b) { b.onclick = function () { asked = true; play(!on); }; }); calm.addEventListener('change', function () { play(!calm.matches && !pen.slow); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) halt(); else if (on) play(true); });
+  return { play: play, start: function () { play(!calm.matches && !pen.slow); }, still: function () { if (!on) pen.slow ? once() : draw(t, 0); }, none: function () { stops.forEach(function (b) { b.hidden = true; b.style.display = 'none'; }); pen.slow ? once() : draw(t, 0); }, get on() { return on; } };
 }
 
 </script>
 <script>
 /* 点で写した橋。谷、川、木、橋を計算で作り、同じ点を5つの図で使う。長さの単位は m。x が橋の向き、z が川の向き */
-(function () {
+Ready(Pen(document.getElementById('c-hero'), { antialias: false, alpha: false }), function () {
   var LOOKS = { // 地面の暗い所と明るい所、橋、木、川、動いた所
     base: { bg: '#070a12', lo: '#26395c', hi: '#8fb2dc', bridge: '#f6f3ea', tree: '#3f8f8c', water: '#2f62c8', found: '#ffd21f', sweep: 1 },
     a: { bg: '#f2eee4', lo: '#b9ae96', hi: '#6d6a68', bridge: '#14203c', tree: '#4f8a6a', water: '#4f8fc9', found: '#d8340e', sweep: .6 },
     b: { bg: '#34101f', lo: '#7c3049', hi: '#e2917d', bridge: '#fff0e0', tree: '#c9617a', water: '#a24a8c', found: '#86f2c4', sweep: .8 } };
-  var K = LOOKS[document.documentElement.dataset.theme] || LOOKS.base, small = innerWidth < 700, $ = function (i) { return document.getElementById(i); };
+  var K = LOOKS[document.documentElement.dataset.theme] || LOOKS.base, SLOW = document.getElementById('c-hero').pen.slow, small = innerWidth < 700, $ = function (i) { return document.getElementById(i); };
   function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); }
   // ---- 点を作る ----
   var seed = 7; function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; } function R(a, b) { return a + (b - a) * rnd(); }
@@ -196,7 +223,9 @@ function Loop(draw) {
   function cam(yaw, pitch, dist, at, asp, ox, oy, fov) { var e = [at[0] + Math.sin(yaw) * Math.cos(pitch) * dist, at[1] + Math.sin(pitch) * dist, at[2] + Math.cos(yaw) * Math.cos(pitch) * dist], f = [at[0] - e[0], at[1] - e[1], at[2] - e[2]].map(function (v) { return v / dist; }), s = Math.hypot(f[0], f[2]), r = [-f[2] / s, 0, f[0] / s], u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], q = 1 / Math.tan(fov / 2), d = function (a) { return -(a[0] * e[0] + a[1] * e[1] + a[2] * e[2]); }, X = r.map(function (v, i) { return v * q / asp + f[i] * ox; }), Y = u.map(function (v, i) { return v * q + f[i] * oy; }), n = 5, F = 700, a = (F + n) / (F - n);
     return [X[0], Y[0], f[0] * a, f[0], X[1], Y[1], f[1] * a, f[1], X[2], Y[2], f[2] * a, f[2], d(r) * q / asp + d(f) * ox, d(u) * q + d(f) * oy, d(f) * a - 2 * F * n / (F - n), d(f)]; }
   function View(cv, look) {
-    var gl = cv.getContext('webgl2', { antialias: false, alpha: false }), v = { cv: cv, look: look, on: [1, 1, 1, 1, 1], split: -9, seen: true, m: null }, pr, U = {};
+    var src = cv; // GPU のない Chrome は、ページの途中にある立体の面をずらして写すことがある。重い時は裏で描き、普通の絵の面に写す
+    if (SLOW) { if (cv.pen) { cv = src.cloneNode(); src.replaceWith(cv); cv.style.visibility = ''; } else src = document.createElement('canvas'); cv.pen = Pen(src, { antialias: false, alpha: false }); }
+    var gl = Pen(src, { antialias: false, alpha: false }).gl, v = { cv: cv, look: look, on: [1, 1, 1, 1, 1], split: -9, seen: true, m: null }, pr, U = {};
     if (gl) {
       pr = gl.createProgram(); [[gl.VERTEX_SHADER, `#version 300 es
 layout(location=0) in vec4 p;layout(location=1) in vec4 c;uniform mat4 m;uniform float px,t,split,show[5],sweep;uniform vec3 bg,found;out vec4 k;
@@ -212,8 +241,8 @@ if(on<.5)gl_Position=vec4(2.,2.,2.,1.);}`], [gl.FRAGMENT_SHADER, '#version 300 e
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, rgb, gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.UNSIGNED_BYTE, true, 0, 0); gl.enable(gl.DEPTH_TEST); gl.clearColor(bgc[0], bgc[1], bgc[2], 1); gl.uniform3fv(U.bg, bgc); gl.uniform3fv(U.found, cols[4]);
     }
     v.draw = function (t) {
-      var px = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * px), h = Math.round(cv.clientHeight * px); if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } v.m = look(t, w / h);
-      if (gl) { gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.m, false, v.m); gl.uniform1f(U.px, px * Math.min(1.2, cv.clientHeight / 640)); gl.uniform1f(U.t, t); gl.uniform1f(U.split, v.split); gl.uniform1fv(U.show, v.on); gl.uniform1f(U.sweep, v.quiet ? 0 : K.sweep); gl.drawArrays(gl.POINTS, 0, N); return; }
+      var px = Math.min(devicePixelRatio || 1, 2), w, h; px *= hero.cv.pen.size; w = Math.round(cv.clientWidth * px); h = Math.round(cv.clientHeight * px); if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = src.width = w; cv.height = src.height = h; } v.m = look(t, w / h); cv.style.visibility = '';
+      if (gl) { gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.m, false, v.m); gl.uniform1f(U.px, px * Math.min(1.2, cv.clientHeight / 640)); gl.uniform1f(U.t, t); gl.uniform1f(U.split, v.split); gl.uniform1fv(U.show, v.on); gl.uniform1f(U.sweep, v.quiet ? 0 : K.sweep); gl.drawArrays(gl.POINTS, 0, N); if (src !== cv) cv.getContext('2d').drawImage(src, 0, 0); return; }
       var x = cv.getContext('2d'), m = v.m; x.fillStyle = K.bg; x.fillRect(0, 0, w, h); // WebGL が使えない時は、点を間引いて平らに描く
       for (var pass = 0; pass < 2; pass++) for (var i = 0; i < N; i += pass ? 1 : 2) { var c = C[i], brid = c === 1 || c === 4; if (brid !== !!pass || !(c === 4 ? v.on[1] || v.on[4] : v.on[c])) continue; var a = P[i * 3], b = P[i * 3 + 1], d = P[i * 3 + 2], W = m[3] * a + m[7] * b + m[11] * d + m[15]; if (W < 5) continue; var X = ((m[0] * a + m[4] * b + m[8] * d + m[12]) / W * .5 + .5), Y = (.5 - (m[1] * a + m[5] * b + m[9] * d + m[13]) / W * .5), hot = c === 4 && v.on[4] && X > v.split, o = hot ? K.found : css(tint(i, true)); x.fillStyle = o; x.globalAlpha = 1 - Math.min(.9, Math.max(0, (W - 150) / 260)); x.fillRect(X * w, Y * h, 1.3 * px, 1.3 * px); } x.globalAlpha = 1;
     };
@@ -226,8 +255,8 @@ if(on<.5)gl_Position=vec4(2.,2.,2.,1.);}`], [gl.FRAGMENT_SHADER, '#version 300 e
   var views = [hero, lay, cmp], T = 3;
   function calls() { [['k-top', [-1, 28.6, 3]], ['k-sag', [13, 30, 5]]].forEach(function (a) { var s = hero.spot(a[1]); $(a[0]).style.transform = 'translate(' + (s[0] + hero.cv.offsetLeft).toFixed(1) + 'px,' + (s[1] + hero.cv.offsetTop).toFixed(1) + 'px)'; }); }
   function frame(t) { T = t + 3; views.forEach(function (v) { if (v.seen) v.draw(T); }); if (hero.seen) calls(); }
-  frame(0); var loop = Loop(frame); if (hero.gl) loop.start(); else loop.none();
-  function again() { if (!loop.on) frame(T - 3); }
+  var pen = hero.cv.pen; if (!pen.slow) frame(0); var loop = Loop(frame, pen); if (hero.gl) loop.start(); else loop.none();
+  function again() { if (!loop.on) pen.slow ? loop.still() : frame(T - 3); }
   var io = new IntersectionObserver(function (l) { l.forEach(function (e) { views.forEach(function (v) { if (v.cv === e.target) v.seen = e.isIntersecting; }); }); again(); }, { rootMargin: '80px' }); views.forEach(function (v) { io.observe(v.cv); });
   // ---- 操作 ----
   document.querySelectorAll('[data-layer]').forEach(function (b) { b.onchange = function () { lay.on[+b.dataset.layer] = b.checked ? 1 : 0; again(); }; b.checked = true; });
@@ -253,7 +282,7 @@ if(on<.5)gl_Position=vec4(2.,2.,2.,1.);}`], [gl.FRAGMENT_SHADER, '#version 300 e
   function word() { var f = fit($('c-word')), c = document.createElement('canvas'), n = 3, w = Math.floor(f.w / 6), h = Math.floor(f.h / 6); c.width = w * n; c.height = h * n; var x = c.getContext('2d', { willReadFrequently: true }), z = h * n * .92; x.font = z + 'px "Sawarabi Gothic","Yu Gothic UI",sans-serif'; var m = x.measureText('つぶら計測').width; z *= Math.min(1, w * n * .99 / m); x.font = z + 'px "Sawarabi Gothic","Yu Gothic UI",sans-serif'; x.textBaseline = 'middle'; x.fillText('つぶら計測', 0, h * n / 2); var d = x.getImageData(0, 0, w * n, h * n).data; for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) { var a = 0; for (var q = 0; q < 9; q++) a += d[((j * n + (q / 3 | 0)) * w * n + i * n + q % 3) * 4 + 3] / 2295; f.x.fillStyle = a > .3 ? css(cols[1]) : css(cols[0]); f.x.globalAlpha = a > .3 ? 1 : .5; f.x.beginPath(); f.x.arc(i * 6 + 3, j * 6 + 3, a > .3 ? 1.2 + a * 1.3 : .7, 0, 7); f.x.fill(); } }
   word(); document.fonts.addEventListener('loadingdone', function () { word(); cut(); }); var late; addEventListener('resize', function () { clearTimeout(late); late = setTimeout(function () { word(); cut(); again(); }, 120); });
   function bar() { document.querySelector('.top').classList.toggle('on', scrollY > 20); } addEventListener('scroll', bar, { passive: true }); bar();
-})();
+});
 </script>
 </body>
 </html>

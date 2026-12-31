@@ -7,9 +7,12 @@ import { pathToFileURL } from 'node:url';
 import { DESIGNS, chrome, loadDesigns, sleep, until } from '../tools/lib.mjs';
 
 const [theme = '', width = '1440'] = process.argv.slice(2), br = await chrome(), all = loadDesigns().filter(d => d.themes.some(t => t.id === theme));
-const SLOW = /開き終わらない|調べられない|スワイプで送れない/;
+const SLOW = /開き終わらない|調べられない|スワイプで送れない/, REPLY = 700, notes = [];
 
-async function look(d) {
+// again は開き直しの時。GPU のない機械では、立体を CPU で描く見本が8秒に間に合わないことがあるので、24秒まで待つ。
+// ただし、待てば開くだけの見本は通さない。8秒を超えた物は、開いたあと操作にすぐ答えるか（5回の真ん中が0.7秒まで）も調べる
+async function look(d, again) {
+  const sec = again ? 24 : 8;
   const bad = new Set(), url = {}; let loaded = false;
   const t = await br.tab('', { w: +width, h: width < 600 ? 844 : 810, on: ({ method, params: p }) => {
     if (method === 'Page.loadEventFired') loaded = true;
@@ -21,9 +24,15 @@ async function look(d) {
   } });
   loaded = false;
   await t.s('Page.navigate', { url: pathToFileURL(path.join(DESIGNS, d.folder, 'index.html')).href + (theme && '?theme=' + theme) });
-  for (let i = 0; i < 80 && !loaded; i++) await sleep(100);
+  const began = Date.now(); while (!loaded && Date.now() - began < sec * 1000) await sleep(100);
+  const took = Date.now() - began;
   await sleep(1200);
-  if (!loaded) bad.add('8秒たっても開き終わらない');
+  if (!loaded) bad.add(`${sec}秒たっても開き終わらない`);
+  else if (again) {
+    const ms = []; for (let i = 0; i < 5; i++) { const t0 = Date.now(); await t.ev('1'); ms.push(Date.now() - t0); await sleep(100); }
+    const mid = ms.sort((a, b) => a - b)[2]; notes.push(`${d.folder} 開くまで${(took / 1000).toFixed(1)}秒、反応${mid}ミリ秒`);
+    if (took > 8000 && mid > REPLY) bad.add(`開くまで${(took / 1000).toFixed(1)}秒かかり、開いたあとも重くて操作に答えない（反応${mid}ミリ秒）`);
+  }
   const r = await t.ev(`JSON.stringify([document.body.innerText.trim().length, document.documentElement.scrollWidth - innerWidth, document.documentElement.dataset.theme || '', [...document.images].filter(i => i.complete && !i.naturalWidth && i.getAttribute('src')).length])`);
   if (!r) bad.add('中を調べられない');
   else {
@@ -49,7 +58,7 @@ const q = [...all], again = []; let failed = 0;
 const tell = (d, bad) => { failed++; console.log(`× ${d.folder}\n    ${bad.join('\n    ')}`); };
 await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) { const d = q.shift(), bad = await look(d); if (bad.some(x => SLOW.test(x))) again.push(d); else if (bad.length) tell(d, bad); } }));
 // PC や通信が混み合うと時間切れになる。遅かったものだけ、1つずつ開き直して決める
-for (const d of again) { const bad = await look(d); if (bad.length) tell(d, bad); }
-if (again.length) console.log(`1回目は時間切れで、1つずつ開き直したもの ${again.length}種：${again.map(d => d.folder).join('、')}`);
+for (const d of again) { await sleep(1500); const bad = await look(d, true); if (bad.length) tell(d, bad); } // 前の見本の描き残しに巻き込まれないよう、間を空ける
+if (again.length) console.log(`1回目は時間切れで、1つずつ開き直したもの ${again.length}種：${again.map(d => d.folder).join('、')}\n    ${notes.join('\n    ')}`);
 console.log(`${all.length}種を開いた（${theme ? '配色 ' + theme : '元の色'}、幅${width}）。問題のあったもの ${failed}種`);
 await br.quit(); process.exit(failed ? 1 : 0);
