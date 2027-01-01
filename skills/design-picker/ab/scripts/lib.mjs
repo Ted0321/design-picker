@@ -21,7 +21,7 @@ export function designs(kind) {
 }
 export const thumbOf = (d, t) => path.join(PICKER, 'designs', d.folder, t.thumb);
 export { findChrome } from '../../scripts/lib.mjs'; // 探し方は、撮影の道具と同じ
-// Codex から動いているか。BOXED は、その囲い（sandbox）の中か。中では、使う人のフォルダに書けず、ブラウザを開けず、Chrome が自分の囲いを重ねて作れない
+// Codex から動いているか。BOXED は、その囲い（sandbox）の中か。中では、使う人のフォルダに書けず、ブラウザを開けず、Chrome が自分の囲いを重ねて作れない。CODEX_SANDBOX を見るのは Mac だけ（Windows に残っていても、囲いの中とはみなさない）
 const E = process.env; let who = ''; try { who = os.userInfo().username; } catch {}
-export const BOXED = /^CodexSandbox/i.test(who) || !!E.CODEX_SANDBOX || process.platform === 'linux' && !!(E.CODEX_THREAD_ID || E.CODEX_CI) && (() => { try { fs.rmdirSync(fs.mkdtempSync(path.join(os.homedir(), '.design-picker-try-'))); return false; } catch { return true; } })();
+export const BOXED = /^CodexSandbox/i.test(who) || process.platform === 'darwin' && !!E.CODEX_SANDBOX || process.platform === 'linux' && !!(E.CODEX_THREAD_ID || E.CODEX_CI) && (() => { try { fs.rmdirSync(fs.mkdtempSync(path.join(os.homedir(), '.design-picker-try-'))); return false; } catch { return true; } })();
 export const CODEX = BOXED || !!(E.CODEX_THREAD_ID || E.CODEX_CI);

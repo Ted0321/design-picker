@@ -199,6 +199,10 @@ async function box() {
       const y = await call(['result', o.session, '--wait', '5'], inside), z = await call(['result', o.session], outside); ok(y.status === 'approved' && y.knobs.pos.light === 1 && z.status === 'started', '「続けて」で、押した OK を拾う。渡すのは1度だけ', [y, z]); ok(!fs.existsSync(path.join(HOME, 'nitaku', o.session + '.json')) && !/"reason"/.test(JSON.stringify(y)), '記録は、どちらからも届く1か所だけ');
       const w = await call(['open', ...start.html, '--for', '外から'], outside), k = await call(['result', w.session, '--wait', '0'], inside), c = await call(['cancel', w.session], inside); ok(k.status === 'waiting' && k.for === '外から' && c.status === 'cancelled', 'Codex：許可をもらって外で開いた物を、囲いの中から続けられる', [k, c]);
     },
+    async '囲いの見分け'() { // 変数だけが残った普通のターミナルで、Chrome の囲いを外さない
+      const seen = (os, libs) => node(`Object.defineProperty(process,'platform',{value:'${os}'});const r=[];for(const u of ${JSON.stringify(libs)})r.push((await import(u)).BOXED);console.log(r.join())`, { CODEX_SANDBOX: 'seatbelt' }), libs = [lib, url('../scripts/lib.mjs')], r = [await seen('win32', libs), await seen('darwin', libs)].map(x => x.o.trim());
+      ok(r[0] === libs.map(() => false).join() && r[1] === libs.map(() => true).join(), '環境変数 CODEX_SANDBOX だけで囲いの中とみなすのは、Mac だけ（Windows では --no-sandbox を付けない）', r);
+    },
     async '画面の案内'() {
       const b = await chrome(), o = await call(['open', ...start.html]), t = await b.tab(1280, 800), title = `document.querySelector('#wait h1').textContent`, at = v => t.until(`document.body.dataset.at==='${v}'`); try {
         await t.go(o.url); await at(0); for (let i = 0; i < 10; i++) { await at(i); await t.key('ArrowLeft'); } await at('think'); await sleep(300); await t.shot(path.join(shots, 'call.png')); ok(/「続けて」と送って/.test(await t.ev(title)), '画面：待つ相手がいなければ、10回目の直後に「チャットで『続けて』と送ってください」', await t.ev(title));

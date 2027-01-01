@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (2027-01-01)
+## 1.3.0 (2027-01-02)
 
 - New way to choose: click the picture you like, ten times. The agent reads your taste, shows a proposal on the same screen, and builds a new design once you agree. Works for slide decks, web pages and app screens
 - Three sliders on the proposal (darker–brighter, thinner–bolder, calmer–livelier) change the picture at once. What you leave them at is what gets built

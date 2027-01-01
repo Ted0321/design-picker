@@ -32,7 +32,7 @@ The picker in this clip is the real one. The agent's working time is cut out. Th
 
 There are no npm packages to install. If your Node.js is too old, or there is no Chrome or Edge, the agent says so and opens the finished designs instead of the ten choices. Without Node.js no screen can open; you can still open `skills/design-picker/picker/index.html` in a browser yourself and choose there.
 
-**Claude Code** (type these in the Claude conversation)
+**Claude Code** (type these in the Claude conversation. When it shows the plugin, choose "Install for you")
 
 ```
 /plugin marketplace add Ted0321/design-picker
@@ -66,7 +66,7 @@ Then start a new session.
 
 | | Type |
 |---|---|
-| Claude Code (in the conversation) | `/plugin marketplace update design-picker`, then `/plugin update design-picker@design-picker` |
+| Claude Code (in a terminal) | `claude plugin marketplace update design-picker`, then `claude plugin update design-picker@design-picker` |
 | Codex (in a terminal) | `codex plugin marketplace upgrade design-picker`, then `codex plugin add design-picker@design-picker` |
 | Copied folder | Delete the `design-picker` folder from the skills folder, then copy it again as above |
 
@@ -90,6 +90,7 @@ When the proposal appears, press 「これで作る」 (build this) or write "OK
 - **It asks for permission once, at the start.** Codex normally runs commands in a sandbox, which cannot open your browser. Allow the request to open the design screen and it appears.
 - **You can say no.** Open the link in the chat in a browser on the same PC instead. You do not need to turn the sandbox off.
 - **If the screen says 「チャットで『続けて』と送ってください」, send 「続けて」 ("continue") in the chat.** This appears when the agent has stopped waiting. Your clicks are kept, and it carries on from there.
+- **Do not use it alongside Codex work you do not trust.** With Codex, your ten choices and your OK are kept in the temporary folder, where other Codex work running on the same PC can read and change them.
 
 The result is a folder with an `index.html` you can open, edit and host anywhere. It is not a PowerPoint or Google Slides file.
 
@@ -110,9 +111,9 @@ In the list, a design you have already been shown does not come back until you h
 
 **By automated tests only:** the [test workflow](.github/workflows/test.yml) passes on GitHub's Windows, macOS and Ubuntu machines. It runs the scripts on Node.js 18, 22 and 24, and clicks through the picker and takes screenshots in Chrome on Node.js 22. On Ubuntu it also opens every design at desktop width, and at phone width in the original colors.
 
-The ten choices are new in 1.3.0. Their automated tests pass on Windows 11 with Node.js 26 and Chrome. In Claude Code, one deck and one landing page went from the ten choices to the finished work. In Codex CLI, in its normal sandbox, the flow from the ten choices to an approved proposal worked both with the permission and without it.
+The ten choices are new in 1.3.0. Their automated tests pass on Windows 11 with Node.js 26 and Chrome. In Claude Code, one deck and one landing page went from the ten choices to the finished work. In Codex CLI, in its normal sandbox, one deck (with the permission) and one landing page (without it) also went from the ten choices to the finished work.
 
-**Not tested:** the ten choices on macOS and Linux (including inside the Codex sandbox there), the Codex desktop app, Safari and Firefox, real phones, and Codex building from a design chosen in the picker. Nobody has used the skill by hand on macOS or Linux yet. Reports are welcome.
+**Not tested:** the ten choices on macOS and Linux (including inside the Codex sandbox there), the Codex desktop app, Safari and Firefox, real phones, and Codex finishing a piece of work from a design picked in the list. Nobody has used the skill by hand on macOS or Linux yet. Reports are welcome.
 
 ## Remove
 
@@ -120,7 +121,7 @@ The ten choices are new in 1.3.0. Their automated tests pass on Windows 11 with 
 - Codex: `codex plugin remove design-picker@design-picker`
 - Copied folder: delete the `design-picker` folder from the skills folder.
 
-To delete the record as well, remove the `.design-picker` folder from your home folder. To start over without removing the skill, tell the agent "forget the designs I have seen".
+To delete the record as well, remove the `.design-picker` folder from your home folder. If you used it from Codex, also remove the folder starting with `design-picker-nitaku-` from your temporary folder (`%TEMP%` on Windows, `$TMPDIR` or `/tmp` on macOS and Linux). To start over without removing the skill, tell the agent "forget the designs I have seen".
 
 ## License
 

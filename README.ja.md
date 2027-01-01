@@ -32,7 +32,7 @@ Claude Code と Codex で使う[スキル](https://agentskills.io)です。デ�
 
 npm で入れるものはありません。Node.js はあるけれど古い、または Chrome も Edge もないときは、AIがそう伝えて、2択の代わりに見本から選ぶ画面を開きます。Node.js がまったくないと、画面は開けません。そのときは `skills/design-picker/picker/index.html` を自分でブラウザで開いて選べます。
 
-**Claude Code**（Claude との会話の中で打ちます）
+**Claude Code**（Claude との会話の中で打ちます。プラグインの説明が出たら「Install for you」を選びます）
 
 ```
 /plugin marketplace add Ted0321/design-picker
@@ -66,7 +66,7 @@ cd design-picker
 
 | | 打つもの |
 |---|---|
-| Claude Code（会話の中） | `/plugin marketplace update design-picker`、続けて `/plugin update design-picker@design-picker` |
+| Claude Code（ターミナル） | `claude plugin marketplace update design-picker`、続けて `claude plugin update design-picker@design-picker` |
 | Codex（ターミナル） | `codex plugin marketplace upgrade design-picker`、続けて `codex plugin add design-picker@design-picker` |
 | フォルダの写し | スキルの置き場所の `design-picker` フォルダを消してから、上の表のとおりに写し直す |
 
@@ -90,6 +90,7 @@ cd design-picker
 - **初めに1回、許可を聞かれます。** Codex の命令は、ふだん囲い（サンドボックス）の中で動き、そこからはブラウザを開けません。「デザインを選ぶ画面を、普段のブラウザで開きます」と聞かれたら、許可すると画面が開きます。
 - **断っても使えます。** 会話に出るリンクを、同じPCのブラウザで開いてください。囲いを切る設定に変える必要はありません。
 - **画面に「チャットで『続けて』と送ってください」と出たら、そのとおりに送ってください。** AIが先に待つのをやめた時に出ます。押した内容は残っているので、続きから進みます。
+- **信用できない Codex の作業と、同時に使わないでください。** Codex では、2択の答えや OK の記録を一時フォルダに置きます。同じPCで動いている別の Codex の作業からも、読んだり書きかえたりできます。
 
 出来上がりは、`index.html` の入ったフォルダです。そのまま開けて、直せて、どこにでも置けます。PowerPoint や Google スライドのファイルにはなりません。
 
@@ -110,9 +111,9 @@ cd design-picker
 
 **自動の試験だけで確かめたもの：** GitHub の Windows、macOS、Ubuntu で[自動の試験](.github/workflows/test.yml)が通っています。命令は Node.js 18、22、24 で、選ぶ画面の操作と画像の撮影は Node.js 22 と Chrome で試しています。Ubuntu では全部の見本をパソコンの幅で開き、元の色はスマホの幅でも開いています。
 
-2択は 1.3.0 で足しました。自動の試験は Windows 11、Node.js 26、Chrome で通っています。Claude Code では、資料とLPを1本ずつ、2択から完成まで通しました。Codex CLI では、ふだんの囲いのまま、許可した時と断った時の両方で、2択から提案の OK まで進むことを確かめました。
+2択は 1.3.0 で足しました。自動の試験は Windows 11、Node.js 26、Chrome で通っています。Claude Code では、資料とLPを1本ずつ、2択から完成まで通しました。Codex CLI でも、ふだんの囲いのまま、資料（許可した時）とLP（断った時）を1本ずつ、2択から完成まで通しました。
 
-**確かめていないもの：** macOS と Linux での2択（Codex の囲いの中も）、Codex のデスクトップアプリ、Safari と Firefox、実物のスマホ、選ぶ画面で選んだデザインから Codex に作らせること。macOS と Linux では、まだ誰も実際には使っていません。うまく動かなければ教えてください。
+**確かめていないもの：** macOS と Linux での2択（Codex の囲いの中も）、Codex のデスクトップアプリ、Safari と Firefox、実物のスマホ、見本の一覧で選んだデザインから、Codex に最後まで作らせること。macOS と Linux では、まだ誰も実際には使っていません。うまく動かなければ教えてください。
 
 ## 消し方
 
@@ -120,7 +121,7 @@ cd design-picker
 - Codex：`codex plugin remove design-picker@design-picker`
 - フォルダを写した場合：スキルの置き場所から `design-picker` フォルダを消す
 
-記録も消すなら、ホームフォルダの `.design-picker` フォルダを消してください。スキルは残して記録だけ消すなら、AIに「前に出した見本の記録を消して」と頼んでください。
+記録も消すなら、ホームフォルダの `.design-picker` フォルダを消してください。Codex で使ったことがあれば、一時フォルダ（Windows は `%TEMP%`、macOS と Linux は `$TMPDIR` か `/tmp`）の、`design-picker-nitaku-` で始まるフォルダも消してください。スキルは残して記録だけ消すなら、AIに「前に出した見本の記録を消して」と頼んでください。
 
 ## 許諾
 
