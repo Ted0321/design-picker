@@ -30,16 +30,16 @@ The picker in this clip is the real one. The agent's working time is cut out. Th
 | Ten choices | [Node.js](https://nodejs.org) 22 or later, and Chrome or Edge |
 | Finished designs only | Node.js 18 or later and a web browser |
 
-There are no npm packages to install. If something is missing, the finished designs open instead of the ten choices.
+There are no npm packages to install. If your Node.js is too old, or there is no Chrome or Edge, the agent says so and opens the finished designs instead of the ten choices. Without Node.js no screen can open; you can still open `skills/design-picker/picker/index.html` in a browser yourself and choose there.
 
-**Claude Code**
+**Claude Code** (type these in the Claude conversation)
 
 ```
 /plugin marketplace add Ted0321/design-picker
 /plugin install design-picker@design-picker
 ```
 
-**Codex**
+**Codex** (type these in a terminal, not in the Codex conversation)
 
 ```
 codex plugin marketplace add Ted0321/design-picker
@@ -60,6 +60,18 @@ cd design-picker
 
 Then start a new session.
 
+**Install the plugin or copy the folder, not both.** With both, it is hard to tell which version runs. If you do have both in Claude Code, start your request with `/design-picker:design-picker` to get the plugin (`/design-picker` is the copied folder).
+
+### Update from an earlier version
+
+| | Type |
+|---|---|
+| Claude Code (in the conversation) | `/plugin marketplace update design-picker`, then `/plugin update design-picker@design-picker` |
+| Codex (in a terminal) | `codex plugin marketplace upgrade design-picker`, then `codex plugin add design-picker@design-picker` |
+| Copied folder | Delete the `design-picker` folder from the skills folder, then copy it again as above |
+
+Start a new session afterwards. The list of designs you have been shown is kept.
+
 ## Ask
 
 | Say something like | What happens |
@@ -73,16 +85,22 @@ Then start a new session.
 
 When the proposal appears, press 「これで作る」 (build this) or write "OK" in the chat. To change something, press 「ちょっと違う」 (not quite) or say so in the chat. If you close the screen, you can carry on in the chat.
 
+### Using it with Codex
+
+- **It asks for permission once, at the start.** Codex normally runs commands in a sandbox, which cannot open your browser. Allow the request to open the design screen and it appears.
+- **You can say no.** Open the link in the chat in a browser on the same PC instead. You do not need to turn the sandbox off.
+- **If the screen says 「チャットで『続けて』と送ってください」, send 「続けて」 ("continue") in the chat.** This appears when the agent has stopped waiting. Your clicks are kept, and it carries on from there.
+
 The result is a folder with an `index.html` you can open, edit and host anywhere. It is not a PowerPoint or Google Slides file.
 
 In the list, a design you have already been shown does not come back until you have seen the rest of its kind. The ten choices avoid the previous round where they can; there are fewer website designs, so two rounds in a row will share some.
 
 ## Good to know
 
-- **The ten choices take longer than picking a finished design,** and use more of your AI allowance. The agent draws a proposal, then builds a new design from scratch. How good it looks depends on the model.
+- **The ten choices take longer than picking a finished design,** and use more of your AI allowance. The agent draws a proposal, then builds a new design from scratch. When we tried it with Claude, the proposal came about a minute and a half after the tenth click, and the finished work 4 to 7 minutes after OK (one deck and one landing page). How good it looks depends on the model.
 - **Google Fonts.** The picker, the samples and the pages you make load fonts from Google Fonts, so your browser contacts Google, which sees your IP address, when you open them. Offline, they fall back to fonts on your computer.
 - **Nothing else is sent by the scripts.** The picker runs a small server on `127.0.0.1` only, with a one-time key in its address. It stops when you choose, cancel, close the page or run out of time (30 minutes). To check the proposal picture, Chrome or Edge runs briefly in the background with an empty profile. What you tell the agent goes to its provider as usual.
-- **Kept outside the skill:** in `~/.design-picker`, a list of the designs you have been shown (`seen.json`), and your ten choices with the proposal and its picture (the `nitaku` folder, deleted the next time you use it after 30 days). None of it is sent anywhere. Results from the list are kept for about a day in your temporary folder.
+- **Kept outside the skill:** in `~/.design-picker`, a list of the designs you have been shown (`seen.json`), and your ten choices with the proposal and its picture (the `nitaku` folder, deleted the next time you use it after 30 days). When used from Codex, the ten choices are kept in your temporary folder instead, in a folder starting with `design-picker-nitaku-`. None of it is sent anywhere. Results from the list are kept for about a day in your temporary folder.
 - **Decks on a phone.** A deck page is shrunk to fit the screen, so small text is hard to read. Most decks have an enlarge button (「拡大」) for that.
 - **Screenshots.** The agent checks its work with screenshots if you have Node.js 22 or later and Chrome or Edge. It replaces only its own earlier screenshots, never your files.
 
@@ -92,9 +110,9 @@ In the list, a design you have already been shown does not come back until you h
 
 **By automated tests only:** the [test workflow](.github/workflows/test.yml) passes on GitHub's Windows, macOS and Ubuntu machines. It runs the scripts on Node.js 18, 22 and 24, and clicks through the picker and takes screenshots in Chrome on Node.js 22. On Ubuntu it also opens every design at desktop width, and at phone width in the original colors.
 
-The ten choices are new in 1.3.0. Their automated tests pass on Windows 11 with Node.js 26 and Chrome.
+The ten choices are new in 1.3.0. Their automated tests pass on Windows 11 with Node.js 26 and Chrome. In Claude Code, one deck and one landing page went from the ten choices to the finished work. In Codex CLI, in its normal sandbox, the flow from the ten choices to an approved proposal worked both with the permission and without it.
 
-**Not tested:** the ten choices on macOS and Linux, Safari and Firefox, real phones, and Codex building from a design chosen in the picker. Nobody has used the skill by hand on macOS or Linux yet. Reports are welcome.
+**Not tested:** the ten choices on macOS and Linux (including inside the Codex sandbox there), the Codex desktop app, Safari and Firefox, real phones, and Codex building from a design chosen in the picker. Nobody has used the skill by hand on macOS or Linux yet. Reports are welcome.
 
 ## Remove
 

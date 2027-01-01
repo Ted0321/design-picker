@@ -26,14 +26,16 @@
     if (w) for (const k of WEIGHTS) if (base[k]) { const n = +base[k], t = Math.abs(w) / 3; o[k] = Math.round(w < 0 ? up(n, Math.min(n, k === 'w-title' ? 300 : 350), t) : up(n, k === 'w-title' ? 900 : Math.min(900, n + 300), t)); }
     o.stroke = w > 0 && base['w-title'] >= 700 ? Math.round(w * (base['w-title'] - 600) / 300 * 10) / 1000 : 0; o.deco = v; return o; // stroke：もう太くできない書体に足す、文字の縁（em）
   }
+  // :root に書かれた値を読む。太さは 100〜900 のどの数でもよい（850 や var(--x) を読んだ値も）
+  const read = get => { const base = {}, v = k => String(get(k) ?? '').trim(); for (const k of COLORS) if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v(k))) base[k] = v(k).toLowerCase(); for (const k of WEIGHTS) { const n = { normal: 400, bold: 700 }[v(k)] || Number(v(k) || NaN); if (n >= 100 && n <= 900) base[k] = n; else if (v(k) && k === 'w-title') base.odd = `--w-title の値「${v(k).slice(0, 20)}」が、100〜900の数字ではない`; } return base; };
   const say = pos => Object.entries(AXES).filter(([k]) => pos[k]).map(([k, a]) => `${pos[k] > 0 ? a.more : a.less} ${Math.abs(pos[k])}`);
   // 絵の中で動く側。飾りは data-deco="-1〜-3"（はじめからあり、静かにすると大きい数から消える）と "1〜3"（にぎやかにすると足される）
   function run() {
-    const root = document.documentElement, st = document.createElement('style'), css = getComputedStyle(root), base = {}; for (const k of COLORS) { const v = css.getPropertyValue('--' + k).trim(); if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) base[k] = v.toLowerCase(); } for (const k of WEIGHTS) { const v = css.getPropertyValue('--' + k).trim(); if (/^[1-9]00$/.test(v)) base[k] = +v; }
+    const root = document.documentElement, st = document.createElement('style'), css = getComputedStyle(root), base = read(k => css.getPropertyValue('--' + k));
     document.head.append(st); for (const e of document.querySelectorAll('body *')) if (e.namespaceURI.endsWith('xhtml') && parseFloat(getComputedStyle(e).fontSize) >= 40) e.setAttribute('data-knob-big', ''); // 小さい字に縁を足すと、つぶれる
     const deco = [...document.querySelectorAll('[data-deco]')];
     const set = pos => { const o = at(base, pos), v = pos.lively || 0; for (const k of [...COLORS, ...WEIGHTS]) if (k in base) root.style.setProperty('--' + k, o[k]); root.style.setProperty('--lively', v / 3); st.textContent = (o.stroke ? `[data-knob-big]{-webkit-text-stroke-width:${o.stroke}em}` : '') + '[data-deco]{pointer-events:none}'; for (const e of deco) { const d = +e.dataset.deco; e.style.setProperty('visibility', d > 0 ? v >= d ? 'visible' : 'hidden' : v <= -(4 + d) ? 'hidden' : 'visible', 'important'); } };
     set({}); addEventListener('message', e => { if (e.source === parent && e.data?.knobs) set(e.data.knobs); }); if (parent !== window) parent.postMessage({ ready: 1 }, '*'); return { base, set, deco: deco.map(e => +e.dataset.deco) };
   }
-  globalThis.KNOBS = { AXES, at, say, run, ratio, lum, rgb };
+  globalThis.KNOBS = { AXES, PAIRS, at, read, say, run, ratio, lum, rgb };
 })();

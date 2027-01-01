@@ -3,14 +3,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { PICKER, SCREEN, SKILL, designs, slash, fail } from './lib.mjs';
+import { CODEX, PICKER, SCREEN, SKILL, designs, slash, fail } from './lib.mjs';
 const APP = 'design-picker-nitaku', nap = () => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
 export const ME = slash(path.join(SKILL, 'scripts', 'ab.mjs')), NODE = `node "${ME}"`;
-// 答えは、選ぶ画面の記録と同じ場所（使う人のフォルダの .design-picker）に置く。スキルを入れ直しても続きから聞ける。書けない環境では一時フォルダ
-export const DIR = (() => { const own = d => { try { fs.mkdirSync(d, { recursive: true, mode: 0o700 }); if (!fs.lstatSync(d).isDirectory()) return false; const t = path.join(d, `.try-${process.pid}-${crypto.randomBytes(3).toString('hex')}`); fs.writeFileSync(t, '', { flag: 'wx' }); fs.unlinkSync(t); return true; } catch { return false; } };
-  let who = 'user'; try { who = os.userInfo().username.replace(/[^\w-]/g, '_'); } catch {} let home; try { home = process.env.DESIGN_PICKER_HOME || path.join(os.homedir(), '.design-picker'); } catch {}
-  return [home && path.join(home, 'nitaku'), path.join(os.tmpdir(), 'design-picker-nitaku-' + who)].find(d => d && own(d)) || fail('途中の答えを置く場所に書けない'); })();
-export const good = s => /^[0-9a-f]{12}$/.test(s || ''), at = (s, tail) => path.join(DIR, s + tail);
+// 答えは、選ぶ画面の記録と同じ場所（使う人のフォルダの .design-picker）に置く。スキルを入れ直しても続きから聞ける。書けない環境では一時フォルダ。
+// Codex では、命令ごとに囲いの中と外が入れ替わり、使う人の名前も、書ける場所も変わる。どちらからも読み書きできる一時フォルダに、初めから置く
+const own = d => { try { fs.mkdirSync(d, { recursive: true, mode: 0o700 }); const st = fs.lstatSync(d); if (!st.isDirectory() || process.getuid && st.uid !== process.getuid()) return false; const t = path.join(d, `.try-${process.pid}-${crypto.randomBytes(3).toString('hex')}`); fs.writeFileSync(t, '', { flag: 'wx' }); fs.unlinkSync(t); return true; } catch { return false; } };
+export const [DIR, OTHER] = (() => {
+  let who = 'user'; try { who = path.basename(os.homedir()).replace(/[^\w-]/g, '_') || who; } catch {} let home; try { home = process.env.DESIGN_PICKER_HOME || path.join(os.homedir(), '.design-picker'); } catch {}
+  const all = [home && path.join(home, 'nitaku'), path.join(os.tmpdir(), 'design-picker-nitaku-' + who)].filter(Boolean); if (CODEX) all.reverse(); const d = all.find(own) || fail('途中の答えを置く場所に書けない'); return [d, all.filter(o => o !== d)]; })();
+export const good = s => /^[0-9a-f]{12}$/.test(s || ''), at = (s, tail) => path.join(spot(s), s + tail);
+// 別の場所で始めた session（Claude で始めて Codex で続けるなど）は、その場所のまま続ける
+const spots = {}, spot = s => { if (spots[s]) return spots[s]; const has = d => fs.existsSync(path.join(d, s + '.json')); if (has(DIR)) return spots[s] = DIR; const d = good(s) && OTHER.find(has); if (!d) return DIR; if (!own(d)) fail('この session は、囲いの外で始めてある。ここからは書けない', { next: '同じ命令を、囲いの外で動かす許可をもらって動かす' }); return spots[s] = d; };
 export const pull = f => { for (let i = 0; i < 8; i++) try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (e.code === 'ENOENT' && i > 2) return null; nap(); } return null; };
 export const push = (f, o) => { const t = f + '.' + process.pid; fs.writeFileSync(t, JSON.stringify(o), { mode: 0o600 }); for (let i = 0; ; i++) try { return fs.renameSync(t, f); } catch (e) { if (i > 20) throw e; nap(); } };
 export const read = s => { const o = good(s) && pull(at(s, '.json')); return o?.app === APP ? o : null; }, write = (s, o) => push(at(s, '.json'), { app: APP, ...o });
@@ -44,6 +48,8 @@ export function begin({ kind, mood, job, seed, covers }) {
 export function hold(s) { const lock = at(s, '.lock'); try { if (Date.now() - fs.statSync(lock).mtimeMs > 10000) fs.unlinkSync(lock); } catch {} try { fs.closeSync(fs.openSync(lock, 'wx')); } catch { return false; } const free = () => { try { fs.unlinkSync(lock); } catch {} }; process.on('exit', free); return free; }
 // OK を AI に渡すのは1度だけ。最初に受け取った命令だけが true
 export const claim = (s, plan) => { try { fs.closeSync(fs.openSync(at(s, `-go-${plan}`), 'wx')); return true; } catch { return false; } };
+// 答えや直しを AI が受け取った印。画面は、これがない間「続けて」を案内する
+const mark = s => `-got-${s.stage}-${s.plan}-${s.changes?.length || 0}`; export const take = (id, s) => { try { fs.writeFileSync(at(id, mark(s)), ''); } catch {} }, taken = (id, s) => fs.existsSync(at(id, s.stage === 'ok' ? `-go-${s.plan}` : mark(s)));
 // つまみの位置のうち、使えると確かめた段だけを残す
 export const tidy = (knobs, pos) => Object.fromEntries(Object.entries(knobs?.use || {}).map(([k, use]) => [k, use.includes(pos?.[k]) ? pos[k] : 0]));
 

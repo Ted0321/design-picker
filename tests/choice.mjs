@@ -1,7 +1,7 @@
 // 2択の試験（Node 22 以上と Chrome か Edge）。使う人の記録とブラウザには触らない。
 //   node tests/choice.mjs                          全部を並べて動かす
-//   node tests/choice.mjs rule|screen|chat|knobs   1つだけ
-//   rule：対の選び方と読み取り　screen：画面で10回 → 提案 → OK　chat：スマホの予備と、見本が増減した時　knobs：提案のつまみと、チャットの返事
+//   node tests/choice.mjs rule|screen|chat|knobs|box   1つだけ
+//   rule：対の選び方と読み取り　screen：画面で10回 → 提案 → OK　chat：スマホの予備と、見本が増減した時　knobs：提案のつまみと、チャットの返事　box：Codex の囲い、Chrome が消えた時、「続けて」の案内
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,9 +9,10 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SKILL as skill, sleep } from '../tools/lib.mjs';
 
-const PARTS = ['rule', 'screen', 'chat', 'knobs'], [part] = process.argv.slice(2), ME = fileURLToPath(import.meta.url); if (part && !PARTS.includes(part)) { console.error('使い方：node tests/choice.mjs [rule|screen|chat|knobs]'); process.exit(1); }
-// 画面の2つ（screen と knobs）は重ねない。混んだ PC では時間切れになるため
-if (!part) { const one = p => new Promise(done => { const c = spawn(process.execPath, [ME, p], { stdio: ['ignore', 'pipe', 'pipe'] }); let o = ''; c.stdout.on('data', d => o += d); c.stderr.on('data', d => o += d); c.on('close', code => { console.log(o); done(code); }); }), codes = [...await Promise.all(['rule', 'chat'].map(one)), await one('screen'), await one('knobs')]; process.exit(codes.some(Boolean) ? 1 : 0); }
+for (const k of Object.keys(process.env)) if (/^CODEX_/.test(k)) delete process.env[k]; // Codex から動かしても、試験は自分の置き場だけを使う
+const PARTS = ['rule', 'screen', 'chat', 'knobs', 'box'], [part] = process.argv.slice(2), ME = fileURLToPath(import.meta.url); if (part && !PARTS.includes(part)) { console.error('使い方：node tests/choice.mjs [rule|screen|chat|knobs|box]'); process.exit(1); }
+// 画面の3つ（screen、knobs、box）は重ねない。混んだ PC では時間切れになるため
+if (!part) { const one = p => new Promise(done => { const c = spawn(process.execPath, [ME, p], { stdio: ['ignore', 'pipe', 'pipe'] }); let o = ''; c.stdout.on('data', d => o += d); c.stderr.on('data', d => o += d); c.on('close', code => { console.log(o); done(code); }); }), codes = [...await Promise.all(['rule', 'chat'].map(one)), await one('screen'), await one('knobs'), await one('box')]; process.exit(codes.some(Boolean) ? 1 : 0); }
 const erase = d => fs.promises.rm(d, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 });
 const AB = path.join(skill, 'ab', 'scripts', 'ab.mjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-choice-test-')), work = path.join(tmp, 'work'), HOME = path.join(tmp, 'home'), shots = path.join(tmp, 'shots'), began = Date.now(); let bad = 0, n = 0; fs.mkdirSync(work); fs.mkdirSync(shots);
 const url = f => pathToFileURL(path.join(skill, 'ab', f)).href, { designs, PICKER } = await import(url('scripts/lib.mjs')), { chrome } = await import(url('scripts/chrome.mjs')); await import(url('screen/taste.js'));
@@ -170,7 +171,7 @@ async function knobs() {
     },
     async 'チャットの直し、同時の返事'() {
       const { t, say, res, o } = await begin(); const wait = res(20), c = await say('change', '文字を太く', '--parts', 'type'), w = await wait; await at(t, 'revise'); ok(c.status === 'revise' && c.took && c.by === 'chat' && c.words === '文字を太く' && c.parts[0].key === 'type' && w.status === 'revise', 'チャットの直し：画面が「直しています」に変わり、待っていた result にも届く', c);
-      await call(['propose', o.session, f]); await at(t, 'propose'); await sleep(200); const rs = await Promise.all([push(t, '#ok').then(() => res(15)), say('ok'), say('ok')]); ok(rs.filter(r => r.status === 'approved').length === 1 && rs.every(r => /approved|started/.test(r.status)), '画面とチャット2つの OK が同時でも、approved は1度だけ', rs.map(r => [r.status, r.took])); const aft = await say('change', 'もう少し赤く'); ok(aft.status === 'started' && !aft.took && /作りながら/.test(aft.next), 'OK の後に来た直しは、作りながら直す', aft); await t.close();
+      await call(['propose', o.session, f]); await at(t, 'propose'); await sleep(200); const rs = await Promise.all([push(t, '#ok').then(() => res(15)), say('ok'), say('ok')]); ok(rs.filter(r => r.status === 'approved').length === 1 && rs.every(r => /approved|started/.test(r.status)), '画面とチャット2つの OK が同時でも、approved は1度だけ', rs.map(r => [r.status, r.took, r.status === '読めない' ? r.reason.slice(0, 1500) : ''])); const aft = await say('change', 'もう少し赤く'); ok(aft.status === 'started' && !aft.took && /作りながら/.test(aft.next), 'OK の後に来た直しは、作りながら直す', aft); await t.close();
     },
     async '閉じても、チャットで進む'() {
       const env = { AB_LEAVE_MS: '600' }, { t, res, say } = await begin(env); await set(t, 'light', 1); await sleep(300); await t.close(); const c = await res(15); ok(c.status === 'closed' && c.approved === false && c.knobs.pos.light === 1 && /閉じた/.test(c.chat.say) && /OK なら/.test(c.chat.say) && fs.existsSync(c.chat.image) && /reply/.test(c.next) && /承認ではない/.test(c.next), '提案の画面を閉じる：承認にせず、チャットに出す絵と文が返る', c);
@@ -184,6 +185,44 @@ async function knobs() {
   const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await j[1]().catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go(), go()]); await b.quit();
 }
 
-await { rule, screen, chat, knobs }[part]().catch(e => ok(false, '途中で止まった', e.stack)); console.log(`${part} ${n - bad}/${n} 通過　${((Date.now() - began) / 1000).toFixed(1)}秒`);
+// Codex の囲い：中と外で使う人の名前と書ける場所が変わる、Chrome が途中で消える、待つ相手がいない、を作って確かめる
+async function box() {
+  const T = path.join(tmp, 'temp'), closed = path.join(tmp, 'no-write'); fs.mkdirSync(T); fs.writeFileSync(closed, ''); // ファイルなので、この下には書けない＝囲いの中
+  const both = { CODEX_THREAD_ID: 'test', TEMP: T, TMP: T, TMPDIR: T, AB_GRACE_MS: '0' }, inside = { ...both, DESIGN_PICKER_HOME: closed }, outside = both, lib = url('scripts/lib.mjs'), sent = async (u, to, body) => { const r = await fetch(u.replace('index.html', to), { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: new URL(u).origin, Connection: 'close' }, body: JSON.stringify(body) }); return r.json(); }, look = async u => (await fetch(u.replace('index.html', 'state'), { headers: { Connection: 'close' } })).json(), ten = async u => { let v; for (let i = 0; i < 10; i++) v = await sent(u, 'answer', { n: i, chose: 'left' }); return v; };
+  const good = (dir, more = '') => { const f = plan(dir); fs.writeFileSync(path.join(dir, 'mock.html'), `<!doctype html><meta charset="utf-8"><style>:root{--bg:#f4efe4;--text:#1d2a35;--accent:#a83a17;--w-title:850;--w-body:450}body{margin:0;width:1440px;height:810px;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;font-weight:var(--w-body)}h1{margin:80px;font-size:90px;font-weight:var(--w-title)}svg{position:absolute;top:420px}${more}</style><h1>Night books</h1><p style="margin:80px;font-size:28px">Open till late</p>` + [-1, -2, -3, 1, 2, 3].map((d, i) => `<svg data-deco="${d}" aria-hidden="true" style="left:${80 + i * 210}px" width="190" height="300"><rect width="190" height="300" fill="var(--accent)"/></svg>`).join('')); return f; };
+  const node = (js, env) => new Promise(done => { const p = spawn(process.execPath, ['--input-type=module', '-e', js], { env: { ...process.env, ...env } }); let o = ''; const t = setTimeout(() => p.kill(), 20000); p.stdout.on('data', d => o += d); p.on('close', code => { clearTimeout(t); done({ code, o }); }); });
+  const jobs = {
+    async '置き場'() {
+      const o = await call(['open', ...start.html, '--for', '出入り'], inside); ok(o.status === 'open' && /write_stdin/.test(o.wait), 'Codex：囲いの中で open でき、番を返さない待ち方が返る', o); const v = await ten(o.url); ok(v.stage === 'think' && v.call === true, '待つ相手がいなければ、10回目の直後に「続けて」を案内する', v);
+      const a = await call(['result', o.session, '--wait', '5'], outside); ok(a.status === 'answered' && a.for === '出入り', 'Codex：中で開いた物を、外から続けられる', a); await sleep(1600); ok((await look(o.url)).call === false, 'AI が受け取ったら、「まとめています」に戻る');
+      const p = await call(['propose', o.session, good(path.join(tmp, 'b1'))], outside); ok(p.status === 'shown' && p.knobs.show.length === 3, 'Codex：外から出した提案が、中で開いた画面に、つまみ3つ付きで届く（太さ850でも）', p); const s = await sent(o.url, 'ok', { plan: 1, pos: { light: 1 } }); ok(s.stage === 'ok' && s.call === true, '待つ相手がいない OK も、すぐ「続けて」を案内する', s); await sleep(800);
+      const y = await call(['result', o.session, '--wait', '5'], inside), z = await call(['result', o.session], outside); ok(y.status === 'approved' && y.knobs.pos.light === 1 && z.status === 'started', '「続けて」で、押した OK を拾う。渡すのは1度だけ', [y, z]); ok(!fs.existsSync(path.join(HOME, 'nitaku', o.session + '.json')) && !/"reason"/.test(JSON.stringify(y)), '記録は、どちらからも届く1か所だけ');
+      const w = await call(['open', ...start.html, '--for', '外から'], outside), k = await call(['result', w.session, '--wait', '0'], inside), c = await call(['cancel', w.session], inside); ok(k.status === 'waiting' && k.for === '外から' && c.status === 'cancelled', 'Codex：許可をもらって外で開いた物を、囲いの中から続けられる', [k, c]);
+    },
+    async '画面の案内'() {
+      const b = await chrome(), o = await call(['open', ...start.html]), t = await b.tab(1280, 800), title = `document.querySelector('#wait h1').textContent`, at = v => t.until(`document.body.dataset.at==='${v}'`); try {
+        await t.go(o.url); await at(0); for (let i = 0; i < 10; i++) { await at(i); await t.key('ArrowLeft'); } await at('think'); await sleep(300); await t.shot(path.join(shots, 'call.png')); ok(/「続けて」と送って/.test(await t.ev(title)), '画面：待つ相手がいなければ、10回目の直後に「チャットで『続けて』と送ってください」', await t.ev(title));
+        await call(['result', o.session, '--wait', '5']); await t.until(`/まとめています/.test(${title})`, 5000); ok(true, '画面：「続けて」で AI が受け取ると、「まとめています」に変わる'); await call(['propose', o.session, good(path.join(tmp, 'b2'))]); await at('propose'); ok(await t.ev(`[...document.querySelectorAll('.knob')].some(e=>e.dataset.k==='weight')`), '太さが850でも、太さのつまみが出る');
+        const w = call(['result', o.session, '--wait', '20']); await sleep(1200); await t.ev(`document.querySelector('#ok').click()`); await at('ok'); await sleep(900); ok(/作り始めました/.test(await t.ev(title)) && (await w).status === 'approved', '画面：待つ相手がいれば、OK の後に「続けて」は出ない', await t.ev(title));
+        const o2 = await call(['open', ...start.html], { AB_GRACE_MS: '4000' }); await ten(o2.url); await call(['result', o2.session, '--wait', '2']); await call(['propose', o2.session, good(path.join(tmp, 'b2'))]); await t.go(o2.url); await at('propose'); await t.ev(`document.querySelector('#ok').click()`); await at('ok'); const soon = await t.ev(title); await t.until(`/「続けて」と送って/.test(${title})`, 8000); ok(soon === '受け取りました', '画面：提案の直後の OK は、少し待ってから「続けて」を案内する。まだ渡していないのに「作り始めました」とは言わない', soon); await call(['result', o2.session, '--wait', '3']); await t.until(`/作り始めました/.test(${title})`, 4000); } finally { await b.quit(); }
+    },
+    async 'Chrome が消える'() {
+      const g = await node(`import{guard}from ${JSON.stringify(lib)};guard('次');await new Promise(()=>{})`), h = await node(`import{guard}from ${JSON.stringify(lib)};guard('次');setTimeout(()=>{throw Error('だめ')},10);await new Promise(()=>{})`); for (const [r, why] of [[g, /消えた/], [h, /だめ/]]) { let j = {}; try { j = JSON.parse(r.o); } catch {} ok(r.code === 2 && j.status === 'error' && why.test(j.reason) && j.next === '次', '道具が宙に浮いても、倒れても、訳の分かる JSON を返す', r); }
+      const b = await chrome({ gpu: false }), t = await b.tab(300, 200), began = Date.now(), hang = t.ev('new Promise(()=>{})').then(() => '', e => e.message); await sleep(200); process.kill(b.pid); const why = await Promise.race([hang, sleep(8000).then(() => '待ち続けた')]); ok(/Chrome (が止まった|との接続が切れた)/.test(why) && Date.now() - began < 6000, '途中で Chrome が消えたら、すぐ訳を付けて終える', why); await b.quit();
+      const s = await node(`import{chrome}from ${JSON.stringify(url('scripts/chrome.mjs'))};const b=await chrome({gpu:false}),t=await b.tab(300,200);console.log(await t.ev('new Promise(()=>{})').then(()=>'',e=>e.message));await b.quit()`, { AB_CHROME_MS: '2500' }); ok(/返事をしない/.test(s.o), '返事をしない Chrome は、時間で切り上げる', s);
+    },
+    async 'Chrome が動かない'() { // Chrome の代わりに、すぐ倒れる物を渡す
+      const o = await call(['open', ...start.html], { CHROME: process.execPath }); await ten(o.url); const f = good(path.join(tmp, 'b3'), 'h1{letter-spacing:0}'), dead = { CHROME: process.execPath, NODE_OPTIONS: '' }, c = await call(['check', f], dead); ok(c.status === 'checked' && c.image === null && c.knobs.show.length === 3 && /絵を撮れなかった/.test(c.knobs.notes?.[0]), 'Chrome が倒れても check は JSON を返し、計算で確かめたつまみを出す', c);
+      const p = await call(['propose', o.session, f], dead), v = await look(o.url); ok(p.status === 'shown' && v.stage === 'propose' && Object.keys(v.knobs.use).length === 3 && !v.knobs.use.weight.includes(3), 'Chrome が倒れても、提案は止まらず、つまみも画面に出る', p); await call(['cancel', o.session]);
+    },
+    async '太さの値、同時の撮影'() {
+      const dir = path.join(tmp, 'b4'), f = good(dir), m = path.join(dir, 'mock.html'), was = fs.readFileSync(m, 'utf8'); fs.writeFileSync(m, was.replace('--w-title:850', '--w-title:heavy')); const r = await call(['check', f]); ok(/「heavy」が、100〜900の数字ではない/.test(r.knobs?.off?.['文字の太さ']) && !/:root にない/.test(JSON.stringify(r.knobs)), '太さが読めない時は、本当の訳を返す', r);
+      const b = await chrome(), ts = await Promise.all([1, 2, 3, 4].map(() => b.tab(1440, 810))); try { for (const t of ts) await t.go(pathToFileURL(m).href); const end = Date.now() + 25000, all = Promise.all(ts.flatMap((t, i) => [0, 1, 2].map(async k => { const q = path.join(shots, `p${i}${k}.png`); await t.shot(q); return fs.statSync(q).size > 1000; }))); const r = await Promise.race([all, sleep(25000).then(() => null)]); ok(r?.every(Boolean) && Date.now() < end, '1つの Chrome で4つの画面を同時に撮っても、止まらない', r); } finally { await b.quit(); }
+    },
+  };
+  const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await j[1]().catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go()]);
+}
+
+await { rule, screen, chat, knobs, box }[part]().catch(e => ok(false, '途中で止まった', e.stack)); console.log(`${part} ${n - bad}/${n} 通過　${((Date.now() - began) / 1000).toFixed(1)}秒`);
 for (const l of ['mini/picker/designs']) try { fs.unlinkSync(path.join(tmp, l)); } catch {} // つなぎの先（見本）を消さないよう、先に外す
 if (process.env.CHOICE_SHOTS) fs.cpSync(tmp, process.env.CHOICE_SHOTS, { recursive: true, filter: () => true }); await erase(tmp); process.exit(bad ? 1 : 0);

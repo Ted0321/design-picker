@@ -19,7 +19,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { PICKER, TEMP as DIR, tempDir, slash, say, fail, designs, dealer, parse, picked, seen as shown, drop } from './lib.mjs';
+import { BOXED, PICKER, TEMP as DIR, tempDir, slash, say, fail, designs, dealer, parse, picked, seen as shown, drop } from './lib.mjs';
 
 const ME = fileURLToPath(import.meta.url), [cmd = 'help', ...rest] = process.argv.slice(2), sleep = ms => new Promise(r => setTimeout(r, ms));
 const opt = (n, d) => { const i = rest.indexOf('--' + n); return i < 0 ? d : rest[i + 1]; }, arg = rest.find((x, i) => !x.startsWith('--') && !(i && rest[i - 1].startsWith('--')));
@@ -87,6 +87,7 @@ async function serve(session) {
 // ---- 呼ぶ側 ----
 function browse(url) { // 既定のブラウザで開く。DESIGN_PICKER_BROWSER に JSON の配列で命令を入れると、それを使う
   let c; try { c = JSON.parse(process.env.DESIGN_PICKER_BROWSER); } catch {}
+  if (!Array.isArray(c) && BOXED) return false; // Codex の囲いの中からは、開けたように見えても開かない
   c = Array.isArray(c) ? c : process.platform === 'win32' ? ['rundll32', 'url.dll,FileProtocolHandler'] : process.platform === 'darwin' ? ['open'] : ['xdg-open'];
   return new Promise(done => { const p = spawn(c[0], [...c.slice(1), url], { detached: true, stdio: 'ignore', windowsHide: true }); p.once('error', () => done(false)); p.once('exit', code => done(!code)); setTimeout(() => done(true), 1500); p.unref(); });
 }

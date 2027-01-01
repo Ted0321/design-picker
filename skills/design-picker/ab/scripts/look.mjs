@@ -7,7 +7,7 @@ import { SCREEN, sleep } from './lib.mjs';
 import { chrome } from './chrome.mjs';
 const JS = fs.readFileSync(path.join(SCREEN, 'knobs.js'), 'utf8'), STEPS = [-3, -2, -1, 0, 1, 2, 3]; new Function(JS)(); export const KNOBS = globalThis.KNOBS;
 // 絵に、つまみの仕組みを足す。書体は、届くのを待たせずに読む
-export const wire = (html, pos) => { html = html.replace(/<link\b(?=[^>]*fonts\.googleapis\.com\/css)(?![^>]*media=)/gi, `<link media="print" onload="this.media='all'"`); const s = `<script>${JS}\nwindow.KNOB=KNOBS.run();${pos ? `KNOB.set(${JSON.stringify(pos)});` : ''}</script>`, i = html.toLowerCase().lastIndexOf('</body>'); return i < 0 ? html + s : html.slice(0, i) + s + html.slice(i); };
+export const wire = (html, pos) => { html = html.replace(/<link\b(?=[^>]*fonts\.googleapis\.com\/css)(?![^>]*media=)/gi, `<link media="print" onload="this.media='all'" onerror="this.remove()"`); const s = `<script>${JS}\nwindow.KNOB=KNOBS.run();${pos ? `KNOB.set(${JSON.stringify(pos)});` : ''}</script>`, i = html.toLowerCase().lastIndexOf('</body>'); return i < 0 ? html + s : html.slice(0, i) + s + html.slice(i); };
 // 書体が届かない時も、8秒で切り上げて代わりの書体のまま見る
 const visit = async (t, f) => { await t.s('Page.navigate', { url: pathToFileURL(f).href }); await t.until(`location.protocol!=='about:'&&document.readyState!=='loading'&&(window.KNOB||!${/\.html$/.test(f)})`, 15000); await t.ev(`(async()=>{const e=Date.now()+8000,z=()=>new Promise(r=>setTimeout(r,60));while(Date.now()<e&&[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.media==='print'))await z();await z();while(Date.now()<e&&document.fonts&&document.fonts.status!=='loaded')await z()})()`); };
 // 絵の中の文字の、場所と色。飾りの後ろに隠れた文字も見つける
@@ -32,7 +32,7 @@ export async function examine(file, png) {
     if (html) fs.writeFileSync(temp, wire(fs.readFileSync(file, 'utf8'))); const src = html ? temp : file, fresh = async b => { const judge = await b.tab(200, 200); await judge.ev(JUDGE); const t = await b.tab(1440, 810); t.judge = judge; await visit(t, src); await t.ev(`for(const a of document.getAnimations())try{a.finish()}catch{}`); return t; };
     const more = html ? [1].map(async () => fresh(await hire())) : [], first = await fresh(b); more.forEach(m => m.catch(() => {})); await sleep(250); await first.shot(png); if (!html) return { image: png, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } };
     const { base, deco } = await first.ev('({base:KNOB.base,deco:KNOB.deco})'), off = {}, use = { light: STEPS, weight: STEPS, lively: STEPS }, no = (k, why) => { off[k] = why; use[k] = [0]; };
-    if (!base.bg || !base.text) no('light', '--bg と --text（#rrggbb）が :root にない'); if (!base['w-title']) no('weight', '--w-title（100〜900）が :root にない'); if (!deco.some(d => d < 0) || !deco.some(d => d > 0)) no('lively', '消せる飾り data-deco="-1〜-3" と、足す飾り data-deco="1〜3" の両方が要る');
+    if (!base.bg || !base.text) no('light', '--bg と --text（#rrggbb）が :root にない'); if (!base['w-title']) no('weight', base.odd || '--w-title（100〜900の数字）が :root にない'); delete base.odd; if (!deco.some(d => d < 0) || !deco.some(d => d > 0)) no('lively', '消せる飾り data-deco="-1〜-3" と、足す飾り data-deco="1〜3" の両方が要る');
     if (Object.keys(off).length === 3) return { image: png, base, use: {}, off };
     // 1. 置き場所：太さと、足した飾り。はみ出し、切れ、文字どうしの重なり、飾りの下に隠れるのを見る
     const texts = async (t, p) => { await t.ev(`KNOB.set(${JSON.stringify(p)})`); return t.ev(TEXTS); }, start = await texts(first, {}), was = new Set(), notes = [], bad = []; start.forEach((a, i) => start.forEach((c, j) => { if (i < j && hit(a, c)) was.add(a.t + '|' + c.t); }));
@@ -53,6 +53,13 @@ export async function examine(file, png) {
     const faces = []; for (const [k, v] of [['light', -1], ['light', 1], ['lively', 1]]) if (use[k]) { const n = v < 0 ? Math.min(...use[k]) : Math.max(...use[k]), to = png.replace(/\.png$/, `.${k}${n}.png`); await first.ev(`KNOB.set(${JSON.stringify({ [k]: n })})`); await sleep(60); await first.shot(to); faces.push(to); } // 書いた人が、真ん中では見えない所も見られるように
     return { image: png, ends: faces, base, use, off, notes };
   } finally { await Promise.all(crew.map(b => b.quit())); try { fs.unlinkSync(temp); } catch {} }
+}
+// 絵を撮れない時の代わり。書かれた値だけを計算で確かめ、はみ出しが分からない分、太くするのは1段までにする
+export function rough(html, e) {
+  const base = KNOBS.read(k => html.match(new RegExp(`--${k}\\s*:\\s*([^;}]+)`))?.[1]), deco = [...html.matchAll(/data-deco\s*=\s*["']?(-?[1-3])/g)].map(m => +m[1]), use = {}; delete base.odd;
+  const fair = light => { const o = KNOBS.at(base, { light }); return Object.entries(KNOBS.PAIRS).every(([k, on]) => !o[k] || on.every(g => !o[g] || KNOBS.ratio(o[k], o[g]) >= 4.5)); }, both = a => a.some(v => v < 0) && a.some(v => v > 0);
+  if (base.bg && base.text && both(STEPS.filter(fair))) use.light = STEPS.filter(v => !v || fair(v)); if (base['w-title']) use.weight = [-2, -1, 0, 1].filter(v => v >= 0 || base['w-title'] > 300); if (both(deco)) use.lively = STEPS; if (!use.weight?.includes(-1)) delete use.weight;
+  return { image: null, base, use, off: {}, notes: ['絵を撮れなかったので、つまみは計算だけで確かめた（' + String(e?.message || e).slice(0, 120) + '）。画像で確かめていないと伝える'] };
 }
 // 決まった位置の絵を撮る
 export async function portrait(file, pos, to) { fs.writeFileSync(to + '.html', wire(fs.readFileSync(file, 'utf8'), pos)); const b = await chrome({ gpu: false }); try { const t = await b.tab(1440, 810); await visit(t, to + '.html'); await sleep(250); await t.shot(to + '.png'); } finally { await b.quit(); } return { html: to + '.html', image: to + '.png' }; }
