@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-06-ja",
+  "name": "名札の付く箱",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "絵や物が主役",
+  "catch": "どこ？と聞くと、箱が光って名札が答える",
+  "use": "備品や倉庫の置き場所の案内、持ち出しの記録",
+  "themes": [
+    {
+      "id": "",
+      "name": "板の間と朱",
+      "tone": "#2d2823"
+    },
+    {
+      "id": "a",
+      "name": "灰色の床と青",
+      "tone": "#dce4e6"
+    },
+    {
+      "id": "b",
+      "name": "緑の床と黄",
+      "tone": "#f2c230"
+    }
+  ],
+  "source": {
+    "name": "AI Lands on the Object",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

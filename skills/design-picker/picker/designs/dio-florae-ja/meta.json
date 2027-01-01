@@ -1,0 +1,33 @@
+{
+  "id": "dio-florae-ja",
+  "name": "粒の花",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "粒の花が散って、次の季節の花になる",
+  "use": "植物や香りの店、季節の案内、贈り物",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りの紙",
+      "tone": "#f5f0e6"
+    },
+    {
+      "id": "a",
+      "name": "夜の温室",
+      "tone": "#12211f"
+    },
+    {
+      "id": "b",
+      "name": "薄紅",
+      "tone": "#f3c4c4"
+    }
+  ],
+  "source": {
+    "name": "Florae（Dioramas）",
+    "author": "Blendi（blendi-remade）",
+    "url": "https://github.com/blendi-remade/dioramas",
+    "license": "MIT",
+    "revision": "868539fb5b64a843071a2247d5d8bacb706a07b1"
+  }
+}
