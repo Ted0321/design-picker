@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稟議は、3行。（架空の例）</title>
+<!-- 原案: huashu-design の様式見本 / alchaincyf（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は後から差し替える（通信が遅くても、手元の書体ですぐ読めて操作できる） -->
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@700;900&family=Archivo:wght@900&family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@700;900&family=Archivo:wght@900&family=DotGothic16&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ══ このデザインの色・書体・構図 ══ */
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ol,figure) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck h1, .deck h2 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --ground:#FF4500; --on:#000; --win:#FFF6D8; --win2:#fff; --ink:#000; --shade:#000; --strike:#FF4500; --pop:#FFE01B; --num:#FFF6D8; --lamp:#39FF14; --stage: var(--ground); }
+  :root[data-theme="a"] { --ground:#55C5F7; --on:#08131F; --win:#FFFDF2; --win2:#FFD9E8; --ink:#08131F; --shade:#08131F; --strike:#FF2E74; --pop:#FF8CBD; --num:#FFFDF2; --lamp:#7DF3FF; } /* 水色 */
+  :root[data-theme="b"] { --ground:#1A1326; --on:#F5EEFF; --win:#C9FF3D; --win2:#F5EEFF; --ink:#0B0712; --shade:#FF3DA0; --strike:#E6007A; --pop:#FF8A1F; --num:#fff; --lamp:#C9FF3D; } /* 夜の黄緑 */
+  .deck section { background: var(--ground); color: var(--ink); font: 700 22px/1.65 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; overflow: hidden; }
+  .dg { font-family: 'Dela Gothic One','Zen Kaku Gothic New','Yu Gothic UI',sans-serif; font-weight: 400; letter-spacing: -.03em; }
+  .n { font-family: Archivo,'Arial Black','Dela Gothic One',sans-serif; font-weight: 900; letter-spacing: -.06em; line-height: .9; font-variant-numeric: tabular-nums; }
+  /* 窓：太い枠、黒い帯、ずれた影。傾きは --r */
+  .win { position: absolute; background: var(--win); border: 5px solid var(--ink); box-shadow: 10px 10px 0 var(--shade); rotate: var(--r, 0deg); } .win.w { background: var(--win2); }
+  .deck .bar { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: var(--win); font: 400 20px/1 DotGothic16,'Zen Kaku Gothic New',monospace; padding: 7px 12px 11px; letter-spacing: .04em; } .bar i { display: flex; gap: 7px; } .bar i b { width: 18px; height: 18px; border: 2.5px solid var(--win); } .bar i b:first-child { border-width: 0 0 4px; } .bar i b:last-child { background: linear-gradient(45deg, transparent 43%, var(--win) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--win) 43% 57%, transparent 57%); border: 0; }
+  .active .win { animation: pop .42s cubic-bezier(.2,1.5,.4,1) both; animation-delay: var(--d, 0s); } @keyframes pop { from { opacity: 0; scale: .7; } }
+  .big { position: absolute; color: var(--num); -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; text-shadow: 11px 11px 0 var(--shade); rotate: var(--r, 0deg); white-space: nowrap; } .active .big { animation: slam .45s .25s cubic-bezier(.2,1.4,.4,1) both; } @keyframes slam { from { opacity: 0; scale: 1.8; } }
+  .big .dg { -webkit-text-stroke: 9px var(--ink); } .lab { position: absolute; color: var(--on); font-weight: 900; rotate: var(--r, 0deg); }
+  .stk { position: absolute; display: grid; place-items: center; text-align: center; border: 5px solid var(--ink); border-radius: 50%; background: var(--pop); box-shadow: 8px 8px 0 var(--shade); rotate: 12deg; font-weight: 900; line-height: 1.3; }
+  .deck .cnt { position: absolute; background: var(--ink); color: var(--lamp); font: 400 21px/1 DotGothic16,'Zen Kaku Gothic New',monospace; padding: 10px 16px 13px; rotate: -2deg; letter-spacing: .06em; } [data-theme="b"] .cnt { box-shadow: 0 0 0 2px var(--lamp); }
+  s { text-decoration: none; position: relative; display: inline-block; } s::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: .17em; background: var(--strike); rotate: -5deg; transform-origin: 0 50%; } .active s::after { animation: growX .3s .6s both; } .hl { background: var(--pop); padding: 0 .22em; }
+  .cur { position: absolute; width: 62px; } .cur path { fill: #fff; stroke: #000; stroke-width: 1; }
+  /* 2枚目：はねる窓。位置は JavaScript */
+  .mini { position: absolute; width: 168px; height: 124px; border: 4px solid var(--ink); background: var(--win); } .mini::before { content: ""; display: block; height: 22px; background: var(--ink); } .mini::after { content: ""; display: block; margin: 14px 14px 0; height: 52px; background: repeating-linear-gradient(0deg, var(--ink) 0 4px, transparent 4px 14px); opacity: .3; } .mini.on { background: var(--pop); } [data-theme="b"] .mini { background: #F5EEFF; } [data-theme="b"] .mini.on { background: var(--win); } .mini.on::after { opacity: 1; } .mini b { position: absolute; right: 8px; bottom: 2px; font-size: 32px; line-height: 1.2; } .active .mini { animation: pop .25s both; }
+  /* 3枚目：18日の進み具合 */
+  .days { display: grid; grid-template-columns: repeat(18,1fr); gap: 7px; border: 5px solid var(--ink); padding: 8px; background: #fff; } .days i { height: 124px; background: var(--ink); } .days i.a { background: #fff; border: 5px solid var(--ink); } .days i.b { background: repeating-linear-gradient(135deg, var(--ink) 0 5px, #fff 5px 12px); } .days i.c { background: var(--strike); } .active .days i { animation: pop .25s both; animation-delay: calc(var(--k) * .05s); }
+  .key { display: flex; font-size: 24px; font-weight: 900; line-height: 1.35; } .key > span { border-top: 5px solid var(--ink); margin-top: 12px; padding-top: 8px; } .key small { display: block; font-size: 19px; font-weight: 700; }
+  /* 4枚目 */ .rows li { display: flex; gap: 20px; align-items: baseline; border-bottom: 4px solid var(--ink); padding: 8px 0 13px; } .rows .n { font-size: 84px; width: 54px; color: var(--strike); } [data-theme="b"] .rows .n { color: var(--ink); } .rows h3 { font-size: 23px; font-weight: 900; line-height: 1.4; } .rows p { font-size: 42px; line-height: 1.3; }
+  .key3 { position: absolute; border: 5px solid var(--ink); background: var(--win2); box-shadow: 8px 8px 0 var(--shade); padding: 12px 24px 15px; width: 360px; } .key3 b { font-size: 33px; line-height: 1.3; display: block; } .key3 span { font-size: 20px; line-height: 1.5; display: block; }
+  /* 5枚目 */ .ok { display: inline-block; border: 5px solid var(--ink); background: #fff; font-size: 34px; line-height: 1; padding: 17px 42px 21px; box-shadow: 7px 7px 0 var(--ink); } .ok.y { background: var(--pop); }
+  @media (min-width: 701px) { .ctl { left: auto; right: 20px; bottom: 12px; transform: none; } } .ctl { background: #000; box-shadow: 0 0 0 2px #fff; } html, body { overscroll-behavior-x: none; }
+</style>
+</head>
+<body>
+<div class="scr"><main class="deck" data-deck>
+<!-- 1 表紙 -->
+<section class="active"><div class="win" style="--r:-3deg;left:62px;top:64px;width:838px"><p class="bar"><span>稟議のしかた.exe</span><i aria-hidden="true"><b></b><b></b><b></b></i></p><div style="padding:26px 38px 32px"><h1 class="dg" style="font-size:142px;line-height:1.13"><span style="display:block" data-w="477">稟議は、</span><span style="display:block" data-w="689"><s>39枚</s>3行。</span></h1><p style="font-size:27px;line-height:1.6;margin-top:16px">何をしたいか。いくらかかるか。だめなら、どう戻すか。<br>社長まで上がる紙も、これだけにします。</p></div></div>
+<div class="stk" style="left:812px;top:42px;width:196px;height:196px;font-size:29px;--d:.2s"><span>4月から<br>全社で<br>やります</span></div>
+<p class="big n" style="--r:4deg;left:872px;top:300px;font-size:232px" data-w="509">87%</p><p class="lab" style="--r:4deg;left:930px;top:536px;font-size:38px;line-height:1.35">は、だれにも<br>読まれていなかった</p>
+<div class="win w" style="--r:1.5deg;--d:.15s;left:118px;top:628px;width:662px"><p class="bar"><span>調べた結果.txt</span><i aria-hidden="true"><b></b></i></p><p style="padding:13px 22px 17px;font-size:23px">昨年の稟議<b class="hl">1,204件</b>を開いた記録から。<br>1件は平均39枚。最後まで開かれたのは5枚。</p></div>
+<p class="cnt" style="right:54px;bottom:42px">なぎさ製麺 総務部（架空の会社）</p></section>
+<!-- 2 課題 -->
+<section><div id="fly" role="img" aria-label="39枚の窓が、はねながら並ぶ。色の付いた5枚だけが読まれていた"></div>
+<h2 class="dg ab" style="left:520px;top:54px;font-size:104px;line-height:1.18;color:var(--on)"><span style="display:block" data-w="629">39枚出して、</span><span style="display:block" data-w="841">読まれたのは5枚。</span></h2>
+<p class="ab" style="left:528px;top:316px;font-size:25px;color:var(--on)">残りの34枚は、付けないと不安だから付いていた。</p>
+<p class="ab" style="left:38px;top:222px;font-size:22px;line-height:1.35;font-weight:900;color:var(--on)">読まれた<br>5枚</p></section>
+<!-- 3 数字とグラフ -->
+<section><h2 class="dg ab" style="left:72px;top:50px;font-size:100px;line-height:1.2;color:var(--on)"><span style="display:block" data-w="577">18日のうち、</span><span style="display:block" data-w="809">半分以上は「待つ」。</span></h2>
+<div class="win" style="--r:-1.5deg;left:72px;top:352px;width:948px"><p class="bar"><span>承認しています…</span><i aria-hidden="true"><b></b><b></b><b></b></i></p><div style="padding:30px 32px 30px"><div class="days" id="days" role="img" aria-label="稟議1件の18日。書く3日、直す4日、待つ11日"></div><p class="key"><span style="width:152px;margin-right:9px">書く 3日</span><span style="width:203px;margin-right:9px">直す 4日</span><span style="flex:1;border-color:var(--strike)">待つ 11日<small>机の上で、次の人の番が来るのを待っている</small></span></p></div></div>
+<p class="big n" style="--r:5deg;left:972px;top:372px;font-size:276px" data-w="463">11<span class="dg" style="font-size:120px;letter-spacing:0">日</span></p>
+<p class="lab" style="left:76px;bottom:38px;font-size:20px">稟議を出してから決まるまで、1件の平均。2026年の1,204件（架空の例）</p></section>
+<!-- 4 進め方 -->
+<section><h2 class="dg ab" style="left:72px;top:44px;font-size:96px;line-height:1.2;color:var(--on)" data-w="825">書くのは、これだけ。</h2>
+<div class="win" style="--r:-1.5deg;left:72px;top:186px;width:866px"><p class="bar"><span>3行.txt</span><i aria-hidden="true"><b></b><b></b><b></b></i></p><ol class="rows" style="padding:2px 34px 12px"><li><b class="n">1</b><div><h3>何をしたいか</h3><p class="dg">ゆで釜のふたを、軽くする。</p></div></li><li><b class="n">2</b><div><h3>いくらかかるか</h3><p class="dg">8枚で、96万円。</p></div></li><li style="border:0"><b class="n">3</b><div><h3>だめなら、どう戻すか</h3><p class="dg">元のふたを、2か月残しておく。</p></div></li></ol></div>
+<p class="lab" style="left:1000px;top:196px;font-size:26px;line-height:1.4">返事は48時間以内に、<br>3つのどれか。</p>
+<div class="key3" style="left:1000px;top:292px;rotate:2deg;background:var(--pop)"><b class="dg">やろう</b><span>その日から動いてよい</span></div><div class="key3" style="left:1022px;top:432px;rotate:-1.5deg"><b class="dg">ひとつ聞く</b><span>質問は1回だけ。10分で話す</span></div><div class="key3" style="left:1000px;top:572px;rotate:1deg"><b class="dg">今はやめる</b><span>理由も1行で返す</span></div>
+<svg class="cur" style="left:1292px;top:350px" viewBox="0 0 12 19" aria-hidden="true"><path d="M1 1v14l3.4-3 2.2 5.4 2.3-1L6.800 11.200H11z"/></svg>
+<p class="lab" style="left:76px;bottom:26px;font-size:20px;line-height:1.3">100万円を超える時は、見積もりを1枚だけ足す（架空の例）</p></section>
+<!-- 5 締め -->
+<section><div class="win w" style="--r:5deg;left:452px;top:96px;width:900px;height:420px"><p class="bar"><span>確認</span></p></div><div class="win w" style="--r:2deg;--d:.08s;left:300px;top:122px;width:900px;height:440px"><p class="bar"><span>確認</span></p></div>
+<div class="win" style="--r:-2.5deg;--d:.16s;left:112px;top:128px;width:966px"><p class="bar"><span>4月1日からの約束</span><i aria-hidden="true"><b></b></i></p><div style="padding:30px 46px 46px"><h2 class="dg" style="font-size:118px;line-height:1.18"><span style="display:block" data-w="504">4行目は、</span><span style="display:block" data-w="851">もう読みません。</span></h2><p style="font-size:26px;margin:14px 0 28px">長い稟議は、部長がその場で本人に返します。<br>3月の部長会で、この決まりにしてよいかを決めてください。</p><span class="ok y dg">はい</span><span class="ok dg" style="margin-left:26px">もちろん、はい</span></div></div>
+<svg class="cur" style="left:318px;top:606px;width:84px" viewBox="0 0 12 19" aria-hidden="true"><path d="M1 1v14l3.400-3 2.200 5.400 2.300-1L6.800 11.200H11z"/></svg>
+<div class="stk" style="left:1086px;top:452px;width:250px;height:250px;font-size:27px;--d:.3s"><span>18日が<br><b class="n" style="font-size:96px">3</b><b class="dg" style="font-size:44px">日</b><br>になる見込み</span></div>
+<p class="cnt" style="left:118px;bottom:36px">試した製造2課では、平均2.8日（架空の例）</p></section>
+</main></div>
+<script>
+  (function () {
+    // 39枚の窓。はじめの5枚が、読まれた紙。床（y=640）で2回はねる
+    var o = '', B = [[-9, 11, 560], [11, 27, 236], [27, 40, 120]]; for (var i = 0; i < 39; i++) { var b = B[i <= 11 ? 0 : i <= 27 ? 1 : 2], u = (i - b[0]) / (b[1] - b[0]) * 2 - 1, y = 640 - b[2] * (1 - u * u); o += '<div class="mini' + (i < 5 ? ' on' : '') + '" style="left:' + (38 + i * 31.400).toFixed(0) + 'px;top:' + y.toFixed(0) + 'px;animation-delay:' + (i * .022).toFixed(2) + 's">' + (i === 38 ? '<b class="n">' + (i + 1) + '</b>' : '') + '</div>'; } document.getElementById('fly').innerHTML = o;
+    // 18日：書く3、直す4、待つ11
+    o = ''; for (i = 0; i < 18; i++) o += '<i class="' + (i < 3 ? 'a' : i < 7 ? 'b' : 'c') + '" style="--k:' + i + '"></i>'; document.getElementById('days').innerHTML = o;
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

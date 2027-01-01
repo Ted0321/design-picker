@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塗っても急がず、三日おいてから包む（架空の例）</title>
+<!-- 原案: li-talk-skills の雑誌の様式（magazine） / xiaoli1999, Apache-2.0. 元から変更してある。変えた点は SOURCE.md、作者表示は NOTICE -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Noto+Serif+Display:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Noto+Serif+Display:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  html, body { overscroll-behavior-x: none; }
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,dt) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { overflow: visible; display: block; }
+  .deck h1, .deck h2, .deck h3 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --bg:#EBE2CF; --slip:#FBF8F0; --ink:#1C1A17; --sub:#57503F; --c1:#1F4B3B; --c2:#DF4F26; --on1:#FBF8F0; --on2:#FFFFFF; --tape:#D6C499; --fold:rgba(70,50,20,.3); --lit:rgba(255,255,255,.55); --hot:#9C2D0F; --stage:#D8CDB6; }
+  :root[data-theme="a"] { --bg:#1C2A4C; --slip:#F5EBD3; --ink:#F7EFDC; --sub:#BBC4DA; --c1:#F4D9A0; --c2:#E8506E; --on1:#1C2A4C; --on2:#FFFFFF; --tape:#8FA3C8; --fold:rgba(0,0,0,.5); --lit:rgba(255,255,255,.09); --hot:#FF8B9F; --stage:#131D38; } /* 紺の紙 */
+  :root[data-theme="b"] { --bg:#F5C93F; --slip:#FFF9E4; --ink:#1B1B1B; --sub:#564409; --c1:#163E8C; --c2:#E3402A; --on1:#FFF9E4; --on2:#FFFFFF; --tape:#F0A58C; --fold:rgba(120,70,0,.38); --lit:rgba(255,255,255,.5); --hot:#861808; --stage:#DDAF25; } /* 黄の紙 */
+  .deck section { color: var(--ink); font: 500 21px/1.7 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; background: linear-gradient(90deg,transparent 46%,var(--fold) 49.85%,var(--lit) 50.05%,var(--lit) 50.3%,transparent 53%), radial-gradient(120% 120% at 50% 45%,transparent 60%,rgba(60,40,10,.14)) , var(--bg); }
+  .deck section::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .32; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .m { font-family: 'Kaisei Tokumin','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 800 !important; line-height: 1.34; }
+  .no { font-family: 'Noto Serif Display','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 600; line-height: .8; color: var(--c1); text-shadow: .026em .018em 0 var(--c2); letter-spacing: -.02em; white-space: nowrap; }
+  .hd { position: absolute; left: 80px; right: 80px; top: 30px; height: 42px; display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 700; border-bottom: 3px solid var(--ink); } .hd::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 1px; background: var(--ink); } .hd b { margin-left: auto; font-variant-numeric: tabular-nums; } .hd i { font-style: normal; color: var(--hot); }
+  .tg { display: inline-block; background: var(--c1); color: var(--on1); font-weight: 700; font-size: 18px; line-height: 1; padding: 7px 11px 8px; white-space: nowrap; }
+  .hd .tg { font-size: 17px; padding: 5px 9px 6px; }
+  .ft { position: absolute; left: 80px; right: 80px; bottom: 26px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.4; color: var(--sub); } .ft b { color: var(--hot); margin-right: 10px; }
+  .hl { display: inline-block; background: var(--c2); color: var(--on2); padding: 0 .16em; margin: 0 .04em; clip-path: polygon(0 9%,38% 4%,100% 0,98.6% 34%,100% 62%,98.8% 100%,46% 97%,1% 100%,0 64%,1.2% 40%); }
+  .sl { position: absolute; background: var(--slip); color: #1C1A17; box-shadow: 0 2px 3px rgba(40,25,5,.22), 0 14px 26px -10px rgba(40,25,5,.45); padding: 22px 28px; rotate: var(--ro,0deg); } .sl::before { content: ""; position: absolute; width: 92px; height: 28px; left: -22px; top: -16px; rotate: -9deg; background: var(--tape); opacity: .9; clip-path: polygon(0 0,100% 0,97% 20%,100% 40%,97% 60%,100% 80%,97% 100%,3% 100%,0 80%,3% 60%,0 40%,3% 20%); }
+  .sl h3 { font-size: 29px; line-height: 1.4; } .sl p { font-size: 20px; line-height: 1.6; color: #4A4438; } .sl.g { background: var(--c1); color: var(--on1); } .sl.g p { color: inherit; }
+  .rl { position: absolute; height: 7px; border: solid var(--ink); border-width: 3px 0 1px; } h2.m { position: absolute; left: 80px; top: 104px; font-size: 52px; }
+  .k { stroke: #1C1A17; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .n { fill: none; } .w { fill: #FBF8F0; } .f1 { fill: var(--i1); } .f2 { fill: var(--c2); } .wd { fill: #E9C793; } .wd2 { fill: #CFA468; } :root { --i1:#1F4B3B; } :root[data-theme="a"] { --i1:#3D568F; } :root[data-theme="b"] { --i1:#163E8C; }
+  .active .st { animation: stick .5s calc(var(--d,0)*.12s + .1s) cubic-bezier(.2,1.3,.4,1) both; } @keyframes stick { from { opacity: 0; translate: 0 -16px; rotate: 3deg; } }
+  .active .no.mv { animation: reg .7s .05s ease-out both; } @keyframes reg { from { text-shadow: .09em .06em 0 var(--c2); } }
+  .nf .no { letter-spacing: -.06em; } .nf .m { letter-spacing: -.04em; }
+  .ch text { font: 700 19px 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',sans-serif; fill: var(--ink); } .ch .ax { font-weight: 500; fill: var(--sub); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="dot" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="5.5" cy="5.500" r="3.4" style="fill:var(--c2)"/></pattern>
+  <pattern id="dot1" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.1" fill="#1C1A17" opacity=".42"/></pattern>
+  <!-- はけ助：塗りばけの案内役 -->
+  <g id="hake"><path d="M-34 -62H34V-20L40 54H-40L-34 -20Z" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M-10 -110H10V-60H-10Z" fill="#fff" stroke="#fff" stroke-width="18"/>
+    <path d="M-9 -112Q0 -120 9 -112V-62H-9Z" class="k wd2"/><circle cy="-102" r="3" fill="#1C1A17"/><path d="M-34 -62H34V-26H-34Z" class="k" fill="#C9C3B4"/><path d="M-26 -54H-26M26 -54H26M-26 -34H-26M26 -34H26" class="k" style="stroke-width:5"/>
+    <path d="M-34 -26H34L40 46L30 54L22 46L12 55L2 46L-8 55L-18 46L-28 54L-40 46Z" class="k f2"/><circle cx="-13" cy="0" r="4.200" fill="#1C1A17"/><circle cx="13" cy="0" r="4.2" fill="#1C1A17"/><path d="M-9 13Q0 23 9 13" class="k n"/></g>
+</defs></svg>
+<main class="scr"><div class="deck">
+
+<section class="p1 active">
+  <div class="hd"><span class="tg">特集</span><i>›</i><span>包むまでの三日間</span><b>1 / 5 頁</b></div>
+  <span class="tg ab" style="left:80px;top:106px;rotate:-2deg;font-size:25px;padding:9px 14px 11px">数字で読む</span>
+  <div class="no mv ab" style="left:84px;top:214px;font-size:470px" aria-hidden="true"><span data-w="500">72</span></div>
+  <div class="m ab" style="left:572px;top:196px;font-size:58px;line-height:1.12;color:var(--c1);text-shadow:3px 2px 0 var(--c2)">時<br>間</div>
+  <p class="m ab" style="left:92px;top:632px;font-size:33px">塗った天板が、かたまるまで</p>
+  <h1 class="m ab" style="left:790px;top:134px;font-size:76px;line-height:1.46"><span data-w="570">塗っても急ぐな。</span><br><span data-w="570"><span class="hl">三日</span>おいてから</span><br><span data-w="570">包む。</span></h1>
+  <i class="rl ab" style="left:790px;top:494px;width:570px"></i>
+  <p class="ab" style="left:790px;top:518px;font-size:23px;white-space:nowrap"><span class="tg" style="margin-right:12px">編集から</span>早く包むと、天板に跡が残る</p>
+  <div class="sl st" style="left:792px;top:596px;width:440px;--ro:1.2deg"><h3 class="m">かたまったか、どう見る？</h3><p>見えない裏を、爪で軽く押してみる</p></div>
+  <svg class="ab st" style="--d:2;left:1300px;top:650px" width="1" height="1" aria-hidden="true"><use href="#hake" transform="rotate(7)"/></svg>
+  <div class="ft"><span><b>P.01</b>社内の読みもの『つやと木目』第12号</span><span>会社も数字も架空の例です</span></div>
+</section>
+
+<section class="p2" aria-hidden="true">
+  <div class="hd"><span class="tg">調べ</span><i>›</i><span>2026年7月から12月に戻ってきた机</span><b>2 / 5 頁</b></div>
+  <h2 class="m"><span data-w="1200">返ってきた机48台、31台は包み跡だった</span></h2>
+  <svg class="ab" style="left:60px;top:190px" width="640" height="540" viewBox="0 0 640 540" aria-label="梱包材の粒の跡がついた机の天板の絵" role="img">
+    <circle cx="330" cy="250" r="226" fill="url(#dot)"/>
+    <path d="M118 306V500M560 282V470M330 402V530" class="k" style="stroke-width:20;stroke-linecap:butt"/><path d="M118 306V498M560 282V468M330 402V528" style="stroke:#CFA468;stroke-width:14"/>
+    <path d="M40 262L344 372L344 402L40 290Z" class="k wd2"/><path d="M344 372L620 236V264L344 402Z" class="k" fill="#B98A4E"/><path d="M40 262L312 142L620 236L344 372Z" class="k wd"/>
+    <path d="M92 262Q230 220 322 166M140 282Q300 236 402 190M200 304Q360 262 480 212M270 330Q420 284 548 230" class="n" stroke="#B98A4E" stroke-width="2.4"/>
+    <g id="bub"></g>
+    <path d="M312 142L404 62Q520 40 640 96L620 236Z" fill="#fff" opacity=".62"/><path d="M312 142L404 62Q520 40 640 96L620 236" class="k n"/><g id="bub2"></g>
+  </svg>
+  <div class="m ab" style="left:84px;top:206px;font-size:23px;line-height:1.5">気泡の粒が、<br>そのまま写る</div>
+  <div class="no ab" style="left:772px;top:226px;font-size:170px"><span data-w="180">31</span></div><div class="sl st" style="left:968px;top:204px;width:392px;--ro:-.8deg"><h3 class="m">包み跡</h3><p>気泡の形が天板に写って消えない</p></div>
+  <div class="no ab" style="left:852px;top:410px;font-size:124px"><span data-w="130">11</span></div><div class="sl g st" style="--d:1;left:1000px;top:376px;width:360px;--ro:1deg"><h3 class="m">こすれ</h3><p>毛布にすれて、つやが消える</p></div>
+  <div class="no ab" style="left:812px;top:582px;font-size:124px">6</div><div class="sl st" style="--d:2;left:920px;top:546px;width:400px;--ro:-.6deg"><h3 class="m">におい</h3><p>箱を開けた時、塗料がにおう</p></div>
+  <div class="ft"><span><b>P.02</b>数字は台数。合わせて48台</span><span>会社も数字も架空の例です</span></div>
+</section>
+
+<section class="p3" aria-hidden="true">
+  <div class="hd"><span class="tg">測る</span><i>›</i><span>天板のかたさを、半日ごとに測った</span><b>3 / 5 頁</b></div>
+  <h2 class="m"><span data-w="1100">一日目の天板は、かたさ<span class="hl">四割弱</span></span></h2>
+  <svg class="ab ch" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="塗ってからの時間とかたさ。24時間で38パーセント、48時間で74パーセント、72時間で96パーセント"><g id="cv"></g></svg>
+  <div class="no ab" style="left:150px;top:262px;font-size:190px"><span data-w="200">38</span></div><div class="m ab" style="left:366px;top:244px;font-size:42px;color:var(--c1)">％</div>
+  <p class="ab" style="left:154px;top:424px;font-size:20px;line-height:1.5;white-space:nowrap"><b>これまで</b><br>24時間で包んでいた</p>
+  <div class="sl st" style="left:1040px;top:412px;width:300px;--ro:1deg;padding:20px 26px"><div class="no" style="font-size:112px;color:#1F4B3B;color:var(--i1)">96<span class="m" style="font-size:34px;text-shadow:none">％</span></div><p style="margin-top:16px;color:#1C1A17"><b>これから</b><br>72時間たって包む</p></div>
+  <div class="ft"><span><b>P.03</b>塗ってから10日後のかたさを100とした。6枚の平均</span><span>会社も数字も架空の例です</span></div>
+</section>
+
+<section class="p4" aria-hidden="true">
+  <div class="hd"><span class="tg">図解</span><i>›</i><span>塗装室から梱包場まで</span><b>4 / 5 頁</b></div>
+  <h2 class="m"><span data-w="900">待つための手間は、3つだけ</span></h2>
+  <svg class="ab" style="left:0;top:0" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true">
+    <g transform="translate(250 372)"><circle cx="20" cy="-6" r="122" fill="url(#dot)"/><path d="M-150 20L40 -50L170 6L-26 84Z" class="k wd"/><path d="M-150 20V44L-26 110V84ZM-26 84V110L170 30V6Z" class="k wd2"/><path d="M-90 18Q0 -6 50 -36M-40 48Q50 16 110 -12" class="n" stroke="#B98A4E" stroke-width="2.4"/>
+      <path d="M62 6C80 -40 96 -70 120 -92" class="k n"/><g transform="translate(112 -142) rotate(9)"><path d="M-62 0L-40 -32H74V72H-62Z" class="k w"/><circle cx="-38" cy="-8" r="6" class="k f2"/><path d="M-62 72H74V50H-62Z" class="k f2"/></g></g>
+    <g transform="translate(712 372)"><rect x="-150" y="-142" width="300" height="250" class="k f1"/><path d="M-138 -130H138V-58H-138ZM-138 -46H138V26H-138ZM-138 38H138V98H-138Z" fill="#FBF8F0" stroke="#1C1A17" stroke-width="3"/>
+      <path d="M-138 -58H138M-138 26H138M-138 98H138" class="k" style="stroke-width:6"/><g id="racks"></g></g>
+    <g transform="translate(1180 372)"><circle cx="0" cy="-10" r="122" fill="url(#dot)"/><path d="M-160 36H160V74H-160Z" class="k wd2"/><path d="M-160 36L-120 0H196L160 36Z" class="k wd"/><path d="M160 36V74L196 36V0Z" class="k" fill="#B98A4E"/>
+      <path d="M30 18C16 14 10 2 18 -10L66 -78C60 -96 74 -128 112 -140L170 -148L196 -96L150 -50C130 -34 104 -36 92 -40L52 14C46 22 38 22 30 18Z" class="k" fill="#F3CFA9"/><path d="M18 -10C12 0 18 14 30 18L40 2L26 -18Z" class="k" fill="#FFF1E2"/><path d="M92 -40C84 -46 82 -58 88 -66M112 -36C106 -44 106 -54 110 -62" class="k n"/><path d="M164 -154L206 -92L240 -112L196 -174Z" class="k f1"/><path d="M-6 -8L-20 -20M-8 8H-28M14 -28L8 -46" class="k n"/></g>
+  </svg>
+  <div class="ab m" style="left:322px;top:206px;width:110px;rotate:9deg;font-size:20px;line-height:1.3;color:#1C1A17;text-align:center;white-space:nowrap">5日<br>14:20</div>
+  <div class="no ab" style="left:80px;top:528px;font-size:112px">1</div><div class="sl st" style="left:156px;top:524px;width:314px;--ro:-.8deg"><h3 class="m">札をつける</h3><p>塗り終えた時刻を書いて天板に下げる</p></div>
+  <div class="no ab" style="left:524px;top:560px;font-size:112px">2</div><div class="sl g st" style="--d:1;left:606px;top:552px;width:318px;--ro:.8deg"><h3 class="m">棚で三日待つ</h3><p>上の段から入れ、一日ごとに下へ移す</p></div>
+  <div class="no ab" style="left:964px;top:528px;font-size:112px">3</div><div class="sl st" style="--d:2;left:1046px;top:524px;width:314px;--ro:-.6deg"><h3 class="m">裏を爪で押す</h3><p>へこんだら、もう半日待ってから包む</p></div>
+  <div class="ft"><span><b>P.04</b>手順は試しの一か月で見直す</span><span>会社も数字も架空の例です</span></div>
+</section>
+
+<section class="p5" aria-hidden="true">
+  <div class="ab" style="left:0;top:0;width:842px;height:810px;background:var(--c1);clip-path:polygon(0 0,97.5% 0,98.6% 8%,97.2% 17%,98.8% 27%,97.6% 38%,99% 48%,97.4% 60%,98.4% 70%,97% 82%,98.2% 92%,97.2% 100%,0 100%)"></div>
+  <svg class="ab" style="left:0;top:0" width="840" height="810" viewBox="0 0 840 810" aria-hidden="true"><circle cx="596" cy="640" r="150" fill="url(#dot)"/><g transform="translate(590 636) rotate(-8) scale(1.5)"><use href="#hake"/></g><path d="M478 560Q452 540 448 506M712 560Q740 536 742 502" stroke="var(--on1)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+  <span class="tg ab" style="left:84px;top:80px;rotate:-2deg;font-size:25px;padding:9px 14px 11px;background:var(--c2);color:var(--on2)">お願い</span>
+  <h2 class="m" style="left:80px;top:164px;font-size:112px;line-height:1.34;color:var(--on1)"><span data-w="690">三日待つ棚を</span><br><span data-w="690">6台ください</span></h2>
+  <p class="ab" style="left:88px;top:510px;font-size:23px;color:var(--on1);white-space:nowrap">1台に天板が8枚。<br>三日分の48枚を置けます。</p>
+  <div class="ab" style="left:900px;top:72px;width:460px;border-bottom:3px solid;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><span class="m" style="font-size:36px">つやと木目</span><b style="font-size:18px">5 / 5 頁</b></div>
+  <div class="no ab mv" style="left:898px;top:166px;font-size:250px"><span data-w="270">48</span></div><div class="m ab" style="left:1180px;top:290px;font-size:46px;color:var(--c1);white-space:nowrap">万円</div>
+  <p class="ab" style="left:902px;top:392px;font-size:21px;line-height:1.6">棚6台の値段。包み跡を直すのに<br>半年でかかった49万6千円と、ほぼ同じ。</p>
+  <div class="sl st" style="left:904px;top:496px;width:452px;--ro:-.7deg"><dl style="display:grid;grid-template-columns:92px 1fr;gap:8px 12px;font-size:21px;line-height:1.5"><dt><b>決める日</b></dt><dd>1月20日の製造会議</dd><dt><b>置き場</b></dt><dd>塗装室の東の壁ぎわ</dd><dt><b>始める日</b></dt><dd>2月15日、机の天板から</dd></dl></div>
+  <div class="ft" style="left:904px"><span>直し代は1台1万6千円、31台分</span><span>架空の例です</span></div>
+</section>
+</div></main>
+<script>
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, o = '', i, j;
+    // 2 梱包の粒の跡：天板の平行四辺形の上に並べる
+    for (i = 1; i < 9; i++) for (j = 1; j < 9; j++) { var u = i / 9.6, v = j / 9.6, x = 40 + 272 * u + 304 * v, y = 262 - 120 * u + 110 * v; if (u > .2 || v > .1) o += '<ellipse cx="' + (x + 2) + '" cy="' + (y + 2) + '" rx="13" ry="6.5" fill="#9A6C34" opacity=".8"/><ellipse cx="' + x + '" cy="' + y + '" rx="12" ry="5.6" fill="#F6DFB8"/>'; }
+    $('bub').innerHTML = o; o = '';
+    for (i = 0; i < 4; i++) for (j = 0; j < 7; j++) { var a = i / 4 + .12, b = j / 7.4 + .08, x0 = 312 + 308 * b, y0 = 142 + 94 * b, x1 = 404 + 236 * b, y1 = 62 - 20 * Math.sin(b * 3) + 34 * b; o += '<circle cx="' + (x0 + (x1 - x0) * a) + '" cy="' + (y0 + (y1 - y0) * a) + '" r="9" fill="#fff" stroke="#8d8674" stroke-width="2"/>'; }
+    $('bub2').innerHTML = o;
+    // 3 かたさの線：[時間, %]
+    var D = [[0, 4], [12, 18], [24, 38], [36, 57], [48, 74], [60, 88], [72, 96], [84, 98], [96, 99]], X = function (h) { return 130 + h * 12.2; }, Y = function (p) { return 690 - p * 4.5; };
+    var P = D.map(function (d) { return [X(d[0]), Y(d[1])]; }), L = 'M' + P[0], k; for (k = 1; k < P.length; k++) { var p0 = P[Math.max(0, k - 2)], p1 = P[k - 1], p2 = P[k], p3 = P[Math.min(P.length - 1, k + 1)]; L += 'C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].join(' '); }
+    o = '<path d="' + L + 'L' + X(96) + ' 690L' + X(0) + ' 690Z" fill="url(#dot)" opacity=".55"/>';
+    [50, 100].forEach(function (p) { o += '<path d="M' + (p === 50 ? 470 : 130) + ' ' + Y(p) + 'H1330" stroke="var(--ink)" stroke-width="1" opacity=".35"/><text class="ax" x="116" y="' + (Y(p) + 7) + '" text-anchor="end">' + p + '</text>'; });
+    o += '<path d="' + L + '" transform="translate(6 5)" fill="none" stroke="var(--c2)" stroke-width="9"/><path d="' + L + '" fill="none" stroke="var(--c1)" stroke-width="9" stroke-linecap="round"/><path d="M130 690H1340" stroke="var(--ink)" stroke-width="3"/>';
+    [0, 24, 48, 72, 96].forEach(function (h) { o += '<path d="M' + X(h) + ' 690v10" stroke="var(--ink)" stroke-width="3"/><text x="' + X(h) + '" y="724" text-anchor="middle">' + (h ? h + '時間' : '塗り終わり') + '</text>'; });
+    [[24, 38], [72, 96]].forEach(function (d) { o += '<path d="M' + X(d[0]) + ' 690V' + Y(d[1]) + '" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="' + X(d[0]) + '" cy="' + Y(d[1]) + '" r="15" fill="var(--slip)" stroke="var(--c1)" stroke-width="7"/>'; });
+    $('cv').innerHTML = o;
+    // 4 棚：下の段ほど前から待っている
+    o = ''; [[-58, 2], [26, 2], [98, 2]].forEach(function (r, n) { for (i = 0; i < r[1]; i++) { var x = -124 + i * 128; o += '<path d="M' + x + ' ' + (r[0] - 22) + 'H' + (x + 112) + 'V' + (r[0] - 4) + 'H' + x + 'Z" class="k wd"/><path d="M' + (x + 84) + ' ' + (r[0] - 22) + 'v-26h22v26" class="k ' + ['w', 'w', 'f2'][n] + '"/>'; } });
+    $('racks').innerHTML = o;
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

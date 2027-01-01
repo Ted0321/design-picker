@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かざはな香房｜受付に、季節の香りを一輪（架空の例）</title>
+<meta name="description" content="会社の受付や店に、季節の花の香りを届ける架空のサービス">
+<!-- 原案: Florae（Dioramas） / Blendi, MIT. 変えた点は SOURCE.md。花の粒は、この中の計算だけで描く（WebGL も外の部品も使わない） -->
+<!-- 色違い: ?theme=a / ?theme=b -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0;font-weight:inherit;list-style:none}
+:root{--bg:#F5F0E6;--bg2:#ECE4D5;--card:#FBF8F1;--ink:#26211C;--sub:#665C50;--line:#CFC3AE;--on:#fff;--fl0:#BF2A5C;--fl1:#96307C;--fl2:#B0540A;--fl3:#8C6A00}
+[data-theme=a]{--bg:#12211F;--bg2:#0B1716;--card:#1B302C;--ink:#F3EEDF;--sub:#AFC0B6;--line:#3A534C;--on:#12211F;--fl0:#FF9DB9;--fl1:#F3A6E4;--fl2:#FFB65E;--fl3:#FFE07A}
+[data-theme=b]{--bg:#F3C4C4;--bg2:#E9AFB2;--card:#FBE3E0;--ink:#3A1020;--sub:#6E3543;--line:#D08E97;--on:#fff;--fl0:#A30F43;--fl1:#7A1766;--fl2:#8F3A00;--fl3:#6B4B00}
+body{--fc:var(--fl0);background:var(--bg);color:var(--ink);font:500 17px/1.85 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;line-break:strict;word-break:auto-phrase;text-wrap:pretty}
+.m{font-family:'Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:400;line-height:1.45}.e{font-family:'Cormorant','Zen Old Mincho',serif;font-style:italic;font-weight:500}
+:focus-visible{outline:3px solid var(--fc);outline-offset:3px}a{color:inherit}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;gap:36px;padding:24px 52px}.top b{font-weight:600;font-size:22px;margin-right:auto;letter-spacing:.06em}.top b small{font:500 14px 'Zen Kaku Gothic New','Yu Gothic UI',sans-serif;color:var(--sub);margin-left:12px;letter-spacing:0}.top a{text-decoration:none;font-size:16px;padding:8px 0}.top a.bt{padding:0 24px;min-height:46px}.top a:hover{text-decoration:underline;text-underline-offset:6px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1.5px solid var(--fc);border-radius:99px;background:var(--fc);color:var(--on);font-weight:700;text-decoration:none;transition:.25s}.bt:hover{box-shadow:0 10px 24px -8px var(--fc)}.bt.l{background:none;color:var(--ink);border-color:var(--line)}
+.hero{position:relative;height:100svh;min-height:690px;max-height:1000px;overflow:hidden}
+#gw{position:absolute;right:0;top:76px;width:66%;height:calc(100% - 84px)}#gl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+/* 花そのものの入口。マウスと指は下の canvas が受け、Tab と Enter と Space はこのボタンが受ける */
+#go{position:absolute;left:50%;top:2%;width:min(74%,560px);height:84%;transform:translateX(-50%);border:0;padding:0;background:none;border-radius:44px;pointer-events:none}#go:focus-visible::after{content:"Enter で散らす";position:absolute;right:20px;bottom:18px;padding:4px 16px;border-radius:99px;background:var(--fc);color:var(--on);font-size:15px;font-weight:700}#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cp{position:absolute;left:52px;top:14.5%;z-index:2;pointer-events:none}.cp>*{pointer-events:auto}.wh{display:flex;align-items:center;gap:16px;font-size:17px;color:var(--sub)}.wh::after{content:"";width:64px;height:1px;background:var(--fc)}
+#nm{font-size:min(17.5vw,34svh,268px);line-height:1.12;color:var(--fc);letter-spacing:-.02em;margin:4px 0 0 -.04em;white-space:nowrap;transition:color .9s}#nm.w3{font-size:min(12.2vw,24svh,186px);line-height:1.58}
+#nm span{display:inline-block;animation:in .8s both cubic-bezier(.2,.7,.2,1)}#nm span:nth-child(2){animation-delay:.09s}#nm span:nth-child(3){animation-delay:.18s}@keyframes in{from{opacity:0;translate:0 .14em;filter:blur(8px)}}
+h1{font-size:clamp(30px,3vw,46px)}.cp p.b{margin:12px 0 22px;width:430px;max-width:100%}.cta{display:flex;gap:12px}
+.se{position:absolute;z-index:3;left:52px;right:52px;bottom:26px;display:flex;align-items:center;gap:10px}.se button{border:0;background:none;padding:8px 14px 8px 0;min-height:48px;display:flex;gap:10px;align-items:baseline;font-size:20px;border-bottom:2px solid var(--line);flex:0 1 150px;transition:.3s}.se button small{font:500 15px 'Zen Kaku Gothic New','Yu Gothic UI',sans-serif;color:var(--sub)}.se button[aria-pressed=true]{border-color:var(--fc);color:var(--fc)}
+.se .hp{margin-left:auto;font-size:15px;color:var(--sub);text-align:right;line-height:1.5}.se .mv{flex:none;border:1.5px solid var(--line);border-radius:99px;padding:0 18px;font-size:15px;align-items:center}
+section.s{padding:112px 52px;max-width:1440px;margin:auto}h2{font-size:clamp(34px,4.2vw,62px);line-height:1.4}.ld{color:var(--sub);margin-top:14px;max-width:38em}
+.pl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border-top:1px solid var(--line)}.pl article{padding:22px 22px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;display:flex;flex-direction:column}.pl article:last-child{border-right:0}.pl canvas{width:100%;aspect-ratio:3/4;display:block}.pl h3{font-size:34px;color:var(--c)}.pl .mo{display:flex;justify-content:space-between;font-size:15px;color:var(--sub)}.pl p{font-size:16px;line-height:1.75;margin:6px 0 16px}.pl button{margin-top:auto;border:1.5px solid var(--line);background:none;border-radius:99px;min-height:46px;font-size:16px;font-weight:700}.pl button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.wide{background:var(--bg2)}.es{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;margin-top:44px}#room{width:100%;aspect-ratio:7/4.4;display:block;background:var(--card);border-radius:6px}
+.es label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.es output{font-size:54px;line-height:1.2}.es output small{font:700 18px 'Zen Kaku Gothic New','Yu Gothic UI',sans-serif;margin-left:4px}input[type=range]{width:100%;height:44px;accent-color:var(--fc);margin:6px 0 16px}.pr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}.pr>*{padding:13px 0;border-bottom:1px solid var(--line)}.pr dd{text-align:right;font-weight:700}.pr .t{font-size:42px;line-height:1.2;color:var(--fc)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:52px}.st li{border-top:2px solid var(--ink);padding-top:16px}.st .e{font-size:58px;line-height:1;color:var(--fc)}.st h3{font-size:25px;margin:10px 0 6px}.st p{font-size:16px;color:var(--sub)}
+.ap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}.ap form{background:var(--card);padding:34px;border-radius:6px;display:grid;gap:18px}.ap form label{font-weight:700;font-size:16px;display:grid;gap:6px}.ap :is(input,select){height:52px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);padding:0 14px;font-weight:500;width:100%}#ok{min-height:1.85em;font-weight:700;color:var(--fc)}
+footer{padding:30px 52px 40px;font-size:15px;color:var(--sub);display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+@media(max-width:900px){.top{padding:16px 20px;gap:18px}.top a:not(.bt){display:none}.top .bt{min-height:44px;padding:0 18px}.top b small{display:block;margin:0;font-size:12px}.hero{height:auto;min-height:0;max-height:none;padding:84px 20px 24px;display:flex;flex-direction:column}#gw{position:relative;top:0;width:100%;height:118vw;max-height:620px;order:2;margin:-14vw 0 0}#go{top:15vw;width:96%;height:calc(100% - 17vw)}.cp{display:contents}.wh{order:0}#nm{order:1;font-size:34vw;position:relative;z-index:2;pointer-events:none}#nm.w3{font-size:25vw;line-height:1.5}.tx{order:3}h1{font-size:31px}.cp p.b{width:auto;font-size:17px}.cta{flex-wrap:wrap}.cta .bt{flex:1 1 150px;padding:0 12px}.se{order:4;position:static;flex-wrap:wrap;gap:8px 12px;margin-top:26px}.se button{flex:1 1 42%}.se .hp{order:9;margin:0;text-align:left;flex:1}.se .mv{flex:none}section.s{padding:72px 20px}.pl{grid-template-columns:1fr 1fr}.pl article{padding:14px 12px 20px}.pl article:nth-child(2n){border-right:0}.pl h3{font-size:28px}.es,.ap{grid-template-columns:1fr;gap:28px}.st{grid-template-columns:1fr 1fr;gap:28px 18px}.ap form{padding:22px 18px}footer{padding:24px 20px;display:block}footer span{display:block}.pl .mo{font-size:13px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><b class="m">かざはな香房<small>会社もサービスも架空の例です</small></b><a href="#year">四季の花</a><a href="#room-s">費用をみる</a><a href="#how">届くまで</a><a class="bt l" href="#apply">試しに置く</a></header>
+<main>
+<div class="hero">
+  <div id="gw"><canvas id="gl" role="img" aria-label="粒で描いた芍薬の花"></canvas><button id="go" type="button"></button><span id="say" role="status"></span></div>
+  <div class="cp"><p class="wh" id="wh"></p><p class="m" id="nm" aria-live="polite"></p>
+    <div class="tx"><h1 class="m">受付に、季節を一輪。</h1><p class="b" id="bd"></p><div class="cta"><a class="bt" href="#apply">2週間ためす</a><a class="bt l" href="#room-s">費用をみる</a></div></div></div>
+  <div class="se" role="group" aria-label="季節の花をえらぶ"><span style="display:contents" id="sb"></span><p class="hp" id="hp">花をなでると、なびく。<br>押すと、散って戻る。</p><button class="mv" id="mv" type="button">動きを止める</button></div>
+</div>
+
+<section class="s" id="year"><h2 class="m">一年を、四つの花で。</h2><p class="ld">三か月ごとに、香りと器のカードを入れ替えます。選んだ花は、下の見積もりと申し込みにも入ります。</p><div class="pl" id="pl"></div></section>
+
+<div class="wide"><section class="s" id="room-s"><h2 class="m">広さで、香りの量を決める。</h2><p class="ld">入ってきた人が三歩目で気づくくらい。強すぎない量を、部屋の広さから出します。</p>
+  <div class="es"><canvas id="room" role="img" aria-label="部屋に香りが広がるようす"></canvas>
+  <div><label for="sq">受付の広さ<output class="m" id="sqo" for="sq"></output></label><input id="sq" type="range" min="20" max="240" step="10" value="80"><dl class="pr"><dt>いまの花</dt><dd id="o1"></dd><dt>置く器</dt><dd id="o2"></dd><dt>月の費用</dt><dd class="m t" id="o3"></dd></dl><p style="font-size:15px;color:var(--sub);margin-top:12px">基本の9,800円に、30㎡ごとに2,400円。器は60㎡に1つ。入れ替えの送料を含みます。</p></div></div></section></div>
+
+<section class="s" id="how"><h2 class="m">申し込みから、香るまで。</h2><ol class="st">
+  <li><span class="e">1</span><h3 class="m">部屋を聞く</h3><p>広さと、人の通り道をうかがいます。電話で15分ほど。</p></li>
+  <li><span class="e">2</span><h3 class="m">2週間おく</h3><p>小さな器を1つ送ります。苦手な人がいないか、先に確かめます。</p></li>
+  <li><span class="e">3</span><h3 class="m">量を決める</h3><p>感想を聞いて、量と置き場所を直します。やめてもかまいません。</p></li>
+  <li><span class="e">4</span><h3 class="m">季節で替える</h3><p>次の花が届いたら、空の器を同じ箱で返すだけです。</p></li></ol></section>
+
+<div class="wide"><section class="s ap" id="apply"><div><h2 class="m">まずは2週間、<br>小さな器から。</h2><p class="ld">費用はかかりません。香りが苦手な人がいる時のために、においのない期間のつくり方もご案内します。</p></div>
+  <form id="fm"><label>会社か店の名前<input id="f1" name="n" autocomplete="organization" required placeholder="例：みなみ受付"></label><label>ためす花<select id="f2" name="f"></select></label><label>置きはじめる週<select name="w" id="f3"><option>1月18日の週</option><option>1月25日の週</option><option>2月1日の週</option></select></label><button class="bt" type="submit">この内容で申し込む</button><p id="ok" role="status"></p></form></section></div>
+</main>
+<footer><span>かざはな香房</span><span>見本のため、入力した内容はどこにも送りません</span></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},F=[
+ {n:'芍薬',s:'春',mo:'3月から5月',e:'Paeonia',c:'fl0',b:'ほどける直前の、甘くてみずみずしい香り。人が集まる季節の入口に置きます。',p:'甘く、少しだけ青い。新しい人を迎える月に。'},
+ {n:'百合',s:'夏',mo:'6月から8月',e:'Lilium',c:'fl1',b:'夕方に濃くなる、すっと通る香り。暑い外から入った人の足が、ふと止まります。',p:'涼しく、夕方に濃くなる。暑い日の受付に。'},
+ {n:'金木犀',s:'秋',mo:'9月から11月',e:'Osmanthus',c:'fl2',b:'角を曲がる前に気づく、あの香り。小さな花を枝ごと、そのままの濃さで届けます。',p:'杏のように丸い。遠くから先に届く。'},
+ {n:'水仙',s:'冬',mo:'12月から2月',e:'Narcissus',c:'fl3',b:'冷えた朝にまっすぐ立つ、澄んだ香り。年の始まりの受付を明るくします。',p:'澄んで、まっすぐ。年の初めのあいさつに。'}];
+/* ── 花の形：すべて計算で作る。1つの花は N 個の粒（位置3、向き3、色3） ── */
+var N=110000,dark=document.documentElement.dataset.theme==='a';
+function rng(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+function build(k){var R=rng(91+k*17),parts=[],V=function(a,b,t){return a+(b-a)*t},mix=function(a,b,t){return [V(a[0],b[0],t),V(a[1],b[1],t),V(a[2],b[2],t)]},h=function(s){return [1,3,5].map(function(i){return parseInt(s.substr(i,2),16)})};
+ var nrm=function(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]},crs=function(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]};
+ // 花の頭の向き：X 軸で倒し、Z 軸で傾け、置く
+ function head(pos,rx,rz,sc){var cx=Math.cos(rx),sx=Math.sin(rx),cz=Math.cos(rz),sz=Math.sin(rz);return function(p){var x=p[0]*sc,y=p[1]*sc,z=p[2]*sc,y2=y*cx-z*sx,z2=y*sx+z*cx;return [x*cz-y2*sz+pos[0],x*sz+y2*cz+pos[1],z2+pos[2]]}}
+ // 花びら：真上からの倒れ方が t0→t1 へ変わる帯。az 向き、L 長さ、W 幅、cup 丸まり、ru 波
+ function petal(o,M,col){var S=22,C=[[o.r0||0,o.y0||0]],i;for(i=1;i<=S;i++){var v=i/S,th=V(o.t0,o.t1,Math.pow(v,o.k||1));C.push([C[i-1][0]+Math.sin(th)*o.L/S,C[i-1][1]+Math.cos(th)*o.L/S])}
+  var ca=Math.cos(o.az),sa=Math.sin(o.az),pr=o.pr||function(v){return Math.pow(Math.sin(Math.PI*Math.pow(Math.min(1,v*.93+.035),.72)),.62)};
+  function f(u,v){var q=v*S,i=Math.min(S-1,q|0),t=q-i,r=V(C[i][0],C[i+1][0],t),y=V(C[i][1],C[i+1][1],t),th=V(o.t0,o.t1,Math.pow(v,o.k||1)),w=o.W*pr(v),a=u*o.cup,d=(1-Math.cos(a))/o.cup*w,l=Math.sin(a)/o.cup*w,rf=(o.ru||0)*v*v*Math.sin(u*(o.fq||5)+o.az*7+v*3);var nn=-d+rf;r+=-Math.cos(th)*-nn;y+=Math.sin(th)*-nn;return M([r*ca-l*sa,y,r*sa+l*ca])}
+  parts.push({a:o.L*o.W*(o.d||1),f:f,w:pr,c:col})}
+ function tube(P,r,col,d){var f=function(u,v){var q=v*(P.length-1),i=Math.min(P.length-2,q|0),t=q-i,g=function(j,k){return P[Math.max(0,Math.min(P.length-1,j))][k]},p=[0,1,2].map(function(k){var a=g(i-1,k),b=g(i,k),c=g(i+1,k),e=g(i+2,k);return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t)}),T=nrm([g(i+1,0)-g(i,0),g(i+1,1)-g(i,1),g(i+1,2)-g(i,2)]),A=nrm(crs(T,[.13,.2,1])),B=crs(T,A),a=u*Math.PI,rr=typeof r==='function'?r(v):r;return [p[0]+(A[0]*Math.cos(a)+B[0]*Math.sin(a))*rr,p[1]+(A[1]*Math.cos(a)+B[1]*Math.sin(a))*rr,p[2]+(A[2]*Math.cos(a)+B[2]*Math.sin(a))*rr]};
+  var L=0,i;for(i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);parts.push({a:L*(typeof r==='function'?r(.5):r)*2.4*(d||1),f:f,w:function(){return 1},c:col})}
+ // 葉：根もと、向き、長さ、幅、たれ
+ function leaf(b,dir,L,W,dp,g0,g1,fold){dir=nrm(dir);var s=nrm(crs(dir,[0,.35,1])),n=crs(s,dir),pr=function(v){return Math.pow(Math.sin(Math.PI*Math.pow(v*.97+.015,.78)),.85)};parts.push({a:L*W*1.7,w:pr,f:function(u,v){var w=W*pr(v)*u,z=Math.abs(u)*W*(fold||.3)*pr(v)+Math.sin(v*9+u)*.008;return [0,1,2].map(function(i){return b[i]+dir[i]*L*v+s[i]*w+n[i]*z-(i===1?dp*v*v:0)})},c:function(u,v){var vein=Math.abs(u)<.045||Math.abs(((v*8+Math.abs(u)*2.2)%1)-.5)<.05;return mix(mix(g0,g1,.25+.5*v+R()*.25),[214,226,150],vein?.42:0)}})}
+ var G0=h('#2C5A22'),G1=h('#6C9A35'),ST=function(u,v){return mix(G0,h('#86A94A'),.3+R()*.5)},i,j,M;
+ if(k===0){ // 芍薬
+  M=head([0,.5,.05],.8,-.12,1.18);var np=58,bl=function(v){return Math.pow(v*.97+.02,.55)*Math.pow(1-Math.pow(v,7)*.97,.5)};for(i=0;i<np;i++){var t=i/(np-1),e=Math.pow(t,.85);(function(t,e){petal({az:i*2.39996+R()*.25,L:V(.4,.98,e)*(.94+R()*.12),W:V(.2,.5,e),t0:V(.1,.9,e),t1:V(-.95,1.22,Math.pow(e,1.15))+(R()-.5)*.16,k:1.1,cup:V(1.3,.85,e),r0:V(.01,.09,e),y0:V(.12,-.05,e),ru:V(.04,.028,e),fq:5,pr:bl,d:V(1.5,1,e)},M,function(u,v){var c=mix(h('#7D0A34'),h('#DB3B74'),Math.min(1,v*1.2));c=mix(c,h('#FFCFDC'),Math.pow(v,5)*.9+Math.pow(Math.abs(u),7)*.5*v);return mix(c,h('#B31650'),(1-t)*.4*(1-v)+(Math.sin(u*40)*.5+.5)*.12)})})(t,e)}
+  for(i=0;i<6;i++)petal({az:i*1.047,L:.4,W:.16,t0:1.3,t1:1.9,cup:.8,y0:-.1},M,function(u,v){return mix(G0,G1,v)});
+  tube([[0,.5,-.05],[.01,.1,-.06],[.04,-.6,-.03],[.0,-1.62,0]],.038,ST,1.5);
+  [[-1,-.05,-.2,.35],[.95,-.3,.1,.3],[-.8,-.72,.3,.28]].forEach(function(q){var s=q[0]>0?1:-1,b=[.02,q[1]-.28,0],e=[s*.34,q[1]-.04,q[2]];tube([b,[s*.17,q[1]-.18,q[2]*.5],e],.017,ST,1.6);leaf(e,[s,.42,q[2]],.72,.17,.22,G0,G1);leaf(e,[s*.55,.95,q[2]+.3],.56,.14,.1,G0,G1);leaf(e,[s*.9,-.42,q[2]+.2],.56,.14,.1,G0,G1)});}
+ if(k===1){ // 百合
+  var lily=function(M,op,sc){for(i=0;i<6;i++){var inn=i%2;petal({az:i*1.0472+.25,L:1.28,W:inn?.27:.19,t0:.24,t1:V(.1,2.25,op),k:1.7,cup:.62,r0:.03,ru:.035,fq:3,pr:function(v){return Math.pow(Math.sin(Math.PI*Math.pow(v*.955+.04,.86)),.72)}},M,function(u,v){var c=mix(h('#D42C86'),h('#F7B6D6'),Math.pow(Math.abs(u),1.5)*.9+(v>.8?(v-.8)*2:0));c=mix(c,h('#FFF4F4'),Math.pow(Math.abs(u),3.2));if(v<.22)c=mix(h('#8DAA3A'),c,v/.22);if(v>.2&&v<.72&&Math.sin(u*31+v*9)*Math.sin(v*57)>.72)c=h('#7A0E46');return c})}
+   if(op>.5){for(i=0;i<6;i++){var a=i*1.047+.7,P=[[0,0,0],[Math.cos(a)*.1,.5,Math.sin(a)*.1],[Math.cos(a)*.34,.96,Math.sin(a)*.34]].map(M);tube(P,.011,function(){return h('#C9D98A')},3);var AN=function(z){return M([Math.cos(a)*.345-Math.sin(a)*z,.97+Math.abs(z)*.25,Math.sin(a)*.345+Math.cos(a)*z])},q=AN(0),q2=AN(.085),q0=AN(-.085);tube([q0,q,q2],.026,function(){return mix(h('#8A3510'),h('#C2601B'),R())},2.5)}tube([[0,0,0],[.02,.6,0],[.1,1.14,.02]].map(M),.018,function(){return h('#A9C76A')},2)}};
+  lily(head([-.1,.5,.1],1.0,.22,1),1);lily(head([.5,1.0,-.35],.55,-.62,.6),.92);lily(head([.62,.16,-.1],1.9,-.9,.52),.12);
+  tube([[-.1,.5,.0],[.06,.14,-.06],[.1,-.7,0],[.02,-1.62,0]],.034,ST,1.5);tube([[.07,.1,-.05],[.3,.5,-.25],[.5,1.0,-.35]],.02,ST,1.5);tube([[.09,-.1,-.05],[.36,.02,-.08],[.6,.16,-.1]],.018,ST,1.5);
+  for(i=0;i<11;i++){var s=i%2?1:-1,y=-.25-i*.105;leaf([.08,y,0],[s*(1+R()*.3),.6-R()*.5,(R()-.5)*1.2],.72+R()*.2,.075,.22,G0,G1,.2)}}
+ if(k===2){ // 金木犀
+  var B=[[-.62,-1.5,0],[-.3,-.8,.05],[.02,-.1,0],[.1,.6,-.05],[.46,1.28,0]],BR=function(){return mix(h('#5B3F2A'),h('#9A7652'),R())};tube(B,function(v){return .042-.024*v},BR,1.6);tube([[-.18,-.5,.03],[-.5,-.05,.1],[-.72,.5,.05]],.019,BR,1.6);tube([[.03,-.05,0],[.45,.18,.12],[.84,.28,.1]],.018,BR,1.6);
+  [[-.3,-.8,-1,.1],[-.2,-.62,1,-.1],[-.05,-.25,1,-.45],[-.42,-.15,-1,.0],[-.62,.22,-1,.35],[-.68,.42,-.1,1],[-.58,.1,.5,.8],[.06,.25,-1,.35],[.1,.5,1,.3],[.14,.72,-1,.6],[.28,.98,1,.1],[.4,1.16,-.6,.9],[.46,1.26,.8,.9],[.5,.2,.5,-1],[.66,.24,.6,1],[.84,.28,1,-.05],[.36,.14,.2,-1]].forEach(function(q,i){leaf([q[0],q[1],.03*(i%3-1)],[q[2],q[3],(i%3-1)*.5],.52+R()*.12,.13,.07,h('#1F4B2A'),h('#4F8038'),.22)});
+  [[-.25,-.7],[-.06,-.3],[-.4,-.16],[-.6,.18],[-.7,.48],[.05,.2],[.1,.55],[.25,.92],[.44,1.22],[.42,.17],[.66,.24],[.82,.28]].forEach(function(c){for(j=0;j<15;j++){var a=R()*6.28,b=Math.acos(2*R()-1),r=.1+R()*.11,p=[c[0]+Math.sin(b)*Math.cos(a)*r,c[1]+Math.cos(b)*r,.1+Math.sin(b)*Math.sin(a)*r],m=head(p,.5+Math.sin(a)*.9,-Math.cos(a)*.9,.085+R()*.02),o=R();for(i=0;i<4;i++)(function(o){petal({az:i*1.5708+a,L:1,W:.5,t0:1.0,t1:1.45,cup:.7,d:2.2*.0075},m,function(u,v){return mix(mix(h('#D0620A'),h('#FF9A1F'),Math.min(1,v*1.7)),h('#FFD27A'),Math.pow(v,3)*.6*o)})})(o)}})}
+ if(k===3){ // 水仙
+  var naf=function(M){for(i=0;i<6;i++)petal({az:i*1.0472,L:.78,W:i%2?.3:.27,t0:1.35,t1:1.62,cup:.45,r0:.1,ru:.03,fq:3,pr:function(v){return Math.pow(Math.sin(Math.PI*Math.pow(v*.94+.05,.8)),.7)}},M,function(u,v){return mix(mix(h('#D9A400'),h('#FFD93B'),Math.min(1,v*1.5)),h('#FFF2A6'),Math.pow(v,3)*.6+(Math.abs(Math.sin(u*14))<.12?.25:0))});
+   for(i=0;i<8;i++)petal({az:i*.7854,L:.56,W:.165,t0:.12,t1:.62,k:3,cup:.5,r0:.2,ru:.06,fq:5,d:1.7,pr:function(v){return .78+.3*v}},M,function(u,v){return mix(h('#C85A00'),h('#FF9E1A'),Math.pow(v,1.3))});for(i=0;i<6;i++){var a=i*1.047;tube([[0,.0,0],[Math.cos(a)*.05,.3,Math.sin(a)*.05]].map(M),.014,function(){return h('#F7E27A')},2)}};
+  naf(head([-.3,.78,.15],1.12,.3,.86));naf(head([.52,.38,.05],1.2,-.5,.66));naf(head([.22,1.28,-.3],.85,-.25,.5));
+  tube([[-.3,.76,.05],[-.2,.55,-.12],[-.1,-.3,0],[-.04,-1.6,0]],.03,ST,1.5);tube([[.5,.38,0],[.36,.2,-.14],[.14,-.5,0],[.06,-1.6,0]],.026,ST,1.5);tube([[.22,1.26,-.35],[.16,1.0,-.4],[.06,0,-.1],[.02,-1.6,-.05]],.022,ST,1.5);
+  [[-.16,-.52,1.9,-.1],[.1,.42,1.75,.15],[-.05,-.2,2.1,-.3],[.14,.78,1.45,0],[-.2,-.95,1.35,.1]].forEach(function(q){leaf([q[0],-1.6,0],[q[1],2,q[3]],q[2],.062,.12+Math.abs(q[1])*.25,h('#28593A'),h('#6E9E5E'),.3)})}
+ // 粒をまく：面の広さに合わせて数を割る
+ var A=0;parts.forEach(function(p){A+=p.a});var o=new Float32Array(N*9),n=0,acc=0;parts.forEach(function(p,pi){acc+=p.a;var to=pi===parts.length-1?N:Math.round(acc/A*N);while(n<to){var u,v,g=0;do{u=R()*2-1;v=R()}while(R()>p.w(v)&&++g<20);var e=.012,a=p.f(u,v),b=p.f(u+e,v),c=p.f(u,Math.min(1,v+e)===1?v-e:v+e),d=nrm(crs([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]])),q=p.c(u,v),j=.9+R()*.2,m=n*9;o[m]=a[0];o[m+1]=a[1];o[m+2]=a[2];o[m+3]=d[0];o[m+4]=d[1];o[m+5]=d[2];o[m+6]=q[0]*j;o[m+7]=q[1]*j;o[m+8]=q[2]*j;n++}});
+ // 並びを混ぜる：次の花へ移る時に、花全体から粒が飛ぶ
+ for(i=N-1;i>0;i--){j=(R()*(i+1))|0;for(var z=0;z<9;z++){var w=o[i*9+z];o[i*9+z]=o[j*9+z];o[j*9+z]=w}}return o}
+var made=[],get=function(k){return made[k]||(made[k]=build(k))};
+/* ── 描く：画素に直接置く（奥行きの表つき）。GPU は要らない ── */
+function Stage(cv,cy,zoom){var x=cv.getContext('2d'),w,h,im,px,zb;return {size:function(){var b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1.1e6/Math.max(1,b.width*b.height)));w=cv.width=Math.max(2,Math.round(b.width*d));h=cv.height=Math.max(2,Math.round(b.height*d));im=x.createImageData(w,h);px=new Uint32Array(im.data.buffer);zb=new Float32Array(w*h);this.w=w;this.h=h;this.sc=Math.min(h/3.42,w/2.75)*zoom;this.d=d},
+ // A から B へ t（0..1）。off は風でずれた分、st は何粒おきに描くか
+ draw:function(A,B,t,ry,off,st){px.fill(0);zb.fill(-9);var c=Math.cos(ry),s=Math.sin(ry),sc=this.sc,ox=w*.5,oy=h*cy,i,rad=Math.max(1,sc/(st>1?118:172)),seed=1;for(i=0;i<N;i+=st){var m=i*9,X=A[m],Y=A[m+1],Z=A[m+2],nx=A[m+3],ny=A[m+4],nz=A[m+5],r=A[m+6],g=A[m+7],b=A[m+8];
+  if(B){var q=(i*7919%N)/N,e=Math.max(0,Math.min(1,t*1.75-q*.5-(1.3-Y)*.08));e=e*e*(3-2*e);if(e>0){var f=Math.sin(e*Math.PI),a=q*97.3,k=(i*104729%N)/N;X+=(B[m]-X)*e+f*(.55+Math.cos(a)*(.3+k));Y+=(B[m+1]-Y)*e+f*(.25+Math.sin(a*1.7)*(.3+k*.8));Z+=(B[m+2]-Z)*e+f*Math.sin(a)*.7;nx+=(B[m+3]-nx)*e;ny+=(B[m+4]-ny)*e;nz+=(B[m+5]-nz)*e;r+=(B[m+6]-r)*e;g+=(B[m+7]-g)*e;b+=(B[m+8]-b)*e}}
+  var x1=X*c+Z*s,z1=Z*c-X*s,y1=Y;if(off){x1+=off[i*2];y1+=off[i*2+1]}var n1=nx*c+nz*s,n3=nz*c-nx*s;if(n3<0){n1=-n1;ny=-ny;n3=-n3}var li=.5+.62*Math.max(0,-.42*n1+.62*ny+.66*n3)+.16*n3+z1*.13;if(li>1.22)li=1.22;if(li<.34)li=.34;
+  var p=1+z1*.09,sx=ox+x1*sc*p,sy=oy-y1*sc*p,rr=rad*p*(.8+(i%7)*.07),x0=Math.max(0,Math.ceil(sx-rr)),x2=Math.min(w-1,Math.floor(sx+rr)),y0=Math.max(0,Math.ceil(sy-rr)),y2=Math.min(h-1,Math.floor(sy+rr));if(x0>x2||y0>y2)continue;r*=li;g*=li;b*=li;var col=(255<<24)|((b>255?255:b)<<16)|((g>255?255:g)<<8)|(r>255?255:r);
+  for(var yy=y0;yy<=y2;yy++)for(var xx=x0,o=yy*w+x0;xx<=x2;xx++,o++){var dx=xx-sx,dy=yy-sy;if(dx*dx+dy*dy<=rr*rr+.3&&zb[o]<z1){zb[o]=z1;px[o]=col}}}x.putImageData(im,0,0)}}}
+var gl=$('gl'),G=Stage(gl,.49,1),cur=0,from=0,t0=0,going=false,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,on=!rm,step=1,off=new Float32Array(N*2),vel=new Float32Array(N*2),live=0,ang=.25,last=0,seen=true,raf=0,slow=0,told=false;
+function frame(now){raf=0;var dt=Math.min(50,now-last||16);last=now;if(on)ang=.25+Math.sin(now/5200)*.42;var t=going?(now-t0)/2100:0;if(t>=1){going=false;t=0}
+ if(live>0){live-=dt;var k=dt/16,i;for(i=0;i<N*2;i++){vel[i]=(vel[i]-off[i]*.014*k)*(1-.055*k);off[i]+=vel[i]*k}if(live<=0){off.fill(0);vel.fill(0);if(told){told=false;$('say').textContent='元に戻りました'}}}
+ var a=performance.now();G.draw(get(going?from:cur),going?get(cur):null,t,ang,live>0?off:null,step);a=performance.now()-a;if(a>26&&++slow>6&&step<3){step++;slow=0}
+ if(seen&&(on||going||live>0))raf=requestAnimationFrame(frame)}
+function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+function push(x,y,vx,vy,rad,pw){var A=get(cur),c=Math.cos(ang),s=Math.sin(ang),i,sc=G.sc;for(i=0;i<N;i++){var m=i*9,X=A[m]*c+A[m+2]*s,Z=A[m+2]*c-A[m]*s,p=1+Z*.09,dx=X*p-x,dy=A[m+1]*p-y,d=dx*dx+dy*dy;if(d<rad*rad){var f=(1-Math.sqrt(d)/rad),q=((i*7919)%1000)/1000,an=q*6.283;vel[i*2]+=f*(vx*(.4+q)+pw*(Math.cos(an)*.6+dx)*(.4+q));vel[i*2+1]+=f*(vy*(.4+q)+pw*(Math.sin(an)*.6+dy+.25)*(.4+q))}}live=2600;kick()}
+var at=function(e){var b=gl.getBoundingClientRect();return [((e.clientX-b.left)*G.w/b.width-G.w*.5)/G.sc,(G.h*.49-(e.clientY-b.top)*G.h/b.height)/G.sc]},pp=null;
+gl.addEventListener('pointermove',function(e){if(rm&&!on||e.pointerType==='touch')return;var p=at(e);if(pp){var vx=p[0]-pp[0],vy=p[1]-pp[1];if(Math.hypot(vx,vy)>.012)push(p[0],p[1],Math.max(-.05,Math.min(.05,vx*.35)),Math.max(-.05,Math.min(.05,vy*.35)),.34,0)}pp=p});gl.addEventListener('pointerleave',function(){pp=null});
+function burst(e){if(rm&&!on)return;var p=at(e);push(p[0],p[1],.03,.02,1.5,.11)}gl.addEventListener('click',burst);
+// キーでは、印の枠のまん中を押したのと同じにする。押しっぱなしでは続けて散らさない
+var go=$('go');go.onclick=function(){var b=go.getBoundingClientRect();burst({clientX:b.left+b.width/2,clientY:b.top+b.height/2});$('say').textContent=F[cur].n+'が散りました';told=true};go.onkeydown=function(e){if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()};
+// 動きを減らす設定で止まっている間は、散らないので入口も案内も出さない
+function gate(){go.hidden=rm&&!on;$('hp').style.visibility=go.hidden?'hidden':''}gate();
+function show(k,quiet){if(k===cur&&!quiet)return;from=cur;cur=k;var f=F[k];document.body.style.setProperty('--fc','var(--'+f.c+')');$('wh').textContent=f.s+'の花　'+f.mo;$('nm').className='m'+(f.n.length>2?' w3':'');$('nm').innerHTML=f.n.split('').map(function(c){return '<span>'+c+'</span>'}).join('');$('bd').textContent=f.b;gl.setAttribute('aria-label','粒で描いた'+f.n+'の花');go.setAttribute('aria-label',f.n+'の花を散らす。すぐ元に戻ります');[].forEach.call($('sb').children,function(b,i){b.setAttribute('aria-pressed',i===k)});[].forEach.call(document.querySelectorAll('#pl button'),function(b,i){b.setAttribute('aria-pressed',i===k);b.textContent=i===k?'選んでいます':'この花にする'});$('f2').value=f.n;price();if(!quiet){live=0;told=false;if(rm||document.hidden){going=false}else{going=true;t0=performance.now()}kick()}}
+F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.className='m';b.innerHTML=f.n+'<small>'+f.s+'</small>';b.onclick=function(){show(i)};$('sb').append(b);$('f2').add(new Option(f.n));var a=document.createElement('article');a.style.setProperty('--c','var(--'+f.c+')');a.innerHTML='<div class="mo"><span>'+f.mo+'</span><span class="e" lang="la" style="font-size:19px">'+f.e+'</span></div><canvas role="img" aria-label="'+f.n+'の標本"></canvas><h3 class="m">'+f.n+'</h3><p>'+f.p+'</p><button type="button">この花にする</button>';a.querySelector('button').onclick=function(){show(i)};$('pl').append(a)});
+$('f2').onchange=function(){show(this.selectedIndex)};
+$('mv').onclick=function(){on=!on;this.textContent=on?'動きを止める':'動かす';gate();kick()};if(rm)$('mv').textContent='動かす';
+/* ── 香りの広がり：器から出た粒が、部屋の広さに合わせて広がる ── */
+function price(){var q=+$('sq').value,f=F[cur],n=Math.ceil(q/60);$('sqo').innerHTML=q+'<small>㎡</small>';$('o1').textContent=f.n+'（'+f.s+'）';$('o2').textContent=n+'つ';$('o3').textContent=(9800+Math.ceil(q/30)*2400).toLocaleString()+'円';room(q,n)}
+function room(q,n){var c=$('room'),b=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!b.width)return;c.width=b.width*d;c.height=b.height*d;var x=c.getContext('2d'),s=getComputedStyle(document.body),v=function(k){return s.getPropertyValue(k).trim()},R=rng(5);x.scale(c.width/700,c.width/700);var W=250+q*1.6,L=350-W/2,fl=370,H=230,i,ink=v('--ink'),fc=v('--'+F[cur].c);
+ x.fillStyle=v('--bg');x.fillRect(L,fl-H,W,H);x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(L-36,fl);x.lineTo(L+W+36,fl);x.stroke();x.strokeRect(L,fl-H,W,H);
+ for(i=0;i<n;i++){var X=L+W*(i+.5)/n;for(var j=0;j<620;j++){var a=R()*6.283,r=Math.sqrt(-2*Math.log(R()+1e-4)),px=X+Math.cos(a)*r*W/n*.24,py=fl-96+Math.sin(a)*r*44;if(px<L+4||px>L+W-4||py<fl-H+4||py>fl-4)continue;x.globalAlpha=Math.max(.12,.95-r*.34);x.fillStyle=fc;x.beginPath();x.arc(px,py,.9+R()*1.9,0,7);x.fill()}x.globalAlpha=1;x.fillStyle=ink;x.fillRect(X-26,fl-44,52,4);x.fillRect(X-22,fl-40,4,40);x.fillRect(X+18,fl-40,4,40);x.beginPath();x.moveTo(X-9,fl-44);x.lineTo(X-13,fl-66);x.lineTo(X-5,fl-76);x.lineTo(X+5,fl-76);x.lineTo(X+13,fl-66);x.lineTo(X+9,fl-44);x.fill()}
+ // 人（身長165cmほど）と戸口
+ var P=L+W-30;x.beginPath();x.arc(P,fl-104,9,0,7);x.fill();x.beginPath();x.moveTo(P-12,fl-90);x.quadraticCurveTo(P,fl-98,P+12,fl-90);x.lineTo(P+10,fl-48);x.lineTo(P+8,fl);x.lineTo(P+1,fl);x.lineTo(P,fl-44);x.lineTo(P-3,fl);x.lineTo(P-10,fl);x.lineTo(P-10,fl-48);x.fill();x.font="500 17px 'Zen Kaku Gothic New','Yu Gothic UI',sans-serif";x.textAlign='center';x.fillText('間口 およそ '+Math.round(Math.sqrt(q*1.4))+'m',350,fl+32);c.setAttribute('aria-label',q+'平方メートルの部屋に、器を'+n+'つ置いたようす')}
+$('sq').oninput=price;
+$('fm').onsubmit=function(e){e.preventDefault();$('ok').textContent=$('f1').value.trim()+'さま、'+$('f3').value+'に'+$('f2').value+'を送ります（見本です）'};
+function plates(){var c=document.querySelectorAll('#pl canvas'),i=0;(function nx(){if(i>=4)return;var S=Stage(c[i],.49,1.02);S.size();S.draw(get(i),null,0,.25,null,1);i++;setTimeout(nx,30)})()}
+show(0,true);G.size();kick();setTimeout(plates,350);document.fonts.addEventListener('loadingdone',function(){price()});
+new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)kick()}).observe(gl);var rt,ww=innerWidth;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){G.size();kick();price();if(ww!==innerWidth){ww=innerWidth;plates()}},120)});
+window.__florae={step:function(){return step},t:function(){var a=performance.now();for(var i=0;i<5;i++)G.draw(get(cur),null,0,ang,null,step);return (performance.now()-a)/5}};
+})();
+</script>
+</body>
+</html>

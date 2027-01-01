@@ -1,0 +1,40 @@
+{
+  "id": "cd-paper-world-ja",
+  "name": "切り絵の町を歩く",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "立体の切り絵の町を、灯りを持つ人と歩く",
+  "use": "会社の歩みと計画、周年の資料、事業の説明会",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の藍",
+      "tone": "#0b1027"
+    },
+    {
+      "id": "a",
+      "name": "昼の白い紙と朱",
+      "tone": "#fcf4e4"
+    },
+    {
+      "id": "b",
+      "name": "夕焼けの赤紫",
+      "tone": "#3b1230"
+    }
+  ],
+  "source": {
+    "name": "Cinematic Deck",
+    "author": "Gary Hsieh（romanticamaj）",
+    "url": "https://github.com/romanticamaj/cinematic-deck",
+    "license": "MIT",
+    "revision": "5d65edc07b3a1e2ea449d02d4630d390892fc738"
+  },
+  "parts": [
+    {
+      "name": "3D Showdeck",
+      "url": "https://github.com/dr-jun/3d-showdeck",
+      "license": "MIT",
+      "file": "LICENSE-3d-showdeck"
+    }
+  ]
+}

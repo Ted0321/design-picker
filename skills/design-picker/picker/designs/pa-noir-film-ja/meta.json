@@ -1,0 +1,32 @@
+{
+  "id": "pa-noir-film-ja",
+  "name": "白黒フィルム",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "光と影の写真と、こま送りのフィルム",
+  "use": "現場の記録、取材や点検の報告、写真が主役の資料",
+  "themes": [
+    {
+      "id": "",
+      "name": "銀塩の黒",
+      "tone": "#131313"
+    },
+    {
+      "id": "a",
+      "name": "印画紙",
+      "tone": "#e6e1d6"
+    },
+    {
+      "id": "b",
+      "name": "暗室の赤",
+      "tone": "#28100e"
+    }
+  ],
+  "source": {
+    "name": "ppt-agent-skill の noir_film",
+    "author": "sunbigfly",
+    "url": "https://github.com/Akxan/ppt-agent-skill",
+    "license": "MIT",
+    "revision": "e2f97f46a2f92633d3f9b95a1a61b0a668c704b3"
+  }
+}

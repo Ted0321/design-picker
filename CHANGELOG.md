@@ -8,6 +8,7 @@
 - Picking from the finished designs is still there: say 「見本から」 before or during the ten choices
 - The ten choices need Node.js 22 or later and Chrome or Edge. Without them, the finished designs open instead
 - Works in the normal Codex sandbox: it asks once to open your browser, or gives you a link if you say no. If the agent stops waiting, the screen tells you to send 「続けて」
+- 14 new designs, 146 in total: 7 slide decks and reports, 7 web pages and app screens. They appear in the ten choices too
 
 日本語
 
@@ -17,6 +18,7 @@
 - 完成した見本から選ぶ方法も残した。始める前でも途中でも「見本から」と言えば切り替わる
 - 2択には Node.js 22以上と、Chrome か Edge が要る。なければ、見本から選ぶ画面が開く
 - Codex のふだんの囲いの中で動く。ブラウザを開く許可を1回だけ求め、断ればリンクを出す。AIが待つのをやめた時は、画面が「続けて」と送るよう案内する
+- 見本を14種追加し、全部で146種（資料7、Web UI 7）。2択にも出る
 
 ## 1.2.0 (2026-12-31)
 

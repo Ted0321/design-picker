@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ことばおき｜聞いた言葉を、読み返す（架空の例）</title>
+<meta name="description" content="架空のバス会社で、聞き取りの言葉をためて読み返す道具">
+<!-- 原案: Content Is the Interface / huashu-design（花叔）, MIT. 変えた点は SOURCE.md -->
+<!-- 色違い: ?theme=a / ?theme=b -->
+<script>(t=>{if(t==='a'||t==='b')document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;letter-spacing:inherit}button{cursor:pointer;text-align:left}h1,h2,p,ul{margin:0;padding:0;font-weight:inherit;list-style:none}
+:root{--sheet:#F7F4EC;--ink:#16130F;--sub:#6A6155;--hot:#BC301B;--side:#BC301B;--on:#FFF9EF;--ons:#FFE0D3;--faint:#DCD6C8;--pill:#16130F;--pon:#F7F4EC}
+[data-theme=a]{--sheet:#15181F;--ink:#F4EEDD;--sub:#A9ADB8;--hot:#F5B93A;--side:#F5B93A;--on:#1B1606;--ons:#4A3A08;--faint:#373C48;--pill:#F4EEDD;--pon:#15181F}
+[data-theme=b]{--sheet:#CFE5DA;--ink:#0C2A22;--sub:#3C5D52;--hot:#00674B;--side:#0B4A3A;--on:#EAF7F0;--ons:#A9D9C5;--faint:#A9CBBC;--pill:#0C2A22;--pon:#E4F3EB}
+body{background:var(--sheet);color:var(--ink);font:500 17px/1.75 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif;line-break:strict}
+.q{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:900}mark{background:none;color:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:4px}.side :focus-visible,.wr :focus-visible{outline-color:var(--on)}
+main{height:100svh;min-height:640px;display:grid;grid-template-columns:minmax(0,1fr) 384px;overflow:hidden;position:relative}
+.sh{position:relative;padding:34px 56px 110px 64px;display:flex;flex-direction:column;min-width:0}.hd{display:flex;justify-content:space-between;color:var(--sub);font-size:16px}.hd b{color:var(--ink);font-size:18px;margin-right:12px}
+#q{margin:auto 0;padding:10px 0;line-height:1.34;letter-spacing:-.015em;white-space:nowrap}#q span.l{display:block;animation:up .55s both cubic-bezier(.2,.7,.2,1);animation-delay:calc(var(--n)*.06s)}@keyframes up{from{opacity:0;translate:0 .25em}}
+#q button{font-weight:inherit;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.16em;text-decoration-color:var(--faint);transition:.2s;line-height:inherit}#q button:hover,#q button[aria-pressed=true]{text-decoration-color:var(--hot)}
+.ab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}.src{display:flex;align-items:center;gap:14px;white-space:nowrap}.src::before{content:"";width:40px;height:3px;background:var(--ink)}
+.me{border-left:4px solid var(--hot);padding-left:16px;display:block}.me textarea{width:100%;display:block;resize:none;line-height:1.6;height:3.2em}.me textarea::placeholder{color:var(--sub);opacity:1}
+.nod{font-weight:700;min-height:48px;white-space:nowrap}.nod b{font-size:26px;color:var(--hot);font-variant-numeric:tabular-nums}
+.side{background:var(--side);color:var(--on);padding:34px 36px 100px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--ons) transparent}.side h2{font-size:17px;font-weight:700;color:var(--ons);display:flex;justify-content:space-between}.side li{border-bottom:1px solid color-mix(in srgb,var(--on) 32%,transparent)}.side li button{width:100%;padding:20px 0 18px;font-size:25px;line-height:1.5;display:block;transition:translate .2s;font-weight:900}.side li button:hover{translate:8px}.side li.ot{border:0;font-weight:700;color:var(--ons);padding-top:26px}.side li button{word-break:auto-phrase;text-wrap:pretty}.side small{display:block;font:500 15px 'Zen Kaku Gothic New','Yu Gothic UI',sans-serif;color:var(--ons);margin-top:6px}
+.pill{position:fixed;z-index:9;left:calc((100% - 384px)/2);bottom:28px;translate:-50% 0;background:var(--pill);color:var(--pon);border-radius:60px;padding:7px;display:flex;gap:4px;font-weight:700}.pill button{min-height:48px;padding:0 24px;border-radius:40px;white-space:nowrap}.pill button[aria-pressed=true]{background:var(--pon);color:var(--pill)}.pill :focus-visible{outline-color:var(--hot);outline-offset:1px}
+.wall,.wr{position:absolute;inset:0;overflow:auto;padding:34px 64px 130px;background:var(--sheet);z-index:3}.wall[hidden],.wr[hidden]{display:none}body[data-m=all] .pill,body[data-m=write] .pill{left:50%}
+.ws{display:flex;flex-wrap:wrap;gap:0 26px;font-size:20px;margin:14px 0 24px;font-weight:900}.ws button{min-height:44px;border-bottom:3px solid var(--faint)}.ws button[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
+.fl{line-height:1.5}.fl [data-g]{cursor:pointer;transition:opacity .25s,color .2s;font-weight:900;margin-right:.35em}.fl [data-g]:hover{color:var(--hot)}.fl [data-g].off{opacity:.14}.fl [data-g].off mark{color:inherit}.fl [data-g]::after{content:"／";color:var(--faint);font-weight:600;margin-left:.3em}
+.wall::after{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,var(--sheet) 60%);pointer-events:none}.wr{background:var(--side);color:var(--on)}.wr form{display:flex;flex-direction:column;height:100%;min-height:440px}.wr .big{font-size:clamp(34px,5.4vw,82px);line-height:1.4;flex:1;width:100%;resize:none;margin:22px 0;caret-color:var(--on)}.wr ::placeholder{color:var(--ons);opacity:.75}.wr .rw{display:flex;gap:26px;align-items:end;flex-wrap:wrap}.wr label{display:grid;color:var(--ons);font-size:16px}.wr input{border-bottom:2px solid var(--on);height:48px;width:300px;max-width:100%;color:var(--on);font-size:19px}.wr .go{background:var(--on);color:var(--side);font-weight:700;border-radius:40px;min-height:52px;padding:0 30px}.wr .pk{min-height:48px;font-weight:700;border-bottom:2px solid var(--on)}.wr .pv{font-size:19px;min-height:1.8em}.wr .pv mark{color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(max-width:900px){main{display:block;height:auto;min-height:0;overflow:visible}.sh{padding:20px 22px 116px;min-height:100svh}.hd b{display:block}.ab{grid-template-columns:1fr auto;gap:18px}.me{grid-column:1/-1;grid-row:2}.side{padding:28px 22px 120px;overflow:visible}.pill,body[data-m] .pill{left:50%}.pill button{padding:0 20px}.wall,.wr{position:fixed;padding:20px 22px 120px}.ws{gap:0 20px}.wr .rw{gap:16px}.wr .big{min-height:190px;font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-m="one">
+<main>
+  <section class="sh" aria-label="一句"><div class="hd"><span><b>ことばおき</b>かわせ交通 西の車庫（架空の例）</span><span id="no"></span></div><h1 class="q" id="q" aria-live="polite"></h1><div class="ab"><p class="src" id="src"></p><label class="me"><textarea id="me" placeholder="読んで思ったことを、ここに" aria-label="わたしの覚え書き"></textarea></label><button class="nod" id="nod" type="button"></button></div></section>
+  <aside class="side" aria-label="つながる言葉"><h2><span id="sh"></span><button id="nx" type="button" style="min-height:32px">つぎの一句 →</button></h2><ul id="li"></ul></aside>
+  <section class="wall" id="wall" aria-label="ぜんぶ" hidden><div class="hd"><span><b id="wn"></b>うなずいた人が多いほど、大きい字</span></div><div class="ws q" id="ws" role="group" aria-label="言葉でさがす"></div><div class="fl q" id="fl"></div></section>
+  <section class="wr" id="wr" aria-label="書きとめる" hidden><form id="fm"><p style="font-weight:700">聞いたとおりに、そのまま。</p><textarea class="big q" id="tx" maxlength="60" required aria-label="聞いた言葉" placeholder="ここに、一句。"></textarea><p class="pv" id="pv">いちばん残したい所をなぞって「ここを赤く」を押すと、色がつきます。</p><div class="rw"><button class="pk" id="pk" type="button">ここを赤く</button><label>だれが、いつ<input id="wh" maxlength="24" placeholder="運転士　1月9日の点呼"></label><button class="go" type="submit">書きとめる</button></div></form></section>
+</main>
+<nav class="pill" aria-label="見かた"><button type="button" data-v="one" aria-pressed="true">一句</button><button type="button" data-v="all" aria-pressed="false">ぜんぶ</button><button type="button" data-v="write" aria-pressed="false">書く</button></nav>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// t：[ ] が赤くする所、{字|言葉} がつながる言葉、/ が行の切れ目
+const D=[
+['{急ぐ|急ぐ}日ほど、/ブレーキは/[先に踏む]。','運転士、31年目','11月8日',12,'新人の隣に座った日に聞いた。同じ日の点呼でも、この話が出た。'],
+['{雨|雨}の日は、/客より先に/[傘を{見る|見る}]。','運転士、9年目','11月12日',8,''],
+['遅れたら、/[まず{声|声}を出す]。/足はそのあと。','運転士、22年目','11月12日',10,''],
+['鏡に映らない人が、/[いちばん近く]に/いる。','指導員','11月15日',14,'研修の最初の一枚に使いたい。'],
+['停まる、は/止まるじゃない。/[{待つ|待つ}]ことだよ。','運転士、27年目','11月19日',9,''],
+['車は三回、/[{音|音}で教えて]/くれる。','整備士','11月20日',11,''],
+['ありがとうは、/[背中で]/{聞いて|声}いる。','運転士、14年目','11月26日',7,''],
+['雪の朝は、/始発の前に/[もう一便]走ってる。','運行管理','12月2日',6,''],
+['新しい道は、/[歩いてから]/走る。','運転士、18年目','12月3日',13,''],
+['{急がなくて|急ぐ}いい、と/[先に{言う|声}]のが/仕事。','運転士、5年目','12月9日',10,''],
+['眠い日に、/[眠いと{言える|声}]/車庫がいい。','運転士、3年目','12月10日',15,'点呼の聞き方を変える案のもとになった。'],
+['最後の一人が/降りるまで、/[{待つ|待つ}]。','運転士、30年目','12月16日',5,''],
+['{雨|雨}の{音|音}が/変わったら、/[五つ落とす]。','運転士、25年目','12月17日',9,''],
+['{時計|見る}より、/停留所の/[顔を{見る|見る}]。','運転士、11年目','12月22日',8,'']
+].map((a,i)=>({t:a[0],w:a[1],d:a[2],n:a[3],m:a[4],id:i,y:0})),K=['急ぐ','雨','音','待つ','声','見る'];let cur=0,key='急ぐ',fk='',pick='';
+const keys=o=>[...o.t.matchAll(/\|([^}]+)}/g)].map(m=>m[1]),txt=o=>o.t.replace(/\{([^|]+)\|[^}]+}/g,'$1').replace(/[[\]/]/g,''),html=(o,live,flat)=>esc(flat?o.t.replace(/\//g,''):o.t).replace(/\{([^|]+)\|([^}]+)}/g,(m,a,b)=>live?`<button type="button" data-k="${b}" aria-pressed="${b===key}" aria-label="${a}。同じ言葉の句を見る">${a}</button>`:a).replace(/\[/g,'<mark>').replace(/]/g,'</mark>');
+// 赤い所が行をまたぐ時は、行ごとに閉じて開き直す
+const lines=(o,live)=>{let open=false;return html(o,live).replace(/<\/(mark|button)>/g,'\u0001$1>').split('/').map(l=>{let s=(open?'<mark>':'')+l;open=(s.match(/<mark>/g)||[]).length>(s.match(/\u0001mark>/g)||[]).length;return (s+(open?'</mark>':'')).replace(/\u0001/g,'</')})};
+function fit(){const q=$('q'),o=D[cur],n=Math.max(...o.t.split('/').map(l=>l.replace(/\{([^|]+)\|[^}]+}/g,'$1').replace(/[[\]]/g,'').length)),r=o.t.split('/').length,sm=innerWidth<=900,w=q.parentNode.clientWidth-(sm?44:120),h=sm?innerHeight*.6:innerHeight-290;q.style.fontSize=Math.floor(Math.min(w/(n+.05),h/r/1.36,sm?64:150))+'px'}
+function list(){const o=D[cur],L=D.filter(x=>x!==o&&keys(x).includes(key)),M=D.filter(x=>x!==o&&!L.includes(x)),R=[1,2,3,4,5].map(i=>M[(cur*3+i*4)%M.length]).filter((x,i,a)=>a.indexOf(x)===i).slice(0,Math.max(0,4-L.length)),it=x=>`<li><button type="button" class="q" data-g="${x.id}">${esc(txt(x))}<small>${esc(x.w)}</small></button></li>`;$('sh').textContent=L.length?`「${key}」でつながる ${L.length}句`:'ほかの言葉';$('li').innerHTML=L.map(it).join('')+(L.length&&R.length?'<li class="ot">ほかの言葉</li>':'')+R.map(it).join('')}
+function one(){const o=D[cur];$('q').innerHTML=lines(o,1).map((l,i)=>`<span class="l" style="--n:${i}">${l}</span>`).join('');$('no').textContent=`${cur+1} / ${D.length}`;$('src').innerHTML=`${esc(o.w)}<br>${esc(o.d)}`;$('me').value=o.m;nod();fit();list()}
+function nod(){const o=D[cur];$('nod').innerHTML=`<b>${o.n}</b>人がうなずいた<br>${o.y?'うなずきを取り消す':'わたしもうなずく'}`;$('nod').setAttribute('aria-pressed',!!o.y)}
+function go(i,k){cur=(i+D.length)%D.length;const ks=keys(D[cur]);key=k&&ks.includes(k)?k:ks[0]||'';one()}
+function all(){$('wn').textContent=`${D.length}句`;$('ws').innerHTML=K.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${k}</button>`).join('');const sm=innerWidth<=900;$('fl').innerHTML=D.map(o=>`<span role="button" tabindex="0" data-g="${o.id}" class="${fk&&!keys(o).includes(fk)?'off':''}" style="font-size:${Math.round(sm?17+o.n*1.15:13+o.n*2.1)}px">${html(o,0,1)}</span>`).join('')}
+function mode(v){document.body.dataset.m=v;document.querySelectorAll('.pill button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('wall').hidden=v!=='all';$('wr').hidden=v!=='write';document.querySelector('.sh').inert=document.querySelector('.side').inert=v!=='one';if(v==='all')all();if(v==='one')one();if(v==='write')$('tx').focus()}
+document.querySelector('.pill').onclick=e=>{const b=e.target.closest('button');b&&mode(b.dataset.v)};
+$('q').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;key=b.dataset.k;$('q').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===key));list();if(innerWidth<=900)document.querySelector('.side').scrollIntoView({behavior:'smooth'})};
+$('li').onclick=e=>{const b=e.target.closest('[data-g]');if(b){go(+b.dataset.g,key);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}};$('nx').onclick=()=>{go(cur+1);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})};
+$('nod').onclick=()=>{const o=D[cur];o.y=!o.y;o.n+=o.y?1:-1;nod()};$('me').oninput=e=>D[cur].m=e.target.value;
+$('ws').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;fk=fk===k?'':k;all();$('ws').querySelector(`[data-k="${k}"]`).focus()};$('fl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}};$('fl').onclick=e=>{const b=e.target.closest('[data-g]');if(b){cur=+b.dataset.g;key=fk&&keys(D[cur]).includes(fk)?fk:keys(D[cur])[0]||'';mode('one')}};
+const prev=()=>{const v=$('tx').value.replace(/\n/g,''),i=pick?v.indexOf(pick):-1;if(i<0)pick='';$('pv').innerHTML=pick?`赤くする所：<mark>${esc(pick)}</mark>`:'いちばん残したい所をなぞって「ここを赤く」を押すと、色がつきます。'};
+$('tx').oninput=prev;$('pk').onclick=()=>{const t=$('tx');pick=t.value.slice(t.selectionStart,t.selectionEnd).replace(/\n/g,'');prev();if(!pick)$('pv').textContent='先に、赤くしたい所をなぞってください。';t.focus()};
+$('fm').onsubmit=e=>{e.preventDefault();const c=s=>s.replace(/[[\]{}|/]/g,''),raw=$('tx').value.trim(),v=c(raw.replace(/\n/g,''));if(!v)return;let L=raw.split('\n').map(c).filter(Boolean);if(L.length<2){L=v.match(/[^、。]+[、。]?/g).flatMap(s=>s.length>10?s.match(/.{1,8}/g):[s])}let t=L.join('/');const p=c(pick);if(p){let i=0,a=-1,z=-1,f=v.indexOf(p);[...t].forEach((ch,n)=>{if(ch==='/')return;if(i===f)a=n;if(i===f+p.length-1)z=n;i++});if(a>=0)t=t.slice(0,a)+'['+t.slice(a,z+1)+']'+t.slice(z+1)}const h=$('wh').value.trim();D.push({t,w:h||'聞いた人の名はなし',d:'いま',n:1,m:'',id:D.length,y:1});cur=D.length-1;key='';pick='';e.target.reset();prev();mode('one')};
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||document.body.dataset.m!=='one'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let tx=null;$('q').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('q').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))},{passive:true});
+let pw=innerWidth;addEventListener('resize',()=>{fit();if(document.body.dataset.m==='all'&&pw!==innerWidth)all();pw=innerWidth});one();
+})();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ An [agent skill](https://agentskills.io) for Claude Code and Codex. There are tw
 
 ![A grid of 30 sample designs: slide decks, landing pages, dashboards and app screens](docs/images/samples.jpg)
 
-It comes with <!--n:total-->132<!--/n--> finished HTML designs: <!--n:html-->74<!--/n--> slide decks and reports, and <!--n:ui-->58<!--/n--> web pages, dashboards and app screens. Each has several color themes. The ten choices use the covers of these same designs. Choosing takes no AI: you look and click.
+It comes with <!--n:total-->146<!--/n--> finished HTML designs: <!--n:html-->81<!--/n--> slide decks and reports, and <!--n:ui-->65<!--/n--> web pages, dashboards and app screens. Each has several color themes. The ten choices use the covers of these same designs. Choosing takes no AI: you look and click.
 
 **The sample designs, the picker screen and the skill's instructions are in Japanese.** Other languages have not been tested. Japanese fonts and line breaks are part of each design, so expect to adjust them.
 

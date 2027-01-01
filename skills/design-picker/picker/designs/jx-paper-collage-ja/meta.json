@@ -1,0 +1,32 @@
+{
+  "id": "jx-paper-collage-ja",
+  "name": "切り抜き文字",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "1字ずつ違う紙と、ちぎった紙",
+  "use": "社内の改善案の募集、研修の報告、参加を呼びかける資料",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成り",
+      "tone": "#325db2"
+    },
+    {
+      "id": "a",
+      "name": "群青",
+      "tone": "#2c45ae"
+    },
+    {
+      "id": "b",
+      "name": "レモン",
+      "tone": "#f1d44d"
+    }
+  ],
+  "source": {
+    "name": "paper-collage-ppt",
+    "author": "Jane-xiaoer（小耳）",
+    "url": "https://github.com/Jane-xiaoer/paper-collage-ppt",
+    "license": "MIT",
+    "revision": "a35a7549196ae41ff586eb95496804abdeca5826"
+  }
+}
