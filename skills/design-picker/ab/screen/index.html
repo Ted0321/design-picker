@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>どっちが好き？</title>
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#666;--line:#ddd;--chip:#f0f0f0;--hit:#2563eb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#19191b;--ink:#f3f3f3;--sub:#a5a5aa;--line:#3b3b40;--chip:#2a2a2e;--hit:#7aa7ff;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+button,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid var(--hit);outline-offset:3px}[hidden]{display:none!important}
+main{max-width:1720px;min-height:100%;margin:auto;padding:20px 24px;display:flex;flex-direction:column}section{flex:1;display:flex;flex-direction:column}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.dots .on{background:var(--ink)}
+h1{font-size:22px;line-height:1.4;margin:16px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px}h1 small{font-size:14px;font-weight:400;color:var(--sub)}
+#ask{justify-content:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:center;padding:16px 0}.one{grid-template-columns:minmax(0,900px);justify-content:center}
+.p{display:block;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s,opacity .18s;background:var(--chip)}.p img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(hover:hover){.p:hover{box-shadow:0 0 0 5px var(--hit);transform:translateY(-3px)}}.p:focus-visible,.p.yes{box-shadow:0 0 0 5px var(--hit);outline:0}.gone .p:not(.yes){opacity:.25}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--sub);font-size:15px}.sub button,.acts button{padding:12px 20px;border-radius:99px;border:1px solid var(--line);color:var(--ink);min-height:48px}.sub button:disabled{visibility:hidden}.keys{font-size:13px}
+#wait{justify-content:center;align-items:center;text-align:center;gap:22px}#wait h1{display:block;margin:0;font-size:26px}#wait p{margin:0;color:var(--sub);max-width:34em}
+.got{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px}.got img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;animation:p 2.4s ease-in-out infinite}.got img:nth-child(3n+2){animation-delay:.4s}.got img:nth-child(3n){animation-delay:.8s}@keyframes p{50%{opacity:.35}}.big img{width:min(100%,900px);border-radius:14px;animation:none}
+#plan{gap:18px}#plan h1{margin:0}.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:12px 0}.acts .go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;padding:12px 36px}.acts .go:disabled{opacity:.4;cursor:default}
+#fix{scroll-margin-bottom:90px;gap:14px;display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:16px}#fix h2{font-size:18px;margin:0}.parts{display:flex;flex-wrap:wrap;gap:10px}.parts button{padding:10px 18px;border-radius:99px;background:var(--chip);min-height:46px;font-weight:600}.parts [aria-pressed=true]{background:var(--ink);color:var(--bg)}textarea{width:100%;min-height:76px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.err{color:#c2261c;margin:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){main{padding:14px 14px 12px}h1{font-size:19px;margin-top:12px}.two{grid-template-columns:min(100%,max(240px,calc((100dvh - 200px)*.888)));justify-content:center;gap:14px}.keys{display:none}.got img{width:29%}.acts button{flex:1;white-space:nowrap}.acts .hint{flex-basis:100%;font-size:13px}.acts{padding:10px 0 4px;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.knobs{display:grid;gap:4px;padding:8px 0 4px}.knobs p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:700}.knob{display:grid;grid-template-columns:5em minmax(0,1fr) 5em 6.5em 72px;column-gap:12px;align-items:center;font-size:14px;color:var(--sub)}.knob>:first-child{text-align:right}.knob b{color:var(--ink)}
+.knob .r{background:linear-gradient(var(--ink),var(--ink)) 50% 50%/2px 24px no-repeat}.knob input{display:block;width:100%;height:36px;margin:0;accent-color:var(--hit);cursor:pointer}.knobs button{padding:0 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:400}.knobs button:disabled{opacity:.35;cursor:default}
+@media(max-width:520px){.knobs{gap:14px}.knob{grid-template-columns:1fr auto 1fr 72px}.knob>:first-child{text-align:left}.knob .m{grid-area:1/3;text-align:right}.knob b{grid-area:1/2}.knob .r{grid-area:2/1/3/4}.knob button{grid-area:1/4/3/5;align-self:end}}
+.hint{margin:0;font-size:14px;color:var(--sub)}
+/*CARD*/
+</style></head><body>
+<main>
+  <div class="dots" aria-hidden="true"></div>
+  <section id="ask" hidden><h1><span id="q">どっちが好き？</span><small class="for"></small></h1>
+    <div class="two"><button class="p" id="left"><img alt=""></button><button class="p" id="right"><img alt=""></button></div>
+    <div class="sub"><button id="back">1つ戻る</button><span class="keys">キーは ← → 、どちらもちがうは ↓</span><button id="no">どちらもちがう</button></div></section>
+  <section id="wait" hidden><h1 role="status"></h1><div class="got"></div><p></p><div class="acts" hidden><button class="go" id="fin">これで作る</button><button id="fback">1つ戻る</button></div></section>
+  <section id="plan" hidden><h1><span>こういう感じで作ります</span><small class="for"></small></h1><div id="card"></div>
+    <div id="fix" hidden><h2>どこがちがいますか？</h2><div class="parts"></div><textarea id="words" maxlength="600" aria-label="ひとこと" placeholder="ひとことでもどうぞ（例：もっと明るく、主役は時計がいい）"></textarea></div>
+    <div class="acts"><button class="go" id="ok">これで作る</button><button id="off">ちょっと違う</button><button class="go" id="send" hidden>ここを直してもらう</button><button id="nofix" hidden>やめる</button><p class="hint">チャットに「OK」や違う所を書いても、同じように進みます。</p></div></section>
+  <p class="err" role="alert" hidden></p><p class="sr" id="live" role="status"></p>
+</main>
+<script>/*KNOBS*/</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), on = (s, v) => { $(s).hidden = !v; }, img = i => 'i/' + i; let S, busy = false, slow;
+  const err = t => { on('.err', !!t); $('.err').textContent = t || ''; };
+  const send = async (to, o = {}) => { try { const r = await fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); if (!r.ok && r.status !== 409) throw 0; err(); return r.json(); } catch { err('送れませんでした。もう一度押してください。それでもだめなら、チャットに「続けて」と書いてください。'); return S; } };
+  // つまみ：動かすたびに、絵、色見本、記録の3つを変える。使えると確かめた段にだけ止まる
+  let pos = {}; const paint = () => { $('#card iframe')?.contentWindow.postMessage({ knobs: pos }, '*'); const { base } = S.knobs, now = KNOBS.at(base, pos); for (const e of document.querySelectorAll('.colors [data-hex]')) { const k = Object.keys(base).find(k => base[k] === e.dataset.hex), h = k ? now[k] : e.dataset.hex; e.firstChild.style.background = h; e.querySelector('small').textContent = h; }
+    for (const e of document.querySelectorAll('.knob')) { const k = e.dataset.k, v = pos[k], a = KNOBS.AXES[k], t = v ? `${v > 0 ? a.more : a.less} ${Math.abs(v)}` : '提案どおり', i = e.querySelector('input'); i.value = v; i.setAttribute('aria-valuetext', t); e.querySelector('b').textContent = t; e.querySelector('button').disabled = !v; } $('#allback').disabled = !Object.values(pos).some(Boolean); };
+  const turn = (k, v) => { const use = S.knobs.use[k], was = pos[k]; if (!use.includes(v)) v = (v > was ? use.filter(u => u > was && u <= v).at(-1) ?? use.find(u => u > v) : use.find(u => u < was && u >= v) ?? use.filter(u => u < v).at(-1)) ?? was; pos = { ...pos, [k]: v }; paint(); if (v !== was) save(); };
+  const save = () => fetch('knob', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: S.plan, pos }) }).catch(() => {});
+  function knobs() { const box = $('#knobs'); pos = { ...S.pos }; if (!box) return; box.className = 'knobs'; box.innerHTML = '<p>つまみで、その場で変えられます<button id="allback">全部戻す</button></p>' + Object.keys(S.knobs.use).map(k => { const a = KNOBS.AXES[k]; return `<div class="knob" data-k="${k}"><span>${a.less}</span><span class="r"><input type="range" min="-3" max="3" step="1" aria-label="${a.name}"></span><span class="m">${a.more}</span><b></b><button aria-label="${a.name}を戻す">戻す</button></div>`; }).join('');
+    for (const e of box.querySelectorAll('.knob')) { e.querySelector('input').oninput = x => turn(e.dataset.k, +x.target.value); e.querySelector('button').onclick = () => turn(e.dataset.k, 0); } $('#allback').onclick = () => { for (const k in pos) pos[k] = 0; paint(); save(); }; paint(); }
+  addEventListener('message', e => { if (e.data?.ready && S?.knobs && e.source === $('#card iframe')?.contentWindow) paint(); });
+  async function draw(s) {
+    if (!s || S && s.rev < S.rev) return; const was = S; S = s; clearTimeout(slow); for (const e of document.querySelectorAll('.for')) e.textContent = s.for;
+    on('.dots', s.stage === 'ask'); on('#ask', s.stage === 'ask'); on('#plan', s.stage === 'propose'); on('#wait', !['ask', 'propose'].includes(s.stage)); on('#wait .acts', s.stage === 'fin');
+    if (s.stage === 'ask') {
+      const { left, right } = s.pair, one = right === null; $('.dots').innerHTML = Array.from({ length: s.of }, (_, i) => `<i${i <= s.n ? ' class="on"' : ''}></i>`).join(''); $('#q').textContent = one ? 'こちらは？' : s.covers ? 'どっちで作る？' : 'どっちが好き？'; $('#no').textContent = one ? 'これもちがう' : 'どちらもちがう'; $('#back').disabled = !s.n; on('#right', !one); $('.two').classList.toggle('one', one);
+      $('#left').setAttribute('aria-label', one ? 'この画像が好き' : '左の画像が好き'); $('#right').setAttribute('aria-label', '右の画像が好き'); for (const [k, i] of [['left', left], ['right', right]]) { $('#' + k).classList.remove('yes'); if (i !== null) $('#' + k + ' img').src = img(i); }
+      await Promise.all(['left', 'right'].filter(k => s.pair[k] !== null).map(k => $(`#${k} img`).decode().catch(() => {}))); $('.two').classList.remove('gone'); $('#live').textContent = `${s.of}問中${s.n + 1}問目`;
+      fetch('soon?' + s.rev).then(r => r.json()).then(a => a.forEach(i => { new Image().src = img(i); })).catch(() => {});
+    } else if (s.stage === 'propose') {
+      if (was?.stage !== 'propose' || was.plan !== s.plan) { $('#card').innerHTML = s.card; knobs(); const f = $('#card iframe'); if (f) { const fit = () => { f.style.transform = `scale(${f.parentNode.clientWidth / 1440})`; }; fit(); new ResizeObserver(fit).observe(f.parentNode); } $('.parts').replaceChildren(...Object.entries(s.parts).map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = k; b.setAttribute('aria-pressed', false); b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); ready(); }; return b; })); $('#words').value = ''; fixing(false); scrollTo(0, 0); }
+    } else {
+      const T = { think: ['まとめています', '選んだ10枚から、作る方向を考えています。1〜2分で、この画面に出ます。'], revise: ['直しています', 'もらったところを直しています。この画面に出ます。'], ok: ['作り始めました', 'できたら、チャットでお知らせします。この画面は閉じてかまいません。'], fin: s.pick === null ? ['どれもちがいましたね', '下を押すと、新しい案を考え直します。'] : ['これで作りますか？', ''], timeout: ['時間が過ぎたので、いったん止めました', s.plan ? '提案は残っています。チャットに「OK」か、違う所を書くと進みます。' : '答えは残っています。チャットに「続けて」と書くと、続きから始まります。'], cancelled: ['取り消しました', ''] }[s.stage] || ['終わりました', ''];
+      $('#wait h1').textContent = T[0]; $('#wait p').textContent = T[1]; $('#fin').textContent = s.pick === null ? '別の案を頼む' : 'これで作る'; $('.got').classList.toggle('big', s.stage === 'fin'); $('.got').innerHTML = (s.stage === 'fin' ? (s.pick === null ? [] : [s.pick]) : ['think', 'revise'].includes(s.stage) ? s.chose : []).map(i => `<img src="${img(i)}" alt="選んだ画像">`).join('');
+      if (['think', 'revise'].includes(s.stage)) slow = setTimeout(() => { $('#wait p').textContent = '時間がかかっています。答えは残っています。チャットに「続けて」と書くと、続きから進みます。'; }, 240000);
+    }
+    busy = false; document.body.dataset.at = s.stage === 'ask' ? s.n : s.stage;
+  }
+  const choose = async k => { if (busy || S?.stage !== 'ask' || k === 'right' && S.pair.right === null) return; busy = true; $('.two').classList.add('gone'); if (k !== 'neither') $('#' + k).classList.add('yes'); document.activeElement?.blur(); const [s] = await Promise.all([send('answer', { n: S.n, chose: k }), new Promise(r => setTimeout(r, 190))]); if (s === S) { $('.two').classList.remove('gone'); busy = false; } else draw(s); };
+  const step = async (to, o) => { if (busy) return; busy = true; const s = await send(to, o); if (s === S) busy = false; else draw(s); }, back = () => { if (S?.n) step('back', { n: S.n }); };
+  const picked = () => [...document.querySelectorAll('.parts [aria-pressed=true]')].map(b => b.dataset.k), ready = () => { $('#send').disabled = !picked().length && !$('#words').value.trim(); };
+  const fixing = v => { on('#fix', v); on('#send', v); on('#nofix', v); on('#ok', !v); on('#off', !v); ready(); if (v) $('#fix').scrollIntoView({ block: 'nearest' }); };
+  $('#left').onclick = () => choose('left'); $('#right').onclick = () => choose('right'); $('#no').onclick = () => choose('neither'); $('#back').onclick = $('#fback').onclick = back; $('#fin').onclick = () => step('ok', { plan: 0 }); $('#ok').onclick = () => step('ok', { plan: S.plan, pos }); $('#off').onclick = () => fixing(true); $('#nofix').onclick = () => fixing(false); $('#words').oninput = ready; $('#send').onclick = () => step('change', { plan: S.plan, parts: picked(), words: $('#words').value, pos });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || $('#ask').hidden) return; const f = { ArrowLeft: () => choose('left'), ArrowRight: () => choose('right'), ArrowDown: () => choose('neither'), Backspace: back }[e.key]; if (f) { e.preventDefault(); f(); } });
+  const load = () => fetch('state').then(r => r.json()).then(draw).catch(() => {}); const wire = new EventSource('events'); wire.addEventListener('state', () => load().then(() => { if (['ok', 'cancelled'].includes(S?.stage)) wire.close(); }));
+})();
+</script></body></html>

@@ -38,7 +38,7 @@ const badKeep = [path.join(SKILL, 'SKILL.md'), path.join(SKILL, 'picker', 'index
 ok(!badKeep.length, 'AI への説明に、LICENSE で始まるファイルを全部残すことが書いてある', badKeep);
 
 // Windows の Node 24 は、fs.rmSync と、filter のない fs.cpSync で、日本語を含む場所を触ると落ちる
-const risky = files.filter(f => f.startsWith(path.join(SKILL, 'scripts')) && /fs\.rmSync|fs\.cpSync\((?!.*filter)/.test(text(f).replace(/^\s*\/\/.*$/gm, ''))).map(rel);
+const risky = files.filter(f => [path.join(SKILL, 'scripts'), path.join(SKILL, 'ab', 'scripts')].some(d => f.startsWith(d)) && /fs\.rmSync|fs\.cpSync\((?!.*filter)/.test(text(f).replace(/^\s*\/\/.*$/gm, ''))).map(rel);
 ok(!risky.length, 'スキルの命令は、日本語の場所で落ちる書き方を使っていない', risky);
 
 // SKILL.md
@@ -47,6 +47,12 @@ ok(field('name') === path.basename(SKILL) && field('description').length <= 1024
 const moods = new Set(list.flatMap(d => [d.taste, d.look]).filter(Boolean)), said = skill.slice(skill.indexOf('雰囲気（`--mood`')).split('\n## ')[0], listed = [...said.matchAll(/`([^`]+)`/g)].map(m => m[1]).filter(x => !/^(--|html$|ui$|pick)/.test(x));
 ok(listed.every(x => moods.has(x)), 'SKILL.md に書いた雰囲気は、どれも見本がある', listed.filter(x => !moods.has(x)));
 const lost = [...new Set(list.map(d => d.kind === 'ui' ? d.look || d.taste : d.taste))].filter(x => !skill.includes(x)); ok(!lost.length, '見本のある雰囲気は、どれも SKILL.md に書いてある', lost);
+
+// 2択。依頼の文で呼び出せること、手順の中の命令があること、見本の表が今の見本とそろっていること
+const asked = ['この内容で資料を作って。デザインは2択で選びたい', 'この内容でLPを作って。デザインは2択で選びたい'].filter(x => !field('description').includes(x)); ok(!asked.length, '2択で選びたい時の頼み方が、SKILL.md の説明に入っている', asked);
+const noTool = docs.filter(f => f.startsWith(SKILL)).flatMap(f => [...text(f).matchAll(/<skill>\/([\w./-]+\.\w+)/g)].map(m => m[1])).filter(x => !fs.existsSync(path.join(SKILL, x))); ok(!noTool.length, 'スキルの文書に出てくる道具が、全部ある', noTool);
+const shown = ['features.js', 'features-ui.js'].flatMap(f => { const g = {}; new Function('globalThis', text(path.join(SKILL, 'ab', 'screen', f)))(g); return g.FEATURES; }), extra = [...new Set(shown.map(f => f.id))].filter(id => !list.some(d => d.id === id)), unseen = list.filter(d => !shown.some(f => f.id === d.id)).map(d => d.id);
+ok(!extra.length && shown.every(f => fs.existsSync(path.join(SKILL, 'picker', f.img))), '2択の表に、外した見本が残っていない（残っていれば node tools/choice.mjs）', extra); if (unseen.length) console.log('  2択にまだ出ない見本（CONTRIBUTING の choice.tsv を足すと出る）：' + unseen.join('、'));
 
 // 文書のリンクと画像
 const broken = [];
@@ -61,8 +67,8 @@ for (const f of docs) {
   }
 }
 ok(!broken.length, '文書のリンクと画像が切れていない', broken);
-const pictured = ['samples', 'demo'].flatMap(f => JSON.parse(text(path.join(ROOT, 'docs', 'images', f + '.json')))), goneIds = pictured.filter(x => !list.some(d => d.id === x));
-ok(!goneIds.length, 'README の画像に、外した見本が残っていない（残っていれば node tools/images.mjs か node tools/demo.mjs）', goneIds);
+const pictured = ['samples', 'demo', 'choice'].flatMap(f => JSON.parse(text(path.join(ROOT, 'docs', 'images', f + '.json')))), goneIds = pictured.filter(x => !list.some(d => d.id === x));
+ok(!goneIds.length, 'README の画像に、外した見本が残っていない（残っていれば node tools/images.mjs、demo.mjs、choice-image.mjs のうち、その画像を作る物）', goneIds);
 
 // 出してはいけないもの
 const textual = files.filter(f => /\.(md|m?js|json|ya?ml|html|css|txt|svg)$/.test(f) || /^(LICENSE|\.git)/.test(path.basename(f))), hits = [];

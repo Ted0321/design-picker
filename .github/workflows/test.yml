@@ -1,4 +1,4 @@
-# 試験。main への push と pull request で動く。2026-12-28 に、下の全部の組み合わせで通った。
+# 試験。main への push と pull request で動く。2026-12-28 に、choice のほかは下の全部の組み合わせで通った。choice は 1.3.0 で足した。
 # Safari、Firefox、実物のスマホと、AIに最後まで作らせることは、ここでは試していない。
 name: test
 on:
@@ -44,6 +44,21 @@ jobs:
         with:
           node-version: 22
       - run: node tests/browser.mjs
+
+  # 2択の画面を最後まで押す試験。対の選び方、提案のつまみ、チャットの返事も見る
+  choice:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tests/choice.mjs
 
   # 全部の見本を開く試験。書体を取りに行くので、1つの OS だけで
   designs:

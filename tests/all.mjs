@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT } from '../tools/lib.mjs';
 const quick = process.argv.includes('--quick'), rows = [];
-const jobs = [['repo'], ['deal'], ['server'], ...(quick ? [] : [['browser'], ['designs'], ['designs', 'a'], ['designs', 'b'], ['designs', '', '390']])];
+const jobs = [['repo'], ['deal'], ['server'], ...(quick ? [] : [['browser'], ['choice'], ['designs'], ['designs', 'a'], ['designs', 'b'], ['designs', '', '390']])];
 for (const [name, ...args] of jobs) {
   console.log(`\n===== ${name} ${args.join(' ')}`);
   const began = Date.now(), r = spawnSync(process.execPath, [path.join(ROOT, 'tests', name + '.mjs'), ...args], { stdio: 'inherit' });
