@@ -1,8 +1,8 @@
 {
   "name": "design-picker",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
-  "description": "An agent skill that lets you pick a finished HTML design in the browser and builds your deck or web UI on top of it.",
+  "description": "An agent skill that finds the look you like from ten quick choices in the browser, or from finished HTML designs, and builds your deck or web UI.",
   "license": "MIT",
   "repository": "github:Ted0321/design-picker",
   "type": "module",
@@ -14,6 +14,7 @@
     "test:deal": "node tests/deal.mjs",
     "test:server": "node tests/server.mjs",
     "test:browser": "node tests/browser.mjs",
+    "test:choice": "node tests/choice.mjs",
     "test:designs": "node tests/designs.mjs"
   }
 }

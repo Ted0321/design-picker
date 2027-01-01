@@ -1,12 +1,12 @@
 {
   "name": "design-picker",
-  "description": "Pick a finished HTML design, then build on it.",
+  "description": "Choose a look in the browser, then build on it.",
   "owner": { "name": "Ted0321", "url": "https://github.com/Ted0321" },
   "plugins": [
     {
       "name": "design-picker",
       "source": "./",
-      "description": "Pick a finished HTML design in the browser, then build your deck or web UI on top of it.",
+      "description": "Choose between two pictures ten times, or pick a finished HTML design, then build your deck or web UI.",
       "category": "design"
     }
   ]

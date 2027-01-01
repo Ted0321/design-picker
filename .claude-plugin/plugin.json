@@ -1,7 +1,7 @@
 {
   "name": "design-picker",
-  "version": "1.2.0",
-  "description": "Pick a finished HTML design in the browser, then have Claude build your slide deck, report, landing page or dashboard on top of it. Sample designs are in Japanese.",
+  "version": "1.3.0",
+  "description": "Choose between two pictures ten times, or pick a finished HTML design, in the browser. Claude then builds your slide deck, report, landing page or dashboard. Screens and sample designs are in Japanese.",
   "author": { "name": "Ted0321", "url": "https://github.com/Ted0321" },
   "homepage": "https://github.com/Ted0321/design-picker",
   "repository": "https://github.com/Ted0321/design-picker",
