@@ -3,12 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { BOXED, findChrome, sleep } from './lib.mjs';
-import { AWAKE, keep, nest } from '../../scripts/keeper.mjs';
+import { AWAKE, nest } from '../../scripts/keeper.mjs';
 const LIMIT = Number(process.env.AB_CHROME_MS) || 45000; // 返事を待つ長さ。消えた相手を待ち続けない
 export async function chrome({ gpu = true } = {}) {
-  const exe = findChrome(); if (!exe) throw Error('Chrome か Edge が見つからない'); const { dir, data } = nest('ab-chrome');
+  const exe = findChrome(); if (!exe) throw Error('Chrome か Edge が見つからない'); const { data, env, keep } = nest('ab-chrome');
   // Codex の囲いの中では、Chrome が自分の囲いを作れずに倒れる。外側の囲いが守っているので、中の囲いだけを外す。開くのは自分で作ったファイルだけ
-  const ch = spawn(exe, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--allow-file-access-from-files', '--force-color-profile=srgb', ...(BOXED ? ['--no-sandbox'] : []), ...(gpu ? ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu', '--disable-3d-apis', '--disable-software-rasterizer']), 'about:blank'], { stdio: 'ignore' }), stop = keep(dir, ch), lines = new Set();
+  const ch = spawn(exe, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--allow-file-access-from-files', '--force-color-profile=srgb', ...(BOXED ? ['--no-sandbox'] : []), ...(gpu ? ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu', '--disable-3d-apis', '--disable-software-rasterizer']), 'about:blank'], { stdio: 'ignore', env }), stop = keep(ch), lines = new Set();
   let gone = ''; const pending = new Set(), lost = why => { gone ||= why; for (const no of [...pending]) no(Error(gone)); }; ch.once('error', e => lost('Chrome を動かせない：' + e.message)); ch.once('exit', code => lost(`Chrome が止まった（終了コード ${code}）`));
   // 待つ物は全部ここを通す。返事が来ないまま Chrome が消えるか、時間が過ぎれば、訳を付けて終える
   const held = (what, start, ms = LIMIT) => new Promise((ok, no) => { if (gone) return no(Error(gone)); const end = f => v => { clearTimeout(t); pending.delete(bad); f(v); }, bad = end(no), t = setTimeout(() => bad(Error(`Chrome が${Math.round(ms / 1000)}秒返事をしない：${what}`)), ms); pending.add(bad); start(end(ok), bad); });
@@ -17,7 +17,7 @@ export async function chrome({ gpu = true } = {}) {
   let port; for (let i = 0; i < 400 && !port && !gone; i++) { await sleep(50); try { port = fs.readFileSync(path.join(data, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
   if (!port || gone) { stop(); throw Error(gone || 'Chrome が動かない'); }
   return {
-    pid: ch.pid,
+    pid: ch.pid, port,
     async tab(w, h, { block, mobile = w < 600, reduce } = {}) {
       const t = await (await ask('/json/new?about:blank', { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl), wait = {}, errors = []; let id = 0; lines.add(ws);
       let shut = false; const mine = new Set(); await held('接続', (ok, no) => { ws.onopen = ok; mine.add(no); ws.onerror = ws.onclose = () => { shut = true; for (const no of mine) no(Error(gone || 'Chrome との接続が切れた')); }; }); mine.clear();

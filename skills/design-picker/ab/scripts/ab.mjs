@@ -103,21 +103,26 @@ function draft(file) {
   if (as === '.html') { const out = [...data.toString('utf8').matchAll(/<(?:script|img|link|iframe|video|source|image)\b[^>]*?\b(?:src|href)\s*=\s*["']?([^"'\s>]+)/gi)].map(m => m[1]).filter(u => !/^(data:|#|https:\/\/fonts\.(googleapis|gstatic)\.com)/.test(u)); if (out.length) fail('mock は1つの HTML で完結させる（使えるのは Google Fonts だけ）：' + out.slice(0, 5).join('、')); }
   return { p, mock, as, data, sum: crypto.createHash('sha1').update(data).digest('hex') };
 }
+const LOOK = Number(process.env.AB_LOOK_MS) || 60000; // 絵の点検に、全部でかけてよい時間
 // 絵を撮り、つまみを確かめる。同じ mock なら前の結果を使う。撮れなくても、提案は止めない。同じ mock を同時に見る命令と、途中のファイルを取り合わないよう、名前を分ける
 async function trial(d) {
   const f = path.join(DIR, `look-${d.sum}`), old = pull(f + '.json'); if (old && fs.existsSync(old.image)) return old;
-  const t = Date.now(), look = async () => { const r = await examine(d.mock, `${f}-${process.pid}.png`, 60000 - (Date.now() - t)); push(f + '.json', r); return r; };
-  try { return await look().catch(e => { if (Date.now() - t > 20000) throw e; return look(); }); } catch (e) { return d.as === '.html' ? rough(d.data.toString('utf8'), e) : { image: null, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } }; }
+  const t = Date.now(), look = async () => { const r = await examine(d.mock, `${f}-${process.pid}.png`, LOOK - (Date.now() - t)); push(f + '.json', r); return r; }; let late; const limit = new Promise((_, no) => { late = setTimeout(() => no(Error(`絵の点検が${Math.round(LOOK / 1000)}秒で終わらない`)), LOOK); }); // Chrome の起動で止まっていても、時間が来たら先へ進む
+  try { return await Promise.race([limit, look().catch(e => { if (Date.now() - t > LOOK / 3) throw e; return look(); })]); } catch (e) { return d.as === '.html' ? rough(d.data.toString('utf8'), e) : { image: null, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } }; } finally { clearTimeout(late); }
 }
 const report = r => ({ show: Object.keys(r.use).map(k => KNOBS.AXES[k].name), off: Object.fromEntries(Object.entries(r.off || {}).map(([k, v]) => [KNOBS.AXES[k]?.name || 'つまみ', v])), notes: r.notes?.length ? r.notes : undefined });
+// 同時に書かないための鍵を取る
+const lock = async session => { for (let i = 0; i < 60; i++) { const free = hold(session); if (free) return free; await sleep(50); } fail('同時に別の命令が書いている。result で今の様子を確かめる'); };
 async function propose(session, file) {
-  const s = need(session); if (s.covers) fail('表紙の比較には、提案はない'); if (s.stage === 'ask') fail(`まだ${s.answers.length}回しか答えていない。10回そろってから提案する`); if (s.stage === 'ok') fail('この提案は、もう OK が出ている。作り始める'); if (s.end === 'cancelled') fail('取り消された。続けるなら resume');
+  let s = need(session); if (s.covers) fail('表紙の比較には、提案はない'); if (s.stage === 'ask') fail(`まだ${s.answers.length}回しか答えていない。10回そろってから提案する`); if (s.stage === 'ok') fail('この提案は、もう OK が出ている。作り始める'); if (s.end === 'cancelled') fail('取り消された。続けるなら resume');
   const d = draft(file), { p, mock, as, data } = d, why = whys(s, p), seen = await trial(d);
+  // 絵を見ている間に、取り消しや OK が来ていることがある。届ける前に、今の様子を読み直す
+  const was = s.plan, fresh = () => { s = need(session); if (s.end === 'cancelled') return false; if (s.stage === 'ok' || s.plan !== was) fail('絵を見ている間に、別の提案か OK が来た。result で今の様子を確かめる'); return true; }, off = async () => ({ ...await status(session, s), reason: '絵を見ている間に、取り消された。提案は保存していない' }); if (!fresh()) return off();
   const plan = s.plan + 1, to = at(session, `-mock-${plan}${as}`), next = { plan, stage: 'propose', old: s.proposal, proposal: { ...p, mock: slash(mock), mockAs: as, mockSum: d.sum }, why, knobs: Object.keys(seen.use).length ? { base: seen.base, use: seen.use } : null, pos: {}, picture: null }; fs.writeFileSync(to, data);
   if (seen.image) { next.picture = at(session, `-look-${plan}${path.extname(seen.image)}`); fs.copyFileSync(seen.image, next.picture); }
   const shown = (o, s) => ({ status: 'shown', session, plan, ...o, knobs: report(seen), chat: talk(session, s, { picture: s.picture }) }), also = `chat の絵（image）と文（say）を、今すぐチャットにも出す。絵を出せない所なら文だけ。`;
-  if (s.chat) { Object.assign(s, next); const html = sheet(session, s, to); write(session, s); return { ...shown({ html }, s), next: `html をチャットに出し、say の文を添えて返事を待つ。OK なら ${NODE} reply ${session} ok、直しなら ${NODE} reply ${session} change "ひとこと"` }; }
-  let now = s; if (await up(s)) { push(at(session, '.p.json'), next); for (let i = 0; i < 80 && (now = read(session)).plan !== plan; i++) await sleep(100); if (now.plan !== plan) fail('画面が提案を受け取らなかった。result で今の様子を確かめる'); } else write(session, now = { ...s, ...next, end: s.end || 'closed', connected: false });
+  if (s.chat) { const free = await lock(session); if (!fresh()) { free(); return off(); } Object.assign(s, next); const html = sheet(session, s, to); write(session, s); free(); return { ...shown({ html }, s), next: `html をチャットに出し、say の文を添えて返事を待つ。OK なら ${NODE} reply ${session} ok、直しなら ${NODE} reply ${session} change "ひとこと"` }; }
+  let now = s; if (await up(s)) { push(at(session, '.p.json'), next); for (let i = 0; i < 80 && (now = read(session)).plan !== plan && now.end !== 'cancelled'; i++) await sleep(100); if (now.plan !== plan && !fresh()) return off(); if (now.plan !== plan) fail('画面が提案を受け取らなかった。result で今の様子を確かめる'); } else { const free = await lock(session); if (!fresh()) { free(); return off(); } write(session, now = { ...s, ...next, end: s.end || 'closed', connected: false }); free(); }
   return { ...shown({ connected: !!now.connected }, now), ...(CODEX && now.connected ? { wait: HOLD } : {}), next: now.connected ? `${also}そのまま待つ：${wait(session)}。チャットで OK と言われたら ${NODE} reply ${session} ok、直しなら ${NODE} reply ${session} change "ひとこと"` : `${also}画面は閉じている。チャットの返事だけで進められる：OK なら ${NODE} reply ${session} ok、直しなら ${NODE} reply ${session} change "ひとこと"。画面で見たいと言われたら ${NODE} resume ${session}` };
 }
 // ---- チャットの返事。画面と同じ所へ届け、先に来た方だけを採る ----
@@ -130,7 +135,7 @@ async function reply(session, kind, words = '') {
   return { ...r, took, next: r.status === 'revise' ? (kind === 'ok' ? '先に直しが来ている。直した提案を propose してから、もう一度 OK をもらう' : `先に直しが来ている。この「${words}」も合わせて、1度の propose で直す`) : kind === 'change' && /approved|started/.test(r.status) ? `先に OK が出ている。${r.status === 'approved' ? '作り始め、' : ''}「${words}」は、作りながら直す（作り直しを別に始めない）` : r.next };
 }
 async function cancel(session) {
-  const s = need(session); if (s.stage !== 'ok' && !s.end) { if (!s.chat && await up(s)) { fs.writeFileSync(at(session, '.cancel'), ''); for (let i = 0; i < 40 && !read(session).end; i++) await sleep(100); } else write(session, { ...s, end: 'cancelled', pid: undefined, connected: false }); } return await status(session, read(session));
+  const s = need(session); if (s.stage !== 'ok' && !s.end) { if (!s.chat && await up(s)) { fs.writeFileSync(at(session, '.cancel'), ''); for (let i = 0; i < 40 && !read(session).end; i++) await sleep(100); } else { const free = await lock(session); const now = need(session); if (now.stage !== 'ok' && !now.end) write(session, { ...now, end: 'cancelled', pid: undefined, connected: false }); free(); } } return await status(session, read(session));
 }
 
 if (cmd === '_serve') serve(rest[0]);

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { findChrome } from '../skills/design-picker/scripts/lib.mjs';
-import { AWAKE, keep, nest } from '../skills/design-picker/scripts/keeper.mjs';
+import { AWAKE, nest } from '../skills/design-picker/scripts/keeper.mjs';
 
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SKILL = path.join(ROOT, 'skills', 'design-picker');
@@ -37,8 +37,8 @@ export async function chrome() {
   const bin = findChrome();
   if (!bin) throw Error('Chrome も Edge も見つかりません。環境変数 CHROME に場所を入れてください');
   if (typeof WebSocket === 'undefined') throw Error('Node.js 22 以上が要ります');
-  const { dir, data } = nest('dp-chrome');
-  const child = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore' }), stop = keep(dir, child);
+  const { data, env, keep } = nest('dp-chrome');
+  const child = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore', env }), stop = keep(child);
   let port;
   for (let i = 0; i < 300 && !port; i++) {
     await sleep(100);
