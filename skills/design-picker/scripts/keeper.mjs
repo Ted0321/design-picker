@@ -1,4 +1,5 @@
 // 裏で動かした Chrome の後始末。命令は片付けを待たずに終わり、残りはこの番人（別の処理）が済ませる。命令が途中で止められても同じ。
+// 消すのは、Chrome が終わったと確かめてから。先に消すと、終わりかけの Chrome が書き戻して、フォルダごと作り直してしまう。
 // 触るのは、確実に自分の物だけ。消すのは、自分が作ったその1つのフォルダ。止めるのは、そのフォルダを置き場（--user-data-dir）にして動いている Chrome。確かめられない時は、残す
 import fs from 'node:fs';
 import os from 'node:os';
@@ -27,13 +28,13 @@ export function nest(name) {
   return { dir, data: path.join(dir, 'p'), env: WIN ? { ...process.env, TEMP: t, TMP: t } : process.env, keep };
 }
 
-// この置き場で動いている Chrome だけを止める。番号は使い回されるので、番号では選ばず、起動した時の引数で選ぶ
+// この置き場で動いている Chrome を探し、全部の番号を返す。kill なら、それだけを止める。番号は使い回されるので、番号では選ばず、起動した時の引数で選ぶ
 const run = (cmd, args, env) => new Promise((ok, no) => execFile(cmd, args, { windowsHide: true, timeout: 30000, maxBuffer: 3e7, env: { ...process.env, ...env } }, (e, out) => e ? no(e) : ok(String(out))));
-async function halt(data) {
+async function using(data, kill) {
   const want = '--user-data-dir=' + data;
   // 見つけた後に番号が別の処理へ移っても間違えないよう、つかんでから、始まった時刻が同じかを見て止める
-  if (WIN) return (await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `$w = $env:DP_WANT.ToLower(); Get-CimInstance Win32_Process -Filter "Name='chrome.exe' or Name='msedge.exe'" | Where-Object { $_.CommandLine -and ($_.CommandLine.Replace('"', '').ToLower() + ' ').Contains($w + ' ') } | ForEach-Object { try { $p = [Diagnostics.Process]::GetProcessById($_.ProcessId); $null = $p.Handle; if ([Math]::Abs(($p.StartTime - $_.CreationDate).TotalMilliseconds) -lt 50) { $p.Kill(); "$($_.ProcessId)" } } catch {} }`], { DP_WANT: want })).trim().split(/\s+/).filter(Boolean);
-  const hit = []; for (const l of (await run('ps', ['-xww', '-o', 'pid=', '-o', 'args='])).split('\n')) { const m = l.match(/^\s*(\d+)\s+(.*?)\s(--.*)$/); if (m && /chrom|edge/i.test(path.basename(m[2])) && (m[3] + ' ').includes(want + ' ')) try { process.kill(+m[1], 'SIGKILL'); hit.push(m[1]); } catch {} } return hit;
+  if (WIN) return (await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `$w = $env:DP_WANT.ToLower(); Get-CimInstance Win32_Process -Filter "Name='chrome.exe' or Name='msedge.exe'" | Where-Object { $_.CommandLine -and ($_.CommandLine.Replace('"', '').ToLower() + ' ').Contains($w + ' ') } | ForEach-Object { "$($_.ProcessId)"; if ($env:DP_KILL) { try { $p = [Diagnostics.Process]::GetProcessById($_.ProcessId); $null = $p.Handle; if ([Math]::Abs(($p.StartTime - $_.CreationDate).TotalMilliseconds) -lt 50) { $p.Kill() } } catch {} } }`], { DP_WANT: want, DP_KILL: kill ? '1' : '' })).trim().split(/\s+/).filter(Boolean);
+  const hit = []; for (const l of (await run('ps', ['-xww', '-o', 'pid=', '-o', 'args='])).split('\n')) { const m = l.match(/^\s*(\d+)\s+(.*?)\s(--.*)$/); if (m && /chrom|edge/i.test(path.basename(m[2])) && (m[3] + ' ').includes(want + ' ')) { hit.push(m[1]); if (kill) try { process.kill(+m[1], 'SIGKILL'); } catch {} } } return hit;
 }
 
 // 番人の本体：node keeper.mjs <フォルダ> <作った時の番号>
@@ -41,17 +42,29 @@ if (process.argv[1] && path.resolve(process.argv[1]) === ME && process.argv[3]) 
   const [dir, id] = process.argv.slice(2), data = path.join(dir, 'p'); let done = false;
   await new Promise(go => { process.stdin.on('data', () => { done = true; }).on('end', go).on('close', go).on('error', go); }); // 親が片付けを頼むか、消えるまで待つ
   let bad = odd(dir, id); if (bad) { console.error(bad); process.exit(3); } // 自分の物と言えない。何も止めず、何も消さない
-  const o = (() => { try { return JSON.parse(fs.readFileSync(note(dir), 'utf8')); } catch { return {}; } })(), began = Date.now(), inside = () => fs.readdirSync(dir).filter(f => f !== 'owner.json'); let asked = done ? 0 : -1e9, tries = 0; // 親が急に消えた時は、Chrome が残っているので、すぐ止める
-  const stop = async () => { asked = Date.now() - began; try { o.stopped = [...(o.stopped || []), ...await halt(data)]; } catch (e) { o.halt = '調べられない：' + String(e.message).slice(0, 120); } };
-  // Chrome の子は本体より少し遅れて消え、その間に書き戻すことがあるので、消えたままかも見る。記録は最後に消す
-  for (let gap = 200; Date.now() - began < 180000; gap = Math.min(gap * 1.5, 4000)) {
-    if (Date.now() - began - asked > (asked > 0 ? 30000 : 6000)) await stop();
+  const o = (() => { try { return JSON.parse(fs.readFileSync(note(dir), 'utf8')); } catch { return {}; } })(), began = Date.now(), ms = () => Date.now() - began, inside = () => fs.readdirSync(dir).filter(f => f !== 'owner.json'); let tries = 0, asked = done ? 0 : -1e9;
+  const log = what => { if (process.env.DP_KEEPER_LOG) try { fs.appendFileSync(process.env.DP_KEEPER_LOG, JSON.stringify({ d: path.basename(dir), ms: ms(), what }) + '\n'); } catch {} }; log(done ? '片付けを頼まれた' : '親が消えた'); // 試験が、片付けの経過を読む
+  // 覚えた番号は、「もういない」を知るためだけに使う。使い回されていても「まだいる」に倒れるだけで、止める相手はこれで選ばない
+  const gone = pid => { try { process.kill(pid, 0); return false; } catch (e) { return e.code === 'ESRCH'; } };
+  // Chrome が終わったか。頼まれてから6秒は自分で終わるのを待ち、過ぎたら、または親が急に消えた時は、止める。探す道具が使えない時は、覚えた番号がもういなければ、終わったとみなす
+  const over = async () => {
+    const kill = !done || ms() > 6000; if (!kill && o.chrome && !gone(o.chrome)) { o.why = 'Chrome がまだ動いている'; return false; }
+    if (WIN && o.chrome && gone(o.chrome) && ms() - asked < (asked > 0 ? 30000 : 6000)) return true; // Windows で一覧を何度も調べると、終わりかけの処理の後始末が長引き、ファイルが放されない。番号で終わったと分かれば、調べるのは片付かない時だけ
+    asked = ms(); try { const on = (await using(data, kill)).filter(pid => !gone(+pid)); delete o.halt; // 混んだ Windows では、終わった物がしばらく一覧に残るので、数えない
+      if (!on.length) return true; if (kill) o.stopped = [...new Set([...(o.stopped || []), ...on])]; o.why = 'Chrome がまだ動いている：' + on.join('、'); log(o.why); return false; }
+    catch (e) { o.halt = '調べられない：' + String(e.message).slice(0, 120); log(o.halt); if (o.chrome && gone(o.chrome)) return true; o.why = 'Chrome が終わったか確かめられない'; return false; }
+  };
+  // 中身を消し、消えたままかも見る。記録は最後に消す。上限が来たら、残して終わる
+  for (let gap = 200; ms() < (Number(process.env.DP_KEEP_MS) || 180000); gap = Math.min(gap * 1.5, 4000)) {
     try {
-      tries++; for (const f of inside()) { if (bad = odd(dir, id)) break; const p = path.join(dir, f); if (fs.lstatSync(p).isSymbolicLink()) { bad = f + ' がリンクに替わっている'; break; } await fs.promises.rm(p, { recursive: true, force: true }); } // rm は、中にあるリンクの先へは進まない
-      if (bad ||= odd(dir, id)) break; await sleep(600);
-      if (!inside().length) { if (bad = odd(dir, id)) break; await fs.promises.rm(note(dir), { force: true }); fs.rmdirSync(dir); process.exit(0); } o.why = 'また書き込まれた：' + inside().join('、');
-    } catch (e) { o.why = `${e.code || e.message} ${e.path ? path.relative(dir, e.path) : ''}`; }
-    if (!odd(dir, id)) mark(dir, { ...o, tries, ms: Date.now() - began }); await sleep(gap);
+      if (await over()) {
+        tries++; for (const f of inside()) { if (bad = odd(dir, id)) break; const p = path.join(dir, f); if (fs.lstatSync(p).isSymbolicLink()) { bad = f + ' がリンクに替わっている'; break; } await fs.promises.rm(p, { recursive: true, force: true }); } // rm は、中にあるリンクの先へは進まない
+        if (bad ||= odd(dir, id)) break; await sleep(600);
+        if (inside().length) o.why = 'また書き込まれた：' + inside().join('、');
+        else if (WIN || await over()) { if (bad = odd(dir, id)) break; await fs.promises.rm(note(dir), { force: true }); fs.rmdirSync(dir); log('消した'); process.exit(0); } // Windows では、使っている物は消せないので、2度は探さない
+      }
+    } catch (e) { o.why = `${e.code || e.message} ${e.path ? path.relative(dir, e.path) : ''}`; log(o.why); }
+    if (!odd(dir, id)) mark(dir, { ...o, tries, ms: ms() }); await sleep(gap);
   }
-  if (bad) { console.error(bad); if (!odd(dir, id)) mark(dir, { ...o, why: bad, tries }); } process.exit(1); // 残した。訳は owner.json にある
+  if (bad) { console.error(bad); if (!odd(dir, id)) mark(dir, { ...o, why: bad, tries }); } log('残した：' + (bad || o.why)); process.exit(1); // 残した。訳は owner.json にある
 }
