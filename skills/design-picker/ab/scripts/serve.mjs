@@ -11,10 +11,10 @@ const TYPE = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.p
 // 提案の完成予想図は、描くことと Google Fonts だけを許す
 const LOOSE = "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data:; script-src 'unsafe-inline'; frame-ancestors 'self'";
 export function serve(session) {
-  const s = read(session), token = s.token || crypto.randomBytes(24).toString('hex'), wires = new Set(), C = cards(s), T = engine(s); let port, leaving, late, over = false, rev = Date.now(), now, heard = 0, grace = 0, since = Date.now(), call = false;
+  const s = read(session), token = s.token || crypto.randomBytes(24).toString('hex'), wires = new Set(), C = cards(s), T = engine(s); let port, leaving, late, over = false, rev = Date.now(), now, heard = 0, told = 0, grace = 0, since = Date.now(), call = false;
   const keep = o => write(session, Object.assign(s, o)), ring = w => w.write(`event: state\ndata: ${rev}\n\n`), tell = () => { rev++; now = undefined; wires.forEach(ring); };
   const slide = () => { clearTimeout(late); s.until = Date.now() + s.limit * 1000; late = setTimeout(() => end('timeout'), s.limit * 1000); };
-  const end = why => { if (over) return; over = true; clearTimeout(leaving); clearTimeout(late); keep({ end: why, pid: undefined, connected: false }); tell(); setTimeout(() => process.exit(0), 1500); }; // 画面が最後の様子を読む間だけ待つ
+  const end = why => { if (over) return; over = true; clearTimeout(leaving); clearTimeout(late); keep({ end: why, pid: undefined, connected: false }); tell(); const t = Date.now(); setInterval(() => { if (Date.now() - t > (told < wires.size ? 8000 : 1500)) process.exit(0); }, 100); }; // 画面が最後の様子を読むまで待つ（遅い PC でも8秒まで）
   // 答えを受け取る相手がいなければ、画面で「続けて」を案内する。待っている result は、1秒に何度も様子を聞きに来る
   const alone = () => ['think', 'revise', 'ok'].includes(s.stage) && !s.covers && !taken(session, s) && Date.now() - heard > 2000 && Date.now() > grace;
   const done = () => { if (s.covers) return end(undefined); tell(); clearTimeout(leaving); }; // OK を渡せるまで、画面を残す
@@ -45,7 +45,7 @@ export function serve(session) {
       return req.on('end', () => { let m; try { m = JSON.parse(body); } catch { return no(res, 400, '読めない内容です'); } if (m) delete m.by; const got = !over && m && act[want](m); if (got === 'quiet') { slide(); return json(res, {}); } if (got) { slide(); since = Date.now(); call = alone(); rev++; now = undefined; if (s.stage === 'ok') done(); else wires.forEach(ring); } json(res, view(), got ? 200 : 409); });
     }
     if (req.method !== 'GET') return no(res, 405, '使えない方法です');
-    if (want === 'state') { if (ask === 'wait') heard = Date.now(); if (ask === 'stay' && !wires.size && !over) away(30000); return json(res, view(), over && ask === 'stay' ? 409 : 200); } // stay：これから開き直すので、閉じずに待つ
+    if (want === 'state') { if (ask === 'wait') heard = Date.now(); if (ask === 'stay' && !wires.size && !over) away(30000); if (over && !ask) told++; return json(res, view(), over && ask === 'stay' ? 409 : 200); } // stay：これから開き直すので、閉じずに待つ
     if (want === 'events') { res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' }); res.write('retry: 1000\n\n'); wires.add(res); ring(res); clearTimeout(leaving); if (!s.connected && !over) keep({ connected: true });
       // 線が切れて、しばらく戻らなければ「閉じられた」とみなす。分析や直しの間は、閉じても待つ（開き直せば続きが出る）
       return req.on('close', () => { wires.delete(res); if (wires.size || over) return; keep({ connected: false }); away(s.leave, () => ['think', 'revise'].includes(s.stage)); }); }

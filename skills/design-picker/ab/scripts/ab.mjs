@@ -41,7 +41,9 @@ async function browse(url) {
   c = Array.isArray(c) ? c : process.platform === 'win32' ? ['rundll32', 'url.dll,FileProtocolHandler'] : process.platform === 'darwin' ? ['open'] : ['xdg-open'];
   return new Promise(done => { const p = spawn(c[0], [...c.slice(1), url], { detached: true, stdio: 'ignore', windowsHide: true }); p.once('error', () => done(false)); p.once('exit', code => done(!code && 'browser')); setTimeout(() => done('browser'), 1500); p.unref(); });
 }
-const up = async (s, stay = '') => { try { return !!s.pid && (await fetch(s.url.replace('index.html', 'state' + stay), { signal: AbortSignal.timeout(3000) })).ok; } catch { return false; } };
+// 画面を出す処理が動いているか。混んでいて返事が遅いだけなら、止まったとはみなさず聞き直す
+const lives = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const up = async (s, stay = '') => { for (let i = 0; s.pid && i < 4; i++) try { return (await fetch(s.url.replace('index.html', 'state' + stay), { signal: AbortSignal.timeout(3000) })).ok; } catch { if (!lives(s.pid)) return false; await sleep(150); } return false; };
 const joined = async (session, ms) => { let s; for (const till = Date.now() + ms; !(s = read(session)).connected && Date.now() < till;) await sleep(100); return s; };
 async function show(session, again) {
   let s = read(session); if (!await up(s, '?stay')) { write(session, { ...s, pid: undefined, url: undefined, connected: false, end: undefined, reason: undefined }); for (const t of ['.cancel', '.p.json']) try { fs.unlinkSync(at(session, t)); } catch {}

@@ -39,7 +39,7 @@ export async function chrome({ gpu = true } = {}) {
         shot: async (f, clip) => { const r = await s('Page.captureScreenshot', { format: f.endsWith('.webp') ? 'webp' : 'png', quality: f.endsWith('.webp') ? 86 : undefined, ...(clip && { clip: { ...clip, scale: 1 } }) }); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(r.data, 'base64')); },
         close: async () => { ws.close(); await ask(`/json/close/${t.id}`); } };
     },
-    quit: async () => { if (ch.exitCode === null && !ch.signalCode) await new Promise(done => { const t = setTimeout(done, 4000); ch.once('exit', () => { clearTimeout(t); done(); }); ch.kill(); }); try { await fs.promises.rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} },
+    quit: async () => { if (ch.exitCode === null && !ch.signalCode) await new Promise(done => { const t = setTimeout(done, 4000); ch.once('exit', () => { clearTimeout(t); done(); }); ch.kill(); }); for (let i = 0; i < 15; i++) try { await fs.promises.rm(dir, { recursive: true, force: true }); break; } catch { await sleep(200); } }, // 片付けは3秒ほどであきらめる（rm の maxRetries は、階層ごとに掛け合わさって長くなる）
   };
 }
 // 画像を小さくして、色と構図を測る。measure と nearest が使う。ページの中で動く

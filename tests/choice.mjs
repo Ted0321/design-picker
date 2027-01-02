@@ -4,6 +4,7 @@
 //   rule：対の選び方と読み取り　screen：画面で10回 → 提案 → OK　chat：スマホの予備と、見本が増減した時　knobs：提案のつまみと、チャットの返事　box：Codex の囲い、Chrome が消えた時、「続けて」の案内
 import fs from 'node:fs';
 import os from 'node:os';
+import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,11 +16,13 @@ const PARTS = ['rule', 'screen', 'chat', 'knobs', 'box'], [part, only] = process
 if (!part) { const one = p => new Promise(done => { const c = spawn(process.execPath, [ME, p], { stdio: ['ignore', 'pipe', 'pipe'] }); let o = ''; c.stdout.on('data', d => o += d); c.stderr.on('data', d => o += d); c.on('close', code => { console.log(o); done(code); }); }), codes = [await one('rule'), await one('chat'), await one('screen'), await one('knobs'), await one('box')]; process.exit(codes.some(Boolean) ? 1 : 0); }
 // rule は、作る物の3種類を並べて動かす（1つだけなら rule 0、1、2）
 if (part === 'rule' && !only) { const codes = await Promise.all(['0', '1', '2'].map(k => new Promise(done => { const c = spawn(process.execPath, [ME, 'rule', k], { stdio: ['ignore', 'pipe', 'pipe'] }); let o = ''; c.stdout.on('data', d => o += d); c.stderr.on('data', d => o += d); c.on('close', code => { console.log(o.trimEnd()); done(code); }); }))); process.exit(codes.some(Boolean) ? 1 : 0); }
-const erase = d => fs.promises.rm(d, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 });
+const erase = async d => { for (let i = 0; i < 30; i++) try { return await fs.promises.rm(d, { recursive: true, force: true }); } catch { await sleep(300); } };
+// 止まったままにしない。時間が過ぎたら、何が止まったかを出して落とす
+const within = (what, p, ms = 180000) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(Error(`${Math.round(ms / 1000)}秒たっても終わらない：${what}`)), ms); })]).finally(() => clearTimeout(t)); };
 const AB = path.join(skill, 'ab', 'scripts', 'ab.mjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-choice-test-')), work = path.join(tmp, 'work'), HOME = path.join(tmp, 'home'), shots = path.join(tmp, 'shots'), began = Date.now(); let bad = 0, n = 0; fs.mkdirSync(work); fs.mkdirSync(shots);
 const url = f => pathToFileURL(path.join(skill, 'ab', f)).href, { designs, PICKER } = await import(url('scripts/lib.mjs')), { chrome } = await import(url('scripts/chrome.mjs')); await import(url('screen/taste.js'));
 const ok = (v, name, more = '') => { n++; if (!v) bad++; console.log(v ? '○' : '×', name, v ? '' : typeof more === 'string' ? more : JSON.stringify(more)); };
-const call = (args, env = {}, at = AB) => new Promise(done => { const p = spawn(process.execPath, [at, ...args], { env: { ...process.env, DESIGN_PICKER_HOME: HOME, DESIGN_PICKER_BROWSER: JSON.stringify([process.execPath, '-e', 'process.exit(1)']), ...env } }); let o = ''; p.stdout.on('data', d => o += d); p.stderr.on('data', d => o += d); p.on('close', () => { try { done(JSON.parse(o)); } catch { done({ status: '読めない', reason: o }); } }); });
+const call = (args, env = {}, at = AB) => new Promise(done => { const p = spawn(process.execPath, [at, ...args], { env: { ...process.env, DESIGN_PICKER_HOME: HOME, DESIGN_PICKER_BROWSER: JSON.stringify([process.execPath, '-e', 'process.exit(1)']), ...env } }); let o = ''; const t = setTimeout(() => { done({ status: '返らない', reason: `${args[0]} が120秒たっても返らない：${o}` }); p.kill(); }, 120000); p.stdout.on('data', d => o += d); p.stderr.on('data', d => o += d); p.on('close', () => { clearTimeout(t); try { done(JSON.parse(o)); } catch { done({ status: '読めない', reason: o }); } }); });
 const APP = 'アプリ・管理画面', start = { html: ['--kind', 'html'], ui: ['--kind', 'ui', '--mood', APP] }, session = (s, home = HOME) => JSON.parse(fs.readFileSync(path.join(home, 'nitaku', s + '.json'), 'utf8'));
 // 試しの提案と完成予想図
 const MOCK = c => `<!doctype html><meta charset="utf-8"><style>body{margin:0;width:1440px;height:810px;background:${c}}</style><h1>本の貸し出し</h1><script>document.body.dataset.ran=1;fetch('../state').catch(()=>0)</script>`;
@@ -46,7 +49,7 @@ async function rule() {
 }
 
 async function screen() {
-const b = await chrome(), at = (t, v, ms) => t.until(`document.body.dataset.at==='${v}'`, ms), pair = t => t.ev(`['left','right'].map(i=>document.querySelector('#'+i+' img').getAttribute('src'))`), pic = path.join(shots, 'x').slice(0, -1);
+const b = await chrome(), at = (t, v, ms) => t.until(`document.body.dataset.at==='${v}'`, ms).catch(async e => { throw Error(e.message + '　画面：' + await t.ev(`fetch('state').then(r=>r.text()).catch(String).then(x=>[document.body.dataset.at,document.readyState,document.visibilityState,x.slice(0,300)].join(' '))`).catch(x => x.message)); }), pair = t => t.ev(`['left','right'].map(i=>document.querySelector('#'+i+' img').getAttribute('src'))`), pic = path.join(shots, 'x').slice(0, -1);
 const begin = async (w, h, args = ['open', ...start.html], env) => { const o = await call([...args, '--for', '試し'], env); if (!o.url) throw Error(o.reason); const t = await b.tab(w, h); await t.go(o.url); await at(t, 0); return { o, t, res: (wait = 8) => call(['result', o.session, '--wait', String(wait)]) }; };
 const press = async (t, sel) => { const [x, y] = await t.ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})()`); await t.click(x, y); }, keys = async (t, from = 0, to = 10, k = 'ArrowLeft') => { for (let i = from; i < to; i++) { await at(t, i); await t.key(k); } };
 const jobs = {
@@ -75,7 +78,7 @@ const jobs = {
     const p = await call(['propose', o.session, plan(path.join(tmp, 'p3'))]); ok(p.status === 'shown' && !p.connected && /resume/.test(p.next), '画面がなければ、提案を残して resume を案内する', p); const u = await call(['resume', o.session]); t = await b.tab(1440, 900); await t.go(u.url); await at(t, 'propose'); await press(t, '#ok'); await at(t, 'ok'); ok((await res()).status === 'approved', '開き直した画面で OK できる'); await t.close();
   },
   async '時間切れと、止められた時'() {
-    const { o, t, res } = await begin(1440, 900, ['open', ...start.html, '--limit', '4']); await keys(t, 0, 2); await at(t, 2); const r = await res(15); ok(r.status === 'timeout' && r.so_far.answers.length === 2, '時間切れ：答えは残る', r); await at(t, 'timeout'); await sleep(1800);
+    const { o, t, res } = await begin(1440, 900, ['open', ...start.html, '--limit', '8']); await keys(t, 0, 2); await at(t, 2); const r = await res(25); ok(r.status === 'timeout' && r.so_far.answers.length === 2, '時間切れ：答えは残る', r); await at(t, 'timeout'); await sleep(1800);
     const same = call(['resume', o.session]); await at(t, 2, 15000); ok((await same).connected, '続きから：開いたままの画面が、そのままつながる'); const s = session(o.session); process.kill(s.pid); const e = await res(10); ok(e.status === 'error' && /resume/.test(e.next) && e.so_far.answers.length === 2, '裏の処理が止められても、答えは残る', e); const back = call(['resume', o.session]); await at(t, 2, 15000); await sleep(1500); await t.key('ArrowLeft'); await at(t, 3); ok((await back).connected, '止められたあとも、続きが押せる'); const x = await call(['cancel', o.session]); await at(t, 'cancelled'); ok(x.status === 'cancelled' && x.so_far.answers.length === 3, '取り消せる', x); await t.close();
   },
   async '表紙を比べる（頼まれた時）'() {
@@ -87,6 +90,10 @@ const jobs = {
     ok(await code('/x/index.html') === 403, '合言葉が違えば断る'); ok((await Promise.all(['..%2f..%2fSKILL.md', 'i/9999', 'mock/1', 'taste.js'].map(p => code(`/${tok}/${p}`)))).every(c => c === 404), '決めた物のほかは配らない'); ok(await code(`/${tok}/answer`, { method: 'POST', headers: json, body: '{"n":0,"chose":"left"}' }) === 403, 'ほかの場所からの送信は断る'); ok((await Promise.all(['{"n":5,"chose":"left"}', '{"n":0,"chose":"x"}', 'null'].map(body => code(`/${tok}/answer`, { method: 'POST', headers: { ...json, Origin: base }, body })))).every(c => c === 409) && await code(`/${tok}/ok`, { method: 'POST', headers: { ...json, Origin: base }, body: '{"plan":0}' }) === 409, '今の問いに合わない答えや、提案前の OK は受けない');
     await keys(t); await at(t, 'think'); await call(['propose', o.session, plan(path.join(tmp, 'p4'))]); await at(t, 'propose'); const m = await get(`/${tok}/mock/1`); ok(/default-src 'none'/.test(m.headers.get('content-security-policy')) && await t.ev(`document.querySelector('#card iframe').getAttribute('sandbox')==='allow-scripts'&&document.querySelector('#card iframe').contentDocument===null`), '完成予想図は、画面から切り離して出す'); fs.writeFileSync(path.join(tmp, 'p4', 'mock.html'), '<img src="a.png">'); ok(/完結/.test((await call(['propose', o.session, path.join(tmp, 'p4', 'p.json')])).reason), '外のファイルに頼る完成予想図は断る'); await call(['cancel', o.session]); await t.close();
   },
+  async 'つながりが悪い時'() { // 混んだ PC で起きることを、わざと起こす
+    for (const [name, js] of [['様子の読み込みが失敗しても', `const f=window.fetch;let k=0;window.fetch=(u,...a)=>u==='state'&&k++%2===0?Promise.reject(Error('x')):f(u,...a)`], ['画像の用意が返らなくても', `HTMLImageElement.prototype.decode=()=>new Promise(()=>{})`]]) {
+      const o = await call(['open', ...start.html]), t = await b.tab(1200, 800); await t.s('Page.addScriptToEvaluateOnNewDocument', { source: js }); await t.go(o.url); await at(t, 0); await t.key('ArrowLeft'); await at(t, 1); await call(['cancel', o.session]); await at(t, 'cancelled'); ok(true, `${name}、画面は止まらず、最後の様子まで出る`); await t.close(); }
+  },
   async '足りない物がある時'() {
     // Chrome のない PC と、古い Node を、読み込む前の細工で作る
     for (const [name, js, why] of [['Chrome も Edge もない', `const fs = require('fs'), was = fs.existsSync; fs.existsSync = f => !/chrom|msedge|microsoft.edge/i.test(f) && was(f);`, /Chrome か Edge/], ['Node.js が古い', `Object.defineProperty(process, 'versions', { value: { ...process.versions, node: '20.1.0' } });`, /22以上が要る（今は 20\.1\.0）/]]) {
@@ -95,7 +102,7 @@ const jobs = {
     const o = await call(['open', ...start.html]); ok(o.status !== 'error' && /^http:\/\/127\.0\.0\.1:\d+\//.test(o.url), 'ブラウザを開けなくても、番地を返して待つ', o); const c = await call(['cancel', o.session]); ok(c.status === 'cancelled', '「見本から」と言われた時：まだ1回も押していない2択も取り消せる', c);
   },
 };
-const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await j[1]().catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go(), go(), go()]); await b.quit();
+const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await within(j[0], j[1]()).catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go(), go(), go()]); await b.quit();
 }
 
 async function chat() {
@@ -184,7 +191,7 @@ async function knobs() {
       const r = await call(['result', old, '--wait', '2']); ok(r.status === 'timeout' && r.approved === false && fs.existsSync(r.chat.image || '') && /OK なら/.test(r.chat.say), 'つまみのない頃の記録：時間切れでも、絵と文が返る', r); const y = await call(['reply', old, 'ok']); ok(y.status === 'approved' && !y.knobs.moved, 'つまみのない頃の記録も、チャットの OK で進む', y); ok((await say('ok')).status === 'error', '取り消した提案は、チャットの OK でも始めない');
     },
   };
-  const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await j[1]().catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go(), go()]); await b.quit();
+  const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await within(j[0], j[1]()).catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go(), go()]); await b.quit();
 }
 
 // Codex の囲い：中と外で使う人の名前と書ける場所が変わる、Chrome が途中で消える、待つ相手がいない、を作って確かめる
@@ -217,6 +224,10 @@ async function box() {
       const b = await chrome({ gpu: false }), t = await b.tab(300, 200), began = Date.now(), hang = t.ev('new Promise(()=>{})').then(() => '', e => e.message); await sleep(200); process.kill(b.pid); const why = await Promise.race([hang, sleep(8000).then(() => '待ち続けた')]); ok(/Chrome (が止まった|との接続が切れた)/.test(why) && Date.now() - began < 6000, '途中で Chrome が消えたら、すぐ訳を付けて終える', why); await b.quit();
       const s = await node(`import{chrome}from ${JSON.stringify(url('scripts/chrome.mjs'))};const b=await chrome({gpu:false}),t=await b.tab(300,200);console.log(await t.ev('new Promise(()=>{})').then(()=>'',e=>e.message));await b.quit()`, { AB_CHROME_MS: '2500' }); ok(/返事をしない/.test(s.o), '返事をしない Chrome は、時間で切り上げる', s);
     },
+    async '返事が遅い時'() { // 画面を出す処理が混んでいて、初めの返事に4秒かかる
+      const o = await call(['open', ...start.html]); await ten(o.url); let k = 0; const slow = http.createServer((q, r) => setTimeout(() => r.end('{}'), k++ ? 0 : 4000)); await new Promise(r => slow.listen(0, '127.0.0.1', r)); const f = path.join(HOME, 'nitaku', o.session + '.json'); fs.writeFileSync(f, JSON.stringify({ ...JSON.parse(fs.readFileSync(f, 'utf8')), url: `http://127.0.0.1:${slow.address().port}/index.html` }));
+      const p = await call(['propose', o.session, good(path.join(tmp, 'b5'))]), v = await look(o.url); ok(p.status === 'shown' && v.stage === 'propose' && k > 1, '返事が遅いだけなら、閉じたとみなさず、提案を画面に届ける', [p, v.stage, k]); slow.closeAllConnections(); slow.close(); await call(['cancel', o.session]);
+    },
     async 'Chrome が動かない'() { // Chrome の代わりに、すぐ倒れる物を渡す
       const o = await call(['open', ...start.html], { CHROME: process.execPath }); await ten(o.url); const f = good(path.join(tmp, 'b3'), 'h1{letter-spacing:0}'), dead = { CHROME: process.execPath, NODE_OPTIONS: '' }, c = await call(['check', f], dead); ok(c.status === 'checked' && c.image === null && c.knobs.show.length === 3 && /絵を撮れなかった/.test(c.knobs.notes?.[0]), 'Chrome が倒れても check は JSON を返し、計算で確かめたつまみを出す', c);
       const p = await call(['propose', o.session, f], dead), v = await look(o.url); ok(p.status === 'shown' && v.stage === 'propose' && Object.keys(v.knobs.use).length === 3 && !v.knobs.use.weight.includes(3), 'Chrome が倒れても、提案は止まらず、つまみも画面に出る', p); await call(['cancel', o.session]);
@@ -226,7 +237,7 @@ async function box() {
       const b = await chrome(), ts = await Promise.all([1, 2, 3, 4].map(() => b.tab(1440, 810))); try { for (const t of ts) await t.go(pathToFileURL(m).href); const end = Date.now() + 25000, all = Promise.all(ts.flatMap((t, i) => [0, 1, 2].map(async k => { const q = path.join(shots, `p${i}${k}.png`); await t.shot(q); return fs.statSync(q).size > 1000; }))); const r = await Promise.race([all, sleep(25000).then(() => null)]); ok(r?.every(Boolean) && Date.now() < end, '1つの Chrome で4つの画面を同時に撮っても、止まらない', r); } finally { await b.quit(); }
     },
   };
-  const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await j[1]().catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go()]);
+  const list = Object.entries(jobs), go = async () => { for (let j; j = list.shift();) await within(j[0], j[1]()).catch(e => ok(false, j[0] + '：途中で止まった', e.stack)); }; await Promise.all([go(), go()]);
 }
 
 await { rule, screen, chat, knobs, box }[part]().catch(e => ok(false, '途中で止まった', e.stack)); console.log(`${part} ${n - bad}/${n} 通過　${((Date.now() - began) / 1000).toFixed(1)}秒`);
