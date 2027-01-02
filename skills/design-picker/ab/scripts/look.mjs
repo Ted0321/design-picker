@@ -27,7 +27,7 @@ function prune(use, axes, bad) { for (;;) { const now = bad.filter(b => axes.eve
 export async function examine(file, png) {
 
   const html = /\.html?$/i.test(file); if (!html) { if (/\.(png|webp)$/i.test(file)) { const to = png.replace(/\.png$/, path.extname(file).toLowerCase()); fs.copyFileSync(file, to); return { image: to, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } }; } }
-  const crew = [], hire = async () => { const b = await chrome({ gpu: false }); crew.push(b); return b; }, b = await hire(), temp = png.replace(/\.png$/, '-look.html');
+  const crew = [], hire = () => { const b = chrome({ gpu: false }); crew.push(b); return b; }, b = await hire(), temp = png.replace(/\.png$/, '-look.html');
   try {
     if (html) fs.writeFileSync(temp, wire(fs.readFileSync(file, 'utf8'))); const src = html ? temp : file, fresh = async b => { const judge = await b.tab(200, 200); await judge.ev(JUDGE); const t = await b.tab(1440, 810); t.judge = judge; await visit(t, src); await t.ev(`for(const a of document.getAnimations())try{a.finish()}catch{}`); return t; };
     const more = html ? [1].map(async () => fresh(await hire())) : [], first = await fresh(b); more.forEach(m => m.catch(() => {})); await sleep(250); await first.shot(png); if (!html) return { image: png, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } };
@@ -52,7 +52,8 @@ export async function examine(file, png) {
     for (const k of Object.keys(off)) delete use[k];
     const faces = []; for (const [k, v] of [['light', -1], ['light', 1], ['lively', 1]]) if (use[k]) { const n = v < 0 ? Math.min(...use[k]) : Math.max(...use[k]), to = png.replace(/\.png$/, `.${k}${n}.png`); await first.ev(`KNOB.set(${JSON.stringify({ [k]: n })})`); await sleep(60); await first.shot(to); faces.push(to); } // 書いた人が、真ん中では見えない所も見られるように
     return { image: png, ends: faces, base, use, off, notes };
-  } finally { await Promise.all(crew.map(b => b.quit())); try { fs.unlinkSync(temp); } catch {} }
+  } finally { await Promise.all(crew.map(b => b.then(b => b.quit(), () => {}))); // 起動の途中の物も、待って閉じる。残すと、命令がいつまでも終わらない
+    try { fs.unlinkSync(temp); } catch {} }
 }
 // 絵を撮れない時の代わり。書かれた値だけを計算で確かめ、はみ出しが分からない分、太くするのは1段までにする
 export function rough(html, e) {

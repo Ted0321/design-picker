@@ -145,3 +145,4 @@ else if (cmd === 'resume') { const s = need(args[0]); if (s.stage === 'ok') say(
 else if (cmd === 'cancel') say(await cancel(args[0]));
 else if (cmd === 'result') { const r = await result(args[0], seconds('wait', 45)); say(r); if (r.status === 'error') process.exitCode = 2; }
 else { console.log(HELP); if (!/help/.test(cmd)) process.exitCode = 2; }
+if (cmd !== '_serve') setTimeout(() => process.exit(), 5000).unref(); // 返事を出した後に残り物があっても、5秒で必ず終わる
