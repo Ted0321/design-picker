@@ -14,7 +14,7 @@ export async function chrome({ gpu = true } = {}) {
   // 待つ物は全部ここを通す。返事が来ないまま Chrome が消えるか、時間が過ぎれば、訳を付けて終える
   const held = (what, start, ms = LIMIT) => new Promise((ok, no) => { if (gone) return no(Error(gone)); const end = f => v => { clearTimeout(t); pending.delete(bad); f(v); }, bad = end(no), t = setTimeout(() => bad(Error(`Chrome が${Math.round(ms / 1000)}秒返事をしない：${what}`)), ms); pending.add(bad); start(end(ok), bad); });
   const ask = (at, o) => held(at.split('?')[0], (ok, no) => fetch(`http://127.0.0.1:${port}${at}`, o).then(ok, e => no(Error(`Chrome につながらない：${e.cause?.code || e.message}`))));
-  let turn = Promise.resolve(); // 1つの Chrome で何枚も同時に撮ると、待ち合って止まることがある。撮るのは1枚ずつ
+  let turn = Promise.resolve(); // 1つの Chrome で何枚も同時に撮ると、待ち合って止まることがある。撮るのは1枚ずつ。裏に回ったタブは絵を描かないことがあるので、前に出してから撮る
   let port; for (let i = 0; i < 400 && !port && !gone; i++) { await sleep(50); try { port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
   if (!port || gone) { ch.kill(); throw Error(gone || 'Chrome が動かない'); }
   return {
@@ -23,7 +23,7 @@ export async function chrome({ gpu = true } = {}) {
       const t = await (await ask('/json/new?about:blank', { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl), wait = {}, errors = []; let id = 0;
       let shut = false; const mine = new Set(); await held('接続', (ok, no) => { ws.onopen = ok; mine.add(no); ws.onerror = ws.onclose = () => { shut = true; for (const no of mine) no(Error(gone || 'Chrome との接続が切れた')); }; }); mine.clear();
       const call = (method, params) => held(method, (ok, no) => { if (shut) return no(Error(gone || 'Chrome との接続が切れた')); const n = ++id, drop = () => { mine.delete(cut); delete wait[n]; }, cut = e => { drop(); no(e); }; mine.add(cut); wait[n] = m => { drop(); m.error ? no(Error(method + ' ' + m.error.message)) : ok(m.result || {}); }; ws.send(JSON.stringify({ id: n, method, params })); });
-      const s = (method, params = {}) => { if (method !== 'Page.captureScreenshot') return call(method, params); const r = turn.then(() => call(method, params)); turn = r.catch(() => {}); return r; };
+      const s = (method, params = {}) => { if (method !== 'Page.captureScreenshot') return call(method, params); const r = turn.then(() => call('Page.bringToFront')).then(() => call(method, params)); turn = r.catch(() => {}); return r; };
       ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) return wait[m.id]?.(m); if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); };
       for (const d of ['Page', 'Runtime', 'Network']) await s(d + '.enable');
       if (block) await s('Network.setBlockedURLs', { urls: block });
