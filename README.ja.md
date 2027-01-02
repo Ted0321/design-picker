@@ -111,9 +111,9 @@ cd design-picker
 
 **自動の試験だけで確かめたもの：** GitHub の Windows、macOS、Ubuntu で[自動の試験](.github/workflows/test.yml)が通っています。命令は Node.js 18、22、24 で、選ぶ画面の操作と画像の撮影は Node.js 22 と Chrome で試しています。Ubuntu では全部の見本をパソコンの幅で開き、元の色はスマホの幅でも開いています。
 
-2択は 1.3.0 で足しました。自動の試験は Windows 11、Node.js 26、Chrome で通っています。Claude Code では、資料とLPを1本ずつ、2択から完成まで通しました。Codex CLI でも、ふだんの囲いのまま、資料（許可した時）とLP（断った時）を1本ずつ、2択から完成まで通しました。
+2択は 1.3.0 で足しました。自動の試験は、Windows、macOS、Ubuntu のどれでも通っています（Node.js 22 と Chrome）。実際に使って確かめたのは Windows 11 だけです。Claude Code では、資料とLPを1本ずつ、2択から完成まで通しました。Codex CLI でも、ふだんの囲いのまま、資料（許可した時）とLP（断った時）を1本ずつ、2択から完成まで通しました。
 
-**確かめていないもの：** macOS と Linux での2択（Codex の囲いの中も）、Codex のデスクトップアプリ、Safari と Firefox、実物のスマホ、見本の一覧で選んだデザインから、Codex に最後まで作らせること。macOS と Linux では、まだ誰も実際には使っていません。うまく動かなければ教えてください。
+**確かめていないもの：** macOS と Linux の、Codex の囲いの中での2択、Codex のデスクトップアプリ、Safari と Firefox、実物のスマホ、見本の一覧で選んだデザインから、Codex に最後まで作らせること。macOS と Linux では、2択も含めて、まだ誰も実際には使っていません。うまく動かなければ教えてください。
 
 ## 消し方
 

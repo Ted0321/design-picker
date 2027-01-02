@@ -57,6 +57,7 @@ h1{font-size:22px;line-height:1.4;margin:16px 0 0;display:flex;justify-content:s
       const { left, right } = s.pair, one = right === null; $('.dots').innerHTML = Array.from({ length: s.of }, (_, i) => `<i${i <= s.n ? ' class="on"' : ''}></i>`).join(''); $('#q').textContent = one ? 'こちらは？' : s.covers ? 'どっちで作る？' : 'どっちが好き？'; $('#no').textContent = one ? 'これもちがう' : 'どちらもちがう'; $('#back').disabled = !s.n; on('#right', !one); $('.two').classList.toggle('one', one);
       $('#left').setAttribute('aria-label', one ? 'この画像が好き' : '左の画像が好き'); $('#right').setAttribute('aria-label', '右の画像が好き'); for (const [k, i] of [['left', left], ['right', right]]) { $('#' + k).classList.remove('yes'); if (i !== null) $('#' + k + ' img').src = img(i); }
       await Promise.race([Promise.all(['left', 'right'].filter(k => s.pair[k] !== null).map(k => $(`#${k} img`).decode().catch(() => {}))), new Promise(r => setTimeout(r, 3000))]); // 画像の用意が返らなくても、先へ進む
+      if (S !== s) return; // 待つ間に次の様子が来ていたら、古い問いの続きは書かない
       $('.two').classList.remove('gone'); $('#live').textContent = `${s.of}問中${s.n + 1}問目`;
       fetch('soon?' + s.rev).then(r => r.json()).then(a => a.forEach(i => { new Image().src = img(i); })).catch(() => {});
     } else if (s.stage === 'propose') {

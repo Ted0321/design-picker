@@ -11,10 +11,10 @@ const TYPE = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.p
 // 提案の完成予想図は、描くことと Google Fonts だけを許す
 const LOOSE = "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data:; script-src 'unsafe-inline'; frame-ancestors 'self'";
 export function serve(session) {
-  const s = read(session), token = s.token || crypto.randomBytes(24).toString('hex'), wires = new Set(), C = cards(s), T = engine(s); let port, leaving, late, over = false, rev = Date.now(), now, heard = 0, told = 0, grace = 0, since = Date.now(), call = false;
+  const s = read(session), token = s.token || crypto.randomBytes(24).toString('hex'), wires = new Set(), C = cards(s), T = engine(s); let port, leaving, late, over = false, rev = Date.now(), now, heard = 0, told = 0, cut = 0, grace = 0, since = Date.now(), call = false;
   const keep = o => write(session, Object.assign(s, o)), ring = w => w.write(`event: state\ndata: ${rev}\n\n`), tell = () => { rev++; now = undefined; wires.forEach(ring); };
   const slide = () => { clearTimeout(late); s.until = Date.now() + s.limit * 1000; late = setTimeout(() => end('timeout'), s.limit * 1000); };
-  const end = why => { if (over) return; over = true; clearTimeout(leaving); clearTimeout(late); keep({ end: why, pid: undefined, connected: false }); tell(); const t = Date.now(); setInterval(() => { if (Date.now() - t > (told < wires.size ? 8000 : 1500)) process.exit(0); }, 100); }; // 画面が最後の様子を読むまで待つ（遅い PC でも8秒まで）
+  const end = why => { if (over) return; over = true; clearTimeout(leaving); clearTimeout(late); keep({ end: why, pid: undefined, connected: false }); tell(); const t = Date.now(), back = why !== 'closed' && t - cut < 10000 ? 1 : 0; setInterval(() => { if (Date.now() - t > (told < Math.max(wires.size, back) ? 8000 : 1500)) process.exit(0); }, 100); }; // 画面が最後の様子を読むまで待つ（遅い PC でも8秒まで）。線が切れたばかりの画面も、戻ってくるのを待つ
   // 答えを受け取る相手がいなければ、画面で「続けて」を案内する。待っている result は、1秒に何度も様子を聞きに来る
   const alone = () => ['think', 'revise', 'ok'].includes(s.stage) && !s.covers && !taken(session, s) && Date.now() - heard > 2000 && Date.now() > grace;
   const done = () => { if (s.covers) return end(undefined); tell(); clearTimeout(leaving); }; // OK を渡せるまで、画面を残す
@@ -45,10 +45,10 @@ export function serve(session) {
       return req.on('end', () => { let m; try { m = JSON.parse(body); } catch { return no(res, 400, '読めない内容です'); } if (m) delete m.by; const got = !over && m && act[want](m); if (got === 'quiet') { slide(); return json(res, {}); } if (got) { slide(); since = Date.now(); call = alone(); rev++; now = undefined; if (s.stage === 'ok') done(); else wires.forEach(ring); } json(res, view(), got ? 200 : 409); });
     }
     if (req.method !== 'GET') return no(res, 405, '使えない方法です');
-    if (want === 'state') { if (ask === 'wait') heard = Date.now(); if (ask === 'stay' && !wires.size && !over) away(30000); if (over && !ask) told++; return json(res, view(), over && ask === 'stay' ? 409 : 200); } // stay：これから開き直すので、閉じずに待つ
+    if (want === 'state') { if (ask === 'wait') heard = Date.now(); if (ask === 'stay' && !wires.size && !over) away(30000); if (over && !ask) res.on('finish', () => told++); return json(res, view(), over && ask === 'stay' ? 409 : 200); } // stay：これから開き直すので、閉じずに待つ
     if (want === 'events') { res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' }); res.write('retry: 1000\n\n'); wires.add(res); ring(res); clearTimeout(leaving); if (!s.connected && !over) keep({ connected: true });
       // 線が切れて、しばらく戻らなければ「閉じられた」とみなす。分析や直しの間は、閉じても待つ（開き直せば続きが出る）
-      return req.on('close', () => { wires.delete(res); if (wires.size || over) return; keep({ connected: false }); away(s.leave, () => ['think', 'revise'].includes(s.stage)); }); }
+      return req.on('close', () => { wires.delete(res); if (wires.size || over) return; cut = Date.now(); keep({ connected: false }); away(s.leave, () => ['think', 'revise'].includes(s.stage)); }); }
     if (want === 'soon') { const p = s.stage === 'ask' && +ask === rev && pair(), next = new Set(); if (p) for (const chose of ['left', 'right', 'neither']) { await new Promise(setImmediate); if (+ask !== rev) break; if (chose === 'right' && p.right === null) continue; const q = T.next([...s.answers, { ...p, chose }]); if (q) for (const i of [q.left, q.right]) if (i !== null) next.add(i); } return json(res, [...next]); }
     if (want === 'index.html') { res.writeHead(200, { 'Content-Type': TYPE['.html'], 'Cache-Control': 'no-store' }); return res.end(fs.readFileSync(path.join(SCREEN, 'index.html'), 'utf8').replace('/*CARD*/', () => CSS).replace('/*KNOBS*/', () => fs.readFileSync(path.join(SCREEN, 'knobs.js'), 'utf8'))); }
     // 配るのは、番号で指した画像と、今の提案の絵だけ。番地に書かれた場所は読まない

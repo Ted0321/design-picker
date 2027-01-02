@@ -111,9 +111,9 @@ In the list, a design you have already been shown does not come back until you h
 
 **By automated tests only:** the [test workflow](.github/workflows/test.yml) passes on GitHub's Windows, macOS and Ubuntu machines. It runs the scripts on Node.js 18, 22 and 24, and clicks through the picker and takes screenshots in Chrome on Node.js 22. On Ubuntu it also opens every design at desktop width, and at phone width in the original colors.
 
-The ten choices are new in 1.3.0. Their automated tests pass on Windows 11 with Node.js 26 and Chrome. In Claude Code, one deck and one landing page went from the ten choices to the finished work. In Codex CLI, in its normal sandbox, one deck (with the permission) and one landing page (without it) also went from the ten choices to the finished work.
+The ten choices are new in 1.3.0. Their automated tests pass on Windows, macOS and Ubuntu, with Node.js 22 and Chrome. Real use has been on Windows 11 only: in Claude Code, one deck and one landing page went from the ten choices to the finished work. In Codex CLI, in its normal sandbox, one deck (with the permission) and one landing page (without it) also went from the ten choices to the finished work.
 
-**Not tested:** the ten choices on macOS and Linux (including inside the Codex sandbox there), the Codex desktop app, Safari and Firefox, real phones, and Codex finishing a piece of work from a design picked in the list. Nobody has used the skill by hand on macOS or Linux yet. Reports are welcome.
+**Not tested:** the ten choices inside the Codex sandbox on macOS and Linux, the Codex desktop app, Safari and Firefox, real phones, and Codex finishing a piece of work from a design picked in the list. Nobody has used the skill by hand on macOS or Linux yet, including the ten choices. Reports are welcome.
 
 ## Remove
 
