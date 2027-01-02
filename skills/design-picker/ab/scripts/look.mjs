@@ -24,13 +24,14 @@ const hit = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 3 &&
 function prune(use, axes, bad) { for (;;) { const now = bad.filter(b => axes.every(k => use[k].includes(b[k]))); if (!now.length) return; const n = {}; for (const b of now) for (const k of axes) if (b[k]) n[k + b[k]] = [(n[k + b[k]]?.[0] || 0) + 1 + Math.abs(b[k]) / 100, k, b[k]]; const [, k, v] = Object.values(n).sort((a, b) => b[0] - a[0])[0] || []; if (!k) { for (const a of axes) use[a] = [0]; return; } use[k] = use[k].filter(x => x !== v); } }
 
 // file：mock。png：撮った画像の置き場所。返り値：{ image, base, use:{light:[…]}, off:{light:'出せない訳'} }
-export async function examine(file, png) {
+export async function examine(file, png, ms = 60000) { // ms：全部でかけてよい時間。過ぎたら Chrome を止めて、あきらめる
 
   const html = /\.html?$/i.test(file); if (!html) { if (/\.(png|webp)$/i.test(file)) { const to = png.replace(/\.png$/, path.extname(file).toLowerCase()); fs.copyFileSync(file, to); return { image: to, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } }; } }
-  const crew = [], hire = () => { const b = chrome({ gpu: false }); crew.push(b); return b; }, b = await hire(), temp = png.replace(/\.png$/, '-look.html');
-  try {
+  const crew = [], hire = () => { const b = chrome({ gpu: false }); crew.push(b); return b; }, late = setTimeout(() => crew.forEach(b => b.then(b => b.quit(`絵の点検が${Math.round(ms / 1000)}秒で終わらない`), () => {})), ms), temp = png.replace(/\.png$/, '-look.html');
+  try { const b = await hire();
     if (html) fs.writeFileSync(temp, wire(fs.readFileSync(file, 'utf8'))); const src = html ? temp : file, fresh = async b => { const judge = await b.tab(200, 200); await judge.ev(JUDGE); const t = await b.tab(1440, 810); t.judge = judge; await visit(t, src); await t.ev(`for(const a of document.getAnimations())try{a.finish()}catch{}`); return t; };
-    const more = html ? [1].map(async () => fresh(await hire())) : [], first = await fresh(b); more.forEach(m => m.catch(() => {})); await sleep(250); await first.shot(png); if (!html) return { image: png, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } };
+    const more = html ? [1].map(async () => fresh(await hire())) : []; more.forEach(m => m.catch(() => {})); const first = await fresh(b); // 1つ目が先に失敗しても、2つ目の失敗で命令ごと倒れないよう、先に受け止めておく
+    await sleep(250); await first.shot(png); if (!html) return { image: png, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } };
     const { base, deco } = await first.ev('({base:KNOB.base,deco:KNOB.deco})'), off = {}, use = { light: STEPS, weight: STEPS, lively: STEPS }, no = (k, why) => { off[k] = why; use[k] = [0]; };
     if (!base.bg || !base.text) no('light', '--bg と --text（#rrggbb）が :root にない'); if (!base['w-title']) no('weight', base.odd || '--w-title（100〜900の数字）が :root にない'); delete base.odd; if (!deco.some(d => d < 0) || !deco.some(d => d > 0)) no('lively', '消せる飾り data-deco="-1〜-3" と、足す飾り data-deco="1〜3" の両方が要る');
     if (Object.keys(off).length === 3) return { image: png, base, use: {}, off };
@@ -52,7 +53,7 @@ export async function examine(file, png) {
     for (const k of Object.keys(off)) delete use[k];
     const faces = []; for (const [k, v] of [['light', -1], ['light', 1], ['lively', 1]]) if (use[k]) { const n = v < 0 ? Math.min(...use[k]) : Math.max(...use[k]), to = png.replace(/\.png$/, `.${k}${n}.png`); await first.ev(`KNOB.set(${JSON.stringify({ [k]: n })})`); await sleep(60); await first.shot(to); faces.push(to); } // 書いた人が、真ん中では見えない所も見られるように
     return { image: png, ends: faces, base, use, off, notes };
-  } finally { await Promise.all(crew.map(b => b.then(b => b.quit(), () => {}))); // 起動の途中の物も、待って閉じる。残すと、命令がいつまでも終わらない
+  } finally { clearTimeout(late); await Promise.all(crew.map(b => b.then(b => b.quit(), () => {}))); // 起動の途中の物も、待って閉じる。残すと、命令がいつまでも終わらない
     try { fs.unlinkSync(temp); } catch {} }
 }
 // 絵を撮れない時の代わり。書かれた値だけを計算で確かめ、はみ出しが分からない分、太くするのは1段までにする

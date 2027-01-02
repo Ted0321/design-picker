@@ -5,12 +5,12 @@
 //   --only desktop|mobile|nofont で1種類だけ撮る。--at 3 で、その番号の1枚だけを撮り直す
 // 出るもの：desktop（1440×810）、mobile（390×844）、nofont（書体が届かない場合）の一覧画像と、1枚ずつの画像、気づいた点。
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { BOXED, slash, say, fail, findChrome } from './lib.mjs';
+import { AWAKE, keep, nest } from './keeper.mjs';
 const args = process.argv.slice(2), opt = n => { const i = args.indexOf('--' + n); return i < 0 ? undefined : args[i + 1]; }, deck = args.includes('--deck'), sleep = t => new Promise(r => setTimeout(r, t));
 const [page, ask] = args, by = { reason: '自分のブラウザ操作の道具で、1440×810 と 390px の画像を撮って確かめる' };
 if (!page || !ask || !fs.existsSync(page)) fail('使い方：node shot.mjs <index.html> <画像を置く場所> [--deck]');
@@ -51,10 +51,10 @@ for(const t of all){const e=t.parentElement,cs=getComputedStyle(e);if(cs.visibil
 const seen=new Set;for(let i=0;i<boxes.length;i++)for(let k=i+1;k<boxes.length;k++){const a=boxes[i],b=boxes[k];if(a.e===b.e||a.e.contains(b.e)&&getComputedStyle(b.e).display==='inline'||b.e.contains(a.e)&&getComputedStyle(a.e).display==='inline')continue;
  const ox=Math.min(a.r,b.r)-Math.max(a.l,b.l),oy=Math.min(a.b,b.b)-Math.max(a.t,b.t);if(ox>3&&oy>3){const m='重なり:'+a.s+' × '+b.s;if(!seen.has(m)){seen.add(m);out.push(m)}}}
 return out.slice(0,25)})()`;
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'design-shot-')), ch = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--hide-scrollbars', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(BOXED ? ['--no-sandbox'] : []), 'about:blank'] /* Codex の囲いの中では、Chrome が自分の囲いを重ねて作れない */, { stdio: 'ignore' });
+const { dir, data } = nest('design-shot'), ch = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(BOXED ? ['--no-sandbox'] : []), 'about:blank'] /* Codex の囲いの中では、Chrome が自分の囲いを重ねて作れない */, { stdio: 'ignore' }), stop = keep(dir, ch);
 let leaving = false; const lost = why => { if (!leaving) { say({ status: 'error', reason: `裏のブラウザが途中で止まった（${why}）`, instead: by.reason }); process.exit(2); } }; ch.once('error', e => lost(e.message)); ch.once('exit', code => lost('終了コード ' + code));
-const quit = code => { leaving = true; ch.once('exit', async () => { try { await fs.promises.rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} process.exit(code); }); ch.kill(); setTimeout(() => process.exit(code), 4000); };
-let port; for (let i = 0; i < 150 && !port; i++) { await sleep(100); try { port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
+const quit = code => { leaving = true; stop(); setTimeout(() => process.exit(code), 300); }; // 片付けは番人に任せる
+let port; for (let i = 0; i < 150 && !port; i++) { await sleep(100); try { port = fs.readFileSync(path.join(data, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
 if (!port) { say({ status: 'error', reason: 'ブラウザを裏で動かせない', instead: by.reason }); quit(2); await sleep(5000); }
 
 async function tab(w, h, block) {

@@ -40,7 +40,7 @@ export function begin({ kind, mood, job, seed, covers }) {
   const all = designs(kind), moods = [...new Set(all.map(d => d.taste))]; let fit = [];
   if (!covers) { if (kind === 'ui' && !mood) fail('ui では --mood に目的を指定する：' + moods.join('、'), { moods }); if (mood) { fit = all.filter(d => d.taste === mood || d.look === mood).map(d => d.id); if (!fit.length) fail('--mood に使えるのは：' + moods.join('、'), { moods }); } }
   const session = crypto.randomBytes(6).toString('hex'), refs = covers ? undefined : table(kind).map(nameOf); if (refs && new Set(refs.map(r => r.split(':')[0])).size < 32) fail('2択に出せる見本が足りない。SKILL.md の2（見本から選ぶ）に進む');
-  for (const f of fs.readdirSync(DIR)) try { const p = path.join(DIR, f); if ((good(f.slice(0, 12)) && /^[.-]/.test(f.slice(12)) || /^look-[0-9a-f]{40}\./.test(f)) && Date.now() - fs.statSync(p).mtimeMs > 30 * 864e5) fs.unlinkSync(p); } catch {}
+  for (const f of fs.readdirSync(DIR)) try { const p = path.join(DIR, f); if ((good(f.slice(0, 12)) && /^[.-]/.test(f.slice(12)) || /^look-[0-9a-f]{40}[.-]/.test(f)) && Date.now() - fs.statSync(p).mtimeMs > 30 * 864e5) fs.unlinkSync(p); } catch {}
   return { session, kind, mood, covers, job: (job || '').replace(/\s+/g, ' ').trim().slice(0, 60) || undefined, seed: Number(seed) || crypto.randomInt(1, 2 ** 31), refs, opts: { avoid: covers ? [] : avoid(kind), fit }, answers: [], stage: 'ask', plan: 0 };
 }
 

@@ -1,26 +1,25 @@
 // Chrome を裏で動かす小さな道具（Node 22 以上）
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { BOXED, findChrome, sleep } from './lib.mjs';
+import { AWAKE, keep, nest } from '../../scripts/keeper.mjs';
 const LIMIT = Number(process.env.AB_CHROME_MS) || 45000; // 返事を待つ長さ。消えた相手を待ち続けない
 export async function chrome({ gpu = true } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ab-chrome-'));
-  const exe = findChrome(); if (!exe) throw Error('Chrome か Edge が見つからない');
+  const exe = findChrome(); if (!exe) throw Error('Chrome か Edge が見つからない'); const { dir, data } = nest('ab-chrome');
   // Codex の囲いの中では、Chrome が自分の囲いを作れずに倒れる。外側の囲いが守っているので、中の囲いだけを外す。開くのは自分で作ったファイルだけ
-  const ch = spawn(exe, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--hide-scrollbars', '--allow-file-access-from-files', '--force-color-profile=srgb', ...(BOXED ? ['--no-sandbox'] : []), ...(gpu ? ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu', '--disable-3d-apis', '--disable-software-rasterizer']), 'about:blank'], { stdio: 'ignore' });
+  const ch = spawn(exe, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--allow-file-access-from-files', '--force-color-profile=srgb', ...(BOXED ? ['--no-sandbox'] : []), ...(gpu ? ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu', '--disable-3d-apis', '--disable-software-rasterizer']), 'about:blank'], { stdio: 'ignore' }), stop = keep(dir, ch), lines = new Set();
   let gone = ''; const pending = new Set(), lost = why => { gone ||= why; for (const no of [...pending]) no(Error(gone)); }; ch.once('error', e => lost('Chrome を動かせない：' + e.message)); ch.once('exit', code => lost(`Chrome が止まった（終了コード ${code}）`));
   // 待つ物は全部ここを通す。返事が来ないまま Chrome が消えるか、時間が過ぎれば、訳を付けて終える
   const held = (what, start, ms = LIMIT) => new Promise((ok, no) => { if (gone) return no(Error(gone)); const end = f => v => { clearTimeout(t); pending.delete(bad); f(v); }, bad = end(no), t = setTimeout(() => bad(Error(`Chrome が${Math.round(ms / 1000)}秒返事をしない：${what}`)), ms); pending.add(bad); start(end(ok), bad); });
   const ask = (at, o) => held(at.split('?')[0], (ok, no) => fetch(`http://127.0.0.1:${port}${at}`, o).then(ok, e => no(Error(`Chrome につながらない：${e.cause?.code || e.message}`))));
   let turn = Promise.resolve(); // 1つの Chrome で何枚も同時に撮ると、待ち合って止まることがある。撮るのは1枚ずつ。裏に回ったタブは絵を描かないことがあるので、前に出してから撮る
-  let port; for (let i = 0; i < 400 && !port && !gone; i++) { await sleep(50); try { port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
-  if (!port || gone) { ch.kill(); throw Error(gone || 'Chrome が動かない'); }
+  let port; for (let i = 0; i < 400 && !port && !gone; i++) { await sleep(50); try { port = fs.readFileSync(path.join(data, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
+  if (!port || gone) { stop(); throw Error(gone || 'Chrome が動かない'); }
   return {
     pid: ch.pid,
     async tab(w, h, { block, mobile = w < 600, reduce } = {}) {
-      const t = await (await ask('/json/new?about:blank', { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl), wait = {}, errors = []; let id = 0;
+      const t = await (await ask('/json/new?about:blank', { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl), wait = {}, errors = []; let id = 0; lines.add(ws);
       let shut = false; const mine = new Set(); await held('接続', (ok, no) => { ws.onopen = ok; mine.add(no); ws.onerror = ws.onclose = () => { shut = true; for (const no of mine) no(Error(gone || 'Chrome との接続が切れた')); }; }); mine.clear();
       const call = (method, params) => held(method, (ok, no) => { if (shut) return no(Error(gone || 'Chrome との接続が切れた')); const n = ++id, drop = () => { mine.delete(cut); delete wait[n]; }, cut = e => { drop(); no(e); }; mine.add(cut); wait[n] = m => { drop(); m.error ? no(Error(method + ' ' + m.error.message)) : ok(m.result || {}); }; ws.send(JSON.stringify({ id: n, method, params })); });
       const s = (method, params = {}) => { if (method !== 'Page.captureScreenshot') return call(method, params); const r = turn.then(() => call('Page.bringToFront')).then(() => call(method, params)); turn = r.catch(() => {}); return r; };
@@ -39,7 +38,7 @@ export async function chrome({ gpu = true } = {}) {
         shot: async (f, clip) => { const r = await s('Page.captureScreenshot', { format: f.endsWith('.webp') ? 'webp' : 'png', quality: f.endsWith('.webp') ? 86 : undefined, ...(clip && { clip: { ...clip, scale: 1 } }) }); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(r.data, 'base64')); },
         close: async () => { ws.close(); await ask(`/json/close/${t.id}`); } };
     },
-    quit: async () => { if (ch.exitCode === null && !ch.signalCode) await new Promise(done => { const t = setTimeout(done, 4000); ch.once('exit', () => { clearTimeout(t); done(); }); ch.kill(); }); for (let i = 0; i < 15; i++) try { await fs.promises.rm(dir, { recursive: true, force: true }); break; } catch { await sleep(200); } }, // 片付けは3秒ほどであきらめる（rm の maxRetries は、階層ごとに掛け合わさって長くなる）
+    quit: async (why = '閉じた') => { lost(why); for (const ws of lines) try { ws.close(); } catch {} stop(); }, // 待たずに戻る。フォルダは番人が消す
   };
 }
 // 画像を小さくして、色と構図を測る。measure と nearest が使う。ページの中で動く

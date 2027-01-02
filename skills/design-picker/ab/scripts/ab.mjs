@@ -103,10 +103,10 @@ function draft(file) {
   if (as === '.html') { const out = [...data.toString('utf8').matchAll(/<(?:script|img|link|iframe|video|source|image)\b[^>]*?\b(?:src|href)\s*=\s*["']?([^"'\s>]+)/gi)].map(m => m[1]).filter(u => !/^(data:|#|https:\/\/fonts\.(googleapis|gstatic)\.com)/.test(u)); if (out.length) fail('mock は1つの HTML で完結させる（使えるのは Google Fonts だけ）：' + out.slice(0, 5).join('、')); }
   return { p, mock, as, data, sum: crypto.createHash('sha1').update(data).digest('hex') };
 }
-// 絵を撮り、つまみを確かめる。同じ mock なら前の結果を使う。撮れなくても、提案は止めない
+// 絵を撮り、つまみを確かめる。同じ mock なら前の結果を使う。撮れなくても、提案は止めない。同じ mock を同時に見る命令と、途中のファイルを取り合わないよう、名前を分ける
 async function trial(d) {
   const f = path.join(DIR, `look-${d.sum}`), old = pull(f + '.json'); if (old && fs.existsSync(old.image)) return old;
-  const t = Date.now(), look = async () => { const r = await examine(d.mock, f + '.png'); push(f + '.json', r); return r; };
+  const t = Date.now(), look = async () => { const r = await examine(d.mock, `${f}-${process.pid}.png`, 60000 - (Date.now() - t)); push(f + '.json', r); return r; };
   try { return await look().catch(e => { if (Date.now() - t > 20000) throw e; return look(); }); } catch (e) { return d.as === '.html' ? rough(d.data.toString('utf8'), e) : { image: null, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } }; }
 }
 const report = r => ({ show: Object.keys(r.use).map(k => KNOBS.AXES[k].name), off: Object.fromEntries(Object.entries(r.off || {}).map(([k, v]) => [KNOBS.AXES[k]?.name || 'つまみ', v])), notes: r.notes?.length ? r.notes : undefined });
@@ -145,4 +145,4 @@ else if (cmd === 'resume') { const s = need(args[0]); if (s.stage === 'ok') say(
 else if (cmd === 'cancel') say(await cancel(args[0]));
 else if (cmd === 'result') { const r = await result(args[0], seconds('wait', 45)); say(r); if (r.status === 'error') process.exitCode = 2; }
 else { console.log(HELP); if (!/help/.test(cmd)) process.exitCode = 2; }
-if (cmd !== '_serve') setTimeout(() => process.exit(), 5000).unref(); // 返事を出した後に残り物があっても、5秒で必ず終わる
+if (cmd !== '_serve') setTimeout(() => process.exit(), 1500).unref(); // 返事を出した後に残り物があっても、1.5秒で必ず終わる
