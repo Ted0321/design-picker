@@ -11,7 +11,7 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = (a, 
 
 const groups = {}; for (const d of loadDesigns()) (groups[d.kind + (d.look || d.taste)] ??= []).push(d);
 // 新しい版で足した見本のうち、画像に必ず入れるもの（フォルダ名）。版を上げるときに書き替える
-const NEW = ['hs-east-08-ja', 'hs-info-08-ja', 'li-comic-ja', 'pa-retro-70s-ja', 'vz-v6-engine-ja', 'dio-abyssal-ja', 'gsk-parallax-town-ja', 'gsk-ticket-fold-ja', 'hs-app-12-ja', 'hm-vantage-ja'];
+const NEW = ['jx-paper-collage-ja', 'pa-noir-film-ja', 'omp-starlight-fireworks-ja', 'hs-ppt-07-ja', 'li-magazine-ja', 'cd-paper-world-ja', 'dio-florae-ja', 'gsk-wonderous-ja', 'hs-app-05-ja', 'hm-dose-ja'];
 for (const f of NEW) if (!Object.values(groups).some(g => g.some(d => d.folder === f))) throw Error('NEW に書いた見本がない：' + f);
 for (const g of Object.values(groups)) g.sort((a, b) => NEW.includes(b.folder) - NEW.includes(a.folder));
 const queue = []; for (let i = 0; Object.values(groups).some(g => g[i]); i++) for (const g of Object.values(groups)) if (g[i]) queue.push(g[i]);

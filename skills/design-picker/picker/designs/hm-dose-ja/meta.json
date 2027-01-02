@@ -1,0 +1,33 @@
+{
+  "id": "hm-dose-ja",
+  "name": "曜日の箱",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "半透明の7色の箱が開き、札が立つ",
+  "use": "点検や見守りの共有、当番の管理、毎日の記録のサービスのサイト",
+  "themes": [
+    {
+      "id": "",
+      "name": "朝の机",
+      "tone": "#fcf9ef"
+    },
+    {
+      "id": "a",
+      "name": "夜の紺と黄色",
+      "tone": "#2c2e57"
+    },
+    {
+      "id": "b",
+      "name": "夕焼けの朱",
+      "tone": "#feb88b"
+    }
+  ],
+  "source": {
+    "name": "Dose（Hallmark）",
+    "author": "Hallmark contributors（Nutlope）",
+    "url": "https://github.com/Nutlope/hallmark",
+    "license": "MIT",
+    "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+  }
+}

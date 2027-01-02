@@ -291,6 +291,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "cd-paper-world-ja",
+  "folder": "cd-paper-world-ja",
+  "name": "切り絵の町を歩く",
+  "kind": "html",
+  "taste": "3D・動くグラフィック",
+  "catch": "立体の切り絵の町を、灯りを持つ人と歩く",
+  "use": "会社の歩みと計画、周年の資料、事業の説明会",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夜の藍",
+    "thumb": "thumb.webp",
+    "tone": "#0b1027"
+   },
+   {
+    "id": "a",
+    "name": "昼の白い紙と朱",
+    "thumb": "thumb-a.webp",
+    "tone": "#fcf4e4"
+   },
+   {
+    "id": "b",
+    "name": "夕焼けの赤紫",
+    "thumb": "thumb-b.webp",
+    "tone": "#3b1230"
+   }
+  ],
+  "source": {
+   "name": "Cinematic Deck",
+   "author": "Gary Hsieh（romanticamaj）",
+   "url": "https://github.com/romanticamaj/cinematic-deck",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "clay-letters-ja",
   "folder": "clay-letters-ja",
   "name": "ねんどの作業台",
@@ -577,6 +613,43 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "Abyssal（Dioramas）",
+   "author": "Blendi（blendi-remade）",
+   "url": "https://github.com/blendi-remade/dioramas",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "dio-florae-ja",
+  "folder": "dio-florae-ja",
+  "name": "粒の花",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "粒の花が散って、次の季節の花になる",
+  "use": "植物や香りの店、季節の案内、贈り物",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成りの紙",
+    "thumb": "thumb.webp",
+    "tone": "#f5f0e6"
+   },
+   {
+    "id": "a",
+    "name": "夜の温室",
+    "thumb": "thumb-a.webp",
+    "tone": "#12211f"
+   },
+   {
+    "id": "b",
+    "name": "薄紅",
+    "thumb": "thumb-b.webp",
+    "tone": "#f3c4c4"
+   }
+  ],
+  "source": {
+   "name": "Florae（Dioramas）",
    "author": "Blendi（blendi-remade）",
    "url": "https://github.com/blendi-remade/dioramas",
    "license": "MIT"
@@ -949,6 +1022,80 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "gsk-wonderous-ja",
+  "folder": "gsk-wonderous-ja",
+  "name": "絵の案内役",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "情景で引き込む",
+  "catch": "粒で厚みを出した建物の絵を、めくって読む",
+  "use": "施設や展示の案内、見学の予約、観光や公園のアプリ",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夕焼けの珊瑚色",
+    "thumb": "thumb.webp",
+    "tone": "#fbefe8"
+   },
+   {
+    "id": "a",
+    "name": "夜の藍と灯り",
+    "thumb": "thumb-a.webp",
+    "tone": "#141c48"
+   },
+   {
+    "id": "b",
+    "name": "朝の水色と黄",
+    "thumb": "thumb-b.webp",
+    "tone": "#fef3cb"
+   }
+  ],
+  "source": {
+   "name": "Wonderous",
+   "author": "gskinner",
+   "url": "https://github.com/gskinnerTeam/flutter-wonderous-app",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hm-dose-ja",
+  "folder": "hm-dose-ja",
+  "name": "曜日の箱",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "半透明の7色の箱が開き、札が立つ",
+  "use": "点検や見守りの共有、当番の管理、毎日の記録のサービスのサイト",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "朝の机",
+    "thumb": "thumb.webp",
+    "tone": "#fcf9ef"
+   },
+   {
+    "id": "a",
+    "name": "夜の紺と黄色",
+    "thumb": "thumb-a.webp",
+    "tone": "#2c2e57"
+   },
+   {
+    "id": "b",
+    "name": "夕焼けの朱",
+    "thumb": "thumb-b.webp",
+    "tone": "#feb88b"
+   }
+  ],
+  "source": {
+   "name": "Dose（Hallmark）",
+   "author": "Hallmark contributors（Nutlope）",
+   "url": "https://github.com/Nutlope/hallmark",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hm-vantage-ja",
   "folder": "hm-vantage-ja",
   "name": "点で写した橋",
@@ -1279,6 +1426,43 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-app-05-ja",
+  "folder": "hs-app-05-ja",
+  "name": "目盛りの検査カメラ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "目盛りを引くと、ピントの深さが動く",
+  "use": "検査や撮影の道具、数値を合わせて記録する画面",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "黒い計器",
+    "thumb": "thumb.webp",
+    "tone": "#0a0a0a"
+   },
+   {
+    "id": "a",
+    "name": "白い計器",
+    "thumb": "thumb-a.webp",
+    "tone": "#edebe5"
+   },
+   {
+    "id": "b",
+    "name": "橙の計器",
+    "thumb": "thumb-b.webp",
+    "tone": "#ff7a1f"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-app-06-ja",
   "folder": "hs-app-06-ja",
   "name": "等高線の見回り",
@@ -1493,6 +1677,42 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "huashu-design 見本 east/04",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-east-05-ja",
+  "folder": "hs-east-05-ja",
+  "name": "画の分解",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "大きな1文字を、画ごとにほどいて見せる",
+  "use": "業務の手順の見直し、仕組みの説明、工程の改善提案",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成りと朱",
+    "thumb": "thumb.webp",
+    "tone": "#efebe1"
+   },
+   {
+    "id": "a",
+    "name": "深緑と山吹",
+    "thumb": "thumb-a.webp",
+    "tone": "#143d33"
+   },
+   {
+    "id": "b",
+    "name": "水色と紺",
+    "thumb": "thumb-b.webp",
+    "tone": "#a9cdf0"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -2296,6 +2516,80 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "hs-paradigm-05-ja",
+  "folder": "hs-paradigm-05-ja",
+  "name": "ことばだけの画面",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "文字と余白",
+  "catch": "一句を画面いっぱいに。言葉を押すと次の句へ",
+  "use": "聞き取りや取材の言葉をためて読み返す道具",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "紙と朱",
+    "thumb": "thumb.webp",
+    "tone": "#f7f4ec"
+   },
+   {
+    "id": "a",
+    "name": "墨と山吹",
+    "thumb": "thumb-a.webp",
+    "tone": "#15181f"
+   },
+   {
+    "id": "b",
+    "name": "若緑と深緑",
+    "thumb": "thumb-b.webp",
+    "tone": "#cfe5da"
+   }
+  ],
+  "source": {
+   "name": "Content Is the Interface",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-paradigm-06-ja",
+  "folder": "hs-paradigm-06-ja",
+  "name": "名札の付く箱",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "絵や物が主役",
+  "catch": "どこ？と聞くと、箱が光って名札が答える",
+  "use": "備品や倉庫の置き場所の案内、持ち出しの記録",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "板の間と朱",
+    "thumb": "thumb.webp",
+    "tone": "#2d2823"
+   },
+   {
+    "id": "a",
+    "name": "灰色の床と青",
+    "thumb": "thumb-a.webp",
+    "tone": "#dce4e6"
+   },
+   {
+    "id": "b",
+    "name": "緑の床と黄",
+    "thumb": "thumb-b.webp",
+    "tone": "#f2c230"
+   }
+  ],
+  "source": {
+   "name": "AI Lands on the Object",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "hs-paradigm-07-ja",
   "folder": "hs-paradigm-07-ja",
   "name": "かめの顔いろ",
@@ -2472,6 +2766,42 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "huashu-design 見本 ppt/04",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-ppt-07-ja",
+  "folder": "hs-ppt-07-ja",
+  "name": "傾いた窓",
+  "kind": "html",
+  "taste": "文字で押す",
+  "catch": "傾いた窓と、縁取りの巨大な数字",
+  "use": "社内の新しい決まりや取り組みの発表、勢いのある短い提案",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "橙",
+    "thumb": "thumb.webp",
+    "tone": "#ff4500"
+   },
+   {
+    "id": "a",
+    "name": "水色",
+    "thumb": "thumb-a.webp",
+    "tone": "#55c5f7"
+   },
+   {
+    "id": "b",
+    "name": "夜の黄緑",
+    "thumb": "thumb-b.webp",
+    "tone": "#1a1326"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -2725,6 +3055,43 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "Editorial Brutalism",
+   "author": "花叔（alchaincyf）",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "license": "MIT"
+  }
+ },
+ {
+  "id": "hs-web-02-ja",
+  "folder": "hs-web-02-ja",
+  "name": "銭湯の音楽祭",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "太枠の色面を敷き詰め、桶が鳴る",
+  "use": "催しや募集の案内、出演表と券のあるサイト",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夜ふかし",
+    "thumb": "thumb.webp",
+    "tone": "#0b0a12"
+   },
+   {
+    "id": "a",
+    "name": "朝湯",
+    "thumb": "thumb-a.webp",
+    "tone": "#1559e6"
+   },
+   {
+    "id": "b",
+    "name": "深緑ののれん",
+    "thumb": "thumb-b.webp",
+    "tone": "#d2361c"
+   }
+  ],
+  "source": {
+   "name": "huashu-design の様式見本",
    "author": "花叔（alchaincyf）",
    "url": "https://github.com/alchaincyf/huashu-design",
    "license": "MIT"
@@ -3246,6 +3613,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "jx-paper-collage-ja",
+  "folder": "jx-paper-collage-ja",
+  "name": "切り抜き文字",
+  "kind": "html",
+  "taste": "ポップで楽しい",
+  "catch": "1字ずつ違う紙と、ちぎった紙",
+  "use": "社内の改善案の募集、研修の報告、参加を呼びかける資料",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成り",
+    "thumb": "thumb.webp",
+    "tone": "#325db2"
+   },
+   {
+    "id": "a",
+    "name": "群青",
+    "thumb": "thumb-a.webp",
+    "tone": "#2c45ae"
+   },
+   {
+    "id": "b",
+    "name": "レモン",
+    "thumb": "thumb-b.webp",
+    "tone": "#f1d44d"
+   }
+  ],
+  "source": {
+   "name": "paper-collage-ppt",
+   "author": "Jane-xiaoer（小耳）",
+   "url": "https://github.com/Jane-xiaoer/paper-collage-ppt",
+   "license": "MIT"
+  }
+ },
+ {
   "id": "kami-landing",
   "folder": "kami-landing-ja",
   "name": "折り紙",
@@ -3350,6 +3753,42 @@ window.DESIGNS = [
   ],
   "source": {
    "name": "li-talk-skills の漫画の様式（comic）",
+   "author": "xiaoli1999",
+   "url": "https://github.com/xiaoli1999/li-talk-skills",
+   "license": "Apache-2.0"
+  }
+ },
+ {
+  "id": "li-magazine-ja",
+  "folder": "li-magazine-ja",
+  "name": "版ずれの見開き",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "二色の版ずれで、数字ひとつを見開きに",
+  "use": "業務の手順や品質の読み物、社内報の特集",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "生成りに深緑と橙",
+    "thumb": "thumb.webp",
+    "tone": "#e3d9c4"
+   },
+   {
+    "id": "a",
+    "name": "紺の紙",
+    "thumb": "thumb-a.webp",
+    "tone": "#1b2848"
+   },
+   {
+    "id": "b",
+    "name": "黄の紙",
+    "thumb": "thumb-b.webp",
+    "tone": "#edc13c"
+   }
+  ],
+  "source": {
+   "name": "li-talk-skills の雑誌の様式（magazine）",
    "author": "xiaoli1999",
    "url": "https://github.com/xiaoli1999/li-talk-skills",
    "license": "Apache-2.0"
@@ -3612,6 +4051,42 @@ window.DESIGNS = [
   }
  },
  {
+  "id": "omp-starlight-fireworks-ja",
+  "folder": "omp-starlight-fireworks-ja",
+  "name": "夜と朝の境目",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "夜空と花火を、斜めに割った一枚絵",
+  "use": "節目の発表、事業の切り替え、周年の集い",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "夜の青と橙",
+    "thumb": "thumb.webp",
+    "tone": "#ff8d43"
+   },
+   {
+    "id": "a",
+    "name": "深緑と桃",
+    "thumb": "thumb-a.webp",
+    "tone": "#f7aab8"
+   },
+   {
+    "id": "b",
+    "name": "雪の白と朱",
+    "thumb": "thumb-b.webp",
+    "tone": "#c3312c"
+   }
+  ],
+  "source": {
+   "name": "Starlight Fireworks（oh-my-ppt）",
+   "author": "arcsin1",
+   "url": "https://github.com/arcsin1/oh-my-ppt",
+   "license": "Apache-2.0"
+  }
+ },
+ {
   "id": "orbit-general-ja",
   "folder": "orbit-general-ja",
   "name": "朝のまとめ",
@@ -3646,6 +4121,42 @@ window.DESIGNS = [
    "author": "OpenDesign（nexu-io）",
    "url": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/orbit-general",
    "license": "MIT（個別表示）／Apache-2.0（リポジトリ全体）"
+  }
+ },
+ {
+  "id": "pa-noir-film-ja",
+  "folder": "pa-noir-film-ja",
+  "name": "白黒フィルム",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "光と影の写真と、こま送りのフィルム",
+  "use": "現場の記録、取材や点検の報告、写真が主役の資料",
+  "pages": true,
+  "themes": [
+   {
+    "id": "",
+    "name": "銀塩の黒",
+    "thumb": "thumb.webp",
+    "tone": "#131313"
+   },
+   {
+    "id": "a",
+    "name": "印画紙",
+    "thumb": "thumb-a.webp",
+    "tone": "#e6e1d6"
+   },
+   {
+    "id": "b",
+    "name": "暗室の赤",
+    "thumb": "thumb-b.webp",
+    "tone": "#28100e"
+   }
+  ],
+  "source": {
+   "name": "ppt-agent-skill の noir_film",
+   "author": "sunbigfly",
+   "url": "https://github.com/Akxan/ppt-agent-skill",
+   "license": "MIT"
   }
  },
  {

@@ -72,6 +72,8 @@ function notices(list) {
     '## Included or adapted parts', '',
     '| Part | Copyright | License | Used in |', '|---|---|---|---|',
     ...[...parts.values()].map(p => `| [${p.name}](${p.url}) | ${cell(p.lines) || 'No copyright line in the source'} | ${p.license} | ${uniq(p.used).join(', ')} |`), '',
+    'The two-choice screen (`ab/`) contains no third-party code. Its pictures are the cover images of the designs listed here, and its tables (`ab/screen/`) are measured from those covers.', '',
+    '2択の画面（`ab/`）に、ほかの人のコードは入っていません。出てくる画像は、ここに載せた見本の表紙です。', '',
     'Web fonts are loaded from Google Fonts. No font files are included.', '',
   ];
   for (const [r, ds] of sorted) {

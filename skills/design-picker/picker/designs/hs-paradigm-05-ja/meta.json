@@ -1,0 +1,33 @@
+{
+  "id": "hs-paradigm-05-ja",
+  "name": "ことばだけの画面",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "文字と余白",
+  "catch": "一句を画面いっぱいに。言葉を押すと次の句へ",
+  "use": "聞き取りや取材の言葉をためて読み返す道具",
+  "themes": [
+    {
+      "id": "",
+      "name": "紙と朱",
+      "tone": "#f7f4ec"
+    },
+    {
+      "id": "a",
+      "name": "墨と山吹",
+      "tone": "#15181f"
+    },
+    {
+      "id": "b",
+      "name": "若緑と深緑",
+      "tone": "#cfe5da"
+    }
+  ],
+  "source": {
+    "name": "Content Is the Interface",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

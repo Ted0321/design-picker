@@ -27,7 +27,8 @@ export function picked(d, theme, how) {
     next: `node ${quote(slash(path.join(path.dirname(fileURLToPath(import.meta.url)), 'start.mjs')))} ${d.id}${theme.id ? ':' + theme.id : ''} <作る場所>` };
 }
 
-let who = 'user'; try { who = String(os.userInfo().username).replace(/[^\w-]/g, '_'); } catch {}
+// Codex の囲いの中では、使う人の名前が CodexSandbox… に変わる。中と外で同じ場所になるよう、その時はフォルダの名前を使う
+let who = 'user'; try { who = os.userInfo().username; } catch {} export const BOXED = /^CodexSandbox/i.test(who) || process.platform === 'darwin' && !!process.env.CODEX_SANDBOX; try { if (BOXED) who = path.basename(os.homedir()); } catch {} who = String(who).replace(/[^\w-]/g, '_');
 export const TEMP = path.join(os.tmpdir(), 'design-picker-' + who);
 // 一時フォルダには、選ぶ画面の番地と結果を置く。ほかの人も使うPCで、先に同じ名前の場所を作られていたら使わない
 export function tempDir() {

@@ -1,0 +1,33 @@
+{
+  "id": "hs-web-02-ja",
+  "name": "銭湯の音楽祭",
+  "kind": "ui",
+  "taste": "Webサイト",
+  "look": "絵や物が主役",
+  "catch": "太枠の色面を敷き詰め、桶が鳴る",
+  "use": "催しや募集の案内、出演表と券のあるサイト",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜ふかし",
+      "tone": "#0b0a12"
+    },
+    {
+      "id": "a",
+      "name": "朝湯",
+      "tone": "#1559e6"
+    },
+    {
+      "id": "b",
+      "name": "深緑ののれん",
+      "tone": "#d2361c"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

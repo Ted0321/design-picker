@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja" class="nf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜の卸から、朝の店へ（架空の例）</title>
+<!-- 原案: oh-my-ppt の starlight-fireworks / arcsin1, Apache-2.0. 元から変更してある。変えた点は SOURCE.md、作者表示は NOTICE -->
+<!-- 色違い: ?theme=a / ?theme=b。付けなければ元に近い配色 -->
+<script>var t = new URLSearchParams(location.search).get('theme'); if (t === 'a' || t === 'b') document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  /* ══ 紙面の送りと拡大縮小（日本語版で追加） ══ */
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--stage, #111); }
+  .scr { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; overflow: hidden; transform-origin: 0 0; background: var(--stage, #111); }
+  .deck > section { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; box-sizing: border-box; visibility: hidden; }
+  .deck > section.active { visibility: visible; }
+  .deck h1, .deck h2, .deck h3, .deck h4, .deck p, .deck blockquote { overflow-wrap: normal; line-break: strict; }
+  .deck p, .deck li, .deck dd, .deck td { word-break: auto-phrase; text-wrap: pretty; }
+  [data-w] { width: max-content; white-space: nowrap; transform-origin: 0 50%; }
+  .nb { white-space: nowrap; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    background: rgba(0,0,0,.82); color: #fff; border-radius: 99px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s; }
+  body.show .ctl, .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { min-width: 36px; height: 36px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+  .ctl button:hover:not(:disabled) { background: rgba(255,255,255,.18); }
+  .ctl button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .ctl button:disabled { opacity: .3; cursor: default; }
+  .ctl .zoom { display: none; font-size: 13px; padding: 0 14px; white-space: nowrap; }
+  .ctl span { min-width: 48px; text-align: center; }
+  @media (max-width: 700px) {
+    .ctl { opacity: 1; bottom: max(24px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 8px; font-size: 15px; }
+    .ctl button { min-width: 48px; height: 48px; font-size: 20px; }
+    .ctl .zoom { display: block; font-size: 14px; }
+    body.zoomed .scr { overflow: auto; }
+  }
+  @keyframes growY { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ══ このデザインの色・書体・構図 ══ */
+  html, body { overscroll-behavior-x: none; }
+  .deck, .deck * { box-sizing: border-box; } .deck :is(h1,h2,h3,p,ul,ol,dl,dd,dt) { margin: 0; padding: 0; font-weight: inherit; list-style: none; } .deck svg { position: absolute; left: 0; top: 0; overflow: visible; display: block; }
+  .deck h1, .deck h2, .deck h3 { white-space: nowrap; } .deck section * { font-synthesis: none; } .ab { position: absolute; }
+  :root { --nt:#0A2E5C; --nt2:#061F45; --mid:#8A5030; --day:#FF8C42; --day2:#FFA65C; --onn:#FFFFFF; --subn:#C6DAF2; --hin:#FFD54A; --ond:#0B2244; --subd:#3A2414; --star:#FFFFFF; --star2:#FFD54A; --star3:#7FB4F0; --fa:#FFF6DC; --fb:#FFE066; --fc:#B3300F; --gd:#04152F; --ong:#DCE7F6; --stage:#04152F; }
+  :root[data-theme="a"] { --nt:#0C4038; --nt2:#062B26; --mid:#7A6A62; --day:#F7A9B8; --day2:#FBC3CC; --onn:#FFFFFF; --subn:#C4E3D8; --hin:#FFE08A; --ond:#0B332D; --subd:#4B2230; --star:#FFFFFF; --star2:#FFE08A; --star3:#7AD1B6; --fa:#FFFFFF; --fb:#FFF3B8; --fc:#B51F4B; --gd:#041E1A; --ong:#D5EBE3; --stage:#041E1A; } /* 深緑と桃 */
+  :root[data-theme="b"] { --nt:#EEF0EC; --nt2:#DDE3E3; --mid:#DE9C90; --day:#C22F2B; --day2:#D6473A; --onn:#1E2A3A; --subn:#45566A; --hin:#B3241F; --ond:#FFFFFF; --subd:#FFE9DC; --star:#3A5573; --star2:#C22F2B; --star3:#8FA9C0; --fa:#FFFFFF; --fb:#FFD76A; --fc:#FFB59A; --gd:#1E2A3A; --ong:#E6ECF2; --stage:#1E2A3A; } /* 雪の白と朱 */
+  .deck section { --x: 680; color: var(--onn); font: 500 21px/1.8 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif; background: linear-gradient(var(--nt) 97%, var(--gd) 97%); overflow: hidden; }
+  .z { font-family: 'Zen Antique','Hiragino Mincho ProN','Yu Mincho',serif; font-weight: 400; line-height: 1.36; letter-spacing: .01em; } .u { font-family: 'Marcellus','Zen Antique','Hiragino Mincho ProN',serif; line-height: 1; }
+  .d { color: var(--ond); } .hi { color: var(--hin); } .sn { color: var(--subn); } .sd { color: var(--subd); }
+  .ft { position: absolute; left: 80px; right: 80px; bottom: 15px; display: flex; justify-content: space-between; font-size: 16px; line-height: 1.5; color: var(--ong); }
+  .hd { position: absolute; top: 42px; left: 80px; font-size: 18px; letter-spacing: .12em; color: var(--subn); display: flex; align-items: center; gap: 14px; white-space: nowrap; } .hd::before { content: ""; width: 34px; height: 1px; background: var(--hin); }
+  .tw { animation: tw 3.6s ease-in-out infinite alternate; } .tw:nth-child(3n) { animation-delay: -1.4s; } .tw:nth-child(3n+1) { animation-delay: -2.6s; } @keyframes tw { from { opacity: .35; } }
+  .fw { transform-box: view-box; } .active .fw { animation: bloom 1.1s var(--dl,.1s) cubic-bezier(.1,.8,.2,1) both; } @keyframes bloom { from { scale: .25; opacity: 0; } }
+  .active .tr { animation: turn 1.4s ease-out both; } @keyframes turn { from { rotate: -24deg; opacity: 0; } }
+  svg text { font: 700 19px 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',sans-serif; fill: var(--onn); }
+  .nf .z { letter-spacing: -.03em; }
+</style>
+</head>
+<body>
+<main class="scr"><div class="deck">
+
+<section class="p1 active">
+  <svg id="a1" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true"></svg>
+  <p class="hd">創業40年の集い　2027年2月</p>
+  <h1 class="z"><span class="ab" style="left:84px;top:112px;font-size:120px"><span data-w="710">夜の卸から、</span></span><span class="ab d" style="left:824px;top:262px;font-size:114px"><span data-w="560">朝の店へ。</span></span></h1>
+  <p class="ab sn" style="left:90px;top:650px;font-size:22px;white-space:nowrap">四十年、市場の夜を走りました。<br>この春は、朝の戸を開けます。</p>
+  <p class="ab d" style="right:80px;top:84px;font-size:22px;text-align:right;white-space:nowrap">事業の切り替えの<br>お知らせ</p>
+  <div class="ft"><span>ほしかわ物産</span><span>会社も数字も架空の例です</span></div>
+</section>
+
+<section class="p2" aria-hidden="true">
+  <svg id="a2" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="夜の取引先の数。2018年412軒、2022年340軒、2026年236軒"></svg>
+  <p class="hd">これまで</p>
+  <h2 class="z ab" style="left:78px;top:78px;font-size:60px"><span data-w="840">夜の取引先は、8年で<span class="hi">4割</span>減った</span></h2>
+  <p class="ab sn" style="left:84px;top:626px;font-size:21px;white-space:nowrap">店を閉じる取引先が増え、<br>夜の便は、荷台の半分が空いています。</p>
+  <div class="ft"><span>取引先の数。各年12月</span><span>会社も数字も架空の例です　2 / 5</span></div>
+</section>
+
+<section class="p3" aria-hidden="true">
+  <svg id="a3" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="試しの朝の店に来た人。10月1,800人、11月3,100人、12月4,600人"></svg>
+  <p class="hd">ためした三か月</p>
+  <h2 class="z ab" style="left:78px;top:84px;font-size:58px"><span data-w="470">朝の店の客は、</span><br><span data-w="470"><span class="hi">2.5倍</span>に増えた</span></h2>
+  <div class="ab d" style="left:470px;top:632px;white-space:nowrap;text-align:center;translate:-50% 0;line-height:1.5"><span class="u" style="font-size:50px">1,800</span>人<br><b>10月</b></div>
+  <div class="ab d" style="left:826px;top:632px;white-space:nowrap;text-align:center;translate:-50% 0;line-height:1.5"><span class="u" style="font-size:60px">3,100</span>人<br><b>11月</b></div>
+  <div class="ab d" style="left:1210px;top:632px;white-space:nowrap;text-align:center;translate:-50% 0;line-height:1.5"><span class="u" style="font-size:74px">4,600</span>人<br><b>12月</b></div>
+  <div class="ft"><span>花火の広さが、来た人の数。倉庫の前で朝6時から10時まで</span><span>会社も数字も架空の例です　3 / 5</span></div>
+</section>
+
+<section class="p4" aria-hidden="true">
+  <svg id="a4" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-label="夜の仕事の割合を、2月7割、4月5割、6月3割へ移す"></svg>
+  <p class="hd">これから</p>
+  <h2 class="z ab" style="left:78px;top:78px;font-size:60px"><span data-w="600">三つの月で、朝へ移す</span></h2>
+  <div class="ab" style="left:150px;top:578px;width:330px"><h3 class="z" style="font-size:33px">2月　夜を減らす</h3><p class="sn">夜の便を週6から週4に。<br>空いた人が店の支度へ</p></div>
+  <div class="ab d" style="left:626px;top:578px;width:330px"><h3 class="z" style="font-size:33px">4月　店を開ける</h3><p class="sd">倉庫の1階を売り場に。<br>朝6時から昼の1時まで</p></div>
+  <div class="ab d" style="left:1040px;top:578px;width:330px"><h3 class="z" style="font-size:33px">6月　昼に届ける</h3><p class="sd">店の車で昼の配達を。<br>夜の便は週2で続ける</p></div>
+  <div class="ft"><span>円は、働く時間のうち夜と朝の割合</span><span>会社も数字も架空の例です　4 / 5</span></div>
+</section>
+
+<section class="p5" aria-hidden="true">
+  <svg id="a5" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true"></svg>
+  <p class="hd">お願い</p>
+  <h2 class="z ab d" style="left:470px;top:128px;font-size:96px;line-height:1.3"><span data-w="800">4月8日の朝6時、</span><br><span data-w="800">戸を開けます。</span></h2>
+  <dl class="ab d" style="left:476px;top:424px;display:grid;grid-template-columns:130px auto;gap:6px 18px;font-size:23px;white-space:nowrap"><dt><b>改装の費用</b></dt><dd>2,400万円</dd><dt><b>店に立つ人</b></dt><dd>夜の便から6人</dd><dt><b>決める日</b></dt><dd>2月20日の取締役会</dd></dl>
+  <div class="ft"><span>ほしかわ物産</span><span>会社も数字も架空の例です　5 / 5</span></div>
+</section>
+</div></main>
+<script>
+  (function () {
+    var $ = function (i) { return document.getElementById(i); }, sd = 7, R = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, f = function (n) { return n.toFixed(1); };
+    // 夜と朝を斜めに割る。c は高さ405での境目の横位置。E(y) は、その高さでの境目
+    var K = .72, E = function (c, y) { return c - (y - 405) * K; };
+    function sky(id, c) {
+      var nx = .811, ny = .584, w = 92, g = id + 'g', o = '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="' + (c - nx * w) + '" y1="' + (405 - ny * w) + '" x2="' + (c + nx * w) + '" y2="' + (405 + ny * w) + '"><stop offset="0" stop-color="var(--nt)"/><stop offset=".45" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--day)"/></linearGradient><radialGradient id="' + id + 'n" cx=".12" cy=".1" r=".8"><stop offset="0" stop-color="var(--nt2)"/><stop offset="1" stop-color="var(--nt2)" stop-opacity="0"/></radialGradient><radialGradient id="' + id + 'd"><stop offset="0" stop-color="var(--day2)"/><stop offset="1" stop-color="var(--day2)" stop-opacity="0"/></radialGradient><clipPath id="' + id + 'c"><path d="M-10 -10H' + (E(c, -10) - 50) + 'L' + (E(c, 790) - 50) + ' 790H-10Z"/></clipPath></defs><rect width="1440" height="790" fill="url(#' + g + ')"/><g clip-path="url(#' + id + 'c)"><rect width="1440" height="810" fill="url(#' + id + 'n)"/></g>', i;
+      // 天の川：境目と同じ傾きの帯に、細かい星を集める。ほかは散らす
+      for (i = 0; i < 560; i++) { var y = R() * 740, milk = i < 380, x = milk ? E(c, y) - 250 + (R() + R() + R() - 1.5) * 190 : R() * 1440; if (x > E(c, y) - 62 || x < 0) continue; var r = milk ? .5 + R() * 1 : .7 + R() * R() * 2.6; o += '<circle ' + (r > 1.7 ? 'class="tw" ' : '') + 'cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="var(--star' + (R() > .86 ? 2 : R() > .7 ? 3 : '') + ')" opacity="' + f(.35 + R() * .6) + '"/>'; }
+      return o; }
+    // 星の回った跡
+    function trail(x, y, r0, r1) { var o = '', i; for (i = 0; i < 46; i++) { var r = r0 + (r1 - r0) * i / 46 + R() * 3, a = R() * 6.28, l = .5 + R() * 1.1; o += '<path d="M' + f(x + Math.cos(a) * r) + ' ' + f(y + Math.sin(a) * r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + Math.cos(a + l) * r) + ' ' + f(y + Math.sin(a + l) * r) + '" fill="none" stroke="var(--star' + (i % 7 === 3 ? 2 : i % 3 === 0 ? 3 : '') + ')" stroke-width="' + f(.8 + R() * 1.5) + '" stroke-linecap="round" opacity="' + f(.3 + R() * .5) + '"/>'; } return '<g class="tr" style="transform-origin:' + x + 'px ' + y + 'px">' + o + '</g>'; }
+    // 花火：線の端に玉、少し垂れる。r が開いた半径
+    function fire(x, y, r, dl, n) { var o = '<circle cx="' + x + '" cy="' + y + '" r="' + r * 1.25 + '" fill="url(#a1d)" opacity=".75"/>', L = [[1, n || 34, 'fa', 2.1, .22], [.74, 26, 'fb', 2.2, .2], [.46, 18, 'fc', 2.4, .16]], i;
+      L.forEach(function (q, k) { for (i = 0; i < q[1]; i++) { var a = (i + k * .5) / q[1] * 6.283, l = r * q[0] * (k ? 1 : .9 + .1 * (i % 2)), c = Math.cos(a), s = Math.sin(a), dr = l * .07, x1 = x + c * l, y1 = y + s * l + dr, x0 = x + c * l * q[4], y0 = y + s * l * q[4];
+        o += '<path d="M' + f(x0) + ' ' + f(y0) + 'Q' + f(x + c * l * .7) + ' ' + f(y + s * l * .7) + ' ' + f(x1) + ' ' + f(y1) + '" stroke="var(--' + q[2] + ')" stroke-width="' + q[3] * r / 200 + '" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="' + f(x1) + '" cy="' + f(y1) + '" r="' + f((k ? 3.4 : 4.6) * r / 200) + '" fill="var(--' + q[2] + ')"/>'; if (!k) o += '<circle cx="' + f(x + c * l * 1.09) + '" cy="' + f(y + s * l * 1.09 + dr * 1.4) + '" r="' + f(1.9 * r / 200) + '" fill="var(--' + (i % 2 ? 'fb' : 'fc') + ')"/>'; } });
+      return '<g class="fw" style="transform-origin:' + x + 'px ' + y + 'px;--dl:' + dl + 's">' + o + '<circle cx="' + x + '" cy="' + y + '" r="' + r * .05 + '" fill="var(--fa)"/></g>'; }
+    var ground = '<path d="M0 752Q360 736 760 748T1440 742V840H0Z" fill="var(--gd)"/>';
+    // 夜の人（帽子、荷を積んだ台車）と、朝の人（前掛け、手を振る）。足もとが 0,0
+    var night = '<g fill="var(--gd)" stroke="var(--gd)" stroke-linejoin="round" stroke-linecap="round"><path d="M-15 -151C-15 -170 13 -172 15 -152L27 -149L26 -145H-15Z"/><circle cx="0" cy="-146" r="14.500"/><path d="M-18 -128C-8 -134 10 -134 18 -124C22 -104 20 -84 17 -66H-19C-22 -90 -24 -114 -18 -128Z"/><path d="M-18 -70H17L14 -34L12 0H0L0 -40L-4 -40L-10 0H-23L-18 -40Z"/><path d="M10 -116L36 -92L56 -98" stroke-width="10" fill="none"/><path d="M58 -128L74 -6H112" stroke-width="5" fill="none"/><circle cx="78" cy="-8" r="9"/><path d="M72 -14H122V-52H67ZM66 -56H116V-90H62ZM62 -94H100V-118H59Z" stroke-width="2"/></g>';
+    var morn = '<g fill="var(--gd)" stroke="var(--gd)" stroke-linejoin="round" stroke-linecap="round"><path d="M-15 -128C-20 -158 14 -166 17 -140C19 -130 16 -124 12 -122H-8C-12 -122 -14 -124 -15 -128Z"/><circle cx="-14" cy="-150" r="7"/><path d="M-14 -116C-6 -121 10 -121 16 -114L20 -66L30 -30H-26L-17 -66Z"/><path d="M-12 -34H-2V0H-13ZM6 -34H16L17 0H6Z"/><path d="M12 -108L34 -128L42 -158" stroke-width="9" fill="none"/><path d="M-12 -106L-28 -82L-20 -62" stroke-width="9" fill="none"/></g>';
+    var at = function (x, y, s, g) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + g + '</g>'; };
+
+    // 1 表紙
+    $('a1').innerHTML = sky('a1', 655) + trail(300, 446, 30, 186) + fire(1150, 594, 172, .25) + ground + at(500, 752, .98, night) + at(772, 750, .98, morn);
+
+    // 2 星座の線：[年, 軒]。高さは軒数に比例（1軒 1.7px）
+    var D = [[2018, 412], [2019, 405], [2020, 388], [2021, 361], [2022, 340], [2023, 308], [2024, 281], [2025, 255], [2026, 236]], P = D.map(function (d, i) { return [166 + i * 112, 596 - (d[1] - 236) * 1.7]; }), o = sky('a2', 1350);
+    o += '<path d="M' + P.join('L') + '" fill="none" stroke="var(--star3)" stroke-width="2"/>' + P.map(function (p, i) { var e = i === 0 || i === 8, r = e ? 15 : 8; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r * 2.4 + '" fill="var(--star2)" opacity=".16"/><path d="M' + p[0] + ' ' + (p[1] - r * 1.9) + 'Q' + (p[0] + r * .22) + ' ' + (p[1] - r * .22) + ' ' + (p[0] + r * 1.9) + ' ' + p[1] + 'Q' + (p[0] + r * .22) + ' ' + (p[1] + r * .22) + ' ' + p[0] + ' ' + (p[1] + r * 1.9) + 'Q' + (p[0] - r * .22) + ' ' + (p[1] + r * .22) + ' ' + (p[0] - r * 1.9) + ' ' + p[1] + 'Q' + (p[0] - r * .22) + ' ' + (p[1] - r * .22) + ' ' + p[0] + ' ' + (p[1] - r * 1.9) + 'Z" fill="var(--' + (e ? 'star2' : 'star') + ')"/>' + (i % 2 ? '' : '<text x="' + p[0] + '" y="' + (p[1] + 52) + '" text-anchor="middle" style="fill:var(--subn)">' + D[i][0] + '年</text>'); }).join('');
+    o += '<text class="u" x="216" y="262" style="font-family:Marcellus,\'Zen Antique\',serif;font-weight:400;font-size:86px">412<tspan style="font-size:30px" dx="8">軒</tspan></text><text class="u" x="930" y="528" style="font-family:Marcellus,\'Zen Antique\',serif;font-weight:400;font-size:112px;fill:var(--hin)">236<tspan style="font-size:34px" dx="8">軒</tspan></text>';
+    $('a2').innerHTML = o + ground + at(690, 750, .9, night) + fire(1356, 636, 76, .4, 22);
+
+    // 3 花火の広さ＝人数（半径＝平方根×3.1）
+    var F = [[470, 470, 1800], [826, 430, 3100], [1210, 366, 4600]];
+    $('a3').innerHTML = sky('a3', 330) + F.map(function (q, i) { var r = 3.1 * Math.sqrt(q[2]); return '<path d="M' + (q[0] - 10) + ' 622Q' + (q[0] - 8) + ' ' + (q[1] + r) + ' ' + q[0] + ' ' + q[1] + '" stroke="var(--fa)" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>' + fire(q[0], q[1], r, .15 + i * .25, 24 + i * 6); }).join('') + ground + at(214, 750, .9, morn);
+
+    // 4 円を、背景と同じ傾きで夜と朝に割る。割合は面積で合わせる
+    function cut(r, n) { var lo = -r, hi = r, d, k; for (k = 0; k < 40; k++) { d = (lo + hi) / 2; var s = (r * r * Math.acos(-d / r) + d * Math.sqrt(r * r - d * d)) / (Math.PI * r * r); if (s < n) lo = d; else hi = d; } return d; }
+    $('a4').innerHTML = sky('a4', 724) + '<path d="M310 400H1210" stroke="var(--fa)" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>' + [[260, .7], [706, .5], [1152, .3]].map(function (q, i) { var r = 138, d = cut(r, q[1]), th = Math.atan2(.584, .811) * 57.2958, h = Math.sqrt(r * r - d * d), big = d > 0 ? 1 : 0; return '<g transform="translate(' + q[0] + ' 400)"><circle r="' + (r + 12) + '" fill="none" stroke="var(--fa)" stroke-width="2"/><circle r="' + r + '" fill="var(--day)"/><g transform="rotate(' + th + ')"><path d="M' + f(d) + ' ' + f(-h) + 'A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + f(d) + ' ' + f(h) + 'Z" fill="var(--nt)"/></g><circle r="' + r + '" fill="none" stroke="var(--fa)" stroke-width="5"/>' + [[-54, -34, '夜', q[1], 'onn'], [56, 50, '朝', 1 - q[1], 'ond']].map(function (t, k) { var small = t[3] < .4, x = k ? (small ? 74 : t[3] > .6 ? 40 : 56) : (small ? -76 : q[1] > .6 ? -38 : -56), y = k ? (small ? 62 : t[3] > .6 ? 44 : 54) : (small ? -46 : q[1] > .6 ? -26 : -36); return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="font-family:\'Zen Antique\',serif;font-weight:400;font-size:' + (small ? 27 : 38) + 'px;fill:var(--' + t[4] + ')">' + t[2] + Math.round(t[3] * 10) + '割</text>'; }).join('') + '</g>'; }).join('') + ground;
+
+    // 5 店先
+    $('a5').innerHTML = sky('a5', 250) + fire(1218, 486, 168, .3, 32) + ground + at(150, 752, 1, '<g fill="var(--gd)"><path d="M-96 0V-176H196V0Z"/><path d="M-116 -176L-96 -222H196L216 -176Z"/></g><path d="M-76 -4V-128H74V-4ZM92 -60V-128H178V-60Z" fill="var(--fb)"/><path d="M-1 -4V-128M-76 -66H74M135 -60V-128" stroke="var(--gd)" stroke-width="5"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<path d="M' + (-116 + i * 41.5) + ' -176h41.5v18a20.75 20.75 0 0 1 -41.5 0Z" fill="var(--' + (i % 2 ? 'fa' : 'day') + ')" stroke="var(--gd)" stroke-width="3"/>'; }).join('')) + at(414, 750, .98, morn) + at(1010, 746, .9, '<g transform="scale(-1 1)">' + night + '</g>');
+  })();
+</script>
+<nav class="ctl" aria-label="ページ送り"><button type="button" id="prev" aria-label="前のページ">←</button><span id="num">1 / 5</span><button type="button" id="next" aria-label="次のページ">→</button><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="紙面を拡大する">拡大</button></nav>
+<div class="say" id="say" role="status"></div>
+<script>
+  // 送り：矢印キー、スペース、Home、End、左右のスワイプ、下の操作ボタン（マウスを動かすと出る）
+  (function () {
+    var W = 1440, H = 810, deck = document.querySelector('.deck'), scr = document.querySelector('.scr');
+    var pages = Array.prototype.slice.call(deck.children).filter(function (e) { return e.tagName === 'SECTION'; });
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), num = document.getElementById('num'), zoom = document.getElementById('zoom');
+    var cur = 0, zoomed = false;
+    function fit() {
+      var w = innerWidth, h = innerHeight, s = Math.min(w / W, h / H);
+      if (w > 700 && zoomed) setZoom(false);
+      if (zoomed) s = s * 2.4;
+      var x = zoomed ? 0 : (w - W * s) / 2, y = Math.max(0, (h - H * s) / 2);
+      deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+    function setZoom(on) { zoomed = on; document.body.classList.toggle('zoomed', on); zoom.textContent = on ? '全体' : '拡大'; zoom.setAttribute('aria-label', on ? '紙面全体の表示に戻す' : '紙面を拡大する'); say(on ? '拡大しました。横に動かして読めます' : '全体の表示に戻しました'); if (!on) scr.scrollLeft = 0; }
+    function say(s) { document.getElementById('say').textContent = s; }
+    function go(i, quiet) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); p.setAttribute('aria-hidden', k !== cur); });
+      num.textContent = (cur + 1) + ' / ' + pages.length; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+      scr.scrollLeft = 0; if (!quiet) say(pages.length + 'ページ中' + (cur + 1) + 'ページ目。' + pages[cur].querySelector('h1,h2').textContent.replace(/\s+/g, ''));
+    }
+    prev.onclick = function () { go(cur - 1); }; next.onclick = function () { go(cur + 1); };
+    zoom.onclick = function () { setZoom(!zoomed); fit(); };
+    addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      var to = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ' ': cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, PageUp: cur - 1, Home: 0, End: pages.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    var tx = null, timer;
+    addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    addEventListener('touchend', function (e) { if (tx === null || zoomed) return; var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    addEventListener('mousemove', function () { document.body.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { document.body.classList.remove('show'); }, 1800); });
+    // 書体が届かないとき：幅の決まった字（data-w）を枠に合わせて縮める。書体が1つでも届けば .nf を外す
+    function fitText() {
+      var got = false; document.fonts.forEach(function (f) { if (f.status === 'loaded') got = true; });
+      document.documentElement.classList.toggle('nf', !got);
+      document.querySelectorAll('[data-w]').forEach(function (e) { var r = e.dataset.w / e.offsetWidth; e.style.scale = r < 1 ? r.toFixed(3) : ''; });
+    }
+    fitText(); document.fonts.addEventListener('loadingdone', fitText);
+    addEventListener('resize', fit); fit(); go(0, true);
+  })();
+</script>
+</body>
+</html>

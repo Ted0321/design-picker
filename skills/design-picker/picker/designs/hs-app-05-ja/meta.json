@@ -1,0 +1,33 @@
+{
+  "id": "hs-app-05-ja",
+  "name": "目盛りの検査カメラ",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "手で触る道具",
+  "catch": "目盛りを引くと、ピントの深さが動く",
+  "use": "検査や撮影の道具、数値を合わせて記録する画面",
+  "themes": [
+    {
+      "id": "",
+      "name": "黒い計器",
+      "tone": "#0a0a0a"
+    },
+    {
+      "id": "a",
+      "name": "白い計器",
+      "tone": "#edebe5"
+    },
+    {
+      "id": "b",
+      "name": "橙の計器",
+      "tone": "#ff7a1f"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}

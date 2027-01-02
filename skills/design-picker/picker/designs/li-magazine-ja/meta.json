@@ -1,0 +1,32 @@
+{
+  "id": "li-magazine-ja",
+  "name": "版ずれの見開き",
+  "kind": "html",
+  "taste": "雑誌のように読ませる",
+  "catch": "二色の版ずれで、数字ひとつを見開きに",
+  "use": "業務の手順や品質の読み物、社内報の特集",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りに深緑と橙",
+      "tone": "#e3d9c4"
+    },
+    {
+      "id": "a",
+      "name": "紺の紙",
+      "tone": "#1b2848"
+    },
+    {
+      "id": "b",
+      "name": "黄の紙",
+      "tone": "#edc13c"
+    }
+  ],
+  "source": {
+    "name": "li-talk-skills の雑誌の様式（magazine）",
+    "author": "xiaoli1999",
+    "url": "https://github.com/xiaoli1999/li-talk-skills",
+    "license": "Apache-2.0",
+    "revision": "6f648eca4d86b188b1acac6abbddd999704e3434"
+  }
+}

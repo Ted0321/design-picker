@@ -1,10 +1,10 @@
 // tools/ と tests/ で共通に使うもの。外の部品は使わない。
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { findChrome } from '../skills/design-picker/scripts/lib.mjs';
+import { AWAKE, nest } from '../skills/design-picker/scripts/keeper.mjs';
 
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SKILL = path.join(ROOT, 'skills', 'design-picker');
@@ -37,14 +37,14 @@ export async function chrome() {
   const bin = findChrome();
   if (!bin) throw Error('Chrome も Edge も見つかりません。環境変数 CHROME に場所を入れてください');
   if (typeof WebSocket === 'undefined') throw Error('Node.js 22 以上が要ります');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-chrome-'));
-  const child = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--hide-scrollbars', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore' });
+  const { data, env, keep } = nest('dp-chrome');
+  const child = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', 'about:blank'], { stdio: 'ignore', env }), stop = keep(child);
   let port;
   for (let i = 0; i < 300 && !port; i++) {
     await sleep(100);
-    try { port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {}
+    try { port = fs.readFileSync(path.join(data, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {}
   }
-  if (!port) { child.kill(); throw Error('ブラウザを裏で動かせません：' + bin); }
+  if (!port) { stop(); throw Error('ブラウザを裏で動かせません：' + bin); }
 
   async function tab(url, { w = 1440, h = 900, wait = 900, on } = {}) {
     const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
@@ -84,10 +84,7 @@ export async function chrome() {
     find: async part => attach((await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.url.includes(part))),
     // pick.mjs に渡すと、既定のブラウザの代わりにこの Chrome で開く
     opener: JSON.stringify([process.execPath, '-e', `fetch('http://127.0.0.1:${port}/json/new?'+encodeURIComponent(process.argv[1]),{method:'PUT'})`]),
-    quit: () => new Promise(done => {
-      child.once('exit', async () => { await sleep(300); try { await fs.promises.rm(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }); } catch {} done(); });
-      child.kill();
-    }),
+    quit: () => new Promise(done => { const t = setTimeout(done, 4000); child.once('exit', () => { clearTimeout(t); done(); }); stop(); }),
   };
 }
 

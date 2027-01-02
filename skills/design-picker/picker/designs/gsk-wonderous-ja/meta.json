@@ -1,0 +1,33 @@
+{
+  "id": "gsk-wonderous-ja",
+  "name": "絵の案内役",
+  "kind": "ui",
+  "taste": "アプリ・管理画面",
+  "look": "情景で引き込む",
+  "catch": "粒で厚みを出した建物の絵を、めくって読む",
+  "use": "施設や展示の案内、見学の予約、観光や公園のアプリ",
+  "themes": [
+    {
+      "id": "",
+      "name": "夕焼けの珊瑚色",
+      "tone": "#fbefe8"
+    },
+    {
+      "id": "a",
+      "name": "夜の藍と灯り",
+      "tone": "#141c48"
+    },
+    {
+      "id": "b",
+      "name": "朝の水色と黄",
+      "tone": "#fef3cb"
+    }
+  ],
+  "source": {
+    "name": "Wonderous",
+    "author": "gskinner",
+    "url": "https://github.com/gskinnerTeam/flutter-wonderous-app",
+    "license": "MIT",
+    "revision": "90f5dc37cc6c25fdb03dc1ec35414dacc0e01767"
+  }
+}

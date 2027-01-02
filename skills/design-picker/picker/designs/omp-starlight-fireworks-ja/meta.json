@@ -1,0 +1,32 @@
+{
+  "id": "omp-starlight-fireworks-ja",
+  "name": "夜と朝の境目",
+  "kind": "html",
+  "taste": "静かで上質",
+  "catch": "夜空と花火を、斜めに割った一枚絵",
+  "use": "節目の発表、事業の切り替え、周年の集い",
+  "themes": [
+    {
+      "id": "",
+      "name": "夜の青と橙",
+      "tone": "#ff8d43"
+    },
+    {
+      "id": "a",
+      "name": "深緑と桃",
+      "tone": "#f7aab8"
+    },
+    {
+      "id": "b",
+      "name": "雪の白と朱",
+      "tone": "#c3312c"
+    }
+  ],
+  "source": {
+    "name": "Starlight Fireworks（oh-my-ppt）",
+    "author": "arcsin1",
+    "url": "https://github.com/arcsin1/oh-my-ppt",
+    "license": "Apache-2.0",
+    "revision": "c01000c0fab519cbeded1f039b7807f7ac632f7f"
+  }
+}

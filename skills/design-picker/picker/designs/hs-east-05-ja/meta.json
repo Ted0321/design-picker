@@ -1,0 +1,32 @@
+{
+  "id": "hs-east-05-ja",
+  "name": "画の分解",
+  "kind": "html",
+  "taste": "モダンなグリッド",
+  "catch": "大きな1文字を、画ごとにほどいて見せる",
+  "use": "業務の手順の見直し、仕組みの説明、工程の改善提案",
+  "themes": [
+    {
+      "id": "",
+      "name": "生成りと朱",
+      "tone": "#efebe1"
+    },
+    {
+      "id": "a",
+      "name": "深緑と山吹",
+      "tone": "#143d33"
+    },
+    {
+      "id": "b",
+      "name": "水色と紺",
+      "tone": "#a9cdf0"
+    }
+  ],
+  "source": {
+    "name": "huashu-design の様式見本",
+    "author": "花叔（alchaincyf）",
+    "url": "https://github.com/alchaincyf/huashu-design",
+    "license": "MIT",
+    "revision": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  }
+}
