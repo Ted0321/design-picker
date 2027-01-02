@@ -2,11 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { BOXED, findChrome, sleep } from './lib.mjs';
+import { BOXED, findChrome, sleep, step } from './lib.mjs';
 import { AWAKE, nest } from '../../scripts/keeper.mjs';
 const LIMIT = Number(process.env.AB_CHROME_MS) || 45000; // 返事を待つ長さ。消えた相手を待ち続けない
 export async function chrome({ gpu = true } = {}) {
-  const exe = findChrome(); if (!exe) throw Error('Chrome か Edge が見つからない'); const { data, env, keep } = nest('ab-chrome');
+  const exe = findChrome(); if (!exe) throw Error('Chrome か Edge が見つからない'); step('Chrome を動かし始める'); const { data, env, keep } = nest('ab-chrome');
   // Codex の囲いの中では、Chrome が自分の囲いを作れずに倒れる。外側の囲いが守っているので、中の囲いだけを外す。開くのは自分で作ったファイルだけ
   const ch = spawn(exe, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + data, '--no-first-run', '--hide-scrollbars', ...AWAKE, '--allow-file-access-from-files', '--force-color-profile=srgb', ...(BOXED ? ['--no-sandbox'] : []), ...(gpu ? ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu', '--disable-3d-apis', '--disable-software-rasterizer']), 'about:blank'], { stdio: 'ignore', env }), stop = keep(ch), lines = new Set();
   let gone = ''; const pending = new Set(), lost = why => { gone ||= why; for (const no of [...pending]) no(Error(gone)); }; ch.once('error', e => lost('Chrome を動かせない：' + e.message)); ch.once('exit', code => lost(`Chrome が止まった（終了コード ${code}）`));
@@ -15,7 +15,7 @@ export async function chrome({ gpu = true } = {}) {
   const ask = (at, o) => held(at.split('?')[0], (ok, no) => fetch(`http://127.0.0.1:${port}${at}`, o).then(ok, e => no(Error(`Chrome につながらない：${e.cause?.code || e.message}`))));
   let turn = Promise.resolve(); // 1つの Chrome で何枚も同時に撮ると、待ち合って止まることがある。撮るのは1枚ずつ。裏に回ったタブは絵を描かないことがあるので、前に出してから撮る
   let port; for (let i = 0; i < 400 && !port && !gone; i++) { await sleep(50); try { port = fs.readFileSync(path.join(data, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
-  if (!port || gone) { stop(); throw Error(gone || 'Chrome が動かない'); }
+  if (!port || gone) { stop(); throw Error(gone || 'Chrome が動かない'); } step('Chrome が動いた');
   return {
     pid: ch.pid, port,
     async tab(w, h, { block, mobile = w < 600, reduce } = {}) {

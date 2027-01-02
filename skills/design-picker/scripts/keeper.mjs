@@ -34,7 +34,9 @@ async function using(data, kill) {
   const want = '--user-data-dir=' + data;
   // 見つけた後に番号が別の処理へ移っても間違えないよう、つかんでから、始まった時刻が同じかを見て止める
   if (WIN) return (await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `$w = $env:DP_WANT.ToLower(); Get-CimInstance Win32_Process -Filter "Name='chrome.exe' or Name='msedge.exe'" | Where-Object { $_.CommandLine -and ($_.CommandLine.Replace('"', '').ToLower() + ' ').Contains($w + ' ') } | ForEach-Object { "$($_.ProcessId)"; if ($env:DP_KILL) { try { $p = [Diagnostics.Process]::GetProcessById($_.ProcessId); $null = $p.Handle; if ([Math]::Abs(($p.StartTime - $_.CreationDate).TotalMilliseconds) -lt 50) { $p.Kill() } } catch {} } }`], { DP_WANT: want, DP_KILL: kill ? '1' : '' })).trim().split(/\s+/).filter(Boolean);
-  const hit = []; for (const l of (await run('ps', ['-xww', '-o', 'pid=', '-o', 'args='])).split('\n')) { const m = l.match(/^\s*(\d+)\s+(.*?)\s(--.*)$/); if (m && /chrom|edge/i.test(path.basename(m[2])) && (m[3] + ' ').includes(want + ' ')) { hit.push(m[1]); if (kill) try { process.kill(+m[1], 'SIGKILL'); } catch {} } } return hit;
+  // 止める直前に、起動した時刻と引数を読み直し、一覧の時と同じ時だけ止める。読めなければ止めない。読み直してから止めるまでに番号が別の処理へ移ることは、わずかに残る（0にはできない）
+  const ps = async (...a) => (await run('ps', [...a, '-o', 'pid=', '-o', 'lstart=', '-o', 'args='], { LC_ALL: 'C' })).split('\n').map(l => l.trim().replace(/\s+/g, ' ')), hit = [];
+  for (const l of await ps('-xww')) { const m = l.match(/^(\d+) \S+ \S+ \S+ [\d:]+ \d{4} (.*?) (--.*)$/); if (!m || !/chrom|edge/i.test(path.basename(m[2])) || !(m[3] + ' ').includes(want + ' ')) continue; hit.push(m[1]); if (kill) try { if ((await ps('-ww', '-p', m[1]))[0] === l) process.kill(+m[1], 'SIGKILL'); } catch {} } return hit;
 }
 
 // 番人の本体：node keeper.mjs <フォルダ> <作った時の番号>

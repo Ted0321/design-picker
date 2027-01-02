@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { SCREEN, sleep } from './lib.mjs';
+import { SCREEN, sleep, step } from './lib.mjs';
 import { chrome } from './chrome.mjs';
 const JS = fs.readFileSync(path.join(SCREEN, 'knobs.js'), 'utf8'), STEPS = [-3, -2, -1, 0, 1, 2, 3]; new Function(JS)(); export const KNOBS = globalThis.KNOBS;
 // 絵に、つまみの仕組みを足す。書体は、届くのを待たせずに読む
@@ -31,7 +31,7 @@ export async function examine(file, png, ms = 60000) { // ms：全部でかけ�
   try { const b = await hire();
     if (html) fs.writeFileSync(temp, wire(fs.readFileSync(file, 'utf8'))); const src = html ? temp : file, fresh = async b => { const judge = await b.tab(200, 200); await judge.ev(JUDGE); const t = await b.tab(1440, 810); t.judge = judge; await visit(t, src); await t.ev(`for(const a of document.getAnimations())try{a.finish()}catch{}`); return t; };
     const more = html ? [1].map(async () => fresh(await hire())) : []; more.forEach(m => m.catch(() => {})); const first = await fresh(b); // 1つ目が先に失敗しても、2つ目の失敗で命令ごと倒れないよう、先に受け止めておく
-    await sleep(250); await first.shot(png); if (!html) return { image: png, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } };
+    step('絵を開いた'); await sleep(250); await first.shot(png); step('絵を撮った'); if (!html) return { image: png, use: {}, off: { all: '完成予想図が HTML でないので、つまみは出ない' } };
     const { base, deco } = await first.ev('({base:KNOB.base,deco:KNOB.deco})'), off = {}, use = { light: STEPS, weight: STEPS, lively: STEPS }, no = (k, why) => { off[k] = why; use[k] = [0]; };
     if (!base.bg || !base.text) no('light', '--bg と --text（#rrggbb）が :root にない'); if (!base['w-title']) no('weight', base.odd || '--w-title（100〜900の数字）が :root にない'); delete base.odd; if (!deco.some(d => d < 0) || !deco.some(d => d > 0)) no('lively', '消せる飾り data-deco="-1〜-3" と、足す飾り data-deco="1〜3" の両方が要る');
     if (Object.keys(off).length === 3) return { image: png, base, use: {}, off };
@@ -52,7 +52,7 @@ export async function examine(file, png, ms = 60000) { // ms：全部でかけ�
       if (!keep.some(v => v < 0) || !keep.some(v => v > 0)) no(k, `${KNOBS.AXES[k][keep.some(v => v < 0) ? 'more' : 'less']}しても${notes[0] ? '読めない：' + notes[0] : why ? '使えない：' + why : '絵がほとんど変わらない'}`); else use[k] = keep.sort((a, b) => a - b); }
     for (const k of Object.keys(off)) delete use[k];
     const faces = []; for (const [k, v] of [['light', -1], ['light', 1], ['lively', 1]]) if (use[k]) { const n = v < 0 ? Math.min(...use[k]) : Math.max(...use[k]), to = png.replace(/\.png$/, `.${k}${n}.png`); await first.ev(`KNOB.set(${JSON.stringify({ [k]: n })})`); await sleep(60); await first.shot(to); faces.push(to); } // 書いた人が、真ん中では見えない所も見られるように
-    return { image: png, ends: faces, base, use, off, notes };
+    step('つまみを確かめた'); return { image: png, ends: faces, base, use, off, notes };
   } finally { clearTimeout(late); await Promise.all(crew.map(b => b.then(b => b.quit(), () => {}))); // 起動の途中の物も、待って閉じる。残すと、命令がいつまでも終わらない
     try { fs.unlinkSync(temp); } catch {} }
 }

@@ -12,6 +12,8 @@ export function guard(next) {
   const last = why => { if (said) return; said = true; try { fs.writeSync(1, JSON.stringify({ status: 'error', reason: why, next }, null, 2) + '\n'); } catch {} }, fall = e => { last('道具が途中で止まった：' + String(e?.message || e).slice(0, 300)); process.exit(2); };
   process.on('uncaughtException', fall); process.on('unhandledRejection', fall); process.on('exit', code => { if (code === 13) { last('道具が途中で止まった（待っていた相手が、返事をしないまま消えた）'); process.exitCode = 2; } });
 }
+// 試験が、どこで時間がかかったかを読む。ふだんは何もしない
+export const step = what => { if (process.env.AB_STEPS) try { fs.appendFileSync(process.env.AB_STEPS, JSON.stringify({ at: Date.now(), what }) + '\n'); } catch {} };
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 // 見本は、同じスキルの中の picker/ から読むだけ。ほかの場所は探さない
 export const PICKER = path.join(SKILL, '..', 'picker');
